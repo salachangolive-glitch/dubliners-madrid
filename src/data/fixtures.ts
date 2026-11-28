@@ -138,6 +138,8 @@
  * - 27 Nov (DG 12:06): Copa Libertadores final Palmeiras–Estudiantes de La Plata Sat 28 21:00 Madrid (17:00 Montevideo,
  *   Estadio Centenario; conmebol.com 25 Nov + afa.com.ar agenda). LIVE alongside Real Madrid–Alavés. 165 min covers extra
  *   time + penalties; board drop via fixtureEndMs. NO channel.
+ * - 28 Nov (owner): UCLA–USC college football Sat 28 21:30 Madrid LIVE (uclabruins.com + usctrojans.com 2026 schedules:
+ *   Sat Nov 28 12:30 PM PST, Rose Bowl, Pasadena). 225 min → ends ~01:15, before 02:00 close. NO channel.
  * No invented fixtures / TV channels / reservations.
  */
 
@@ -524,6 +526,16 @@ export const FIXTURES: Fixture[] = [
     noteEs: 'Final, en directo en nuestras pantallas. Las dos aficiones, bienvenidas junto a Sol antes y después. Ao vivo nas nossas telas.',
   },
 {
+    dateKey: '2026-11-28',
+    whenLabel: 'Sat 28 Nov',
+    competition: 'NCAA',
+    teams: 'UCLA vs USC',
+    madridTime: '21:30',
+    confirmedOnScreens: true,
+    noteEn: 'Los Angeles rivalry at the Rose Bowl, Pasadena. LIVE on our screens near Sol.',
+    noteEs: 'El derbi de Los Ángeles, en el Rose Bowl de Pasadena. En directo en nuestras pantallas junto a Sol.',
+  },
+{
     dateKey: '2026-11-29',
     whenLabel: 'Sun 29 Nov',
     competition: 'Premier League',
@@ -865,6 +877,7 @@ export function sportLabel(competition: string): string {
   const c = competition.toLowerCase();
   if (c.startsWith('concert')) return 'Event';
   if (c.includes('nfl')) return 'NFL';
+  if (c.includes('ncaa')) return 'College football';
   if (c.includes('nba')) return 'NBA';
   if (c.includes('nhl')) return 'NHL';
   if (c.includes('mlb')) return 'MLB';
@@ -887,6 +900,7 @@ export function sportLabelEs(competition: string): string {
   if (en === 'Tennis') return 'Tenis';
   if (en === 'Event') return 'Evento';
   if (en === 'Basketball') return 'Baloncesto';
+  if (en === 'College football') return 'Fútbol americano universitario';
   return en; // NFL, NBA, Rugby
 }
 
@@ -936,6 +950,7 @@ export const SPORT_DURATION_MIN: Record<string, number> = {
   Football: 120, // 90' + half-time + stoppage
   Rugby: 120,
   NFL: 210, // ~3h30
+  'College football': 225,
   'Formula 1': 150, // ~2h30
   MotoGP: 120,
   NBA: 150,

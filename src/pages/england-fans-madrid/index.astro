@@ -4,6 +4,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../site';
 import { hoursFor } from '../../data/hours';
 
+import { dublinersOrganizer } from '../../data/schema-event';
 // Spain v England, UEFA Nations League 2026/27 (League A, Group A3, MD6), Riyadh Air Metropolitano, Sun 15 Nov 2026, 20:45 Madrid (CET).
 // Sources (20 Oct 2026): rfef.es/es/calendario («15 Noviembre 20:45 España - Inglaterra, Jornada 6, Grupo A3, Estadio Metropolitano, Madrid, horario peninsular español»)
 // and englandfootball.com fixtures («Riyadh Air Metropolitano, Sun 15 November 2026, Spain v England, 19:45» UK time = 20:45 Madrid).
@@ -37,7 +38,7 @@ const eventLd = {
     geo: { '@type': 'GeoCoordinates', latitude: 40.4158342, longitude: -3.7022626 },
     hasMap: SITE.gbpUrl,
   },
-  organizer: { '@type': 'BarOrPub', name: 'Dubliners Irish Pub', url: absUrl('/') },
+    organizer: dublinersOrganizer(),
   homeTeam: { '@type': 'SportsTeam', name: 'Spain' },
   awayTeam: { '@type': 'SportsTeam', name: 'England' },
   url: absUrl(path),

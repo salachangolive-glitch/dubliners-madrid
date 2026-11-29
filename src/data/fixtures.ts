@@ -143,6 +143,7 @@
  * No invented fixtures / TV channels / reservations.
  */
 
+import { dublinersOrganizer, dublinersPubLocation } from './schema-event';
 
 export type Fixture = {
   dateKey: string; // YYYY-MM-DD Madrid calendar day of kickoff
@@ -1094,24 +1095,7 @@ export function sportsEventsJsonLd(
   opts: { pageUrl: string; lang?: 'en' | 'es' },
 ): Record<string, unknown>[] {
   const lang = opts.lang ?? 'en';
-  const venue = {
-    '@type': 'BarOrPub',
-    name: 'Dubliners Irish Pub',
-    alternateName: 'Dubliners Madrid',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Calle de Espoz y Mina 7',
-      addressLocality: 'Madrid',
-      addressRegion: 'Community of Madrid',
-      postalCode: '28012',
-      addressCountry: 'ES',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 40.4158342,
-      longitude: -3.7022626,
-    },
-  };
+  const venue = dublinersPubLocation();
   return fixtures
     .filter((f) => f.confirmedOnScreens && isPremierOrChampions(f.competition))
     .map((f) => {
@@ -1129,11 +1113,7 @@ export function sportsEventsJsonLd(
         eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         location: venue,
-        organizer: {
-          '@type': 'BarOrPub',
-          name: 'Dubliners Irish Pub',
-          url: 'https://dublinersmadrid.es/',
-        },
+        organizer: dublinersOrganizer(),
         url: opts.pageUrl,
       };
       if (parts.length === 2) {

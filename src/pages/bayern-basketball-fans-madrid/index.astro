@@ -5,6 +5,7 @@ import GettingHere from '../../components/GettingHere.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../site';
 import { OPENING_HOURS } from '../../data/hours';
+import { dublinersOrganizer } from '../../data/schema-event';
 const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 
 // Real Madrid v FC Bayern Munich, EuroLeague Regular Season Round 17, Movistar Arena,
@@ -43,6 +44,7 @@ const eventLd = {
   homeTeam: { '@type': 'SportsTeam', name: 'Real Madrid' },
   awayTeam: { '@type': 'SportsTeam', name: 'FC Bayern Munich' },
   url: absUrl('/bayern-basketball-fans-madrid/'),
+  organizer: dublinersOrganizer(),
 };
 const faqLd = {
   '@context': 'https://schema.org',

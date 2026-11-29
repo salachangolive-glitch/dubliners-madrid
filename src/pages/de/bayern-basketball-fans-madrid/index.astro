@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
+import { dublinersOrganizer } from '../../../data/schema-event';
 const DE: Record<string, string> = {
   Monday: 'Montag',
   Tuesday: 'Dienstag',
@@ -42,6 +43,7 @@ const eventLd = {
   homeTeam: { '@type': 'SportsTeam', name: 'Real Madrid' },
   awayTeam: { '@type': 'SportsTeam', name: 'FC Bayern München' },
   url: absUrl('/de/bayern-basketball-fans-madrid/'),
+  organizer: dublinersOrganizer(),
 };
 const faqLd = {
   '@context': 'https://schema.org',

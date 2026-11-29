@@ -1,0 +1,138 @@
+---
+/**
+ * Home hero video — FC Barcelona v Atlético de Madrid, Wed 2 Dec 2026 21:30 Madrid.
+ * Off from 2026-12-03 00:00 Europe/Madrid (build-time + FixtureAntiStale data-show-until-ms).
+ */
+import { withBase } from '../site';
+import { buildNow } from '../data/fixtures';
+
+interface Props { lang?: 'en' | 'es' }
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const UNTIL_ISO = '2026-12-03T00:00:00+01:00';
+const untilMs = new Date(UNTIL_ISO).getTime();
+if (buildNow().getTime() >= untilMs) return null;
+
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const poster = withBase('/videos/barca-atletico-02dic/barcelona-atletico-02-12-2026-poster.webp');
+const videoSrc = withBase('/videos/barca-atletico-02dic/barcelona-atletico-02-12-2026.mp4');
+---
+
+<section
+  class="home-barca-video"
+  id={es ? 'barca-atletico-video-2-dic' : 'barca-atletico-video-2-dec'}
+  data-show-until-ms={String(untilMs)}
+  data-home-block="barca-atletico-video-2dec"
+  aria-label={es ? 'FC Barcelona – Atlético de Madrid en directo en Madrid' : 'FC Barcelona v Atlético Madrid live in Madrid'}
+>
+  <div class="home-barca-video__inner">
+    <div class="home-barca-video__media" style={`--barca-poster: url('${poster}')`}>
+      <video
+        class="home-barca-video__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster={poster}
+        width="960"
+        height="320"
+        aria-hidden="true"
+      >
+        <source src={videoSrc} type="video/mp4" />
+      </video>
+    </div>
+    <div class="home-barca-video__text">
+      {es ? (
+        <>
+          <p class="home-barca-video__kicker"><strong>FC BARCELONA vs ATLÉTICO DE MADRID — EN DIRECTO EN MADRID</strong></p>
+          <p class="home-barca-video__when"><strong>Miércoles, 2 de diciembre · 21:30</strong></p>
+          <p class="home-barca-video__body">Mira el gran partido en directo junto a Puerta del Sol. Aficionados del Barça y del Atlético, todos bienvenidos. Únete antes, durante y después del partido. Sin reservas. Por orden de llegada.</p>
+        </>
+      ) : (
+        <>
+          <p class="home-barca-video__kicker"><strong>FC BARCELONA vs ATLÉTICO MADRID — LIVE IN MADRID</strong></p>
+          <p class="home-barca-video__when"><strong>Wednesday, 2 December · 9:30 PM</strong></p>
+          <p class="home-barca-video__body">Watch the big game live near Puerta del Sol. Barcelona and Atlético Madrid fans are equally welcome! Join us before, during and after the match. No reservations required. First come, first served.</p>
+        </>
+      )}
+      <div class="home-barca-video__cta">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">
+          {es ? 'Cómo llegar' : 'Get Directions'}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-barca-video {
+    margin: 0;
+    background: #090c14;
+    border-bottom: 1px solid var(--border);
+  }
+  .home-barca-video__inner {
+    width: min(100%, 960px);
+    margin-inline: auto;
+    padding: 0.75rem 1rem 1rem;
+  }
+  .home-barca-video__media {
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+    aspect-ratio: 3 / 1;
+    background: #090c14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .home-barca-video__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 960px;
+    aspect-ratio: 3 / 1;
+    object-fit: contain;
+    object-position: center;
+    border: 0;
+    background: #090c14;
+  }
+  .home-barca-video__text {
+    margin-top: 0.85rem;
+    text-align: center;
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+  .home-barca-video__kicker,
+  .home-barca-video__when,
+  .home-barca-video__body {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .home-barca-video__cta {
+    margin-top: 0.75rem;
+    display: flex;
+    justify-content: center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-barca-video__video {
+      display: none;
+    }
+    .home-barca-video__media {
+      background-image: var(--barca-poster);
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+  }
+</style>
+
+<script is:inline>
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var v = document.querySelector('.home-barca-video__video');
+  if (v) v.play().catch(function () {});
+})();
+</script>

@@ -5,6 +5,7 @@ import GettingHere from '../../../components/GettingHere.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
+import { dublinersOrganizer } from '../../../data/schema-event';
 const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 
 // Misma ficha que la hub EN: 15 dic 2026, 20:45 Madrid, Movistar Arena, E2026_166.
@@ -33,6 +34,7 @@ const eventLd = {
   homeTeam: { '@type': 'SportsTeam', name: 'Real Madrid' },
   awayTeam: { '@type': 'SportsTeam', name: 'FC Bayern Munich' },
   url: absUrl('/es/aficionados-bayern-baloncesto-madrid/'),
+  organizer: dublinersOrganizer(),
 };
 const faqLd = {
   '@context': 'https://schema.org',

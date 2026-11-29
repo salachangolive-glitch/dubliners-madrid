@@ -9,6 +9,7 @@ import { OPENING_HOURS } from '../../data/hours';
 import { madridToday } from '../../data/fixtures';
 import { RUGBY_FINALS_GUIDE_EN, RUGBY_FINALS_GUIDE_ES, RUGBY_FINALS_WEEKEND } from '../../data/rugby-nations-finals-2026';
 
+import { dublinersOrganizer } from '../../data/schema-event';
 const todayKey = madridToday();
 const PATH = RUGBY_FINALS_GUIDE_EN;
 
@@ -35,7 +36,7 @@ const sportsEventsLd = RUGBY_FINALS_WEEKEND.flatMap((day) =>
       geo: { '@type': 'GeoCoordinates', latitude: 40.4158342, longitude: -3.7022626 },
       hasMap: SITE.mapsUrl,
     },
-    organizer: { '@type': 'BarOrPub', name: 'Dubliners Irish Pub', url: absUrl('/') },
+    organizer: dublinersOrganizer(),
     url: absUrl(PATH),
   })),
 );

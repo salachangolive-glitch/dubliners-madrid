@@ -6,6 +6,7 @@ import { SITE, withBase, absUrl } from '../../site';
 import { OPENING_HOURS } from '../../data/hours';
 import { FIXTURES, madridIsoWithOffset, madridToday } from '../../data/fixtures';
 
+import { dublinersOrganizer } from '../../data/schema-event';
 const todayKey = madridToday();
 
 // Ireland v South Africa, Rugby Nations Championship — kick-off from src/data/fixtures.ts (irishrugby.ie).
@@ -53,7 +54,7 @@ const rugbyLd = {
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   location: venue,
-  organizer: { '@type': 'BarOrPub', name: 'Dubliners Irish Pub', url: absUrl('/') },
+    organizer: dublinersOrganizer(),
   homeTeam: { '@type': 'SportsTeam', name: 'Ireland' },
   awayTeam: { '@type': 'SportsTeam', name: 'South Africa' },
   url: absUrl(path),

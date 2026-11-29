@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+import { RUGBY_FINALS_GUIDE_ES } from '../../../../data/rugby-nations-finals-2026';
+
+const PATH = '/es/rugby-nations-finals-fin-de-semana-sol/domingo-finales-hoy-junto-sol/';
+const PATH_EN = '/rugby-nations-finals-weekend-madrid/sunday-finals-today-near-sol/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Hoy junto a Sol: Escocia–Argentina y la final Francia–Sudáfrica — Nations Championship domingo',
+  datePublished: '2026-11-29',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Hoy: Escocia–Argentina y final Francia–Sudáfrica junto a Sol | Dubliners'}
+  description={'Domingo 29 de noviembre de 2026: Escocia–Argentina 14:10 y final Francia–Sudáfrica 17:40 hora de Madrid, en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol.'}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Domingo finales hoy'} schema />
+      <h1>Hoy junto a Sol: finales del domingo — Escocia–Argentina y el partido por el título Francia–Sudáfrica</h1>
+      <p class="small">Domingo 29 de noviembre de 2026 · hora de Madrid · Nations Championship · último día en Twickenham</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase(RUGBY_FINALS_GUIDE_ES)}>Guía del fin de semana de rugby</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        El <strong>domingo 29 de noviembre</strong> cierra el fin de semana de finales del Nations Championship en Twickenham. En Dubliners, {SITE.address} — <strong>a menos de un minuto de Sol</strong> — los dos partidos que quedan van <strong>en directo en nuestras pantallas</strong>: <strong>Escocia–Argentina a las 14:10</strong> y la <strong>final Francia–Sudáfrica a las 17:40</strong> (hora de Madrid). No nombramos emisora.
+      </p>
+
+      <h2>Pitidos de hoy (hora de Madrid)</h2>
+      <ul>
+        <li><strong>14:10</strong> — Escocia–Argentina</li>
+        <li><strong>17:40</strong> — Francia–Sudáfrica (final)</li>
+      </ul>
+      <p class="small">Horarios del World Rugby match centre y del programa de Allianz Stadium Twickenham, en hora de Madrid.</p>
+
+      <h2>Del partido de la tarde al choque por el trofeo</h2>
+      <p>
+        Hoy abrimos de {sun.opens} a {sun.closes}. Sigue Escocia–Argentina desde el pitido y quédate a la final del campeonato, o entra hacia las 17:00 si solo te marca el último partido. Si comparte cartel con otro deporte, va en otra pantalla; pregunta en la barra.
+      </p>
+
+      <h2>Dónde coinciden hoy franceses, sudafricanos, escoceses y pumas</h2>
+      <p>
+        El último día del ciclo reúne en el mismo local a toda la afición: inglés en la barra, seis partidos a las espaldas y neutrales bienvenidos al partido por el título. Más lectura sobre la final: <a href={withBase('/es/rugby-nations-finals-fin-de-semana-sol/final-francia-sudafrica-domingo-plan/')}>plan Francia–Sudáfrica</a>. Antes en este fin de semana: <a href={withBase('/es/rugby-nations-finals-fin-de-semana-sol/sabado-finales-hoy-junto-sol/')}>sábado finales hoy</a> y <a href={withBase('/es/rugby-nations-finals-fin-de-semana-sol/viernes-finales-hoy-junto-sol/')}>viernes finales hoy</a>. Guía: <a href={withBase(RUGBY_FINALS_GUIDE_ES)}>Nations Championship — fin de semana junto a Sol</a>.
+      </p>
+
+      <h2>Cuando acabe el pitido final</h2>
+      <p>
+        Tras Francia–Sudáfrica el fin de semana de finales termina en Twickenham — no hay partido el lunes en el cartel. Lo de esta noche en agenda respeta nuestro horario de apertura. Cartel: <a href={withBase('/es/partidos/')}>Partidos</a>.
+      </p>
+
+      <h2>Cómo llegar</h2>
+      <p>
+        Metro <strong>Sol</strong> (líneas 1, 2 y 3), Metro Sevilla (línea 2) o Cercanías Sol. Calle de Espoz y Mina 7. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a> en el móvil.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Sunday finals today near Sol</a>.</p>
+      <p class="small">Dubliners es un pub independiente, sin vinculación con World Rugby ni con los equipos.</p>
+    </div>
+  </section>
+</BaseLayout>

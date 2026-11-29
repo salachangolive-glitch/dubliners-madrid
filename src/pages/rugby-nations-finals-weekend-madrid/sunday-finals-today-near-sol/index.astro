@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import { RUGBY_FINALS_GUIDE_EN } from '../../../data/rugby-nations-finals-2026';
+
+// T0 article, Sunday 29 Nov 2026 — last day of the finals series. Kick-offs from rugby-nations-finals-2026.ts.
+const PATH = '/rugby-nations-finals-weekend-madrid/sunday-finals-today-near-sol/';
+const PATH_ES = '/es/rugby-nations-finals-fin-de-semana-sol/domingo-finales-hoy-junto-sol/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Today near Sol: Scotland v Argentina and the France v South Africa final — Nations Championship Sunday',
+  datePublished: '2026-11-29',
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Today: Scotland v Argentina & France v South Africa final near Sol | Dubliners'}
+  description={'Sunday 29 November 2026: Scotland v Argentina 14:10 and France v South Africa final 17:40 Madrid time, LIVE on our screens at Dubliners, less than a minute from Sol.'}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Sunday finals today'} schema />
+      <h1>Today near Sol: Sunday finals — Scotland v Argentina and the France v South Africa title match</h1>
+      <p class="small">Sunday 29 November 2026 · Madrid time · Nations Championship · last day in Twickenham</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase(RUGBY_FINALS_GUIDE_EN)}>Rugby finals weekend hub</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        <strong>Sunday 29 November</strong> ends the Nations Championship finals weekend at Twickenham. At Dubliners, {SITE.address} — <strong>less than a minute from Sol</strong> — both remaining Tests are <strong>LIVE on our screens</strong>: <strong>Scotland v Argentina at 14:10</strong>, then the <strong>France v South Africa final at 17:40</strong> (Madrid time). We do not name a TV channel.
+      </p>
+
+      <h2>Today’s kick-offs (Madrid time)</h2>
+      <ul>
+        <li><strong>14:10</strong> — Scotland v Argentina</li>
+        <li><strong>17:40</strong> — France v South Africa (final)</li>
+      </ul>
+      <p class="small">Times from the World Rugby match centre and the Allianz Stadium Twickenham programme, converted to Madrid time.</p>
+
+      <h2>From afternoon Test to the trophy match</h2>
+      <p>
+        On Sunday we are open {sun.opens}–{sun.closes}. Watch Scotland v Argentina from the first whistle, then stay for the championship decider — or walk in around 17:00 for the final only. If other sport shares the board, it runs on separate TVs; ask at the bar.
+      </p>
+
+      <h2>Where French, South African, Scottish and Puma fans meet today</h2>
+      <p>
+        The last day of the series brings every stripe of rugby supporter through the same green neon at number 7: English at the bar, six Tests behind us this weekend, and neutral fans just as welcome for the title match. Longer read on the decider: <a href={withBase('/rugby-nations-finals-weekend-madrid/france-south-africa-final-sunday-plan/')}>France v South Africa final plan</a>. Earlier this weekend: <a href={withBase('/rugby-nations-finals-weekend-madrid/saturday-finals-today-near-sol/')}>Saturday finals today</a> and <a href={withBase('/rugby-nations-finals-weekend-madrid/friday-finals-today-near-sol/')}>Friday finals today</a>. Full slate: <a href={withBase(RUGBY_FINALS_GUIDE_EN)}>Nations Championship finals weekend near Sol</a>.
+      </p>
+
+      <h2>When the whistle ends the series</h2>
+      <p>
+        After France v South Africa the finals weekend is over at Twickenham — no Monday Test on the board. Tonight’s agenda stays inside our opening hours. Live board: <a href={withBase('/whats-on/')}>What’s On</a>.
+      </p>
+
+      <h2>How to get here</h2>
+      <p>
+        Metro <strong>Sol</strong> (lines 1, 2 and 3), Metro Sevilla (line 2) or Cercanías Sol. Walk to Calle de Espoz y Mina 7. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a> on your phone.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+      </div>
+
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Domingo finales hoy junto a Sol</a>.</p>
+      <p class="small">Dubliners is an independent pub, not affiliated with World Rugby or the teams.</p>
+    </div>
+  </section>
+</BaseLayout>

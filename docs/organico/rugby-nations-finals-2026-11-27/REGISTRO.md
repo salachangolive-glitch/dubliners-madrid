@@ -14,8 +14,8 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 | 2026-11-27 08:00 | T0 | «Hoy junto a Sol: finales del viernes — Italia–Fiyi e Irlanda–Australia» | ES | https://dublinersmadrid.es/es/rugby-nations-finals-fin-de-semana-sol/viernes-finales-hoy-junto-sol/ | `a34ce38` |
 | 2026-11-28 08:00 | T0 | «Today near Sol: Saturday finals — Wales v Japan and England v New Zealand» | EN | https://dublinersmadrid.es/rugby-nations-finals-weekend-madrid/saturday-finals-today-near-sol/ | `d783d1e` (PR #122, gh-pages `1fc9fd7`) |
 | 2026-11-28 08:00 | T0 | «Hoy junto a Sol: finales del sábado — Gales–Japón e Inglaterra–Nueva Zelanda» | ES | https://dublinersmadrid.es/es/rugby-nations-finals-fin-de-semana-sol/sabado-finales-hoy-junto-sol/ | `d783d1e` |
-| 2026-11-29 08:00 | T0 | «Today near Sol: Sunday finals — Scotland v Argentina and France v South Africa final» | EN | https://dublinersmadrid.es/rugby-nations-finals-weekend-madrid/sunday-finals-today-near-sol/ | (this PR) |
-| 2026-11-29 08:00 | T0 | «Hoy junto a Sol: finales del domingo — Escocia–Argentina y final Francia–Sudáfrica» | ES | https://dublinersmadrid.es/es/rugby-nations-finals-fin-de-semana-sol/domingo-finales-hoy-junto-sol/ | (this PR) |
+| 2026-11-29 08:00 | T0 | «Today near Sol: Sunday finals — Scotland v Argentina and France v South Africa final» | EN | https://dublinersmadrid.es/rugby-nations-finals-weekend-madrid/sunday-finals-today-near-sol/ | `35f0165` (PR #124, gh-pages `20b9931`) |
+| 2026-11-29 08:00 | T0 | «Hoy junto a Sol: finales del domingo — Escocia–Argentina y final Francia–Sudáfrica» | ES | https://dublinersmadrid.es/es/rugby-nations-finals-fin-de-semana-sol/domingo-finales-hoy-junto-sol/ | `35f0165` |
 
 La hub EN y la ES enlazan cada artículo desde su LinkHub (mismo commit que el batch). **Serie T0 Today (vie–dom 27–29 nov) cerrada con este par.**
 

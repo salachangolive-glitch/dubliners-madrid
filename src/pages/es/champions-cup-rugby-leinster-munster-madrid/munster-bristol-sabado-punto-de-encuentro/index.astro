@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+import {
+  CHAMPIONS_CUP_GUIDE_ES,
+  CHAMPIONS_CUP_R2_MATCHES,
+} from '../../../../data/champions-cup-r2-2026';
+
+const PATH = '/es/champions-cup-rugby-leinster-munster-madrid/munster-bristol-sabado-punto-de-encuentro/';
+const PATH_EN = '/leinster-munster-champions-cup-madrid/munster-bristol-saturday-meeting-point/';
+const DOUBLE_HEADER_ES = '/es/champions-cup-rugby-leinster-munster-madrid/provincias-irlandesas-sabado-12-diciembre/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const munster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.es.includes('Munster'))!;
+const leinster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.es.includes('Leinster'))!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Bristol Bears–Munster desde Madrid: dónde se encuentran los aficionados de Munster junto a Sol el sábado 12 de diciembre',
+  datePublished: '2026-11-30',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Bristol Bears–Munster sáb 12 dic junto a Sol | Dubliners'}
+  description={`Bristol Bears–Munster ${munster.timeMadrid} hora de Madrid el sábado 12 de diciembre, en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol — punto de encuentro de Munster, a 12 días del pitido.`}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Munster sábado: punto de encuentro'} schema lang="es" />
+      <h1>Bristol Bears–Munster desde Madrid: dónde se encuentran los aficionados de Munster junto a Sol el sábado 12 de diciembre</h1>
+      <p class="small">Guía · 30 de noviembre de 2026 · a 12 días del pitido inicial</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Guía Champions Cup</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        El <strong>sábado 12 de diciembre</strong> es la noche Champions Cup de Munster en Madrid: <strong>{munster.es}</strong> a las <strong>{munster.timeMadrid}</strong> hora de Madrid, <strong>en directo en nuestras pantallas</strong> en Dubliners, {SITE.address}, <strong>a menos de un minuto de Sol</strong>.
+      </p>
+
+      <h2>Pitido en hora de Madrid</h2>
+      <ul>
+        <li>
+          <strong>{munster.timeMadrid}</strong> — {munster.es} ({munster.venueEs})
+        </li>
+      </ul>
+      <p>
+        Más temprano esa misma tarde, <strong>{leinster.es}</strong> es a las <strong>{leinster.timeMadrid}</strong>, también <strong>en directo en nuestras pantallas</strong>. El <a href={withBase(DOUBLE_HEADER_ES)}>plan de provincias irlandesas del sábado 12 de diciembre</a> cubre los dos pitidos; esta página es el punto de encuentro de Munster. Guía: <a href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Champions Cup rugby junto a Sol</a>.
+      </p>
+      <p class="small">
+        Verificado el 30 de noviembre de 2026: Munster indica pitido a las 20:00 en Ashton Gate (munsterrugby.ie fixture/view/1440); Leinster indica 17:30 en Laya Arena (leinsterrugby.ie fixture/view/169). Hora de Madrid derivada del pitido local y el desfase invernal a CET. No nombramos emisora.
+      </p>
+
+      <h2>Punto de encuentro para aficionados de Munster</h2>
+      <p>
+        Vives en Madrid, estás de Erasmus o de visita? Dubliners es el punto de encuentro que usa la afición de Munster en el centro: inglés en la barra, rugby en pantalla y seguidores de Bristol Bears bienvenidos en la misma sala. Queda en el neón verde del número 7. Horario del sábado: {sat.opens}–{sat.closes}.
+      </p>
+
+      <h2>Cómo llegar desde Sol</h2>
+      <p>
+        Metro <strong>Sol</strong>, Metro Sevilla o Cercanías Sol. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a> en el móvil.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Bristol Bears v Munster on Saturday: meeting point near Sol</a>.</p>
+      <p class="small">Dubliners es un pub independiente, sin vinculación con la URC, EPCR ni los clubes.</p>
+    </div>
+  </section>
+</BaseLayout>

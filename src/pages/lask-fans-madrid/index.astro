@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import GettingHere from '../../components/GettingHere.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import RedirectStub from '../../components/RedirectStub.astro';
+import { SITE, withBase, absUrl } from '../../site';
+import { OPENING_HOURS } from '../../data/hours';
+import { dublinersOrganizer, dublinersPubLocation } from '../../data/schema-event';
+import { madridToday, buildNow } from '../../data/fixtures';
+import {
+  LASK_RETIRE_AFTER,
+  LASK_MAPS_DIR,
+  OCONNELL_MAPS,
+  OREILLYS_MAPS,
+} from '../../data/lask-fans-2027';
+
+const mon = OPENING_HOURS.find((d) => d.day === 'Monday')!;
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+const matchHours = OPENING_HOURS.filter((d) => d.day === 'Monday' || d.day === 'Tuesday');
+
+// RETIRE after 2027-01-20 (match Tue 19 Jan 2027): RedirectStub → /whats-on/.
+const retired = madridToday(buildNow()) > LASK_RETIRE_AFTER;
+
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: 'Real Madrid v LASK — UEFA Champions League (screening at Dubliners Madrid)',
+  description:
+    'Real Madrid v LASK (UEFA Champions League, Estadio Santiago Bernabéu) shown live on the screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, by Puerta del Sol, Madrid.',
+  inLanguage: 'en',
+  startDate: '2027-01-19T21:00:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: dublinersPubLocation({ hasMap: SITE.gbpUrl }),
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: 'Real Madrid' },
+  awayTeam: { '@type': 'SportsTeam', name: 'LASK' },
+  url: absUrl('/lask-fans-madrid/'),
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'When is Real Madrid v LASK?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Tuesday 19 January 2027, kick-off 21:00 Madrid time (CET), at the Estadio Santiago Bernabéu (UEFA Champions League, league phase, matchday 7).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is Dubliners a meeting point for LASK fans?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Dubliners Irish Pub, Calle de Espoz y Mina 7, 28012 Madrid, less than a minute from Puerta del Sol, is a meeting point for LASK fans before and after the match. Tel. +34 915 32 79 56. The match is live on our screens.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Are you showing the match live?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes, live on our screens.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What time do you open on Monday and Tuesday?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Monday 12:00–02:00. Tuesday 12:00–02:00.',
+      },
+    },
+  ],
+};
+---
+
+{retired ? (
+  <RedirectStub to="/whats-on/" lang="en" />
+) : (
+<BaseLayout
+  title={'LASK Fans in Madrid: Meeting Point by Puerta del Sol | Dubliners'}
+  description={'Real Madrid v LASK (UEFA Champions League), Tuesday 19 January 2027, 21:00 Madrid time, Estadio Santiago Bernabéu. Meeting point for LASK fans at Dubliners, Calle de Espoz y Mina 7, less than a minute from Puerta del Sol. Live on our screens.'}
+  path="/lask-fans-madrid/"
+  lang="en"
+  hreflang={{ en: '/lask-fans-madrid/', de: '/de/lask-fans-madrid/' }}
+  ogImage="/images/facade-queue.jpg"
+  extraJsonLd={[eventLd, faqLd]}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'LASK fans in Madrid'} schema />
+      <h1>LASK fans in Madrid: your meeting point by Puerta del Sol</h1>
+      <p class="lead">Many fans arrive on 18 and 19 January. Dubliners is an Irish pub less than a minute from Puerta del Sol — your meeting point before Real Madrid v LASK and after the match at the Santiago Bernabéu. <strong>Real Madrid v LASK is live on our screens</strong> at Dubliners on match night.</p>
+      <p class="small">Tuesday 19 January 2027 · kick-off 21:00 Madrid time (CET) · UEFA Champions League · Estadio Santiago Bernabéu</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={LASK_MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+    </div>
+  </section>
+  <GettingHere lang="en" />
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <h2>The match</h2>
+        <p>LASK travel to Madrid to play Real Madrid in the UEFA Champions League on Tuesday 19 January 2027. Kick-off is 21:00 Madrid time (CET) at the Estadio Santiago Bernabéu (league phase, matchday 7). Fixture details as published on the UEFA match feed (match 2049661, 20:00 UTC).</p>
+        <h2>Meeting point at Dubliners</h2>
+        <p>Dubliners is an Irish pub at {SITE.address}, {SITE.postal}, less than a minute from Puerta del Sol. Many fans arrive on 18 and 19 January — a meeting point before you head to the Bernabéu and when you come back. Tel. <a data-track-event="phone_click" href={SITE.telephoneHref}>{SITE.telephone}</a>. On Monday we are open {mon.opens}–{mon.closes}; on Tuesday {tue.opens}–{tue.closes}. <strong>Real Madrid v LASK is live on our screens</strong> at Dubliners on match night (21:00). Without a stadium ticket, you can follow the match here.</p>
+        <h2>More meeting points</h2>
+        <ul>
+          <li><strong>O'Connell St</strong> — Calle de Espoz y Mina 7, 28012 Madrid. <a href={OCONNELL_MAPS} rel="noopener noreferrer" target="_blank">Get directions</a></li>
+          <li><strong>O'Reilly's Restaurant Bar</strong> — Pasaje de Mathéu 4, 28012 Madrid. <a href={OREILLYS_MAPS} rel="noopener noreferrer" target="_blank">Get directions</a></li>
+        </ul>
+        <h2>Before and after the match</h2>
+        <p><strong>Before kick-off:</strong> come from midday, meet at the pub, then go on to the stadium if you have a ticket. <strong>After the match:</strong> Sol is a natural place to regroup; we stay open until {tue.closes} on Tuesday.</p>
+        <p>Auf Deutsch: <a href={withBase('/de/lask-fans-madrid/')} hreflang="de" lang="de">LASK-Fans in Madrid</a>.</p>
+        <p class="small">Dubliners is an independent pub, not affiliated with UEFA, Real Madrid or LASK.</p>
+      </div>
+      <picture>
+        <source type="image/webp" srcset={`${withBase('/images/facade-queue-sm.webp')} 640w, ${withBase('/images/facade-queue.webp')} 1320w`} sizes="(max-width: 800px) 100vw, 720px" />
+        <img class="split-photo landscape" src={withBase('/images/facade-queue.jpg')} width="1320" height="986" loading="lazy" decoding="async" alt="People at the door of Dubliners at night, Calle de Espoz y Mina 7, less than a minute from Puerta del Sol" />
+      </picture>
+    </div>
+  </section>
+  <section class="section band">
+    <div class="container prose">
+      <h2>Map</h2>
+      <div class="map-frame">
+        <MapEmbed lang="en" title="Google Map — Dubliners Madrid, Espoz y Mina 7" />
+      </div>
+      <h2>Opening hours</h2>
+      <ul>{matchHours.map((d) => <li>{d.day}: {d.opens}–{d.closes}</li>)}</ul>
+      <h2>FAQ</h2>
+      <dl class="faq">
+        <dt><strong>When is Real Madrid v LASK?</strong></dt>
+        <dd>Tuesday 19 January 2027, kick-off 21:00 Madrid time (CET), at the Estadio Santiago Bernabéu (UEFA Champions League, league phase, matchday 7).</dd>
+        <dt><strong>Is Dubliners a meeting point for LASK fans?</strong></dt>
+        <dd>Yes — Calle de Espoz y Mina 7, 28012 Madrid, less than a minute from Puerta del Sol, before and after the match. Tel. {SITE.telephone}. Live on our screens at Dubliners on Tuesday 19 January.</dd>
+        <dt><strong>Are you showing the match live?</strong></dt>
+        <dd>Yes, live on our screens.</dd>
+        <dt><strong>What time do you open on Monday and Tuesday?</strong></dt>
+        <dd>Monday {mon.opens}–{mon.closes}. Tuesday {tue.opens}–{tue.closes}.</dd>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
+)}

@@ -9,8 +9,8 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 | 2026-11-25 (T−20) | T−20 | Misma hub | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/ | `32a970c4` |
 | 2026-11-25 (T−20) | T−20 | Artículo guía: «Bayern-Fans in Madrid: was ihr vor dem Spiel wissen müsst» | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/was-ihr-vor-dem-spiel-wissen-muesst/ | `32a970c4` |
 | 2026-11-25 (T−20) | T−20 | Artículo guía: «Bayern fans in Madrid: what you need to know before the game» | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/what-to-know-before-the-game/ | `32a970c4` |
-| 2026-12-01 (T−14) | T−14 | Plan de la tarde de partido: de Sol al Movistar Arena, antes y después, Dubliners meeting point / Treffpunkt a menos de un minuto de Sol. Emisión en directo en la pantalla grande. | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/bayern-fans-pre-game-meeting-point-sol/ | (PR en curso) |
-| 2026-12-01 (T−14) | T−14 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/punto-de-encuentro-bayern-baloncesto-sol/ | (PR en curso) |
+| 2026-12-01 (T−14) | T−14 | Plan de la tarde de partido: de Sol al Movistar Arena, antes y después, Dubliners meeting point / Treffpunkt a menos de un minuto de Sol. Emisión en directo en la pantalla grande. | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/bayern-fans-pre-game-meeting-point-sol/ | `74de246` (merge `673dc0d`, PR [#132](https://github.com/salachangolive-glitch/dubliners-madrid/pull/132), gh-pages `d9b085e`) |
+| 2026-12-01 (T−14) | T−14 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/punto-de-encuentro-bayern-baloncesto-sol/ | `74de246` |
 
 Temas/slugs ya usados (no repetir):
 
@@ -19,6 +19,21 @@ Temas/slugs ya usados (no repetir):
 - bayern-fans-pre-game-meeting-point-sol
 - punto-de-encuentro-bayern-baloncesto-sol
 - hubs `/bayern-basketball-fans-madrid/`, `/de/bayern-basketball-fans-madrid/`, `/es/aficionados-bayern-baloncesto-madrid/`
+
+## QA LIVE · 1 dic 2026, 12:25 (Europa/Madrid)
+
+Commit en `main`: `673dc0d` (merge PR [#132](https://github.com/salachangolive-glitch/dubliners-madrid/pull/132), contenido `74de246`). Publicación `gh-pages`: `d9b085e` (`deploy: Pages from 673dc0d`). Fecha/hora del partido verificada: realmadrid.com «15 dic - 19:45» (UTC) = 20:45 hora de Madrid; feed E2026_166. La hub ya decía LIVE; no había texto «emisión no confirmada» que quitar.
+
+Curl anti-caché a las 12:25 (Europa/Madrid): las 2 URLs nuevas + las 2 hubs EN/ES responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas en las piezas nuevas (oficial, official, best, mejor, proyector, aforo/capacidad, canal/channel, reservas, walk-in, orden de llegada). Sitemap-0 incluye ambas URLs. Enlazadas desde las hubs EN, ES y DE.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/bayern-fans-pre-game-meeting-point-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/punto-de-encuentro-bayern-baloncesto-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+
+LIVE y QA OK.
 
 ## QA LIVE · 25 nov 2026, 18:03 (Europa/Madrid)
 

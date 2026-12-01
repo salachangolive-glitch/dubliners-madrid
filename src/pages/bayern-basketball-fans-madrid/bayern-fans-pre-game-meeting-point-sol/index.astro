@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+
+const PATH = '/bayern-basketball-fans-madrid/bayern-fans-pre-game-meeting-point-sol/';
+const PATH_ES = '/es/aficionados-bayern-baloncesto-madrid/punto-de-encuentro-bayern-baloncesto-sol/';
+const HUB = '/bayern-basketball-fans-madrid/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+
+// Tuesday 15 Dec 2026, 20:45 Madrid (CET = 19:45Z), EuroLeague RS round 17, Movistar Arena.
+// Verified 1 Dec 2026: realmadrid.com match page shows 15 dic 19:45 (UTC instant); feed E2026_166.
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Bayern fans pre-game meeting point at Sol: Tuesday afternoon to the Movistar Arena',
+  datePublished: '2026-12-01',
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Bayern Fans Pre-Game Meeting Point at Sol | Dubliners'}
+  description={'Tuesday 15 December 2026, 20:45 Madrid time: Real Madrid v FC Bayern Munich at the Movistar Arena. Afternoon plan from Sol — Dubliners is the meeting point, less than a minute from Sol, with the game LIVE on the big screen.'}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Pre-game meeting point at Sol'} schema />
+      <h1>Bayern fans pre-game meeting point at Sol: Tuesday afternoon to the Movistar Arena</h1>
+      <p class="lead">
+        Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>. EuroLeague basketball, round 17, at the Movistar Arena.
+        This is the match-afternoon plan from Puerta del Sol: meet at Dubliners — meeting point / Treffpunkt, <strong>less than a minute from Sol</strong> — then head to the arena, or stay for Real Madrid v FC Bayern Munich <strong>LIVE on the big screen</strong>.
+      </p>
+      <p class="small">Guide · 1 December 2026 · Calle de Espoz y Mina 7 · Tuesday {tue.opens}–{tue.closes}</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        Start with the <a href={withBase(HUB)}>Bayern basketball meeting-point hub</a> for the fixture, map and Tuesday hours.
+        This page is only the Tuesday afternoon: before the arena, after the arena, and the same door on Espoz y Mina 7 if you watch with us.
+      </p>
+
+      <h2>The afternoon on Tuesday 15 December</h2>
+      <ul>
+        <li><strong>12:00</strong> — Dubliners opens. English and German are welcome at the bar.</li>
+        <li><strong>Afternoon</strong> — Use Dubliners as the meeting point / Treffpunkt. Tell your group the green neon at number 7, <strong>less than a minute from Sol</strong>.</li>
+        <li><strong>Before 20:45</strong> — Going to the Movistar Arena? Leave with time to spare and check the Metro de Madrid app or <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> on the day. No journey times are given here.</li>
+        <li><strong>20:45</strong> — Tip-off. At the arena, or <strong>LIVE on the big screen</strong> and our screens at Dubliners.</li>
+        <li><strong>After the game</strong> — The same Sol stop is the natural place to regroup. On Tuesday we stay open until {tue.closes}.</li>
+      </ul>
+
+      <h2>Meeting point less than a minute from Sol</h2>
+      <p>
+        Dubliners Irish Pub is at {SITE.address}, {SITE.postal}. Leave Puerta del Sol toward Carrera de San Jerónimo / Sevilla and turn into Calle de Espoz y Mina; the door is at number 7.
+        Metro Sol (lines 1, 2 and 3), Metro Sevilla (line 2) or Cercanías Sol. Open the walking route with <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>.
+      </p>
+
+      <h2>From Sol to the Movistar Arena</h2>
+      <p>
+        The arena is at Avenida de Felipe II, 28009 Madrid. The <a href="https://www.realmadrid.com/es-ES/el-club/movistar-arena" rel="noopener noreferrer" target="_blank">Real Madrid page for the Movistar Arena</a> lists Metro <strong>Goya (lines 2 and 4)</strong> and <strong>O’Donnell (line 6)</strong>, plus Cercanías <strong>Recoletos</strong>.
+        Line 2 serves both Sol and Goya. For buses named on that page, and for the connection on the day, use the Metro de Madrid app or <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>.
+      </p>
+      <p>
+        Fixture as published on the <a href="https://www.realmadrid.com/es-ES/baloncesto/partidos/euroliga/real-madrid-fc-bayern-munich/15-12-2026" rel="noopener noreferrer" target="_blank">Real Madrid match page</a> (15 December, 19:45 UTC = 20:45 in Madrid) and the EuroLeague feed (game E2026_166). Madrid and Munich share the same clock in December.
+      </p>
+
+      <h2>After the game, back at Sol</h2>
+      <p>
+        When you leave the Movistar Arena, the same streets by Puerta del Sol are an easy place to find your group again. Dubliners is still the meeting point / Treffpunkt, <strong>less than a minute from Sol</strong>, until {tue.closes} on Tuesday.
+        If you skip the arena, Real Madrid v FC Bayern Munich is <strong>LIVE on the big screen</strong> here through tip-off and the fourth quarter.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Punto de encuentro Bayern baloncesto en Sol: plan de la tarde</a>.</p>
+      <p class="small">Dubliners is an independent pub, not affiliated with the EuroLeague, Real Madrid or FC Bayern Munich.</p>
+    </div>
+  </section>
+</BaseLayout>

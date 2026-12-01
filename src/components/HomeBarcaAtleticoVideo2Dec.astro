@@ -1,7 +1,7 @@
 ---
 /**
  * Home hero video — FC Barcelona v Atlético de Madrid, Wed 2 Dec 2026 21:30 Madrid.
- * Off from 2026-12-03 00:00 Europe/Madrid (build-time + FixtureAntiStale data-show-until-ms).
+ * Off from 2026-12-02 23:30 Europe/Madrid (after kick-off window; then UCL home feature takes over).
  */
 import { withBase } from '../site';
 import { buildNow } from '../data/fixtures';
@@ -9,7 +9,7 @@ import { buildNow } from '../data/fixtures';
 interface Props { lang?: 'en' | 'es' }
 const { lang = 'en' } = Astro.props;
 const es = lang === 'es';
-const UNTIL_ISO = '2026-12-03T00:00:00+01:00';
+const UNTIL_ISO = '2026-12-02T23:30:00+01:00';
 const untilMs = new Date(UNTIL_ISO).getTime();
 if (buildNow().getTime() >= untilMs) return null;
 

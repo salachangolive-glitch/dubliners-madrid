@@ -141,6 +141,7 @@
  * - 28 Nov (owner): UCLA–USC college football Sat 28 21:30 Madrid LIVE (uclabruins.com + usctrojans.com 2026 schedules:
  *   Sat Nov 28 12:30 PM PST, Rose Bowl, Pasadena). 225 min → ends ~01:15, before 02:00 close. NO channel.
  * - 30 Nov (morning block): played rows dateKey < 2026-11-30 RETIRED except Ireland–Fiji + Ireland–South Africa (landing pages read them). Added from Radar (FUENTES-PARTIDOS-COMPARTIDAS, SEMANA-2026-11-25, 2026-11-23-profundo): Athletic–Real Madrid Sun 6 Dec 16:15 (laliga.com J15); F1 Abu Dhabi Sun 6 Dec 14:00 (formula1.com 13:00Z). Other 2–15 Dec rows already on the board, verified against the same sources; left unchanged.
+ * - 1 Dec (T59): LaLiga J23 Real Sociedad–Real Madrid brought forward to Wed 2 Dec 19:00 Madrid, Anoeta. LIVE on screens. NO channel. Not the Barça–Atlético 21:30 homepage block.
  * No invented fixtures / TV channels / reservations.
  */
 
@@ -197,6 +198,16 @@ export const FIXTURES: Fixture[] = [
     noteEs: 'En directo en nuestras pantallas. Cartel del sábado en la guía de abajo.',
   },
 {
+    dateKey: '2026-12-02',
+    whenLabel: 'Wed 2 Dec',
+    competition: 'LaLiga',
+    teams: 'Real Sociedad vs Real Madrid',
+    madridTime: '19:00',
+    confirmedOnScreens: true,
+    noteEn: 'LaLiga matchday 23 at Anoeta, 19:00 Madrid. LIVE on our screens.',
+    noteEs: 'Jornada 23 de LaLiga en Anoeta, 19:00 hora de Madrid. En directo en nuestras pantallas.',
+  },
+  {
     dateKey: '2026-12-02',
     whenLabel: 'Wed 2 Dec',
     competition: 'LaLiga',

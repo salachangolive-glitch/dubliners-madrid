@@ -9,11 +9,15 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 | 2026-11-25 (T−20) | T−20 | Misma hub | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/ | `32a970c4` |
 | 2026-11-25 (T−20) | T−20 | Artículo guía: «Bayern-Fans in Madrid: was ihr vor dem Spiel wissen müsst» | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/was-ihr-vor-dem-spiel-wissen-muesst/ | `32a970c4` |
 | 2026-11-25 (T−20) | T−20 | Artículo guía: «Bayern fans in Madrid: what you need to know before the game» | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/what-to-know-before-the-game/ | `32a970c4` |
+| 2026-12-01 (T−14) | T−14 | Plan de la tarde de partido: de Sol al Movistar Arena, antes y después, Dubliners meeting point / Treffpunkt a menos de un minuto de Sol. Emisión en directo en la pantalla grande. | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/bayern-fans-pre-game-meeting-point-sol/ | (PR en curso) |
+| 2026-12-01 (T−14) | T−14 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/punto-de-encuentro-bayern-baloncesto-sol/ | (PR en curso) |
 
 Temas/slugs ya usados (no repetir):
 
 - was-ihr-vor-dem-spiel-wissen-muesst
 - what-to-know-before-the-game
+- bayern-fans-pre-game-meeting-point-sol
+- punto-de-encuentro-bayern-baloncesto-sol
 - hubs `/bayern-basketball-fans-madrid/`, `/de/bayern-basketball-fans-madrid/`, `/es/aficionados-bayern-baloncesto-madrid/`
 
 ## QA LIVE · 25 nov 2026, 18:03 (Europa/Madrid)

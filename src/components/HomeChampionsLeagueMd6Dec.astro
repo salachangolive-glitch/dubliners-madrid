@@ -1,0 +1,131 @@
+---
+/**
+ * Home top featured — UEFA Champions League matchday 6 (8–9 Dec 2026), week spotlight 7–13 Dec.
+ * Shows from 2026-12-02 23:30 Madrid (after Barça–Atlético video block). Off 14 Dec 00:00 Madrid.
+ */
+import { buildNow } from '../data/fixtures';
+import { UCL_HOME_MD6, UCL_HOME_SHOW_FROM, UCL_HOME_SHOW_UNTIL } from '../data/champions-league-home-dec-2026';
+
+interface Props { lang?: 'en' | 'es' }
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const fromMs = new Date(UCL_HOME_SHOW_FROM).getTime();
+const untilMs = new Date(UCL_HOME_SHOW_UNTIL).getTime();
+const nowMs = buildNow().getTime();
+const initiallyHidden = nowMs < fromMs || nowMs >= untilMs;
+
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+---
+
+<section
+  class="home-ucl-md6"
+  id={es ? 'champions-league-semana-7-13-dic' : 'champions-league-week-7-13-dec'}
+  data-show-from-ms={String(fromMs)}
+  data-show-until-ms={String(untilMs)}
+  data-home-block="ucl-md6-dec-2026"
+  aria-label={es ? 'Champions League en Dubliners' : 'Champions League at Dubliners'}
+  hidden={initiallyHidden}
+  aria-hidden={initiallyHidden ? 'true' : undefined}
+>
+  <div class="home-ucl-md6__inner">
+    {es ? (
+      <>
+        <h2 class="home-ucl-md6__title">Champions League · 8 y 9 de diciembre · en directo en nuestras pantallas</h2>
+        <p class="home-ucl-md6__intro">
+          Jornada de liga de la Champions en Madrid (21:00 CET). Punto de encuentro en Dubliners, junto a Puerta del Sol.
+          <strong> Sin reservas, por orden de llegada.</strong>
+        </p>
+      </>
+    ) : (
+      <>
+        <h2 class="home-ucl-md6__title">Champions League · 8 &amp; 9 December · LIVE on our screens</h2>
+        <p class="home-ucl-md6__intro">
+          League phase matchday in Madrid time (21:00 CET kick-offs below). Meet at Dubliners by Puerta del Sol.
+          <strong> No reservations. First come, first served.</strong>
+        </p>
+      </>
+    )}
+    <ul class="home-ucl-md6__matches">
+      {UCL_HOME_MD6.map((m) => (
+        <li class="home-ucl-md6__match">
+          <span class="home-ucl-md6__teams">{es ? m.teamsEs : m.teamsEn}</span>
+          <span class="home-ucl-md6__when">{(es ? m.whenLabelEs : m.whenLabelEn)} · {m.madridTime}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="home-ucl-md6__cta">
+      <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">
+        {es ? 'Cómo llegar' : 'Get Directions'}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-ucl-md6 {
+    margin: 0;
+    background: #0c1220;
+    border-bottom: 1px solid var(--border);
+  }
+  .home-ucl-md6__inner {
+    width: min(100%, 960px);
+    margin-inline: auto;
+    padding: 0.85rem 1rem 1rem;
+    text-align: center;
+  }
+  .home-ucl-md6__title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1rem, 2.8vw, 1.15rem);
+    line-height: 1.35;
+    color: var(--gold, #c9a227);
+  }
+  .home-ucl-md6__intro {
+    margin: 0 auto 0.75rem;
+    max-width: 40rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .home-ucl-md6__matches {
+    list-style: none;
+    margin: 0 auto 0.85rem;
+    padding: 0;
+    max-width: 28rem;
+    text-align: left;
+  }
+  .home-ucl-md6__match {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 0.75rem;
+    align-items: baseline;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+  .home-ucl-md6__match:last-child {
+    border-bottom: 0;
+  }
+  .home-ucl-md6__teams {
+    font-weight: 600;
+  }
+  .home-ucl-md6__when {
+    white-space: nowrap;
+    font-size: 0.85rem;
+    opacity: 0.92;
+    text-align: right;
+  }
+  .home-ucl-md6__cta {
+    display: flex;
+    justify-content: center;
+  }
+  @media (max-width: 380px) {
+    .home-ucl-md6__match {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .home-ucl-md6__when {
+      text-align: center;
+    }
+  }
+</style>

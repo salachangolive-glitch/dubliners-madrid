@@ -10,6 +10,7 @@
  * this script fills data-empty-copy only when a slot actually becomes empty.
  * Also hides any [data-show-until="YYYY-MM-DD"] block after that Madrid date.
  * Hides [data-show-until-ms] after that instant (epoch ms, e.g. PSV home eve video).
+ * Hides [data-show-from-ms] before that instant (e.g. Champions home after Barça video).
  * Without JS, the build-time HTML (same rule at build time) is shown.
  */
 ---
@@ -69,13 +70,24 @@
       var until = timed[k].getAttribute('data-show-until');
       timed[k].hidden = !todayYmd || todayYmd > until;
     }
-    var untilMsEls = document.querySelectorAll('[data-show-until-ms]');
     var nowMs = now.getTime();
+    var untilMsEls = document.querySelectorAll('[data-show-until-ms]');
     for (var u = 0; u < untilMsEls.length; u++) {
       var um = Number(untilMsEls[u].getAttribute('data-show-until-ms'));
-      var hideMs = !isFinite(um) || nowMs >= um;
+      var fromAttr = untilMsEls[u].getAttribute('data-show-from-ms');
+      var fm = fromAttr != null && fromAttr !== '' ? Number(fromAttr) : NaN;
+      var hideMs = !isFinite(um) || nowMs >= um || (isFinite(fm) && nowMs < fm);
       untilMsEls[u].hidden = hideMs;
       if (hideMs) untilMsEls[u].setAttribute('aria-hidden', 'true');
+      else untilMsEls[u].removeAttribute('aria-hidden');
+    }
+    var fromOnlyEls = document.querySelectorAll('[data-show-from-ms]:not([data-show-until-ms])');
+    for (var f = 0; f < fromOnlyEls.length; f++) {
+      var fromMs = Number(fromOnlyEls[f].getAttribute('data-show-from-ms'));
+      var hideFrom = isFinite(fromMs) && nowMs < fromMs;
+      fromOnlyEls[f].hidden = hideFrom;
+      if (hideFrom) fromOnlyEls[f].setAttribute('aria-hidden', 'true');
+      else fromOnlyEls[f].removeAttribute('aria-hidden');
     }
   }
   window.__dublinersAgendaRefresh = run;

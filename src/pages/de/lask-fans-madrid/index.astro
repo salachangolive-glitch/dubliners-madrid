@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LinkHub from '../../../components/LinkHub.astro';
+import RedirectStub from '../../../components/RedirectStub.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import { dublinersOrganizer, dublinersPubLocation } from '../../../data/schema-event';
+import { madridToday, buildNow } from '../../../data/fixtures';
+import {
+  LASK_RETIRE_AFTER,
+  LASK_MAPS_DIR,
+  OCONNELL_MAPS,
+  OREILLYS_MAPS,
+} from '../../../data/lask-fans-2027';
+
+const DE: Record<string, string> = { Monday: 'Montag', Tuesday: 'Dienstag', Wednesday: 'Mittwoch', Thursday: 'Donnerstag', Friday: 'Freitag', Saturday: 'Samstag', Sunday: 'Sonntag' };
+const mon = OPENING_HOURS.find((d) => d.day === 'Monday')!;
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+const matchHours = OPENING_HOURS.filter((d) => d.day === 'Monday' || d.day === 'Tuesday');
+
+// RETIRE after 2027-01-20 (Spiel Di. 19. Jan. 2027): RedirectStub → /whats-on/.
+const retired = madridToday(buildNow()) > LASK_RETIRE_AFTER;
+
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: 'Real Madrid gegen LASK — UEFA Champions League (Übertragung bei Dubliners Madrid)',
+  description:
+    'Real Madrid gegen LASK (UEFA Champions League, Estadio Santiago Bernabéu) live auf den Bildschirmen bei Dubliners Irish Pub, Calle de Espoz y Mina 7, an der Puerta del Sol, Madrid.',
+  inLanguage: 'de',
+  startDate: '2027-01-19T21:00:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: dublinersPubLocation({ hasMap: SITE.gbpUrl }),
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: 'Real Madrid' },
+  awayTeam: { '@type': 'SportsTeam', name: 'LASK' },
+  url: absUrl('/de/lask-fans-madrid/'),
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Wann spielt Real Madrid gegen den LASK?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Am Dienstag, 19. Januar 2027, Anstoß 21:00 Uhr Madrider Zeit (CET), im Estadio Santiago Bernabéu (UEFA Champions League, Ligaphase, Spieltag 7).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Ist Dubliners ein Treffpunkt für LASK-Fans?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Ja. Dubliners Irish Pub, Calle de Espoz y Mina 7, 28012 Madrid, weniger als eine Minute von der Puerta del Sol, ist ein Treffpunkt für LASK-Fans vor dem Spiel und danach. Tel. +34 915 32 79 56. Das Spiel läuft live auf unseren Bildschirmen.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Zeigt ihr das Spiel live?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Ja, live auf unseren Bildschirmen.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Wann habt ihr am Montag und Dienstag geöffnet?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Montag 12:00–02:00 Uhr. Dienstag 12:00–02:00 Uhr.',
+      },
+    },
+  ],
+};
+---
+
+{retired ? (
+  <RedirectStub to="/whats-on/" lang="de" />
+) : (
+<BaseLayout
+  title="LASK-Fans in Madrid: Treffpunkt an der Puerta del Sol | Dubliners"
+  description="Real Madrid – LASK (UEFA Champions League), Dienstag, 19. Januar 2027, 21:00 Uhr Madrider Zeit, Estadio Santiago Bernabéu. Treffpunkt für LASK-Fans bei Dubliners, Calle de Espoz y Mina 7, weniger als eine Minute von der Puerta del Sol. Live auf unseren Bildschirmen."
+  path="/de/lask-fans-madrid/"
+  htmlLang="de"
+  hreflang={{ en: '/lask-fans-madrid/', de: '/de/lask-fans-madrid/' }}
+  ogImage="/images/facade.jpg"
+  extraJsonLd={[eventLd, faqLd]}
+>
+  <section class="hero hero-compact"><div class="container">
+    <h1>LASK-Fans in Madrid: euer Treffpunkt an der Puerta del Sol</h1>
+    <p class="lead">Ihr seid für Real Madrid gegen LASK in Madrid? Viele Fans kommen am 18. und 19. Januar an. Dubliners liegt mitten im Zentrum, nur ein paar Schritte von der Puerta del Sol – euer Treffpunkt vor dem Spiel und danach.</p>
+    <p class="small">Dienstag, 19. Januar 2027 · Anstoß 21:00 Uhr Madrider Zeit (CET) · UEFA Champions League · Estadio Santiago Bernabéu</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" data-track-event="directions_click" href={LASK_MAPS_DIR} rel="noopener noreferrer" target="_blank">Route in Google Maps</a>
+      <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Informationen anfragen</a>
+    </div>
+  </div></section>
+  <section class="section"><div class="container prose">
+    <p><strong>Dienstag, 19. Januar: Real Madrid – LASK, Anstoß 21:00 Uhr, live auf unseren Bildschirmen bei Dubliners</strong> – euer Treffpunkt an der Puerta del Sol (Calle de Espoz y Mina 7, 28012 Madrid, Tel. <a data-track-event="phone_click" href={SITE.telephoneHref}>{SITE.telephone}</a>).</p>
+    <p>Am Dienstag, 19. Januar 2027, spielt Real Madrid in der UEFA Champions League (Ligaphase, Spieltag 7) gegen den LASK – Anstoß 21:00 Uhr Madrider Zeit (CET), im Estadio Santiago Bernabéu. Viele Fans kommen am 18. und 19. Januar an. Ohne Karte oder schon tagsüber in der Stadt? Dubliners ist ein Irish Pub mitten im Zentrum, direkt an der Puerta del Sol, und zeigt das Spiel live auf unseren Bildschirmen.</p>
+    <h2>Mitten im Herzen von Madrid</h2>
+    <p>Bildschirme, ein kühles Bier an der Bar, Pub-Essen und Vorfreude mit anderen LASK-Fans: So fängt ein Champions-League-Abend in Madrid an. Ob ihr euch vor der Fahrt ins Stadion trefft oder ohne Karte den ganzen Abend bei uns bleibt – bei Dubliners seid ihr herzlich willkommen.</p>
+    <picture><source type="image/webp" srcset={`${withBase('/images/facade-queue-sm.webp')} 640w, ${withBase('/images/facade-queue.webp')} 1320w`} sizes="(max-width: 800px) 100vw, 720px" /><img class="split-photo landscape" src={withBase('/images/facade-queue.jpg')} width="1320" height="986" loading="lazy" decoding="async" alt="Gäste vor dem Eingang von Dubliners am Abend, Calle de Espoz y Mina 7, nahe der Puerta del Sol" /></picture>
+    <h2>Kommt früh</h2>
+    <p>Bei großen Spielen lohnt es sich, früher da zu sein. Am Montag und Dienstag haben wir ab {mon.opens} Uhr geöffnet – genug Zeit, um sich in Ruhe zu treffen.</p>
+    <h2>Das Spiel</h2>
+    <p>Real Madrid gegen LASK live auf unseren Bildschirmen. Angaben laut UEFA-Spiel-Feed (Spiel 2049661, 20:00 UTC).</p>
+    <h2>Weitere Treffpunkte</h2>
+    <ul>
+      <li><strong>O'Connell St</strong> – Calle de Espoz y Mina 7, 28012 Madrid. <a href={OCONNELL_MAPS} rel="noopener noreferrer" target="_blank">Route in Google Maps</a></li>
+      <li><strong>O'Reilly's Restaurant Bar</strong> – Pasaje de Mathéu 4, 28012 Madrid. <a href={OREILLYS_MAPS} rel="noopener noreferrer" target="_blank">Route in Google Maps</a></li>
+    </ul>
+    <h2>Wo wir sind</h2>
+    <p>Calle de Espoz y Mina 7, 28012 Madrid – zwischen Puerta del Sol, Plaza Mayor und dem Barrio de las Letras. Tel. <a data-track-event="phone_click" href={SITE.telephoneHref}>{SITE.telephone}</a>. Metro: Sol (Linien 1, 2, 3) oder Sevilla (Linie 2).</p>
+    <h2>Öffnungszeiten</h2>
+    <ul>{matchHours.map((d) => <li>{DE[d.day]}: {d.opens}–{d.closes} Uhr</li>)}</ul>
+    <h2>Madrid vor dem Spiel</h2>
+    <p>Von hier aus sind Plaza Mayor, der Mercado de San Miguel, die Gran Vía und der Prado gut zu Fuß erreichbar. Danach einfach zurück an die Sol – vor dem Spiel oder danach.</p>
+    <h2>Häufige Fragen</h2>
+    <dl class="faq">
+      <dt><strong>Wann spielt Real Madrid gegen den LASK?</strong></dt>
+      <dd>Am Dienstag, 19. Januar 2027, Anstoß 21:00 Uhr Madrider Zeit (CET), im Estadio Santiago Bernabéu (UEFA Champions League, Ligaphase, Spieltag 7).</dd>
+      <dt><strong>Ist Dubliners ein Treffpunkt für LASK-Fans?</strong></dt>
+      <dd>Ja. Calle de Espoz y Mina 7, 28012 Madrid, weniger als eine Minute von der Puerta del Sol, vor dem Spiel und danach. Tel. {SITE.telephone}. Live auf unseren Bildschirmen am Dienstag, 19. Januar.</dd>
+      <dt><strong>Zeigt ihr das Spiel live?</strong></dt>
+      <dd>Ja, live auf unseren Bildschirmen.</dd>
+      <dt><strong>Wann habt ihr am Montag und Dienstag geöffnet?</strong></dt>
+      <dd>Montag {mon.opens}–{mon.closes} Uhr. Dienstag {tue.opens}–{tue.closes} Uhr.</dd>
+    </dl>
+    <p class="small">Dubliners Irish Pub · Calle de Espoz y Mina 7, 28012 Madrid · Dubliners ist ein unabhängiger Pub, ohne Verbindung zur UEFA, zu Real Madrid oder zum LASK.</p>
+    <p>In English: <a href={withBase('/lask-fans-madrid/')} hreflang="en" lang="en">LASK fans in Madrid</a></p>
+    <LinkHub
+      heading="h2"
+      groups={[
+        {
+          title: 'Mehr Fußball bei Dubliners',
+          items: [
+            { href: '/lask-fans-madrid/', label: 'LASK fans in Madrid', note: 'Diese Seite auf Englisch', hreflang: 'en', lang: 'en' },
+            { href: '/champions-league-bar-madrid/', label: 'Champions League near Sol', note: 'Auf Englisch', hreflang: 'en', lang: 'en' },
+            { href: '/whats-on/', label: "What's On", note: 'Alle Übertragungen (Englisch)', hreflang: 'en', lang: 'en' },
+            { href: '/contact/#request-information', label: 'Informationen anfragen', note: 'Kontaktformular' },
+          ],
+        },
+      ]}
+    />
+  </div></section>
+</BaseLayout>
+)}

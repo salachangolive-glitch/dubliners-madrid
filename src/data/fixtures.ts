@@ -143,10 +143,14 @@
  * - 30 Nov (morning block): played rows dateKey < 2026-11-30 RETIRED except Ireland–Fiji + Ireland–South Africa (landing pages read them). Added from Radar (FUENTES-PARTIDOS-COMPARTIDAS, SEMANA-2026-11-25, 2026-11-23-profundo): Athletic–Real Madrid Sun 6 Dec 16:15 (laliga.com J15); F1 Abu Dhabi Sun 6 Dec 14:00 (formula1.com 13:00Z). Other 2–15 Dec rows already on the board, verified against the same sources; left unchanged.
  * - 1 Dec (T59): LaLiga J23 Real Sociedad–Real Madrid brought forward to Wed 2 Dec 19:00 Madrid, Anoeta. LIVE on screens. NO channel. Not the Barça–Atlético 21:30 homepage block.
  * - 2 Dec (DG radar): Getafe–Inter Escaldes Thu 10 Dec 18:45 Coliseum (uefa.com MD5; laliga.com 17:45 noted) → /ca/getafe-escaldes-punt-trobada-coliseum/ + ES summary; + RM–Valencia Basket Thu 17 Dec 20:45 EuroLeague MD18 (euroleague.net) → meeting point URLs; home PIN LaLiga J16 + Munster + UECL.
+ * - 2 Dec 2026: Men’s Six Nations 2027 (15 matches, 5 Feb–13 Mar) ADDED. Times verified
+ *   2 Dec 2026 (Europe/Madrid); sources in the Six Nations 2027 Madrid brief / FIXTURES.md.
+ *   All 15 LIVE on screens. Do not extend AGENDA_BOARD_THROUGH for these rows in this change.
  * No invented fixtures / TV channels / reservations.
  */
 
 import { dublinersOrganizer, dublinersPubLocation } from './schema-event';
+import { SIX_NATIONS_2027, SIX_NATIONS_LINK } from './six-nations-2027';
 
 export type Fixture = {
   dateKey: string; // YYYY-MM-DD Madrid calendar day of kickoff
@@ -431,7 +435,22 @@ export const FIXTURES: Fixture[] = [
       labelEs: 'Real Madrid–Valencia Basket: punto de encuentro',
       hreflang: 'en',
     },
-  }
+  },
+  // Men’s Six Nations 2027 — 15 rows. Times verified 2 Dec 2026 (brief / FIXTURES.md).
+  // Kept off the December board: do not raise AGENDA_BOARD_THROUGH for these dates here.
+  ...SIX_NATIONS_2027.map((m) => ({
+    dateKey: m.dateKey,
+    whenLabel: m.whenLabelEn,
+    competition: "Men's Six Nations",
+    competitionEs: 'Seis Naciones masculino',
+    teams: `${m.homeEn} vs ${m.awayEn}`,
+    teamsEs: `${m.homeEs} vs ${m.awayEs}`,
+    madridTime: m.timeMadrid,
+    confirmedOnScreens: true as const,
+    noteEn: `${m.venueEn}. LIVE on our screens.`,
+    noteEs: `${m.venueEs}. En directo en nuestras pantallas.`,
+    link: SIX_NATIONS_LINK,
+  })),
 ];
 
 /** Human sport label for board rows (presentation only — does not change gates). */

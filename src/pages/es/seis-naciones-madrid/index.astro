@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import GettingHere from '../../../components/GettingHere.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import RedirectStub from '../../../components/RedirectStub.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { hoursSummary } from '../../../data/hours';
+import { dublinersOrganizer, dublinersPubLocation } from '../../../data/schema-event';
+import { madridToday, buildNow, madridIsoWithOffset } from '../../../data/fixtures';
+import {
+  SIX_NATIONS_RETIRE_AFTER,
+  SIX_NATIONS_GUIDE_EN,
+  SIX_NATIONS_GUIDE_ES,
+  SIX_NATIONS_MAPS_DIR,
+  OCONNELL_MAPS,
+  OREILLYS_MAPS,
+  SIX_NATIONS_2027,
+  sixNationsRounds,
+  teamsEs,
+} from '../../../data/six-nations-2027';
+
+const PATH = SIX_NATIONS_GUIDE_ES;
+const hoursLine = hoursSummary('es');
+const retired = madridToday(buildNow()) > SIX_NATIONS_RETIRE_AFTER;
+const rounds = sixNationsRounds();
+const opener = SIX_NATIONS_2027[0]!;
+
+const sportsEventsLd = SIX_NATIONS_2027.map((m) => ({
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: `${teamsEs(m)} — Seis Naciones masculino 2027 (emisión en Dubliners Madrid)`,
+  description: `${teamsEs(m)} (Seis Naciones masculino 2027) en directo en nuestras pantallas en Dubliners Irish Pub, Calle de Espoz y Mina 7, junto a la Puerta del Sol, Madrid.`,
+  startDate: madridIsoWithOffset(m.dateKey, m.timeMadrid),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: dublinersPubLocation({ hasMap: SITE.gbpUrl }),
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: m.homeEn },
+  awayTeam: { '@type': 'SportsTeam', name: m.awayEn },
+  url: absUrl(PATH),
+}));
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cuándo empieza y acaba el Seis Naciones 2027?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Del viernes 5 de febrero al sábado 13 de marzo de 2027. Se abre con Irlanda–Inglaterra el viernes 5 de febrero a las 21:10 hora de Madrid y se cierra el Super Saturday, 13 de marzo.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Se ven los 15 partidos en las pantallas?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí. Los 15 partidos del Seis Naciones masculino 2027 están en directo en nuestras pantallas en Dubliners.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Es Dubliners un punto de encuentro para el Seis Naciones en Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí. Dubliners Irish Pub, Calle de Espoz y Mina 7, 28012 Madrid, a menos de un minuto de la Puerta del Sol, es un punto de encuentro para el torneo. Tel. +34 915 32 79 56.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿A qué hora abrís?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${hoursLine}.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo llego?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Metro Sol (L1, L2, L3) o Sevilla (L2), y un paseo corto hasta la Calle de Espoz y Mina 7.',
+      },
+    },
+  ],
+};
+---
+
+{retired ? (
+  <RedirectStub to="/es/partidos/" lang="es" />
+) : (
+<BaseLayout
+  title={'Seis Naciones 2027 en Madrid: en directo junto a Sol, 5 feb–13 mar | Dubliners'}
+  description={'Punto de encuentro para el Seis Naciones 2027 en Madrid: del viernes 5 de febrero al sábado 13 de marzo, 15 partidos en directo en nuestras pantallas en Dubliners, a menos de un minuto de la Puerta del Sol.'}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: SIX_NATIONS_GUIDE_EN, es: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={[...sportsEventsLd, faqLd]}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Seis Naciones 2027 en Madrid" lang="es" schema />
+      <h1>Seis Naciones 2027 en Madrid: en directo junto a la Puerta del Sol</h1>
+      <p class="lead">
+        <strong>Dubliners</strong> es un <strong>punto de encuentro</strong> junto a la Puerta del Sol para ver el Seis Naciones masculino 2027 <strong>en directo en nuestras pantallas</strong>. Pub irlandés en {SITE.address}, {SITE.postal}, a menos de un minuto de Sol. El torneo va del <strong>viernes 5 de febrero al sábado 13 de marzo de 2027</strong> (15 partidos, 5 rondas; semana de descanso después de la 3.ª). Se abre con <strong>Irlanda–Inglaterra el viernes 5 de febrero a las {opener.timeMadrid} hora de Madrid</strong>.
+      </p>
+      <p class="small">Vie 5 feb–sáb 13 mar 2027 · 15 partidos · Seis Naciones masculino · en directo en nuestras pantallas</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SIX_NATIONS_MAPS_DIR} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </div>
+    </div>
+  </section>
+  <GettingHere lang="es" />
+
+  <section class="section band">
+    <div class="container prose">
+      <h2>Los 15 partidos — hora de Madrid</h2>
+      <p>Los saques de abajo están en <strong>hora de Madrid</strong>. Entre paréntesis, GMT y hora local del estadio. Los 15 se ven <strong>en directo en nuestras pantallas</strong>.</p>
+      {rounds.map((r) => (
+        <>
+          <h3>{r.headingEs}</h3>
+          <ul>
+            {r.matches.map((m) => (
+              <li>
+                {m.whenLabelEs} — {teamsEs(m)}{m.tagEs ? ` (${m.tagEs})` : ''} — {m.venueEs} — <strong>{m.timeMadrid}</strong>
+                {' '}({m.timeGmt} GMT; {m.timeLocal} hora local)
+              </li>
+            ))}
+          </ul>
+          {r.restNoteEs && <p>{r.restNoteEs}</p>}
+        </>
+      ))}
+      <p>
+        Horarios comprobados el 2 de diciembre de 2026 (Europa/Madrid). La cifra destacada es siempre la de Madrid.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <h2>Punto de encuentro en Dubliners</h2>
+        <p>
+          Dubliners es un pub irlandés en {SITE.address}, {SITE.postal}, a menos de un minuto de la Puerta del Sol. Tel. <a data-track-event="phone_click" href={SITE.telephoneHref}>{SITE.telephone}</a>.
+          Horario: {hoursLine}. Los 15 partidos están <strong>en directo en nuestras pantallas</strong>.
+        </p>
+        <h2>Más puntos de encuentro</h2>
+        <ul>
+          <li><strong>O'Connell St</strong> — Calle de Espoz y Mina 7, 28012 Madrid. <a href={OCONNELL_MAPS} rel="noopener noreferrer" target="_blank">Cómo llegar</a></li>
+          <li><strong>O'Reilly's Restaurant Bar</strong> — Pasaje de Mathéu 4, 28012 Madrid. <a href={OREILLYS_MAPS} rel="noopener noreferrer" target="_blank">Cómo llegar</a></li>
+        </ul>
+        <p>
+          Rugby de Irlanda en Madrid durante el año: <a href={withBase('/es/rugby-irlanda-madrid/')}>Rugby de Irlanda en Madrid</a>.
+          Lista completa: <a href={withBase('/es/partidos/')}>Partidos</a>.
+        </p>
+        <p>
+          In English:{' '}
+          <a href={withBase(SIX_NATIONS_GUIDE_EN)} hreflang="en">Six Nations 2027 in Madrid</a>.
+        </p>
+        <p class="small">Dubliners es un pub independiente, sin vinculación con el torneo ni con las federaciones.</p>
+      </div>
+      <picture>
+        <img
+          class="split-photo tall"
+          src={withBase('/images/dubliners-screens-sol-1200.webp')}
+          srcset={`${withBase('/images/dubliners-screens-sol-800.webp')} 800w, ${withBase('/images/dubliners-screens-sol-1200.webp')} 1200w`}
+          sizes="(max-width: 800px) 100vw, 720px"
+          width="1200"
+          height="1600"
+          loading="lazy"
+          decoding="async"
+          alt="Pantallas en la sala principal de Dubliners, junto a Sol"
+        />
+      </picture>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container prose">
+      <h2>Mapa</h2>
+      <div class="map-frame">
+        <MapEmbed lang="es" title="Mapa de Google — Dubliners Madrid, Espoz y Mina 7" />
+      </div>
+      <h2>Horario</h2>
+      <p>{hoursLine}.</p>
+      <h2>Preguntas frecuentes</h2>
+      <dl class="faq">
+        <dt><strong>¿Cuándo empieza y acaba el Seis Naciones 2027?</strong></dt>
+        <dd>Del viernes 5 de febrero al sábado 13 de marzo de 2027. Se abre con Irlanda–Inglaterra el viernes 5 de febrero a las 21:10 hora de Madrid y se cierra el Super Saturday, 13 de marzo.</dd>
+        <dt><strong>¿Se ven los 15 partidos en las pantallas?</strong></dt>
+        <dd>Sí. Los 15 partidos del Seis Naciones masculino 2027 están en directo en nuestras pantallas en Dubliners.</dd>
+        <dt><strong>¿Es Dubliners un punto de encuentro para el Seis Naciones en Madrid?</strong></dt>
+        <dd>Sí — Calle de Espoz y Mina 7, 28012 Madrid, a menos de un minuto de la Puerta del Sol. Tel. {SITE.telephone}.</dd>
+        <dt><strong>¿A qué hora abrís?</strong></dt>
+        <dd>{hoursLine}.</dd>
+        <dt><strong>¿Cómo llego?</strong></dt>
+        <dd>Metro Sol (L1, L2, L3) o Sevilla (L2), y un paseo corto hasta la Calle de Espoz y Mina 7.</dd>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
+)}

@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import GettingHere from '../../components/GettingHere.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import RedirectStub from '../../components/RedirectStub.astro';
+import { SITE, withBase, absUrl } from '../../site';
+import { hoursSummary } from '../../data/hours';
+import { dublinersOrganizer, dublinersPubLocation } from '../../data/schema-event';
+import { madridToday, buildNow, madridIsoWithOffset } from '../../data/fixtures';
+import {
+  SIX_NATIONS_RETIRE_AFTER,
+  SIX_NATIONS_GUIDE_EN,
+  SIX_NATIONS_GUIDE_ES,
+  SIX_NATIONS_MAPS_DIR,
+  OCONNELL_MAPS,
+  OREILLYS_MAPS,
+  SIX_NATIONS_2027,
+  sixNationsRounds,
+  teamsEn,
+} from '../../data/six-nations-2027';
+
+const PATH = SIX_NATIONS_GUIDE_EN;
+const hoursLine = hoursSummary('en');
+const retired = madridToday(buildNow()) > SIX_NATIONS_RETIRE_AFTER;
+const rounds = sixNationsRounds();
+const opener = SIX_NATIONS_2027[0]!;
+
+const sportsEventsLd = SIX_NATIONS_2027.map((m) => ({
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: `${teamsEn(m)} — Men's Six Nations 2027 (screening at Dubliners Madrid)`,
+  description: `${teamsEn(m)} (Men's Six Nations 2027) LIVE on our screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, by Puerta del Sol, Madrid.`,
+  startDate: madridIsoWithOffset(m.dateKey, m.timeMadrid),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: dublinersPubLocation({ hasMap: SITE.gbpUrl }),
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: m.homeEn },
+  awayTeam: { '@type': 'SportsTeam', name: m.awayEn },
+  url: absUrl(PATH),
+}));
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'When does the Men’s Six Nations 2027 start and finish?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Friday 5 February to Saturday 13 March 2027. It opens with Ireland v England on Friday 5 February at 21:10 Madrid time and closes on Super Saturday, 13 March.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Do you show all 15 matches live on the screens?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. All 15 Men’s Six Nations 2027 matches are LIVE on our screens at Dubliners.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is Dubliners a meeting point for Six Nations fans in Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Dubliners Irish Pub, Calle de Espoz y Mina 7, 28012 Madrid, less than a minute from Puerta del Sol, is a meeting point for the championship. Tel. +34 915 32 79 56.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What time do you open?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${hoursLine}.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I get there?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Metro Sol (L1, L2, L3) or Sevilla (L2), then a short walk to Calle de Espoz y Mina 7.',
+      },
+    },
+  ],
+};
+---
+
+{retired ? (
+  <RedirectStub to="/whats-on/" lang="en" />
+) : (
+<BaseLayout
+  title={'Six Nations 2027 in Madrid: live near Puerta del Sol, 5 Feb–13 Mar | Dubliners'}
+  description={'Meeting point for Six Nations 2027 in Madrid: Friday 5 February to Saturday 13 March, 15 matches LIVE on our screens at Dubliners, less than a minute from Puerta del Sol.'}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: SIX_NATIONS_GUIDE_ES }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={[...sportsEventsLd, faqLd]}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Six Nations 2027 in Madrid" schema />
+      <h1>Six Nations 2027 in Madrid: watch it live near Puerta del Sol</h1>
+      <p class="lead">
+        <strong>Dubliners</strong> is a <strong>meeting point</strong> next to Puerta del Sol for the Men’s Six Nations 2027, <strong>LIVE on our screens</strong>. Irish pub at {SITE.address}, {SITE.postal}, less than a minute from Sol. The championship runs from <strong>Friday 5 February to Saturday 13 March 2027</strong> (15 matches, five rounds; rest week after round 3). It opens with <strong>Ireland v England on Friday 5 February at {opener.timeMadrid} Madrid time</strong>.
+      </p>
+      <p class="small">Fri 5 Feb–Sat 13 Mar 2027 · 15 matches · Men’s Six Nations · LIVE on our screens</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SIX_NATIONS_MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+    </div>
+  </section>
+  <GettingHere lang="en" />
+
+  <section class="section band">
+    <div class="container prose">
+      <h2>The 15 matches — Madrid time</h2>
+      <p>Kick-offs below are <strong>Madrid time</strong>. GMT and stadium-local clocks are in parentheses. Every match is <strong>LIVE on our screens</strong>.</p>
+      {rounds.map((r) => (
+        <>
+          <h3>{r.headingEn}</h3>
+          <ul>
+            {r.matches.map((m) => (
+              <li>
+                {m.whenLabelEn} — {teamsEn(m)}{m.tagEn ? ` (${m.tagEn})` : ''} — {m.venueEn} — <strong>{m.timeMadrid}</strong>
+                {' '}({m.timeGmt} GMT; {m.timeLocal} local)
+              </li>
+            ))}
+          </ul>
+          {r.restNoteEn && <p>{r.restNoteEn}</p>}
+        </>
+      ))}
+      <p>
+        Times checked 2 December 2026 (Europe/Madrid). The figure we highlight is always Madrid.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <h2>Meeting point at Dubliners</h2>
+        <p>
+          Dubliners is an Irish pub at {SITE.address}, {SITE.postal}, less than a minute from Puerta del Sol. Tel. <a data-track-event="phone_click" href={SITE.telephoneHref}>{SITE.telephone}</a>.
+          Hours: {hoursLine}. All 15 matches are <strong>LIVE on our screens</strong>.
+        </p>
+        <h2>More meeting points</h2>
+        <ul>
+          <li><strong>O'Connell St</strong> — Calle de Espoz y Mina 7, 28012 Madrid. <a href={OCONNELL_MAPS} rel="noopener noreferrer" target="_blank">Get directions</a></li>
+          <li><strong>O'Reilly's Restaurant Bar</strong> — Pasaje de Mathéu 4, 28012 Madrid. <a href={OREILLYS_MAPS} rel="noopener noreferrer" target="_blank">Get directions</a></li>
+        </ul>
+        <p>
+          Irish rugby in Madrid through the year: <a href={withBase('/ireland-rugby-madrid/')}>Ireland rugby in Madrid</a>.
+          Full sport list: <a href={withBase('/whats-on/')}>What’s On</a>.
+        </p>
+        <p>
+          En español:{' '}
+          <a href={withBase(SIX_NATIONS_GUIDE_ES)} hreflang="es">Seis Naciones 2027 en Madrid</a>.
+        </p>
+        <p class="small">Dubliners is an independent pub, not affiliated with the Six Nations or the unions.</p>
+      </div>
+      <picture>
+        <img
+          class="split-photo tall"
+          src={withBase('/images/dubliners-screens-sol-1200.webp')}
+          srcset={`${withBase('/images/dubliners-screens-sol-800.webp')} 800w, ${withBase('/images/dubliners-screens-sol-1200.webp')} 1200w`}
+          sizes="(max-width: 800px) 100vw, 720px"
+          width="1200"
+          height="1600"
+          loading="lazy"
+          decoding="async"
+          alt="Screens in the main room at Dubliners, near Sol"
+        />
+      </picture>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container prose">
+      <h2>Map</h2>
+      <div class="map-frame">
+        <MapEmbed lang="en" title="Google Map — Dubliners Madrid, Espoz y Mina 7" />
+      </div>
+      <h2>Opening hours</h2>
+      <p>{hoursLine}.</p>
+      <h2>FAQ</h2>
+      <dl class="faq">
+        <dt><strong>When does the Men’s Six Nations 2027 start and finish?</strong></dt>
+        <dd>Friday 5 February to Saturday 13 March 2027. It opens with Ireland v England on Friday 5 February at 21:10 Madrid time and closes on Super Saturday, 13 March.</dd>
+        <dt><strong>Do you show all 15 matches live on the screens?</strong></dt>
+        <dd>Yes. All 15 Men’s Six Nations 2027 matches are LIVE on our screens at Dubliners.</dd>
+        <dt><strong>Is Dubliners a meeting point for Six Nations fans in Madrid?</strong></dt>
+        <dd>Yes — Calle de Espoz y Mina 7, 28012 Madrid, less than a minute from Puerta del Sol. Tel. {SITE.telephone}.</dd>
+        <dt><strong>What time do you open?</strong></dt>
+        <dd>{hoursLine}.</dd>
+        <dt><strong>How do I get there?</strong></dt>
+        <dd>Metro Sol (L1, L2, L3) or Sevilla (L2), then a short walk to Calle de Espoz y Mina 7.</dd>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
+)}

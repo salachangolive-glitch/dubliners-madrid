@@ -6,6 +6,9 @@ import { NFL_PAST_PAGES } from './src/data/nfl-past-pages.mjs';
 // LASK landings (/lask-fans-madrid/ · /de/lask-fans-madrid/) go RedirectStub after 20 Jan 2027.
 const LASK_FAN_PAGES = new Set(['/lask-fans-madrid/', '/de/lask-fans-madrid/']);
 const LASK_RETIRE_AFTER = '2027-01-20';
+// Six Nations 2027 landings go RedirectStub after 14 Mar 2027 (day after Super Saturday).
+const SIX_NATIONS_PAGES = new Set(['/six-nations-madrid/', '/es/seis-naciones-madrid/']);
+const SIX_NATIONS_RETIRE_AFTER = '2027-03-14';
 function madridYmd() {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Europe/Madrid',
@@ -15,6 +18,7 @@ function madridYmd() {
   }).format(new Date());
 }
 const LASK_PAGES_RETIRED = madridYmd() > LASK_RETIRE_AFTER;
+const SIX_NATIONS_PAGES_RETIRED = madridYmd() > SIX_NATIONS_RETIRE_AFTER;
 
 // https://astro.build/config
 // DG 24 Oct 2026 (posicionamiento): redirect stubs + pages whose canonical points elsewhere.
@@ -58,7 +62,9 @@ export default defineConfig({
           // Legacy Spanish orphan at EN root + redirect stubs and canonicalized pages (DG 24 Oct 2026) — never sitemap
           // + past-dated NFL pages (owner via DG 23 Nov 2026): noindex, out of the sitemap
           // + LASK fan landings after 2027-01-20 (RedirectStub)
+          // + Six Nations 2027 landings after 2027-03-14 (RedirectStub)
           if (LASK_PAGES_RETIRED && LASK_FAN_PAGES.has(path)) return false;
+          if (SIX_NATIONS_PAGES_RETIRED && SIX_NATIONS_PAGES.has(path)) return false;
           return !RETIRED_PATHS.includes(path) && !NFL_PAST_PAGES.includes(path);
         } catch {
           return true;

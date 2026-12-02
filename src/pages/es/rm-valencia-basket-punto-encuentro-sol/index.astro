@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+
+const PATH = '/es/rm-valencia-basket-punto-encuentro-sol/';
+const PATH_EN = '/rm-valencia-basket-meeting-point-sol/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const thu = OPENING_HOURS.find((d) => d.day === 'Thursday')!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Real Madrid–Valencia Basket: punto de encuentro junto a Sol, jueves 17 de diciembre',
+  datePublished: '2026-12-02',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Real Madrid–Valencia Basket jue 17 dic junto a Sol | Dubliners'}
+  description={
+    'EuroLeague jornada 18, jueves 17 de diciembre de 2026, 20:45 Madrid en el Movistar Arena. Punto de encuentro antes y después en Dubliners, Sol. En directo en nuestras pantallas. Catorce días para el saque.'
+  }
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Valencia Basket: punto de encuentro'} schema lang="es" />
+      <h1>Real Madrid–Valencia Basket: punto de encuentro junto a Sol el jueves 17 de diciembre</h1>
+      <p class="small">Guía · 2 de diciembre de 2026 · catorce días para el saque</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        El <strong>jueves 17 de diciembre</strong> se juega <strong>Real Madrid–Valencia Basket</strong> en el <strong>Movistar Arena</strong>, <strong>20:45 hora de Madrid</strong> (calendario euroleague.net, jornada 18; comprobado el 2 de diciembre de 2026). <strong>Dubliners</strong>, {SITE.address}, es <strong>punto de encuentro antes y después</strong> del partido para aficionados en el centro.
+      </p>
+      <p>
+        <strong>En directo en nuestras pantallas</strong> el jueves 17. No nombramos cadena de TV. Jueves {thu.opens}–{thu.closes}. Metro Sol (L1, L2, L3). Sin reservas.
+      </p>
+      <p class="small">Versión en inglés: <a href={withBase(PATH_EN)}>meeting point</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

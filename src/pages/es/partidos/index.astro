@@ -8,6 +8,7 @@ import HomeRugbyNationsFinalsWeek from '../../../components/HomeRugbyNationsFina
 import LinkHub from '../../../components/LinkHub.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { agendaAt, sportsEventsJsonLd } from '../../../data/fixtures';
+import { NYE_LINK } from '../../../data/nye-sol-2026';
 const title =
   'Partidos: deporte en directo en un pub irlandés y bar deportivo cerca de Sol';
 const description =
@@ -164,6 +165,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
               { href: '/es/aficionados-zalgiris-madrid/', label: 'Aficionados del Žalgiris: EuroLeague junto a Sol', note: 'Real Madrid–Žalgiris · mié 25 nov, 20:45', until: '2026-11-25' },
               { href: '/es/aficionados-bayern-baloncesto-madrid/', label: 'Aficionados del Bayern de baloncesto', note: 'Real Madrid–FC Bayern Munich · martes 15 dic, 20:45 — punto de encuentro', until: '2026-12-15' },
               { href: '/es/seis-naciones-madrid/', label: 'Seis Naciones 2027 en Madrid', note: '5 feb–13 mar · 15 partidos en directo en nuestras pantallas', until: '2027-03-13' },
+              { href: NYE_LINK.hrefEs, label: NYE_LINK.labelEs, note: NYE_LINK.noteEs, until: NYE_LINK.until },
               { href: '/es/miercoles-chupitos-1-euro/', label: 'Miércoles chupitos a 1 €', note: 'Todos los miércoles · pregunta en barra' },
             ],
           },
@@ -183,6 +185,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
                 note: 'Desde sáb 21 nov — vuelta junto a Sol, pinta interior',
               },
               { href: '/es/noche-cerca-de-sol/', label: 'Salir de noche cerca de Sol' },
+              { href: NYE_LINK.hrefEs, label: NYE_LINK.labelEs, note: NYE_LINK.noteEs, until: NYE_LINK.until },
             ],
           },
         ]}

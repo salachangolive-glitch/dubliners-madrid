@@ -26,6 +26,7 @@ export const PATH_PAIRS: Record<string, string> = {
   '/oktoberfest-madrid-2026/': '/es/oktoberfest-madrid-2026/',
   '/ireland-rugby-madrid/': '/es/rugby-irlanda-madrid/',
   '/six-nations-madrid/': '/es/seis-naciones-madrid/',
+  '/new-years-eve-sol-madrid/': '/es/nochevieja-sol-madrid/',
   '/halloween-madrid-2026/': '/es/halloween-madrid-2026/',
   '/thanksgiving-madrid/': '/es/thanksgiving-madrid/',
   '/4-bars-one-fan-weekend/': '/es/cuatro-bares-fin-de-semana/',

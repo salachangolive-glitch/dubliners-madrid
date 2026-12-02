@@ -8,6 +8,7 @@ import HomeRugbyNationsFinalsWeek from '../../components/HomeRugbyNationsFinalsW
 import LinkHub from '../../components/LinkHub.astro';
 import { SITE, withBase, absUrl } from '../../site';
 import { agendaAt, sportsEventsJsonLd } from '../../data/fixtures';
+import { NYE_LINK } from '../../data/nye-sol-2026';
 const title =
   'What\'s On: live sport at an Irish pub & sports bar near Sol';
 const description =
@@ -164,6 +165,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
               { href: '/zalgiris-fans-madrid/', label: 'Žalgiris fans in Madrid: EuroLeague near Sol', note: 'Real Madrid v Žalgiris · Wednesday 25 November, 20:45', until: '2026-11-25' },
               { href: '/bayern-basketball-fans-madrid/', label: 'Bayern basketball fans in Madrid', note: 'Real Madrid v FC Bayern Munich · Tuesday 15 December, 20:45 · meeting point', until: '2026-12-15' },
               { href: '/six-nations-madrid/', label: 'Six Nations 2027 in Madrid', note: '5 Feb–13 Mar · 15 matches LIVE on our screens', until: '2027-03-13' },
+              { href: NYE_LINK.href, label: NYE_LINK.labelEn, note: NYE_LINK.noteEn, until: NYE_LINK.until },
               { href: '/wednesday-1-euro-shots-madrid/', label: 'Wednesday €1 shots', note: 'Every Wednesday · ask at the bar' },
             ],
           },
@@ -183,6 +185,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
                 note: 'From Sat 21 Nov — loop near Puerta del Sol, indoor pint',
               },
               { href: '/night-out-near-sol-madrid/', label: 'Night out near Sol' },
+              { href: NYE_LINK.href, label: NYE_LINK.labelEn, note: NYE_LINK.noteEn, until: NYE_LINK.until },
             ],
           },
         ]}

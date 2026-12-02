@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import MapEmbed from './MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../site';
+import {
+  NYE_GUIDE_EN,
+  NYE_GUIDE_ES,
+  NYE_MAPS_DIR,
+  NYE_CITY,
+  NYE_METRO_ALTERNATIVES,
+  NYE_COPY,
+  nyeCityDeviceHref,
+  nyeArticleLd,
+  nyeFaqLd,
+} from '../data/nye-sol-2026';
+
+interface Props {
+  lang: 'en' | 'es';
+}
+const { lang } = Astro.props;
+const c = NYE_COPY[lang];
+const path = lang === 'es' ? NYE_GUIDE_ES : NYE_GUIDE_EN;
+const otherPath = lang === 'es' ? NYE_GUIDE_EN : NYE_GUIDE_ES;
+const otherHreflang = lang === 'es' ? 'en' : 'es';
+---
+
+<BaseLayout
+  title={c.title}
+  description={c.description}
+  path={path}
+  lang={lang}
+  hreflang={{ en: NYE_GUIDE_EN, es: NYE_GUIDE_ES }}
+  ogImage="/images/facade-queue.jpg"
+  extraJsonLd={[nyeArticleLd(lang, absUrl(path)), nyeFaqLd(lang)]}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={c.breadcrumb} lang={lang} schema />
+      <h1>{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+      <p class="small">{c.kicker}</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={NYE_MAPS_DIR} rel="noopener noreferrer" target="_blank">{c.directionsCta}</a>
+        <a class="btn btn-primary" href={withBase(c.infoHref)}>{c.infoCta}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section getting-here" id={lang === 'es' ? 'como-llegar' : 'get-directions'}>
+    <div class="container prose">
+      <h2>{c.walkHeading}</h2>
+      <p>{c.walkIntro}</p>
+      <h3>{c.walkSolTitle}</h3>
+      <ol>
+        {c.walkSolSteps.map((step) => <li>{step}</li>)}
+      </ol>
+      <h3>{c.walkPlazaTitle}</h3>
+      <ol>
+        {c.walkPlazaSteps.map((step) => <li>{step}</li>)}
+      </ol>
+      <h3>{c.walkAlcalaTitle}</h3>
+      <ol>
+        {c.walkAlcalaSteps.map((step) => <li>{step}</li>)}
+      </ol>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={NYE_MAPS_DIR} rel="noopener noreferrer" target="_blank">{c.directionsCta}</a>
+        <a class="btn btn-primary" href={withBase(c.infoHref)}>{c.infoCta}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <h2>{c.openHeading}</h2>
+        <p>
+          {c.openBody} Tel. <a data-track-event="phone_click" href={SITE.telephoneHref}>{SITE.telephone}</a>.
+        </p>
+        <h2>{c.beforeAfterHeading}</h2>
+        <p>{c.beforeAfterIntro}</p>
+        <p><strong>{c.beforeTitle}:</strong> {c.beforeBody}</p>
+        <p><strong>{c.afterTitle}:</strong> {c.afterBody}</p>
+        <p>
+          {c.langSwitchPrefix}{' '}
+          <a href={withBase(otherPath)} hreflang={otherHreflang}>{c.langSwitchLabel}</a>.
+          {' '}
+          <a href={withBase(c.whatsOnHref)}>{c.whatsOnLabel}</a>.
+        </p>
+      </div>
+      <picture>
+        <source
+          type="image/webp"
+          srcset={`${withBase('/images/facade-queue-sm.webp')} 640w, ${withBase('/images/facade-queue.webp')} 1320w`}
+          sizes="(max-width: 800px) 100vw, 720px"
+        />
+        <img
+          class="split-photo landscape"
+          src={withBase('/images/facade-queue.jpg')}
+          width="1320"
+          height="986"
+          loading="lazy"
+          decoding="async"
+          alt={c.imgAlt}
+        />
+      </picture>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="container prose">
+      <h2>{c.metroHeading}</h2>
+      <p>{c.metroIntro}</p>
+      <ul>
+        <li>{c.metroSolNote}</li>
+        {NYE_METRO_ALTERNATIVES.map((st) => (
+          <li>{st.name} ({st.lines})</li>
+        ))}
+      </ul>
+      <h2>{c.warningHeading}</h2>
+      <p class="card">
+        {c.warningBeforeMadrid}<a href={nyeCityDeviceHref()} rel="noopener noreferrer" target="_blank">{c.warningMadridAnchor}</a>{c.warningBetween}<a href={NYE_CITY.metroHome} rel="noopener noreferrer" target="_blank">{c.warningMetroAnchor}</a>{c.warningAfter}
+      </p>
+      <h2>{c.mapHeading}</h2>
+      <div class="map-frame">
+        <MapEmbed lang={lang} title={c.mapTitle} />
+      </div>
+      <h2>{c.faqHeading}</h2>
+      <dl class="faq">
+        {c.faqs.map((f) => (
+          <>
+            <dt><strong>{f.q}</strong></dt>
+            <dd>{f.a}</dd>
+          </>
+        ))}
+      </dl>
+    </div>
+  </section>
+</BaseLayout>

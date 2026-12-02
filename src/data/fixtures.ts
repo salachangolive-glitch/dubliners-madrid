@@ -420,10 +420,10 @@ export const FIXTURES: Fixture[] = [
     competition: 'EuroLeague',
     teams: 'Real Madrid vs Valencia Basket',
     teamsEs: 'Real Madrid vs Valencia Basket',
-    madridTime: '20:45',
+    madridTime: '19:45',
     confirmedOnScreens: true,
-    noteEn: 'EuroLeague basketball at Movistar Arena, 20:45 Madrid (euroleague.net 2026–27 calendar, matchday 18; realmadrid.com lists 19:45 — we follow euroleague.net). LIVE on our screens at Dubliners; meeting point before and after near Puerta del Sol.',
-    noteEs: 'Baloncesto EuroLeague en el Movistar Arena, 20:45 Madrid (calendario euroleague.net, jornada 18). En directo en nuestras pantallas en Dubliners; punto de encuentro antes y después junto a Sol.',
+    noteEn: 'EuroLeague basketball at Movistar Arena, 19:45 Madrid (realmadrid.com match page, 2 Dec 2026; EuroLeague calendar lists 20:45 — we publish 19:45 Madrid). LIVE on our screens at Dubliners; meeting point before and after near Puerta del Sol.',
+    noteEs: 'Baloncesto EuroLeague en el Movistar Arena, 19:45 hora de Madrid (realmadrid.com, jornada 18). En directo en nuestras pantallas en Dubliners; punto de encuentro antes y después junto a Sol.',
     link: {
       href: '/rm-valencia-basket-meeting-point-sol/',
       hrefEs: '/es/rm-valencia-basket-punto-encuentro-sol/',
@@ -593,8 +593,8 @@ export function sortFixturesSoonestFirst(list: Fixture[]): Fixture[] {
  * The client script (FixtureAntiStale) hides finished rows; the board HTML only includes this week.
  */
 
-/** Latest Madrid calendar day on the fixture board (extends through Tue 15 Dec 2026 Bayern week). */
-const AGENDA_BOARD_THROUGH = '2026-12-15';
+/** Latest Madrid calendar day on the fixture board (extends through Thu 17 Dec 2026 RM–Valencia Basket). */
+const AGENDA_BOARD_THROUGH = '2026-12-17';
 
 function agendaBoardEndKey(weekEnd: string): string {
   return weekEnd < AGENDA_BOARD_THROUGH ? AGENDA_BOARD_THROUGH : weekEnd;

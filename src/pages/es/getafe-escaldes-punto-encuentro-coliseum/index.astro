@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+
+const PATH = '/es/getafe-escaldes-punto-encuentro-coliseum/';
+const PATH_CA = '/ca/getafe-escaldes-punt-trobada-coliseum/';
+const thu = OPENING_HOURS.find((d) => d.day === 'Thursday')!;
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Getafe–Inter Escaldes: punto de encuentro antes y después, Coliseum',
+  datePublished: '2026-12-02',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Getafe–Inter Escaldes: punto de encuentro Coliseum | Dubliners'}
+  description={
+    'Jueves 10 de diciembre de 2026, 18:45 hora de Madrid, Conference League en el Coliseum. Punto de encuentro en Dubliners junto a Sol; en directo en nuestras pantallas. Sin reservas, acceso por orden de llegada.'
+  }
+  path={PATH}
+  lang="es"
+  hreflang={{ ca: PATH_CA, es: PATH }}
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Getafe–Escaldes'} schema lang="es" />
+      <h1>Getafe–Inter Club d’Escaldes: punto de encuentro antes y después</h1>
+      <p class="lead">
+        Jueves <strong>10 de diciembre</strong>, <strong>18:45 Madrid</strong> (jornada 5 uefa.com), <strong>Coliseum</strong> de Getafe.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-secondary" href={withBase(PATH_CA)} lang="ca">Guia en català</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        <strong>Dubliners</strong> ({SITE.address}), a menos de un minuto de <strong>Sol</strong>, es <strong>punto de encuentro antes y después</strong> del partido y lo emitimos <strong>en directo en nuestras pantallas</strong>. <strong>Sin reservas</strong>: acceso por orden de llegada. No nombramos cadena de TV.
+      </p>
+      <p>Jueves abrimos {thu.opens}–{thu.closes}. Ruta Sol–Coliseum: consulta <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> (Cercanías y Metro).</p>
+      <p class="small">Hora 18:45 según uefa.com (2 dic 2026). Guía completa en <a href={withBase(PATH_CA)} lang="ca">catalán</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

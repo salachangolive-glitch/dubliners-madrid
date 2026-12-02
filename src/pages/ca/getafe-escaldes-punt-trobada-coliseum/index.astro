@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import { dublinersOrganizer } from '../../../data/schema-event';
+
+const PATH = '/ca/getafe-escaldes-punt-trobada-coliseum/';
+const PATH_ES = '/es/getafe-escaldes-punto-encuentro-coliseum/';
+const thu = OPENING_HOURS.find((d) => d.day === 'Thursday')!;
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const coliseumMaps =
+  'https://www.google.com/maps/search/?api=1&query=Coliseum+Getafe+stadium';
+
+// Kick-off: UEFA Conference League MD5 fixture list (uefa.com, checked 2 Dec 2026) = 18:45 CET at Coliseum.
+// getafecf.com agrees 10 Dec 18:45. laliga.com match page shows 17:45 — we publish 18:45 per uefa.com.
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: 'Getafe CF v Inter Club d’Escaldes — punt de trobada Dubliners (pantalles)',
+  description:
+    'Getafe CF v Inter Club d’Escaldes (UEFA Conference League, Coliseum). Punt de trobada abans i després al Dubliners Irish Pub, Espoz y Mina 7, Puerta del Sol, Madrid; partit en directe a les pantalles.',
+  inLanguage: 'ca',
+  startDate: '2026-12-10T18:45:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'BarOrPub',
+    name: 'Dubliners Irish Pub',
+    alternateName: 'Dubliners Madrid',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Calle de Espoz y Mina 7',
+      addressLocality: 'Madrid',
+      postalCode: '28012',
+      addressCountry: 'ES',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: 40.4158342, longitude: -3.7022626 },
+    hasMap: SITE.mapsUrl,
+  },
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: 'Getafe CF' },
+  awayTeam: { '@type': 'SportsTeam', name: 'Inter Club d’Escaldes' },
+  url: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Getafe–Inter Escaldes: punt de trobada Coliseum | Dubliners Madrid'}
+  description={
+    'Dijous 10 de desembre de 2026, 18:45 hora de Madrid, Getafe–Inter Club d’Escaldes (Conference League) al Coliseum. Punt de trobada abans i després a Dubliners, Puerta del Sol; en directe a les nostres pantalles. Sense reserves.'
+  }
+  path={PATH}
+  lang="en"
+  htmlLang="ca"
+  hreflang={{ ca: PATH, es: PATH_ES }}
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={eventLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Getafe–Escaldes: punt de trobada'} />
+      <h1>Getafe–Inter Club d’Escaldes: punt de trobada abans i després del partit</h1>
+      <p class="lead">
+        Dijous <strong>10 de desembre de 2026</strong>, xut inicial <strong>18:45 hora de Madrid</strong> (jornada 5 UEFA Conference League, llista de partits uefa.com). El partit es juga al <strong>Coliseum</strong> de Getafe.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Com arribar a Dubliners</a>
+        <a class="btn btn-secondary" href={withBase(PATH_ES)}>Resum en castellà</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Punt de trobada a Puerta del Sol</h2>
+      <p>
+        <strong>Dubliners Irish Pub</strong>, <strong>{SITE.address}</strong>, a menys d’un minut de <strong>Puerta del Sol</strong>, és el <strong>punt de trobada abans i després</strong> del partit per a aficionats que viuen el dia des del centre de Madrid. <strong>El partit es veu en directe a les nostres pantalles</strong>; no anomenem cap emissora de televisió.
+      </p>
+      <p>
+        <strong>Sense reserves</strong>: l’accés és <strong>per ordre d’arribada</strong>. Vine amb el teu grup, primeres pints a la barra i anglès i castellà a la sala.
+      </p>
+
+      <h2>Horari del dijous</h2>
+      <p>
+        Dijous obrim de <strong>{thu.opens}</strong> a <strong>{thu.closes}</strong>. El xut és a les <strong>18:45</strong>; si vas al Coliseum, pots tornar al centre després i seguir la nit amb nosaltres.
+      </p>
+
+      <h2>Mapa i adreça</h2>
+      <p>
+        <a href={mapsCta} rel="noopener noreferrer" target="_blank">Obre el mapa de Dubliners</a> · Metro <strong>Sol</strong> (L1, L2, L3) o <strong>Sevilla</strong> (L2).
+      </p>
+      <p>
+        Estadi: <a href={coliseumMaps} rel="noopener noreferrer" target="_blank">Coliseum, Getafe</a>.
+      </p>
+
+      <h2>Com arribar de Sol al Coliseum (Cercanías / Metro)</h2>
+      <p>
+        Des de <strong>Puerta del Sol</strong>, el trajecte habitual passa pel centre fins a la zona de Cercanías o Metro cap a Getafe. Molts aficionats combinen <strong>Metro</strong> (per exemple cap a <strong>Atocha</strong> o <strong>Embajadores</strong>) amb <strong>Cercanías</strong> (línia C-4 o connexions cap a Getafe) o serveis EMT segons l’hora.
+      </p>
+      <p>
+        La ruta exacta del dia es comprova a <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> o a l’app Metro de Madrid des de l’estació <strong>Sol</strong> fins al <strong>Coliseum</strong> (Getafe). No donem una línia única: els serveis poden variar el dia de partit.
+      </p>
+
+      <h2>En directe a les nostres pantalles</h2>
+      <p>
+        Si et quedes al centre, <strong>Getafe–Inter Club d’Escaldes</strong> el dijous 10 de desembre a les <strong>18:45</strong> es reprodueix <strong>en directe a les nostres pantalles</strong> a Dubliners. Consulta la setmana completa a <a href={withBase('/whats-on/')}>l’agenda en anglès</a> o el resum <a href={withBase(PATH_ES)}>en castellà</a>.
+      </p>
+
+      <p class="small">
+        Hora comprovada el 2 de desembre de 2026: uefa.com (jornada 5, 18:45 CET) i getafecf.com (10 desembre, 18:45 al Coliseum). La fitxa de laliga.com mostrava 17:45 — publiquem 18:45 segons uefa.com. Dubliners és un pub independent, sense vincle amb la UEFA, Getafe CF o Inter Club d’Escaldes.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

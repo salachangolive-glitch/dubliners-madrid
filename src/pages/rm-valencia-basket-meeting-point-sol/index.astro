@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../site';
+import { OPENING_HOURS } from '../../data/hours';
+
+const PATH = '/rm-valencia-basket-meeting-point-sol/';
+const PATH_ES = '/es/rm-valencia-basket-punto-encuentro-sol/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const thu = OPENING_HOURS.find((d) => d.day === 'Thursday')!;
+const arenaMaps = 'https://www.google.com/maps/search/?api=1&query=Movistar+Arena+Madrid';
+
+// Tip-off: euroleague.net 2026–27 calendar matchday 18 = Thu 17 Dec 2026 20:45 local Madrid; realmadrid.com lists 19:45 (2 Dec check).
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Real Madrid v Valencia Basket from Madrid: meeting point near Sol, Thursday 17 December',
+  datePublished: '2026-12-02',
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Real Madrid v Valencia Basket Thu 17 Dec near Sol | Dubliners'}
+  description={
+    'Real Madrid v Valencia Basket, EuroLeague matchday 18, Thursday 17 December 2026, 20:45 Madrid at Movistar Arena. Meeting point before and after at Dubliners by Puerta del Sol. LIVE on our screens. Fourteen days to tip-off.'
+  }
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Valencia Basket meeting point'} schema />
+      <h1>Real Madrid v Valencia Basket: meeting point near Sol on Thursday 17 December</h1>
+      <p class="small">Guide · 2 December 2026 · fourteen days to tip-off</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/whats-on/')}>What&apos;s On</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        <strong>Thursday 17 December</strong> is EuroLeague night in Madrid: <strong>Real Madrid v Valencia Basket</strong> at the <strong>Movistar Arena</strong>, tip-off <strong>20:45 Madrid time</strong> (euroleague.net 2026–27 calendar, matchday 18; checked 2 December 2026). Valencia supporters and neutral fans use <strong>Dubliners</strong>, {SITE.address}, <strong>less than a minute from Sol</strong>, as a <strong>meeting point before and after</strong> the game.
+      </p>
+
+      <h2>At the pub</h2>
+      <ul>
+        <li><strong>LIVE on our screens</strong> on Thursday 17 December — we do not name a TV channel.</li>
+        <li>Thursday hours {thu.opens}–{thu.closes}.</li>
+        <li>Metro <strong>Sol</strong> (lines 1, 2, 3) or <strong>Sevilla</strong> (line 2).</li>
+        <li>No booking: first come, first served at the door.</li>
+      </ul>
+
+      <h2>Movistar Arena</h2>
+      <p>
+        Going to the arena? <a href={arenaMaps} rel="noopener noreferrer" target="_blank">Open Movistar Arena on the map</a> and plan from Sol via <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> or the Metro de Madrid app.
+      </p>
+
+      <p class="small">
+        Verified 2 December 2026: euroleague.net printable calendar lists 20:45 local for Real Madrid v Valencia Basket; realmadrid.com ticket page showed 19:45 — we follow euroleague.net. Spanish summary: <a href={withBase(PATH_ES)}>punto de encuentro</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

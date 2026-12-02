@@ -142,6 +142,7 @@
  *   Sat Nov 28 12:30 PM PST, Rose Bowl, Pasadena). 225 min → ends ~01:15, before 02:00 close. NO channel.
  * - 30 Nov (morning block): played rows dateKey < 2026-11-30 RETIRED except Ireland–Fiji + Ireland–South Africa (landing pages read them). Added from Radar (FUENTES-PARTIDOS-COMPARTIDAS, SEMANA-2026-11-25, 2026-11-23-profundo): Athletic–Real Madrid Sun 6 Dec 16:15 (laliga.com J15); F1 Abu Dhabi Sun 6 Dec 14:00 (formula1.com 13:00Z). Other 2–15 Dec rows already on the board, verified against the same sources; left unchanged.
  * - 1 Dec (T59): LaLiga J23 Real Sociedad–Real Madrid brought forward to Wed 2 Dec 19:00 Madrid, Anoeta. LIVE on screens. NO channel. Not the Barça–Atlético 21:30 homepage block.
+ * - 2 Dec (DG radar): Getafe–Inter Escaldes Thu 10 Dec 18:45 Coliseum (uefa.com MD5; laliga.com 17:45 noted) → /ca/getafe-escaldes-punt-trobada-coliseum/ + ES summary; + RM–Valencia Basket Thu 17 Dec 20:45 EuroLeague MD18 (euroleague.net) → meeting point URLs; home PIN LaLiga J16 + Munster + UECL.
  * No invented fixtures / TV channels / reservations.
  */
 
@@ -335,8 +336,14 @@ export const FIXTURES: Fixture[] = [
     teams: 'Getafe vs Inter Club d’Escaldes',
     madridTime: '18:45',
     confirmedOnScreens: true,
-    noteEn: 'LIVE on our screens.',
-    noteEs: 'En directo en nuestras pantallas.',
+    noteEn: 'UEFA Conference League matchday 5 at the Coliseum, Getafe, 18:45 Madrid (uefa.com fixture list, 2 Dec 2026). LIVE on our screens; meeting point before and after at Dubliners by Puerta del Sol.',
+    noteEs: 'Conference League, jornada 5 en el Coliseum de Getafe, 18:45 Madrid (uefa.com, 2 dic 2026). En directo en nuestras pantallas; punto de encuentro antes y después en Dubliners junto a Sol.',
+    link: {
+      href: '/ca/getafe-escaldes-punt-trobada-coliseum/',
+      hrefEs: '/es/getafe-escaldes-punto-encuentro-coliseum/',
+      labelEn: 'Getafe v Inter Escaldes: meeting point (CA · ES)',
+      labelEs: 'Getafe–Inter Escaldes: punto de encuentro (CA · ES)',
+    },
   },
 {
     dateKey: '2026-12-12',
@@ -404,6 +411,24 @@ export const FIXTURES: Fixture[] = [
       hrefEs: '/es/aficionados-bayern-baloncesto-madrid/',
       labelEn: 'Bayern basketball fans in Madrid: meeting point (EN · ES · DE)',
       labelEs: 'Aficionados del Bayern de baloncesto en Madrid: punto de encuentro',
+      hreflang: 'en',
+    },
+  },
+{
+    dateKey: '2026-12-17',
+    whenLabel: 'Thu 17 Dec',
+    competition: 'EuroLeague',
+    teams: 'Real Madrid vs Valencia Basket',
+    teamsEs: 'Real Madrid vs Valencia Basket',
+    madridTime: '20:45',
+    confirmedOnScreens: true,
+    noteEn: 'EuroLeague basketball at Movistar Arena, 20:45 Madrid (euroleague.net 2026–27 calendar, matchday 18; realmadrid.com lists 19:45 — we follow euroleague.net). LIVE on our screens at Dubliners; meeting point before and after near Puerta del Sol.',
+    noteEs: 'Baloncesto EuroLeague en el Movistar Arena, 20:45 Madrid (calendario euroleague.net, jornada 18). En directo en nuestras pantallas en Dubliners; punto de encuentro antes y después junto a Sol.',
+    link: {
+      href: '/rm-valencia-basket-meeting-point-sol/',
+      hrefEs: '/es/rm-valencia-basket-punto-encuentro-sol/',
+      labelEn: 'Real Madrid v Valencia Basket: meeting point (EN · ES)',
+      labelEs: 'Real Madrid–Valencia Basket: punto de encuentro',
       hreflang: 'en',
     },
   }

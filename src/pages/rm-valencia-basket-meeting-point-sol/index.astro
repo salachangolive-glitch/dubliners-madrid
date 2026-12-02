@@ -11,7 +11,7 @@ const mapsCta =
 const thu = OPENING_HOURS.find((d) => d.day === 'Thursday')!;
 const arenaMaps = 'https://www.google.com/maps/search/?api=1&query=Movistar+Arena+Madrid';
 
-// Tip-off: euroleague.net 2026–27 calendar matchday 18 = Thu 17 Dec 2026 20:45 local Madrid; realmadrid.com lists 19:45 (2 Dec check).
+// Tip-off: Movistar Arena + realmadrid.com tickets = Thu 17 Dec 2026 20:45 peninsular Madrid (2 Dec 2026).
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -27,7 +27,7 @@ const articleLd = {
 <BaseLayout
   title={'Real Madrid v Valencia Basket Thu 17 Dec near Sol | Dubliners'}
   description={
-    'Real Madrid v Valencia Basket, EuroLeague matchday 18, Thursday 17 December 2026, 19:45 Madrid at Movistar Arena. Meeting point before and after at Dubliners by Puerta del Sol. LIVE on our screens. Fourteen days to tip-off.'
+    'Real Madrid v Valencia Basket, EuroLeague matchday 18, Thursday 17 December 2026, 20:45 Madrid at Movistar Arena. Meeting point before and after at Dubliners by Puerta del Sol. LIVE on our screens. Fourteen days to tip-off.'
   }
   path={PATH}
   lang="en"
@@ -49,7 +49,7 @@ const articleLd = {
   <section class="section">
     <div class="container prose">
       <p>
-        <strong>Thursday 17 December</strong> is EuroLeague night in Madrid: <strong>Real Madrid v Valencia Basket</strong> at the <strong>Movistar Arena</strong>, tip-off <strong>19:45 Madrid time</strong> (realmadrid.com match page, EuroLeague matchday 18; checked 2 December 2026). Valencia supporters and neutral fans use <strong>Dubliners</strong>, {SITE.address}, <strong>less than a minute from Sol</strong>, as a <strong>meeting point before and after</strong> the game.
+        <strong>Thursday 17 December</strong> is EuroLeague night in Madrid: <strong>Real Madrid v Valencia Basket</strong> at the <strong>Movistar Arena</strong>, tip-off <strong>20:45 Madrid time</strong> (movistararena.es + realmadrid.com tickets, EuroLeague matchday 18; checked 2 December 2026). Valencia supporters and neutral fans use <strong>Dubliners</strong>, {SITE.address}, <strong>less than a minute from Sol</strong>, as a <strong>meeting point before and after</strong> the game.
       </p>
 
       <h2>At the pub</h2>
@@ -66,7 +66,7 @@ const articleLd = {
       </p>
 
       <p class="small">
-        Verified 2 December 2026: realmadrid.com lists 19:45 Madrid; euroleague.net calendar lists 20:45 — we publish 19:45. Spanish summary: <a href={withBase(PATH_ES)}>punto de encuentro</a>.
+        Verified 2 December 2026: Movistar Arena and realmadrid.com list 20:45 peninsular Madrid. Spanish summary: <a href={withBase(PATH_ES)}>punto de encuentro</a>.
       </p>
     </div>
   </section>

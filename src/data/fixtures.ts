@@ -420,10 +420,10 @@ export const FIXTURES: Fixture[] = [
     competition: 'EuroLeague',
     teams: 'Real Madrid vs Valencia Basket',
     teamsEs: 'Real Madrid vs Valencia Basket',
-    madridTime: '19:45',
+    madridTime: '20:45',
     confirmedOnScreens: true,
-    noteEn: 'EuroLeague basketball at Movistar Arena, 19:45 Madrid (realmadrid.com match page, 2 Dec 2026; EuroLeague calendar lists 20:45 — we publish 19:45 Madrid). LIVE on our screens at Dubliners; meeting point before and after near Puerta del Sol.',
-    noteEs: 'Baloncesto EuroLeague en el Movistar Arena, 19:45 hora de Madrid (realmadrid.com, jornada 18). En directo en nuestras pantallas en Dubliners; punto de encuentro antes y después junto a Sol.',
+    noteEn: 'EuroLeague basketball at Movistar Arena, 20:45 Madrid (movistararena.es + realmadrid.com tickets, 2 Dec 2026; peninsular time). LIVE on our screens at Dubliners; meeting point before and after near Puerta del Sol.',
+    noteEs: 'Baloncesto EuroLeague en el Movistar Arena, 20:45 hora peninsular de Madrid (movistararena.es + realmadrid.com, jornada 18). En directo en nuestras pantallas en Dubliners; punto de encuentro antes y después junto a Sol.',
     link: {
       href: '/rm-valencia-basket-meeting-point-sol/',
       hrefEs: '/es/rm-valencia-basket-punto-encuentro-sol/',

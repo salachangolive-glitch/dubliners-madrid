@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+import {
+  CHAMPIONS_CUP_GUIDE_ES,
+  CHAMPIONS_CUP_R2_MATCHES,
+} from '../../../../data/champions-cup-r2-2026';
+
+const PATH = '/es/champions-cup-rugby-leinster-munster-madrid/leinster-sale-sabado-punto-de-encuentro/';
+const PATH_EN = '/leinster-munster-champions-cup-madrid/leinster-sale-saturday-meeting-point/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const leinster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.es.includes('Leinster'))!;
+const fixtureUrl = 'https://www.leinsterrugby.ie/fixture/view/169';
+const octNoteUrl =
+  'https://www.leinsterrugby.ie/2026/10/01/leinster-confirm-both-home-champions-cup-pool-games-to-be-played-at-laya-arena';
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Leinster–Sale Sharks desde Madrid: punto de encuentro el sábado junto a Sol para la afición irlandesa',
+  datePublished: '2026-12-03',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Leinster–Sale Sharks sáb 12 dic junto a Sol | Dubliners'}
+  description={`Leinster–Sale Sharks ${leinster.timeMadrid} hora de Madrid el sábado 12 de diciembre, en directo en la pantalla grande en Dubliners, a menos de un minuto de Sol — punto de encuentro de la afición irlandesa, a 9 días del pitido.`}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Leinster sábado: punto de encuentro'} schema lang="es" />
+      <h1>Leinster–Sale Sharks desde Madrid: punto de encuentro el sábado junto a Sol para la afición irlandesa</h1>
+      <p class="small">Guía · 3 de diciembre de 2026 · a 9 días del pitido inicial</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Pedir información</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        El <strong>sábado 12 de diciembre</strong> es la tarde Champions Cup de Leinster en Madrid: <strong>{leinster.es}</strong> a las <strong>{leinster.timeMadrid}</strong> hora de Madrid, <strong>en directo en la pantalla grande</strong> en Dubliners, {SITE.address}, <strong>a menos de un minuto de Sol</strong>.
+      </p>
+
+      <h2>Pitido en hora de Madrid</h2>
+      <ul>
+        <li>
+          <strong>{leinster.timeMadrid}</strong> — {leinster.es} ({leinster.venueEs}; {leinster.kickOffLocal} hora local)
+        </li>
+      </ul>
+      <p>
+        La <a href={fixtureUrl} rel="noopener noreferrer" target="_blank">ficha del partido</a> de Leinster marca el pitido a las <strong>17:30</strong> en Laya Arena, Dublín. En diciembre eso son las <strong>18:30</strong> en Madrid (CET). El 1 de octubre de 2026 Leinster <a href={octNoteUrl} rel="noopener noreferrer" target="_blank">confirmó que sus dos partidos de fase de grupos en casa se juegan en Laya Arena</a>, incluido este sábado ante Sale Sharks.
+      </p>
+      <p>
+        En Dubliners el partido va <strong>en directo en la pantalla grande</strong> y en las pantallas del pub. Guía: <a href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Champions Cup rugby junto a Sol</a>.
+      </p>
+
+      <h2>Punto de encuentro de la afición irlandesa junto a Sol</h2>
+      <p>
+        Si sigues a Leinster desde Madrid — vives aquí, estás de Erasmus o de visita — Dubliners es el punto de encuentro que usa la afición irlandesa en el centro para esta tarde de Champions Cup: inglés en la barra, el partido <strong>en directo en la pantalla grande</strong> y seguidores de Sale Sharks bienvenidos en la misma sala. Queda en el neón verde del número 7. Horario del sábado: {sat.opens}–{sat.closes}.
+      </p>
+
+      <h2>Cómo llegar desde Sol</h2>
+      <p>
+        Metro <strong>Sol</strong> (líneas 1, 2 y 3), Metro Sevilla (línea 2) o Cercanías Sol. Dubliners está <strong>a menos de un minuto de Sol</strong>. Abre la ruta a pie con <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Pedir información</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Leinster v Sale Sharks on Saturday: meeting point near Sol</a>.</p>
+      <p class="small">Dubliners es un pub independiente, sin vinculación con la URC, EPCR ni los clubes.</p>
+    </div>
+  </section>
+</BaseLayout>

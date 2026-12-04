@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+
+const PATH = '/es/rayo-malaga-aficion-malaguena-vallecas-20-diciembre/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const metroMaps = 'https://www.metromadrid.es/es/viaja-en-metro';
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+
+// Horario: jornada 17 LaLiga EA Sports, comprobado 4 dic 2026 en laliga.com (calendario Málaga CF / Rayo Vallecano).
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Rayo Vallecano–Málaga, domingo 20 dic: punto de encuentro afición malagueña junto a Sol',
+  datePublished: '2026-12-04',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Rayo–Málaga dom 20 dic, 14:00: afición malagueña junto a Sol | Dubliners'}
+  description={
+    'Afición del Málaga: domingo 20 de diciembre de 2026, Rayo Vallecano–Málaga CF 14:00 en el Estadio de Vallecas. Punto de encuentro en Dubliners, Espoz y Mina 7; en directo en nuestras pantallas. Sin reservas.'
+  }
+  path={PATH}
+  lang="es"
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Rayo–Málaga: punto de encuentro'} schema lang="es" />
+      <h1>
+        Rayo Vallecano–Málaga CF (domingo 20 dic 2026, 14:00, Estadio de Vallecas): punto de encuentro afición malagueña junto a Sol
+      </h1>
+      <p class="lead">
+        <strong>Dubliners</strong>, <strong>{SITE.address}</strong>, a menos de un minuto de <strong>Puerta del Sol</strong>, es <strong>punto de encuentro antes y después</strong> del partido de LaLiga para la afición del Málaga que desplaza a Madrid.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Horario del domingo 20 de diciembre (hora de Madrid)</h2>
+      <p>
+        <strong>14:00</strong> — <strong>Rayo Vallecano vs Málaga CF</strong>, Estadio de Vallecas. Jornada 17 de LaLiga EA Sports.
+      </p>
+      <p>
+        El encuentro se sigue <strong>en directo en nuestras pantallas</strong> en Dubliners si prefieres verlo en el pub. No nombramos cadena de televisión.
+      </p>
+
+      <h2>En el pub</h2>
+      <p>
+        <strong>Sin reservas</strong>: el acceso es <strong>por orden de llegada</strong>. Domingo abrimos de <strong>{sun.opens}</strong> a <strong>{sun.closes}</strong>. Quedada antes del saque de las 14:00 y vuelta al centro después del partido en Vallecas.
+      </p>
+
+      <h2>Dirección y mapa</h2>
+      <p>
+        <strong>{SITE.address}</strong>, {SITE.postal}, Madrid. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Abrir ruta en Google Maps</a>.
+      </p>
+      <MapEmbed lang="es" />
+
+      <h2>Cómo llegar desde Sol (metro)</h2>
+      <p>
+        Dubliners está junto a <strong>Metro Sol</strong> (líneas 1, 2 y 3) y <strong>Metro Sevilla</strong> (línea 2). Hacia el <strong>Estadio de Vallecas</strong> (Rayo–Málaga):
+      </p>
+      <ul>
+        <li>
+          Desde <strong>Sol</strong>, la ruta habitual pasa por la línea <strong>1</strong> hasta <strong>Portazgo</strong> o <strong>Buenos Aires</strong>, cerca del estadio rayista.
+        </li>
+        <li>
+          Comprueba el itinerario del día en <a href={metroMaps} rel="noopener noreferrer" target="_blank">metromadrid.es</a> o <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> (Metro y autobús).
+        </li>
+      </ul>
+      <p>
+        Después del partido, el mismo punto en <strong>Espoz y Mina 7</strong> sigue abierto hasta las {sun.closes} del domingo.
+      </p>
+
+      <p>
+        Más deporte en pantalla: <a href={withBase('/es/partidos/')}>Partidos</a>.
+      </p>
+      <p class="small">
+        Horario verificado el 4 de diciembre de 2026 según el calendario publicado en laliga.com (Rayo Vallecano y Málaga CF, jornada 17). Dubliners es un pub irlandés independiente, sin vínculo con LaLiga, Rayo Vallecano ni Málaga CF.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -145,6 +145,8 @@ for f in [Path("dist/whats-on/index.html"), Path("dist/es/partidos/index.html")]
 print("Fixture board empty-today check OK")
 PY
 
+test -f dist/_headers || { echo "MISSING dist/_headers — abort"; exit 1; }
+
 touch dist/.nojekyll
 MSG="${1:-deploy: Pages from $(git rev-parse --short HEAD)}"
 npx gh-pages -d dist -b gh-pages -m "$MSG"

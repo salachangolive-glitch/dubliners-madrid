@@ -110,6 +110,7 @@ export const PATH_PAIRS: Record<string, string> = {
   '/plaza-mayor-december-christmas-market-pint-near-sol/': '/es/diciembre-mercadillo-navidad-plaza-mayor-pinta-junto-sol/',
   '/irish-rugby-fans-madrid-saturday-21-nov/': '/es/rugby-irlanda-21-noviembre-puerta-del-sol/',
   '/rm-fem-inter-wednesday-madrid/': '/es/rm-fem-inter-miercoles-madrid/',
+  '/tottenham-arsenal-sunday-6-december-sol/': '/es/tottenham-arsenal-domingo-6-diciembre-sol/',
 };
 
 const ES_TO_EN: Record<string, string> = Object.fromEntries(

@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import { dublinersOrganizer } from '../../../data/schema-event';
+
+const PATH = '/es/tottenham-arsenal-domingo-6-diciembre-sol/';
+const PATH_EN = '/tottenham-arsenal-sunday-6-december-sol/';
+const dom = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: 'Tottenham Hotspur vs Arsenal — Premier League (emisión en Dubliners Madrid)',
+  description:
+    'Tottenham Hotspur vs Arsenal (Premier League) en directo en las pantallas de Dubliners Irish Pub, Espoz y Mina 7, junto a Puerta del Sol, Madrid.',
+  inLanguage: 'es',
+  startDate: '2026-12-06T17:30:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'BarOrPub',
+    name: 'Dubliners Irish Pub',
+    alternateName: 'Dubliners Madrid',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Calle de Espoz y Mina 7',
+      addressLocality: 'Madrid',
+      postalCode: '28012',
+      addressCountry: 'ES',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: 40.4158342, longitude: -3.7022626 },
+    hasMap: SITE.mapsUrl,
+  },
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: 'Tottenham Hotspur' },
+  awayTeam: { '@type': 'SportsTeam', name: 'Arsenal' },
+  url: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Tottenham–Arsenal dom 6 dic, 17:30 junto a Sol | Dubliners'}
+  description={
+    'Derbi del norte de Londres el domingo 6 de diciembre de 2026, 17:30 hora de Madrid: Tottenham–Arsenal en nuestras pantallas en Dubliners, a menos de un minuto de Puerta del Sol. Abrimos desde las 12:00.'
+  }
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/dubliners-champions-night-screens-1200.webp"
+  extraJsonLd={eventLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Tottenham–Arsenal, domingo'} schema lang="es" />
+      <h1>Derbi del norte de Londres el domingo: Tottenham–Arsenal desde Puerta del Sol</h1>
+      <p class="lead">
+        <strong>Domingo 6 de diciembre de 2026</strong>, saque <strong>17:30 hora de Madrid</strong>: <strong>Tottenham Hotspur vs Arsenal</strong> en la Premier League — <strong>en directo en nuestras pantallas</strong> en Dubliners, {SITE.address}, a dos calles de <strong>Puerta del Sol</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        ¿Fin de semana en Madrid o hábitos de fútbol inglés en la capital? El derbi norteño cae en horario de domingo por la tarde: quedada en el pub, sitio antes de las 17:30 y ambiente Spurs–Arsenal en Dubliners. No nombramos cadena de televisión.
+      </p>
+      <p>
+        Domingo {dom.opens}–{dom.closes}. Metro <strong>Sol</strong> (L1, L2, L3) o <strong>Sevilla</strong> (L2). Sin reservas — acceso por orden de llegada.
+      </p>
+      <p>
+        El mismo fin de semana incluye Chelsea–Liverpool el sábado al mediodía y más LaLiga el domingo — consulta <a href={withBase('/es/partidos/')}>Partidos</a> para todo lo confirmado en pantalla.
+      </p>
+      <MapEmbed lang="es" />
+      <p class="small">
+        Comprobado el 4 de diciembre de 2026 en Partidos en vivo (17:30 Madrid). Dubliners es un pub irlandés independiente, sin vínculo con la Premier League, Tottenham ni Arsenal.
+      </p>
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Tottenham v Arsenal, Sunday 6 December near Sol</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

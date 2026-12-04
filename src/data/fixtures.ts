@@ -422,6 +422,12 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'LIVE on our screens. LaLiga matchday 16.',
     noteEs: 'En directo en nuestras pantallas. Jornada 16 de LaLiga.',
+    link: {
+      href: '/es/domingo-13-diciembre-laliga-visitantes-punto-encuentro-sol/',
+      hrefEs: '/es/domingo-13-diciembre-laliga-visitantes-punto-encuentro-sol/',
+      labelEn: 'Sunday 13 Dec LaLiga: visiting fans meeting point (ES)',
+      labelEs: 'Domingo 13 dic: punto de encuentro afición visitante',
+    },
   },
 {
     dateKey: '2026-12-13',
@@ -433,6 +439,12 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'LIVE on our screens. LaLiga matchday 16.',
     noteEs: 'En directo en nuestras pantallas. Jornada 16 de LaLiga.',
+    link: {
+      href: '/es/domingo-13-diciembre-laliga-visitantes-punto-encuentro-sol/',
+      hrefEs: '/es/domingo-13-diciembre-laliga-visitantes-punto-encuentro-sol/',
+      labelEn: 'Sunday 13 Dec LaLiga: visiting fans meeting point (ES)',
+      labelEs: 'Domingo 13 dic: punto de encuentro afición visitante',
+    },
   },
 {
     dateKey: '2026-12-15',

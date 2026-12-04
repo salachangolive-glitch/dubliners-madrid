@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+
+const PATH = '/es/domingo-13-diciembre-laliga-visitantes-punto-encuentro-sol/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const metroMaps = 'https://www.metromadrid.es/es/viaja-en-metro';
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+
+// Horarios: src/data/fixtures.ts (jornada 16 LaLiga), comprobado 4 dic 2026 en Partidos en vivo.
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline:
+    'Atlético–Valencia y Real Madrid–Osasuna, domingo 13 dic: punto de encuentro junto a Sol',
+  datePublished: '2026-12-04',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Domingo 13 dic: Atlético–Valencia y RM–Osasuna junto a Sol | Dubliners'}
+  description={
+    'Afición visitante española: domingo 13 de diciembre de 2026, Atlético–Valencia 14:00 en el Metropolitano y Real Madrid–Osasuna 21:00 en el Bernabéu. Punto de encuentro en Dubliners, Espoz y Mina 7; en directo en nuestras pantallas. Sin reservas.'
+  }
+  path={PATH}
+  lang="es"
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Domingo 13 dic: punto de encuentro'} schema lang="es" />
+      <h1>
+        Atlético de Madrid–Valencia (domingo 13 dic 2026, 14:00, Metropolitano) y Real Madrid–Osasuna (domingo 13 dic 2026, 21:00, Bernabéu): punto de encuentro junto a Sol
+      </h1>
+      <p class="lead">
+        <strong>Dubliners</strong>, <strong>{SITE.address}</strong>, a menos de un minuto de <strong>Puerta del Sol</strong>, es <strong>punto de encuentro antes y después</strong> de los dos partidos de LaLiga de ese domingo para afición visitante que pasa el día en el centro de Madrid.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Horarios del domingo 13 de diciembre (hora de Madrid)</h2>
+      <ul>
+        <li>
+          <strong>14:00</strong> — <strong>Atlético de Madrid vs Valencia</strong>, Riyadh Air Metropolitano.
+        </li>
+        <li>
+          <strong>21:00</strong> — <strong>Real Madrid vs Osasuna</strong>, Santiago Bernabéu.
+        </li>
+      </ul>
+      <p>Jornada 16 de LaLiga. Los dos encuentros se retransmiten <strong>en directo en nuestras pantallas</strong> en Dubliners si prefieres seguirlos en el pub. No nombramos cadena de televisión.</p>
+
+      <h2>En el pub</h2>
+      <p>
+        <strong>Sin reservas</strong>: el acceso es <strong>por orden de llegada</strong>. Domingo abrimos de <strong>{sun.opens}</strong> a <strong>{sun.closes}</strong>. Quedada antes del saque de las 14:00, café o comida entre partidos, y cierre de la jornada tras el Bernabéu a las 21:00.
+      </p>
+
+      <h2>Dirección y mapa</h2>
+      <p>
+        <strong>{SITE.address}</strong>, {SITE.postal}, Madrid. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Abrir ruta en Google Maps</a>.
+      </p>
+      <MapEmbed lang="es" />
+
+      <h2>Cómo llegar desde Sol (metro)</h2>
+      <p>
+        Dubliners está junto a <strong>Metro Sol</strong> (líneas 1, 2 y 3) y <strong>Metro Sevilla</strong> (línea 2). Desde la puerta del pub:
+      </p>
+      <ul>
+        <li>
+          <strong>Hacia el Metropolitano</strong> (Atlético–Valencia): planifica en <a href={metroMaps} rel="noopener noreferrer" target="_blank">metromadrid.es</a> o <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> — la línea <strong>7</strong> sirve la estación <strong>Estadio Metropolitano</strong>.
+        </li>
+        <li>
+          <strong>Hacia el Bernabéu</strong> (Real Madrid–Osasuna): desde Sol, combinación habitual con la línea <strong>10</strong> hasta <strong>Santiago Bernabéu</strong>; confirma el itinerario en la app del día.
+        </li>
+      </ul>
+      <p>
+        Vuelve al centro después del partido: el mismo punto en <strong>Espoz y Mina 7</strong> sigue abierto hasta las {sun.closes} del domingo.
+      </p>
+
+      <p>
+        Agenda completa: <a href={withBase('/es/partidos/')}>Partidos</a> · <a href={withBase('/whats-on/')}>What&apos;s On</a> (inglés).
+      </p>
+      <p class="small">
+        Horarios verificados el 4 de diciembre de 2026 según la agenda del sitio (fixtures.ts / Partidos). Dubliners es un pub irlandés independiente, sin vínculo con LaLiga, Atlético de Madrid, Valencia, Real Madrid u Osasuna.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -13,9 +13,9 @@ interface Props { lang?: 'en' | 'es'; show?: number }
 const { lang = 'en', show = 4 } = Astro.props;
 const es = lang === 'es';
 const FEATURED = [
-  'UEFA Champions League', 'UEFA Conference League', 'Premier League', 'LaLiga', 'NFL', 'UEFA Europa League',
-  'URC', 'Rugby Nations Championship', 'Premiership Rugby', 'Champions Cup rugby', 'EuroLeague',
-  'Formula 1', 'NBA',
+  'UEFA Champions League', 'UEFA Conference League', 'Premier League', 'LaLiga', 'Ligue 1', 'Serie A',
+  'NFL', 'UEFA Europa League', 'URC', 'Rugby Nations Championship', 'Premiership Rugby',
+  'Champions Cup rugby', 'EuroLeague', 'Formula 1', 'NBA',
 ];
 /** This week’s must-show home cards: Champions meeting-point fixtures + Sunday Premier. */
 const PIN_TEAMS = new Set([

@@ -1,0 +1,198 @@
+---
+/**
+ * Home highlight — confirmed sport in the next 72h (agenda src/data/fixtures.ts).
+ * Title: weekend copy Sat–Sun; week copy Mon–Fri. EN + ES.
+ */
+import { homeSportsWeekGroups, homeSportsRowLabel } from '../lib/homeSportsWeek';
+import { whenLabelEs } from '../i18n';
+import { fixtureEndMs, fixtureStartMs } from '../data/fixtures';
+import { withBase } from '../site';
+import type { Fixture } from '../data/fixtures';
+
+interface Props { lang?: 'en' | 'es' }
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const { weekendTitle, groups } = homeSportsWeekGroups();
+const flat = groups.flatMap((g) => g.rows);
+const initiallyHidden = flat.length === 0;
+const scheduleHref = withBase(es ? '/es/partidos/' : '/whats-on/');
+const dayLabel = (f: Fixture) => (es ? whenLabelEs(f.dateKey) : f.whenLabel);
+const L = es
+  ? {
+      title: weekendTitle ? 'Deportes este fin de semana' : 'Deportes esta semana',
+      intro: 'Partidos confirmados en nuestras pantallas. Hora de Madrid.',
+      today: 'Hoy',
+      live: 'En pantallas',
+      more: 'Agenda completa',
+    }
+  : {
+      title: weekendTitle ? 'Sports this weekend' : 'Sports this week',
+      intro: 'Confirmed on our screens. Madrid time.',
+      today: 'Today',
+      live: 'On our screens',
+      more: 'Full schedule',
+    };
+---
+
+<section
+  class="home-sports-week"
+  id={es ? 'deportes-esta-semana' : 'sports-this-week'}
+  data-home-sports-week
+  aria-label={L.title}
+  hidden={initiallyHidden}
+  aria-hidden={initiallyHidden ? 'true' : undefined}
+>
+  <div class="home-sports-week__inner container">
+    <div class="home-sports-week__head">
+      <h2 class="home-sports-week__title">{L.title}</h2>
+      <p class="home-sports-week__intro">{L.intro}</p>
+    </div>
+    {groups.map((g) => (
+      <div class="home-sports-week__day" data-date-key={g.dateKey} data-day-today={g.isToday ? '1' : undefined}>
+        <h3 class="home-sports-week__daytitle">
+          {g.isToday ? `${L.today} · ${dayLabel(g.rows[0])}` : dayLabel(g.rows[0])}
+        </h3>
+        <ul class="home-sports-week__list">
+          {g.rows.map((f) => (
+            <li
+              class="home-sports-week__row"
+              data-start-ms={String(fixtureStartMs(f))}
+              data-end-ms={String(fixtureEndMs(f))}
+            >
+              <span class="home-sports-week__time">{f.madridTime}</span>
+              <span class="home-sports-week__body">
+                <span class="home-sports-week__teams">{es && f.teamsEs ? f.teamsEs : f.teams}</span>
+                <span class="home-sports-week__meta">{homeSportsRowLabel(f, es)}</span>
+              </span>
+              <span class="home-sports-week__live">{L.live}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <p class="home-sports-week__more">
+      <a href={scheduleHref} data-track-event="whats_on_cta_click">{L.more} →</a>
+    </p>
+  </div>
+</section>
+
+<script is:inline>
+(function () {
+  function run() {
+    var root = document.querySelector('[data-home-sports-week]');
+    if (!root) return;
+    var t = Date.now();
+    var rows = root.querySelectorAll('li[data-end-ms]');
+    var any = false;
+    for (var i = 0; i < rows.length; i++) {
+      var live = t < Number(rows[i].getAttribute('data-end-ms'));
+      rows[i].hidden = !live;
+      if (live) any = true;
+    }
+    var days = root.querySelectorAll('[data-date-key]');
+    for (var d = 0; d < days.length; d++) {
+      var lis = days[d].querySelectorAll('li[data-end-ms]');
+      var showDay = false;
+      for (var j = 0; j < lis.length; j++) if (!lis[j].hidden) { showDay = true; break; }
+      days[d].hidden = !showDay;
+    }
+    root.hidden = !any;
+    if (!any) root.setAttribute('aria-hidden', 'true');
+    else root.removeAttribute('aria-hidden');
+  }
+  run();
+  setInterval(run, 60 * 1000);
+  if (window.__dublinersAgendaRefresh) {
+    var prev = window.__dublinersAgendaRefresh;
+    window.__dublinersAgendaRefresh = function () { prev(); run(); };
+  }
+})();
+</script>
+
+<style>
+  .home-sports-week {
+    margin: 0;
+    background: linear-gradient(180deg, #101820 0%, #0c1220 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .home-sports-week__inner {
+    padding: 1rem 1rem 1.1rem;
+  }
+  .home-sports-week__head {
+    text-align: center;
+    margin-bottom: 0.85rem;
+  }
+  .home-sports-week__title {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.05rem, 3vw, 1.25rem);
+    color: var(--gold, #c9a227);
+    line-height: 1.3;
+  }
+  .home-sports-week__intro {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.92;
+  }
+  .home-sports-week__day {
+    margin-bottom: 0.75rem;
+  }
+  .home-sports-week__daytitle {
+    margin: 0 0 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .home-sports-week__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .home-sports-week__row {
+    display: grid;
+    grid-template-columns: 3.1rem 1fr auto;
+    gap: 0.35rem 0.65rem;
+    align-items: start;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+  .home-sports-week__row:last-child {
+    border-bottom: 0;
+  }
+  .home-sports-week__time {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .home-sports-week__teams {
+    display: block;
+    font-weight: 600;
+  }
+  .home-sports-week__meta {
+    display: block;
+    font-size: 0.82rem;
+    opacity: 0.9;
+  }
+  .home-sports-week__live {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gold, #c9a227);
+    white-space: nowrap;
+    padding-top: 0.1rem;
+  }
+  .home-sports-week__more {
+    margin: 0.65rem 0 0;
+    text-align: center;
+    font-size: 0.92rem;
+  }
+  @media (max-width: 420px) {
+    .home-sports-week__row {
+      grid-template-columns: 3rem 1fr;
+    }
+    .home-sports-week__live {
+      grid-column: 2;
+      padding-top: 0;
+    }
+  }
+</style>

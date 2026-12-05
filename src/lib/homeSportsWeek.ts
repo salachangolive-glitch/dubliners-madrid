@@ -3,11 +3,11 @@
  * Window: kick-offs from now through 72h (Europe/Madrid), confirmed on screens only.
  */
 import type { WeekdayEn } from '../data/hours';
-import { OPENING_HOURS } from '../data/hours';
 import {
   FIXTURES,
   buildNow,
   fixtureEndMs,
+  fixtureKickoffBeforeClose,
   fixtureStartMs,
   madridToday,
   sortFixturesSoonestFirst,
@@ -32,25 +32,6 @@ function weekdayEnFromDateKey(dateKey: string): WeekdayEn {
   const [y, m, d] = dateKey.split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d));
   return WEEKDAY_FROM_KEY[dt.getUTCDay()];
-}
-
-/** Hide only kick-offs after close in the 00:00–05:59 slice (previous night's service). */
-export function fixtureKickoffBeforeClose(f: Fixture): boolean {
-  const [hh, mm] = f.madridTime.split(':').map(Number);
-  if (hh >= 6) return true;
-  const kickMin = hh * 60 + mm;
-  const [y, m, d] = f.dateKey.split('-').map(Number);
-  const prev = new Date(Date.UTC(y, m - 1, d));
-  prev.setUTCDate(prev.getUTCDate() - 1);
-  const yy = prev.getUTCFullYear();
-  const mo = String(prev.getUTCMonth() + 1).padStart(2, '0');
-  const dd = String(prev.getUTCDate()).padStart(2, '0');
-  const serviceDateKey = `${yy}-${mo}-${dd}`;
-  const day = weekdayEnFromDateKey(serviceDateKey);
-  const row = OPENING_HOURS.find((x) => x.day === day);
-  if (!row) return true;
-  const closeMin = Number(row.closes.split(':')[0]) * 60 + Number(row.closes.split(':')[1]);
-  return kickMin < closeMin;
 }
 
 function isWeekendDateKey(dateKey: string): boolean {

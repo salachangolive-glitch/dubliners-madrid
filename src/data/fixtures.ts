@@ -14,6 +14,7 @@
  * - LaLiga J9 Fri 16 Deportivo–Levante 21:00 (LALIGA TV M+ — corrected 13 Oct per movistar.es guide), Sat 17 Espanyol–Atlético 14:00 DAZN,
  *   Betis–Barcelona 18:30 DAZN, Valencia–Athletic 21:00 M+, Sun 18 Real Madrid–Sevilla 21:00 M+,
  *   Mon 19 Getafe–Rayo 21:00 DAZN.
+ * (continued log)
  * - Premier MW7 times premierleague.com/en/news/4688862; channel DAZN (all Premier League in
  *   Spain on DAZN): Sat 17 Everton–Chelsea 13:30, Brentford–Liverpool 16:00, Man City–Ipswich
  *   16:00, Newcastle–Villa 18:30; Sun 18 Leeds–Man Utd 15:00, Forest–Arsenal 17:30;
@@ -149,6 +150,8 @@
  * No invented fixtures / TV channels / reservations.
  */
 
+import type { WeekdayEn } from './hours';
+import { OPENING_HOURS } from './hours';
 import { dublinersOrganizer, dublinersPubLocation } from './schema-event';
 import { SIX_NATIONS_2027, SIX_NATIONS_LINK } from './six-nations-2027';
 
@@ -261,6 +264,13 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
+    link: {
+      href: '/chelsea-liverpool-saturday-lunchtime-sol-5-december/',
+      hrefEs: '/es/chelsea-liverpool-sabado-mediodia-sol-5-diciembre/',
+      labelEn: 'Saturday lunchtime Premier: Chelsea v Liverpool near Sol',
+      labelEs: 'Premier del mediodía: Chelsea–Liverpool junto a Sol',
+      hreflang: 'en',
+    },
   },
 {
     dateKey: '2026-12-06',
@@ -647,6 +657,41 @@ export function sortFixturesSoonestFirst(list: Fixture[]): Fixture[] {
   });
 }
 
+const WEEKDAY_FROM_DATE_KEY: WeekdayEn[] = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
+
+function weekdayEnFromDateKey(dateKey: string): WeekdayEn {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return WEEKDAY_FROM_DATE_KEY[dt.getUTCDay()];
+}
+
+/** Hide kick-offs in the 00:00–05:59 slice that start after the previous service day’s close (02:00 / 02:30). */
+export function fixtureKickoffBeforeClose(f: Fixture): boolean {
+  const [hh, mm] = f.madridTime.split(':').map(Number);
+  if (hh >= 6) return true;
+  const kickMin = hh * 60 + mm;
+  const [y, m, d] = f.dateKey.split('-').map(Number);
+  const prev = new Date(Date.UTC(y, m - 1, d));
+  prev.setUTCDate(prev.getUTCDate() - 1);
+  const yy = prev.getUTCFullYear();
+  const mo = String(prev.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(prev.getUTCDate()).padStart(2, '0');
+  const serviceDateKey = `${yy}-${mo}-${dd}`;
+  const day = weekdayEnFromDateKey(serviceDateKey);
+  const row = OPENING_HOURS.find((x) => x.day === day);
+  if (!row) return true;
+  const closeMin = Number(row.closes.split(':')[0]) * 60 + Number(row.closes.split(':')[1]);
+  return kickMin < closeMin;
+}
+
 /**
  * SINGLE agenda rule for EN + ES, Today/Hoy + Upcoming/Próximos (Europe/Madrid).
  * - finished (now >= start + sport duration) → hidden everywhere
@@ -682,7 +727,11 @@ export function agendaAt(now: Date = buildNow()): { todayKey: string; today: Fix
   const weekEnd = agendaBoardEndKey(madridWeekEnd(todayKey));
   const t = now.getTime();
   const live = sortFixturesSoonestFirst(FIXTURES).filter(
-    (f) => t < fixtureEndMs(f) && f.dateKey <= weekEnd && !f.hideFromAgenda,
+    (f) =>
+      t < fixtureEndMs(f) &&
+      f.dateKey <= weekEnd &&
+      !f.hideFromAgenda &&
+      fixtureKickoffBeforeClose(f),
   );
   const today = live.filter((f) => f.dateKey === todayKey || (f.dateKey < todayKey && fixtureStartMs(f) <= t));
   const upcoming = live.filter((f) => f.dateKey > todayKey);

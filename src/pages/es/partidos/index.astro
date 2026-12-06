@@ -45,6 +45,21 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
 
   <section class="section">
     <div class="container">
+      {todayKey >= '2026-12-06' && todayKey <= '2026-12-13' && (
+        <>
+          <h2>Deporte en directo esta semana — lun 7–dom 13 dic</h2>
+          <p>
+            Todos los partidos listados están en directo en nuestras pantallas (hora de Madrid). Destacados:
+            {' '}<strong>Barcelona vs Manchester City</strong> mar 8, 21:00 ·
+            {' '}<strong>Arsenal vs Real Madrid</strong> mié 9, 21:00 (destacado de la semana) ·
+            {' '}<strong>PSV Eindhoven vs Atlético de Madrid</strong> mié 9, 21:00 ·
+            {' '}<strong>Paris Basketball vs Real Madrid</strong> jue 10, 20:45 ·
+            {' '}<strong>Atlético de Madrid vs Valencia</strong> dom 13, 14:00 ·
+            {' '}<strong>Real Madrid vs Osasuna</strong> dom 13, 21:00.
+            Lista completa en la tabla de abajo.
+          </p>
+        </>
+      )}
       <FixtureBoard lang="es" today={today} upcoming={upcoming} />
       <p class="fx-note">
         Horarios en hora de Madrid. EN DIRECTO = se emite en nuestras pantallas.
@@ -53,8 +68,8 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
         Más adelante en el mes: otros partidos confirmados aparecen en la tabla cuando llega su fecha en Madrid.
       </p>
       <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">CÓMO LLEGAR</a>
-        <a class="btn btn-primary" href={withBase('/es/contacto/')}>Contacto</a>
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
       </div>
     </div>
   </section>
@@ -95,6 +110,11 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
       {todayKey >= '2026-11-25' && todayKey <= '2026-11-29' && (
         <p data-show-until="2026-11-29">
           Deporte en directo (mar 24–dom 29 nov, hora de Madrid), en directo en nuestras pantallas: <strong>Real Madrid–PSV</strong> martes 24 a las 21:00 (Champions, punto de encuentro) · <strong>Atlético–Viking</strong> miércoles 25 a las 21:00 (Champions, punto de encuentro) · <strong>Arsenal–Man City</strong> domingo 29 a las 17:30 (Premier). Rugby en el cuadro: <a href={withBase('/es/rugby-nations-finals-fin-de-semana-sol/')}>seis pruebas Nations Championship 27–29 nov</a>. Confirmados en pantallas; si coinciden, pantallas distintas.
+        </p>
+      )}
+      {todayKey >= '2026-12-06' && todayKey <= '2026-12-13' && (
+        <p data-show-until="2026-12-13">
+          Deporte en directo esta semana (lun 7–dom 13 dic, hora de Madrid), en directo en nuestras pantallas: destacado Champions <strong>Barcelona–Manchester City</strong> martes 8 a las 21:00 · destacado de la semana <strong>Arsenal–Real Madrid</strong> miércoles 9 a las 21:00 · <strong>PSV–Atlético</strong> miércoles 9 a las 21:00 · EuroLeague <strong>Paris Basketball–Real Madrid</strong> jueves 10 a las 20:45 · LaLiga <strong>Atlético–Valencia</strong> domingo 13 a las 14:00 y <strong>Real Madrid–Osasuna</strong> domingo 13 a las 21:00. Lista completa en la tabla de arriba.
         </p>
       )}
       {todayKey <= '2026-11-01' && (

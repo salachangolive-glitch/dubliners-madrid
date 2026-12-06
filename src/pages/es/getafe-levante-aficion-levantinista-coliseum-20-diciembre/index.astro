@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+
+const PATH = '/es/getafe-levante-aficion-levantinista-coliseum-20-diciembre/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const coliseumMaps =
+  'https://www.google.com/maps/search/?api=1&query=Coliseum+Getafe+stadium';
+const crtm = 'https://www.crtm.es/';
+const renfeC4 =
+  'https://www.renfe.com/es/es/cercanias/cercanias-madrid/lineas-cercanias-madrid/linea-c4/c4-estaciones-y-horarios';
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+
+// Hora: domingo 20 dic 2026, 18:30 Europe/Madrid — jornada 17 LaLiga; comprobado 6 dic 2026 en getafecf.com (Getafe CF vs Levante UD).
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Getafe–Levante, domingo 20 dic: punto de encuentro afición levantinista junto a Sol',
+  datePublished: '2026-12-06',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Getafe–Levante dom 20 dic, 18:30: afición levantinista junto a Sol | Dubliners'}
+  description={
+    'Afición del Levante: domingo 20 de diciembre de 2026, Getafe CF–Levante UD 18:30 en el Coliseum. Punto de encuentro en Dubliners, Calle de Espoz y Mina 7; en directo en nuestras pantallas. Sin reservas, acceso por orden de llegada.'
+  }
+  path={PATH}
+  lang="es"
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Getafe–Levante: punto de encuentro'} schema lang="es" />
+      <h1>
+        Getafe CF–Levante UD (domingo 20 dic 2026, 18:30, Coliseum): punto de encuentro afición levantinista junto a Sol
+      </h1>
+      <p class="lead">
+        Si vienes de Valencia o te mueves por el centro antes del viaje al sur de Madrid, <strong>Dubliners</strong> en <strong>{SITE.address}</strong> queda a pasos de <strong>Puerta del Sol</strong> para quedar <strong>antes del partido</strong> y volver <strong>después del pitido final</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Getafe–Levante en el Coliseum (LaLiga, jornada 17)</h2>
+      <p>
+        <strong>Domingo 20 de diciembre de 2026</strong>, saque a las <strong>18:30</strong> (hora de Madrid), <strong>Getafe CF vs Levante UD</strong> en el <strong>Coliseum</strong> de Getafe.
+      </p>
+      <p>
+        Si te quedas en el centro, el partido se ve <strong>en directo en nuestras pantallas</strong> en Dubliners. No indicamos cadena de televisión.
+      </p>
+
+      <h2>Antes y después del partido en el pub</h2>
+      <p>
+        Café o pinta por la mañana, comida temprana si te va bien la hora y reunión con la afición visitante valenciana antes de bajar a Getafe. Al volver del Coliseum, mismo sitio en Espoz y Mina para seguir el ambiente: domingo abrimos de <strong>{sun.opens}</strong> a <strong>{sun.closes}</strong> (el cierre del domingo es a las 02:00 de la madrugada del lunes).
+      </p>
+      <p>
+        <strong>Sin reservas, acceso por orden de llegada.</strong>
+      </p>
+
+      <h2>Dirección y mapa</h2>
+      <p>
+        <strong>Calle de Espoz y Mina 7</strong>, {SITE.postal}, Madrid. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Abrir ruta a Dubliners</a>.
+      </p>
+      <MapEmbed lang="es" />
+      <p>
+        Estadio: <a href={coliseumMaps} rel="noopener noreferrer" target="_blank">Coliseum, Getafe</a>.
+      </p>
+
+      <h2>Cómo llegar de Sol al Coliseum (Cercanías y Metro)</h2>
+      <p>
+        Dubliners queda junto a <strong>Metro Sol</strong> (líneas 1, 2 y 3), <strong>Metro Sevilla</strong> (línea 2) y <strong>Cercanías Sol</strong>. Hacia el sur, mucha afición combina <strong>Metro</strong> (por ejemplo hacia <strong>Atocha</strong> o <strong>Embajadores</strong>) con <strong>Cercanías línea C-4</strong> en sentido Getafe — la C-4 enlaza el centro con Getafe Centro y estaciones en la zona sur (<a href={renfeC4} rel="noopener noreferrer" target="_blank">Renfe Cercanías, línea C4</a>).
+      </p>
+      <p>
+        La ruta concreta del domingo conviene mirarla en <a href={crtm} rel="noopener noreferrer" target="_blank">crtm.es</a> o en la app de Metro de Madrid desde <strong>Sol</strong> hasta el <strong>Coliseum</strong>; los servicios pueden cambiar en día de partido.
+      </p>
+      <p>
+        De vuelta al centro después de las 18:30, el mismo punto en Espoz y Mina sigue abierto hasta las {sun.closes} del domingo.
+      </p>
+
+      <p>
+        Más deporte en pantalla: <a href={withBase('/es/partidos/')}>Partidos</a>. El mismo domingo hay otro partido de LaLiga en Vallecas: <a href={withBase('/es/rayo-malaga-aficion-malaguena-vallecas-20-diciembre/')}>Rayo–Málaga, 14:00</a> (afición malagueña).
+      </p>
+      <p class="small">
+        Hora verificada el 6 de diciembre de 2026 en getafecf.com (Getafe CF vs Levante UD, jornada 17, 18:30 hora de Madrid). Dubliners es un pub irlandés independiente, sin vínculo con LaLiga, Getafe CF ni Levante UD.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

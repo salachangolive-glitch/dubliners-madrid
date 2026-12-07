@@ -27,7 +27,7 @@ const faqLd = {
       name: 'Where can we meet as a group this Christmas?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Dubliners at Calle de Espoz y Mina 7, next to Puerta del Sol, is an Irish pub where groups meet for drinks in the centre. Ask at the bar about the usual weekly offers.',
+        text: 'Dubliners at Calle de Espoz y Mina 7, next to Puerta del Sol, is an Irish pub where groups meet for drinks in the centre.',
       },
     },
     {
@@ -42,7 +42,7 @@ const faqLd = {
 };
 ---
 
-<BaseLayout title={title} description={description} path={PATH} lang="en" hreflang={{ en: PATH, es: PATH_ES }} ogImage="/images/facade.jpg" extraJsonLd={[faqLd]}>
+<BaseLayout title={title} description={description} path={PATH} lang="en" hreflang={{ en: PATH, es: PATH_ES }} ogImage="/images/facade.jpg" extraJsonLd={[faqLd]} hidePhone>
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Plaza Mayor Christmas market" schema />
@@ -105,7 +105,7 @@ const faqLd = {
         <dt><strong>When does this apply?</strong></dt>
         <dd>December visits when the Plaza Mayor Christmas market is part of your plan. We do not publish market switch-on or switch-off dates without a verified source.</dd>
         <dt><strong>Where can we meet as a group this Christmas?</strong></dt>
-        <dd>Dubliners at Calle de Espoz y Mina 7, next to Puerta del Sol, is an Irish pub where groups meet for drinks in the centre. Ask at the bar about the usual weekly offers.</dd>
+        <dd>Dubliners at Calle de Espoz y Mina 7, next to Puerta del Sol, is an Irish pub where groups meet for drinks in the centre.</dd>
         <dt><strong>Is this the lights at Sol?</strong></dt>
         <dd>No — see the dedicated Sol lights walk for late-November tree and street lighting.</dd>
       </dl>

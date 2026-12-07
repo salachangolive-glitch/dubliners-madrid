@@ -27,7 +27,7 @@ const faqLd = {
       name: '¿Dónde quedamos en grupo esta Navidad?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Dubliners, en Calle de Espoz y Mina 7, junto a Puerta del Sol, es un pub irlandés para quedar en grupo y tomar algo en el centro. Pregunta en barra por las ofertas semanales habituales.',
+        text: 'Dubliners, en Calle de Espoz y Mina 7, junto a Puerta del Sol, es un pub irlandés para quedar en grupo y tomar algo en el centro.',
       },
     },
     {
@@ -42,7 +42,7 @@ const faqLd = {
 };
 ---
 
-<BaseLayout title={title} description={description} path={PATH} lang="es" hreflang={{ en: PATH_EN, es: PATH }} ogImage="/images/facade.jpg" extraJsonLd={[faqLd]}>
+<BaseLayout title={title} description={description} path={PATH} lang="es" hreflang={{ en: PATH_EN, es: PATH }} ogImage="/images/facade.jpg" extraJsonLd={[faqLd]} hidePhone>
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Mercadillo Navidad Plaza Mayor" lang="es" schema />
@@ -105,7 +105,7 @@ const faqLd = {
         <dt><strong>¿Cuándo aplica?</strong></dt>
         <dd>Visitas de diciembre cuando el mercadillo de Navidad en Plaza Mayor forma parte del plan. No publicamos fechas de encendido o cierre del mercado sin fuente verificada.</dd>
         <dt><strong>¿Dónde quedamos en grupo esta Navidad?</strong></dt>
-        <dd>Dubliners, en Calle de Espoz y Mina 7, junto a Puerta del Sol, es un pub irlandés para quedar en grupo y tomar algo en el centro. Pregunta en barra por las ofertas semanales habituales.</dd>
+        <dd>Dubliners, en Calle de Espoz y Mina 7, junto a Puerta del Sol, es un pub irlandés para quedar en grupo y tomar algo en el centro.</dd>
         <dt><strong>¿Son las luces de Sol?</strong></dt>
         <dd>No — mira la guía de luces de Sol para el árbol y el alumbrado de finales de noviembre.</dd>
       </dl>

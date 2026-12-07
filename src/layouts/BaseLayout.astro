@@ -28,6 +28,8 @@ interface Props {
   canonicalPath?: string;
   /** Extra JSON-LD graph nodes (e.g. SportsEvent) rendered after BarOrPub. */
   extraJsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Ads landings: omit telephone from NAP/JSON-LD and menu/shots chrome on this page only. */
+  hidePhone?: boolean;
 }
 
 const {
@@ -42,6 +44,7 @@ const {
   htmlLang,
   website = false,
   canonicalPath,
+  hidePhone = false,
 } = Astro.props;
 
 const extraJsonLdList = extraJsonLd
@@ -70,7 +73,7 @@ const jsonLd = {
   description: copy.jsonLdDescription,
   slogan: copy.jsonLdSlogan,
   url: absUrl(lang === 'es' ? '/es/' : '/'),
-  hasMenu: absUrl(lang === 'es' ? '/es/carta/' : '/menu/'),
+  ...(hidePhone ? {} : { hasMenu: absUrl(lang === 'es' ? '/es/carta/' : '/menu/') }),
   knowsLanguage: ['en', 'es'],
   image: [
     absUrl('/images/facade.jpg'),
@@ -96,7 +99,7 @@ const jsonLd = {
   // DG 24 Oct 2026: the former Premier/Champions freeze is lifted — one BarOrPub node on every page.
   hasMap: SITE.gbpUrl,
   sameAs: [SITE.instagram, SITE.gbpUrl],
-  telephone: SITE.telephone,
+  ...(hidePhone ? {} : { telephone: SITE.telephone }),
 };
 
 const websiteJsonLd = {
@@ -158,15 +161,15 @@ const websiteJsonLd = {
   </head>
   <body>
     <a class="skip-link" href="#main-content">{copy.skip}</a>
-    <Header lang={lang} path={pathNorm} />
+    <Header lang={lang} path={pathNorm} hidePhone={hidePhone} />
     <main id="main-content">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} hidePhone={hidePhone} />
     <StickyCta lang={lang} />
     <CookieBanner lang={lang} />
     <AttributionCapture />
     <Analytics />
-    <FixtureAntiStale />
+    {!hidePhone && <FixtureAntiStale />}
   </body>
 </html>

@@ -12,9 +12,16 @@ import {
 interface Props {
   lang?: Lang;
   path?: string;
+  hidePhone?: boolean;
 }
-const { lang = 'en', path = '/' } = Astro.props;
-const links = navLinks(lang);
+const { lang = 'en', path = '/', hidePhone = false } = Astro.props;
+const links = navLinks(lang).filter((l) => {
+  if (!hidePhone) return true;
+  const href = l.href.toLowerCase();
+  if (href.includes('/menu/') || href.includes('/carta/')) return false;
+  if (href.includes('shots') || href.includes('chupitos') || href.includes('1-euro')) return false;
+  return true;
+});
 const copy = t(lang);
 const alt = alternatePath(path);
 // Error page (404.html): there is no /404/ or /es/404/ URL, so the language
@@ -50,8 +57,16 @@ const visitHref = lang === 'es' ? '/es/visitar/' : '/visit/';
         <span aria-hidden="true">|</span>
         <a href={esHref} class:list={[{ active: lang === 'es' }]} hreflang="es" lang="es">ES</a>
       </span>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" id="menu-btn">
-        {copy.menu}
+      <button
+        class={hidePhone ? 'nav-toggle' : 'menu-toggle'}
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        id={hidePhone ? 'nav-btn' : 'menu-btn'}
+        data-nav-toggle
+        aria-label={hidePhone ? (lang === 'es' ? 'Abrir navegación' : 'Open navigation') : undefined}
+      >
+        {hidePhone ? (lang === 'es' ? 'Más' : 'More') : copy.menu}
       </button>
     </div>
   </div>
@@ -71,7 +86,7 @@ const visitHref = lang === 'es' ? '/es/visitar/' : '/visit/';
   {showFanWeekend && <FanWeekendBanner lang={lang} />}
 </header>
 <script>
-  const btn = document.getElementById('menu-btn');
+  const btn = document.querySelector('[data-nav-toggle]');
   const nav = document.getElementById('mobile-nav');
   btn?.addEventListener('click', () => {
     const open = nav?.classList.toggle('open');

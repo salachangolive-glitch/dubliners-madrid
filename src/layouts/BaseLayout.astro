@@ -28,7 +28,7 @@ interface Props {
   canonicalPath?: string;
   /** Extra JSON-LD graph nodes (e.g. SportsEvent) rendered after BarOrPub. */
   extraJsonLd?: Record<string, unknown> | Record<string, unknown>[];
-  /** Ads landings: omit telephone from NAP/JSON-LD and menu/shots chrome on this page only. */
+  /** Ads landings: omit menu/shots chrome and hasMenu on this page only. Phone is never shown. */
   hidePhone?: boolean;
 }
 
@@ -99,7 +99,6 @@ const jsonLd = {
   // DG 24 Oct 2026: the former Premier/Champions freeze is lifted — one BarOrPub node on every page.
   hasMap: SITE.gbpUrl,
   sameAs: [SITE.instagram, SITE.gbpUrl],
-  ...(hidePhone ? {} : { telephone: SITE.telephone }),
 };
 
 const websiteJsonLd = {
@@ -165,7 +164,7 @@ const websiteJsonLd = {
     <main id="main-content">
       <slot />
     </main>
-    <Footer lang={lang} hidePhone={hidePhone} />
+    <Footer lang={lang} />
     <StickyCta lang={lang} />
     <CookieBanner lang={lang} />
     <AttributionCapture />

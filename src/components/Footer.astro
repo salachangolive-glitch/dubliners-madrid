@@ -5,9 +5,8 @@ import { FAN_WEEKEND_HUB, isFanWeekendLive } from '../data/fourBars';
 
 interface Props {
   lang?: Lang;
-  hidePhone?: boolean;
 }
-const { lang = 'en', hidePhone = false } = Astro.props;
+const { lang = 'en' } = Astro.props;
 const copy = t(lang);
 const hours = lang === 'es' ? HOURS_ES : HOURS;
 const fanWeekend = isFanWeekendLive();
@@ -39,12 +38,6 @@ const explore =
         Dubliners Madrid<br />
         {SITE.address}<br />
         {SITE.postal}
-        {!hidePhone && (
-          <>
-            <br />
-            <a data-track-event="phone_click" href={SITE.telephoneHref}>{SITE.telephone}</a>
-          </>
-        )}
       </p>
       <p>
         <a data-track-event="maps_listing_click" href={SITE.gbpUrl} rel="noopener noreferrer" target="_blank">

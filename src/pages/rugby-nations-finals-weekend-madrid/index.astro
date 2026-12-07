@@ -58,15 +58,7 @@ const faqLd = {
       name: 'Where do rugby fans meet near Puerta del Sol?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Dubliners Irish Pub, Calle de Espoz y Mina 7 — meeting point before and after Tests, a short walk from Sol. No table bookings; English at the bar.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do you take table reservations for rugby?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No table bookings — first come, first served at the bar for every Test in this weekend slate.',
+        text: 'Dubliners Irish Pub, Calle de Espoz y Mina 7 — meeting point before and after Tests, a short walk from Sol. English at the bar.',
       },
     },
   ],
@@ -75,7 +67,7 @@ const faqLd = {
 
 <BaseLayout
   title={'Meeting point for rugby fans in Madrid: Nations Championship 27–29 Nov | Dubliners'}
-  description={'Meeting point for rugby fans in Madrid by Puerta del Sol: six Nations Championship Tests Fri–Sun 27–29 November live on our screens at Dubliners, Espoz y Mina 7. Meet before and after every match — all visiting nations welcome. No reservations.'}
+  description={'Meeting point for rugby fans in Madrid by Puerta del Sol: six Nations Championship Tests Fri–Sun 27–29 November live on our screens at Dubliners, Espoz y Mina 7. Meet before and after every match — all visiting nations welcome.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: RUGBY_FINALS_GUIDE_ES }}
@@ -92,7 +84,7 @@ const faqLd = {
         Championship Tests (27–29 November, Madrid time). Irish, French, English, Welsh, Scottish, Italian, Australian,
         Japanese, Fijian and South African visitors use the same door: all six confirmed{' '}
         <strong>live on our screens</strong>. Sunday’s slate ends with the <strong>France v South Africa</strong> final at
-        17:40. No table bookings; English at the bar. We do not name a TV channel.
+        17:40. English at the bar. We do not name a TV channel.
       </p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
@@ -126,7 +118,7 @@ const faqLd = {
         <>
           <h2>Update 24 November 2026</h2>
           <p class="small">Three days to the finals weekend opener.</p>
-          <p>PSV night Tuesday fills the room; bookmark Friday–Sunday for the six-match rugby block below.</p>
+          <p>PSV night Tuesday fills the room; keep Friday–Sunday in mind for the six-match rugby block below.</p>
         </>
       )}
       {todayKey === '2026-11-25' && (
@@ -154,7 +146,7 @@ const faqLd = {
         <>
           <h2>Update 27 November 2026</h2>
           <p class="small">Friday night — two Tests tonight.</p>
-          <p><strong>Italy v Fiji</strong> at 17:40, then <strong>Ireland v Australia</strong> at 21:10 — both <strong>live on our screens</strong>. Meet at Dubliners before kick-off; no reservations.</p>
+          <p><strong>Italy v Fiji</strong> at 17:40, then <strong>Ireland v Australia</strong> at 21:10 — both <strong>live on our screens</strong>. Meet at Dubliners before kick-off.</p>
         </>
       )}
       {todayKey === '2026-11-28' && (
@@ -202,14 +194,12 @@ const faqLd = {
       <p>
         <strong>Dubliners Irish Pub</strong> — {SITE.address}, {SITE.postal}. Indoor screens, international rugby crowd,
         short walk from Metro <strong>Sol</strong>. Meet friends before the early Tests, stay for the{' '}
-        <strong>France v South Africa</strong> final, or drop back after a stadium day elsewhere —{' '}
-        <strong>first come, first served</strong> at the bar.
+        <strong>France v South Africa</strong> final, or drop back after a stadium day elsewhere.
       </p>
 
-      <h2>Reservations and atmosphere</h2>
+      <h2>Atmosphere</h2>
       <p>
-        <strong>No table reservations</strong> for rugby — first come, first served. Weekend atmosphere builds from Friday
-        tea-time through Sunday evening; clashes with LaLiga or Premier fixtures go on separate TVs. Ask staff which
+        Weekend atmosphere builds from Friday tea-time through Sunday evening; clashes with LaLiga or Premier fixtures go on separate TVs. Ask staff which
         screen carries which Test.
       </p>
 
@@ -226,8 +216,6 @@ const faqLd = {
         <dd>Yes — 21:10 Madrid time, LIVE on our screens when listed.</dd>
         <dt><strong>What time is the France v South Africa final?</strong></dt>
         <dd>17:40 Madrid time on Sunday 29 November.</dd>
-        <dt><strong>Reservations?</strong></dt>
-        <dd>No bookings — first come, first served at Dubliners.</dd>
       </dl>
 
       <LinkHub

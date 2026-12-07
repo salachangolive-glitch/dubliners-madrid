@@ -154,7 +154,7 @@
  *   RM–Osasuna Sun 13 21:00. No NFL (outside hours / week 14), Copa, NBA, NHL, no new Champions Cup rugby.
  *   Played rows dateKey < 2026-12-06 RETIRED except Ireland–South Africa (landing pages read it).
  *   Champions Cup Leinster–Sale + Bristol–Munster Sat 12 left on the board. AGENDA_BOARD_THROUGH unchanged.
- * No invented fixtures / TV channels / reservations.
+ * No invented fixtures / TV channels.
  */
 
 import type { WeekdayEn } from './hours';

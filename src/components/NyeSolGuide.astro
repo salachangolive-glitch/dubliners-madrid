@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import MapEmbed from './MapEmbed.astro';
-import { SITE, withBase, absUrl } from '../site';
+import { withBase, absUrl } from '../site';
 import {
   NYE_GUIDE_EN,
   NYE_GUIDE_ES,
@@ -75,7 +75,7 @@ const otherHreflang = lang === 'es' ? 'en' : 'es';
       <div class="prose">
         <h2>{c.openHeading}</h2>
         <p>
-          {c.openBody} Tel. <a data-track-event="phone_click" href={SITE.telephoneHref}>{SITE.telephone}</a>.
+          {c.openBody}
         </p>
         <h2>{c.beforeAfterHeading}</h2>
         <p>{c.beforeAfterIntro}</p>

@@ -116,7 +116,7 @@ const description =
         )}
         {todayKey === '2026-11-23' && (
           <p data-show-until="2026-11-23">
-            Lunes 23 de noviembre (hora de Madrid): <strong>Real Madrid–PSV martes 24 a las 21:00</strong> — <a href={withBase('/es/aficionados-psv-madrid/')}>guía PSV</a> (punto de encuentro Champions, entrada por orden de llegada). <a href={withBase('/es/aficionados-viking-madrid/')}>Atlético–Viking mié 25</a> después; <a href={withBase('/es/aficionados-zalgiris-madrid/')}>Žalgiris mié 25</a> (en directo en nuestras pantallas). Esta noche <strong>Levante–Elche</strong> y <strong>Brentford–Everton</strong> 21:00 en <a href={withBase('/es/partidos/')}>Partidos</a>. También rugby <a href={withBase('/es/rugby-nations-finals-fin-de-semana-sol/')}>27–29 nov</a> bajo las tarjetas de fútbol. Confirmados en pantallas; si coinciden, pantallas distintas.
+            Lunes 23 de noviembre (hora de Madrid): <strong>Real Madrid–PSV martes 24 a las 21:00</strong> — <a href={withBase('/es/aficionados-psv-madrid/')}>guía PSV</a> (punto de encuentro Champions). <a href={withBase('/es/aficionados-viking-madrid/')}>Atlético–Viking mié 25</a> después; <a href={withBase('/es/aficionados-zalgiris-madrid/')}>Žalgiris mié 25</a> (en directo en nuestras pantallas). Esta noche <strong>Levante–Elche</strong> y <strong>Brentford–Everton</strong> 21:00 en <a href={withBase('/es/partidos/')}>Partidos</a>. También rugby <a href={withBase('/es/rugby-nations-finals-fin-de-semana-sol/')}>27–29 nov</a> bajo las tarjetas de fútbol. Confirmados en pantallas; si coinciden, pantallas distintas.
           </p>
         )}
         {todayKey === '2026-11-24' && (
@@ -451,7 +451,6 @@ const description =
           <p>
             A un paseo corto de Puerta del Sol. Metro Sol (L1, L2, L3) o Sevilla (L2).
             Dirección: {SITE.address}, {SITE.postal}.
-            Teléfono: <a data-track-event="phone_click" href={SITE.telephoneHref}>{SITE.telephone}</a>.
             <a href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Abrir Cómo llegar</a>
             {' · '}
             <a href={SITE.gbpUrl} rel="noopener noreferrer" target="_blank">Google Maps</a>.
@@ -470,8 +469,6 @@ const description =
           {SITE.address}, {SITE.postal} — a un paseo de Sol.
           Metro: Sol o Sevilla.
           <br />
-          <a data-track-event="phone_click" href={SITE.telephoneHref}>{SITE.telephone}</a>
-          {' · '}
           <a data-track-event="maps_listing_click" href={SITE.gbpUrl} rel="noopener noreferrer" target="_blank">Google Maps</a>
         </p>
         <p>

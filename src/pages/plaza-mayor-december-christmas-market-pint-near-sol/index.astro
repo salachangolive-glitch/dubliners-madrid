@@ -9,7 +9,7 @@ const PATH = '/plaza-mayor-december-christmas-market-pint-near-sol/';
 const PATH_ES = '/es/diciembre-mercadillo-navidad-plaza-mayor-pinta-junto-sol/';
 const title = 'Plaza Mayor Christmas market in December, pint near Sol | Dubliners';
 const description =
-  'December in Madrid: stroll the Plaza Mayor Christmas market area, then walk to Dubliners Irish pub at Espoz y Mina 7 near Puerta del Sol for an indoor pint. Not the Sol lights evening walk.';
+  'Irish pub next to Puerta del Sol for Christmas drinks after the work dinner and group meetups in central Madrid.';
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -24,10 +24,10 @@ const faqLd = {
     },
     {
       '@type': 'Question',
-      name: 'Do you list market prices or opening times?',
+      name: 'Where can we meet as a group this Christmas?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. Stall prices, special hours and ticketed events at Plaza Mayor are not listed here. Check the city or market organisers for the week you visit. Dubliners keeps its usual week on Visit — no Christmas menu promises.',
+        text: 'Dubliners at Calle de Espoz y Mina 7, next to Puerta del Sol, is an Irish pub where groups meet for drinks in the centre. Ask at the bar about the usual weekly offers.',
       },
     },
     {
@@ -35,7 +35,7 @@ const faqLd = {
       name: 'How do you walk from Plaza Mayor to Dubliners?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Leave Plaza Mayor toward Calle Mayor, reach Puerta del Sol, then walk into Calle de Espoz y Mina 7 — a short tourist loop on foot, two streets from Sol.',
+        text: 'Leave Plaza Mayor toward Calle Mayor, reach Puerta del Sol, then continue to Calle de Espoz y Mina 7 — a short tourist loop on foot, two streets from Sol.',
       },
     },
   ],
@@ -53,6 +53,7 @@ const faqLd = {
       </p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/contact/#request-information')}>Request information</a>
         <a class="btn btn-secondary" href={withBase('/visit/')}>FIND US</a>
       </div>
     </div>
@@ -65,7 +66,7 @@ const faqLd = {
         This is a <strong>December tourist loop</strong>: browse the Christmas market area at Plaza Mayor on foot, then step inside near Puerta del Sol.
         It is <strong>not</strong> the
         <a href={withBase('/sol-christmas-lights-evening-walk/')}>Sol Christmas lights evening walk</a> (tree and Calle Mayor lighting from late November).
-        It is also not a catalogue of gift prices, churro menus, or market opening days we have not verified — only geography and our pub door.
+        It does not list market opening days we have not verified — only geography and our pub door.
       </p>
 
       <h2>From Plaza Mayor toward Sol</h2>
@@ -85,12 +86,14 @@ const faqLd = {
         Rain on the cobbles: <a href={withBase('/indoor-pint-when-plaza-mayor-is-wet/')}>indoor pint off the wet plaza</a>.
       </p>
 
-      <h2>Meeting point near Sol</h2>
+      <h2>Group meetups in the centre</h2>
       <p>
-        Friends splitting from the market can use Dubliners as a <strong>meeting point</strong> on Espoz y Mina 7 — same number as
-        <strong>O’Connell’s</strong> (another door on the street).
-        <strong>O’Reilly’s</strong> is on Pasaje de Matheu 4; <strong>Four Corner</strong> opens on Sundays at Victoria 6.
-        We do not list sister-bar events here.
+        Friends, colleagues and visiting groups use Dubliners as a meeting point next to Puerta del Sol — Calle de Espoz y Mina 7, a few minutes on foot from Plaza Mayor, Gran Vía and the Christmas lights.
+      </p>
+
+      <h2>Drinks after the Christmas work dinner</h2>
+      <p>
+        Finished the Christmas work dinner and want somewhere to carry on? Dubliners is an indoor Irish pub in the centre for drinks after the dinner, with live sport on big screens when there is a match.
       </p>
 
       <div class="map-frame">
@@ -101,8 +104,8 @@ const faqLd = {
       <dl class="faq">
         <dt><strong>When does this apply?</strong></dt>
         <dd>December visits when the Plaza Mayor Christmas market is part of your plan. We do not publish market switch-on or switch-off dates without a verified source.</dd>
-        <dt><strong>Any Christmas offers at Dubliners?</strong></dt>
-        <dd>No special prices or menus are promised on this page. Ask at the bar; Wednesday €1 shots follow the usual weekly offer when it runs.</dd>
+        <dt><strong>Where can we meet as a group this Christmas?</strong></dt>
+        <dd>Dubliners at Calle de Espoz y Mina 7, next to Puerta del Sol, is an Irish pub where groups meet for drinks in the centre. Ask at the bar about the usual weekly offers.</dd>
         <dt><strong>Is this the lights at Sol?</strong></dt>
         <dd>No — see the dedicated Sol lights walk for late-November tree and street lighting.</dd>
       </dl>

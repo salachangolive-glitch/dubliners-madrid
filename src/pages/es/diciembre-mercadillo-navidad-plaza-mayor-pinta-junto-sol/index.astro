@@ -9,7 +9,7 @@ const PATH = '/es/diciembre-mercadillo-navidad-plaza-mayor-pinta-junto-sol/';
 const PATH_EN = '/plaza-mayor-december-christmas-market-pint-near-sol/';
 const title = 'Mercadillo Navidad Plaza Mayor en diciembre, pinta junto a Sol | Dubliners';
 const description =
-  'Diciembre en Madrid: paseo por el mercadillo de Navidad en Plaza Mayor y camino al pub irlandés Dubliners en Espoz y Mina 7 junto a Puerta del Sol. No es el paseo de luces de Sol.';
+  'Pub irlandés junto a Puerta del Sol para copas de Navidad después de la cena de empresa y quedadas de grupo en el centro de Madrid.';
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -24,10 +24,10 @@ const faqLd = {
     },
     {
       '@type': 'Question',
-      name: '¿Publicáis precios u horarios del mercadillo?',
+      name: '¿Dónde quedamos en grupo esta Navidad?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. Precios de puestos, horarios especiales y eventos con entrada en Plaza Mayor no figuran aquí. Consulta al ayuntamiento u organizadores la semana que visites. Dubliners mantiene su semana habitual en Visitar.',
+        text: 'Dubliners, en Calle de Espoz y Mina 7, junto a Puerta del Sol, es un pub irlandés para quedar en grupo y tomar algo en el centro. Pregunta en barra por las ofertas semanales habituales.',
       },
     },
     {
@@ -53,6 +53,7 @@ const faqLd = {
       </p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">CÓMO LLEGAR</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
         <a class="btn btn-secondary" href={withBase('/es/visitar/')}>VISITAR</a>
       </div>
     </div>
@@ -65,7 +66,7 @@ const faqLd = {
         Es un <strong>recorrido turístico de diciembre</strong>: pasear la zona del mercadillo de Navidad en Plaza Mayor y entrar en un pub junto a Puerta del Sol.
         <strong>No</strong> es el
         <a href={withBase('/es/paseo-luces-navidad-sol-desde-21-nov/')}>paseo de luces de Navidad en Sol</a> (árbol y alumbrado de Calle Mayor desde finales de noviembre).
-        Tampoco es un catálogo de precios de regalos, menús de churros ni días de apertura del mercado que no hayamos verificado — solo la geografía y nuestra puerta.
+        No incluye días de apertura del mercado que no hayamos verificado — solo la geografía y nuestra puerta.
       </p>
 
       <h2>De Plaza Mayor hacia Sol</h2>
@@ -85,12 +86,14 @@ const faqLd = {
         Lluvia en los adoquines: <a href={withBase('/es/pinta-interior-cuando-plaza-mayor-esta-mojada/')}>pinta interior lejos de la plaza mojada</a>.
       </p>
 
-      <h2>Punto de encuentro junto a Sol</h2>
+      <h2>Quedadas de grupo en el centro</h2>
       <p>
-        Amigos que se separan en el mercadillo pueden usar Dubliners como <strong>punto de encuentro</strong> en Espoz y Mina 7 — mismo número que
-        <strong>O’Connell’s</strong> (otra puerta en la calle).
-        <strong>O’Reilly’s</strong> está en Pasaje de Matheu 4; <strong>Four Corner</strong> abre los domingos en Victoria 6.
-        No listamos eventos de barras hermanas aquí.
+        Amigos, compañeros y grupos de visita usan Dubliners como punto de encuentro junto a Puerta del Sol — Calle de Espoz y Mina 7, a pocos minutos a pie de Plaza Mayor, Gran Vía y las luces de Navidad.
+      </p>
+
+      <h2>Copas después de la cena de empresa</h2>
+      <p>
+        ¿Habéis terminado la cena de empresa de Navidad y queréis seguir? Dubliners es un pub irlandés interior en el centro para tomar copas después de la cena de empresa, con deporte en directo en pantalla grande cuando hay partido.
       </p>
 
       <div class="map-frame">
@@ -101,8 +104,8 @@ const faqLd = {
       <dl class="faq">
         <dt><strong>¿Cuándo aplica?</strong></dt>
         <dd>Visitas de diciembre cuando el mercadillo de Navidad en Plaza Mayor forma parte del plan. No publicamos fechas de encendido o cierre del mercado sin fuente verificada.</dd>
-        <dt><strong>¿Hay ofertas de Navidad en Dubliners?</strong></dt>
-        <dd>No se prometen precios ni menús especiales en esta página. Pregunta en barra; los miércoles de chupitos a 1 € siguen su oferta semanal habitual cuando corre.</dd>
+        <dt><strong>¿Dónde quedamos en grupo esta Navidad?</strong></dt>
+        <dd>Dubliners, en Calle de Espoz y Mina 7, junto a Puerta del Sol, es un pub irlandés para quedar en grupo y tomar algo en el centro. Pregunta en barra por las ofertas semanales habituales.</dd>
         <dt><strong>¿Son las luces de Sol?</strong></dt>
         <dd>No — mira la guía de luces de Sol para el árbol y el alumbrado de finales de noviembre.</dd>
       </dl>

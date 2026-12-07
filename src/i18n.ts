@@ -112,6 +112,7 @@ export const PATH_PAIRS: Record<string, string> = {
   '/rm-fem-inter-wednesday-madrid/': '/es/rm-fem-inter-miercoles-madrid/',
   '/tottenham-arsenal-sunday-6-december-sol/': '/es/tottenham-arsenal-domingo-6-diciembre-sol/',
   '/chelsea-liverpool-saturday-lunchtime-sol-5-december/': '/es/chelsea-liverpool-sabado-mediodia-sol-5-diciembre/',
+  '/sevilla-malaga-monday-night-laliga-sol-7-december/': '/es/sevilla-malaga-lunes-noche-laliga-sol-7-diciembre/',
 };
 
 const ES_TO_EN: Record<string, string> = Object.fromEntries(

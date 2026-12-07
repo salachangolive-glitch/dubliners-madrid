@@ -252,6 +252,13 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
+    link: {
+      href: '/sevilla-malaga-monday-night-laliga-sol-7-december/',
+      hrefEs: '/es/sevilla-malaga-lunes-noche-laliga-sol-7-diciembre/',
+      labelEn: 'Monday-night LaLiga: Sevilla v Málaga near Sol',
+      labelEs: 'LaLiga de lunes: Sevilla–Málaga junto a Sol',
+      hreflang: 'en',
+    },
   },
 {
     dateKey: '2026-12-08',

@@ -40,10 +40,19 @@ const faqLd = {
   ]
 };
 const title = "Irish pub Madrid near Plaza Mayor & Puerta del Sol | Dubliners";
-const description = "Irish pub Madrid and sports bar a short walk from Plaza Mayor, just off Puerta del Sol: Espoz y Mina 7. Irish bar Madrid with live sport. GET DIRECTIONS.";
+const description = "Irish pub Madrid and sports bar a short walk from Plaza Mayor, just off Puerta del Sol: Espoz y Mina 7. Irish bar Madrid with live sport.";
+const barLdDescription =
+  'Irish bar in Madrid a short walk from Plaza Mayor and Puerta del Sol, at Calle de Espoz y Mina 7. English-speaking Irish pub with live sport on the screens.';
 ---
 
-<BaseLayout title={title} description={description} path="/irish-pub-near-plaza-mayor/" ogImage="/images/facade.jpg">
+<BaseLayout
+  title={title}
+  description={description}
+  path="/irish-pub-near-plaza-mayor/"
+  ogImage="/images/facade.jpg"
+  jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['Irish bar Madrid']}
+>
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Near Plaza Mayor" />
@@ -55,6 +64,7 @@ const description = "Irish pub Madrid and sports bar a short walk from Plaza May
         <div class="cta-row">
           <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
           <a class="btn btn-secondary" href={withBase('/whats-on/')}>What’s On</a>
+          <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
         </div>
       )}
     </div>
@@ -79,6 +89,7 @@ const description = "Irish pub Madrid and sports bar a short walk from Plaza May
           {
             title: 'Plan your visit',
             items: [
+              { href: '/', label: 'Irish pub near Sol', note: 'Dubliners home' },
               { href: '/visit/', label: 'FIND US — map & GET DIRECTIONS' },
               { href: '/whats-on/', label: 'What’s On' },
               { href: '/sports-bar-madrid/', label: 'Sports bar Sol Madrid' },

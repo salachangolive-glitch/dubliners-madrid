@@ -8,7 +8,9 @@ import { SITE, withBase } from '../../../site';
 
 const title = 'Bar NFL Madrid | Ver NFL en Madrid cerca de Puerta del Sol — Dubliners';
 const description =
-  'Ver NFL en Madrid en un pub irlandés y bar deportivo junto a Puerta del Sol. Bar NFL Madrid, Espoz y Mina 7. Listados con nombre: Partidos. CÓMO LLEGAR.';
+  'Bar NFL en Madrid cerca de Sol: pantallas del domingo en Dubliners, Espoz y Mina 7. Listados con nombre en Partidos.';
+const barLdDescription =
+  'Bar NFL en Madrid junto a Puerta del Sol: pub irlandés y bar deportivo en Calle de Espoz y Mina 7. Pantallas del domingo cuando figura en Partidos.';
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -49,6 +51,8 @@ const faqLd = {
   hreflang={{ en: '/nfl-madrid/', es: '/es/nfl-madrid/' }}
   ogImage="/images/facade.jpg"
   extraJsonLd={[faqLd]}
+  jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['Bar NFL Madrid']}
 >
   <section class="hero hero-compact">
     <div class="container">

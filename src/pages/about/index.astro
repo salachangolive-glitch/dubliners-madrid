@@ -3,12 +3,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SITE, withBase } from '../../site';
 
-const title = 'The story behind Dubliners | Irish pub near Sol, Madrid';
+const title = 'The story behind Dubliners | Irish bar near Sol, Madrid';
 const description =
-  'Dubliners occupies the former Barragán tailor shop (from 1885) just off Puerta del Sol, painted ceiling intact. Irish pub with NFL, rugby and live sport, international crowd.';
+  'Dubliners occupies the former Barragán tailor shop (from 1885) just off Puerta del Sol. Irish bar in Madrid with NFL, rugby and live sport.';
+const barLdDescription =
+  'Irish bar in Madrid in the former Barragán tailor shop (1885), just off Puerta del Sol, keeping its original painted ceiling. Calle de Espoz y Mina 7.';
 ---
 
-<BaseLayout title={title} description={description} path="/about/" ogImage="/images/mural-hero.jpg">
+<BaseLayout
+  title={title}
+  description={description}
+  path="/about/"
+  ogImage="/images/mural-hero.jpg"
+  jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['Irish bar Madrid']}
+>
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="About" />
@@ -50,6 +59,9 @@ const description =
         Under that same ceiling you’ll now find Madrid locals, travellers and international students —
         an Irish pub just off Puerta del Sol.
       </p>
+      <p>
+        Same centro door as the <a href={withBase('/irish-pub-near-plaza-mayor/')}>Irish bar in Madrid near Plaza Mayor</a>.
+      </p>
 
       <h2>The premises</h2>
       <p>
@@ -70,6 +82,7 @@ const description =
       <p>
         <a class="btn btn-secondary" href={withBase('/wednesday-1-euro-shots-madrid/')}>Wednesday €1 shots</a>
         <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
       </p>
 
       <h2>Sport the Irish-pub way</h2>

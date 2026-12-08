@@ -10,21 +10,23 @@ import { OPENING_HOURS, hoursSummary } from '../../../data/hours';
 const PATH = '/es/donde-ver-nfl-madrid/';
 const PATH_EN = '/where-to-watch-nfl-madrid/';
 const hoursLine = hoursSummary('es');
-const title = 'Ver NFL en Madrid | Bar NFL Madrid cerca de Puerta del Sol';
+const title = 'Dónde ver la NFL en Madrid | Bar NFL cerca de Sol — Dubliners';
 const description =
-  'Ver NFL en Madrid en un pub irlandés y bar deportivo junto a Puerta del Sol. Bar NFL Madrid, Espoz y Mina 7. Listados con nombre: Partidos.';
+  'Dónde ver la NFL en Madrid: pub irlandés junto a Puerta del Sol, Espoz y Mina 7. Bar NFL cerca de Sol cuando figura en Partidos.';
+const barLdDescription =
+  'Dónde ver la NFL en Madrid junto a Puerta del Sol: bar NFL en Dubliners, Calle de Espoz y Mina 7, pantallas del domingo cuando está en Partidos.';
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Dónde ver la NFL en Madrid junto a Puerta del Sol',
   inLanguage: 'es',
   datePublished: '2026-11-06',
-  dateModified: '2026-11-09',
+  dateModified: '2026-12-08',
   image: absUrl('/images/screens-sports.jpg'),
   mainEntityOfPage: absUrl(PATH),
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/es/') },
   publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/es/') },
-  about: 'Dónde ver la NFL en Madrid junto a Puerta del Sol, Dubliners Irish Pub, Calle de Espoz y Mina 7',
+  about: 'Dónde ver la NFL en Madrid junto a Puerta del Sol, bar NFL en Dubliners Irish Pub, Calle de Espoz y Mina 7',
 };
 const faqLd = {
   '@context': 'https://schema.org',
@@ -66,6 +68,8 @@ const faqLd = {
   hreflang={{ en: PATH_EN, es: PATH }}
   ogImage="/images/screens-sports.jpg"
   extraJsonLd={[articleLd, faqLd]}
+  jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['Bar NFL Madrid']}
 >
   <section class="hero hero-compact">
     <div class="container">
@@ -129,6 +133,9 @@ const faqLd = {
       <div class="map-frame"><MapEmbed title="Mapa de Dubliners Madrid" lang="es" /></div>
       <p>
         Lista NFL del domingo: <a href={withBase('/es/nfl-madrid/')}>NFL en Madrid</a>.
+      </p>
+      <p>
+        ¿Venís en grupo? <a href={withBase('/es/contacto/#request-information')}>Pedir información</a>.
       </p>
       <p class="small">In English: <a href={withBase(PATH_EN)} hreflang="en" lang="en">Where to watch NFL in Madrid near Puerta del Sol</a></p>
 

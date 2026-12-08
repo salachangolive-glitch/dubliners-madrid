@@ -12,12 +12,22 @@ import { isFanWeekendLive } from '../../../data/fourBars';
 
 const fanWeekend = isFanWeekendLive();
 
-const title = 'Visitar Dubliners | Pub irlandés y bar deportivo cerca de Puerta del Sol';
+const title = 'Visitar Dubliners | Bar irlandés y bar deportivo cerca de Puerta del Sol';
 const description =
-  `Pub irlandés y bar deportivo en Espoz y Mina 7, junto a Puerta del Sol. Bar NFL Madrid. Metro Sol (L1, L2, L3) o Sevilla (L2). Horario ${hoursSummary('es', '; ').replace(/^L/, 'l').replace('; V', '; v')}. Neón verde en fachada.`;
+  `Bar irlandés en Madrid en Espoz y Mina 7, junto a Puerta del Sol. Metro Sol (L1, L2, L3) o Sevilla (L2). Horario ${hoursSummary('es', '; ').replace(/^L/, 'l').replace('; V', '; v')}.`;
+const barLdDescription =
+  'Bar irlandés en Madrid junto a Puerta del Sol, en Calle de Espoz y Mina 7. Metro Sol (L1, L2, L3) o Sevilla (L2); busca el neón verde.';
 ---
 
-<BaseLayout title={title} description={description} path="/es/visitar/" lang="es" ogImage="/images/facade.jpg">
+<BaseLayout
+  title={title}
+  description={description}
+  path="/es/visitar/"
+  lang="es"
+  ogImage="/images/facade.jpg"
+  jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['Bar irlandés en Madrid']}
+>
   <section class="hero hero-compact">
     <div class="container hero-grid">
       <div>
@@ -26,7 +36,7 @@ const description =
         <p class="lead">
           Pub irlandés y bar deportivo en Espoz y Mina 7 — junto a Puerta del Sol.
           Metro Sol (L1, L2, L3) o Sevilla (L2); busca el neón verde de Dubliners.
-          Bar NFL Madrid a un paseo de la plaza.
+          Un bar irlandés en Madrid a un paseo de la plaza.
         </p>
         {fanWeekend ? <FanWeekendCtas lang="es" findHref="#punto-de-encuentro-sol" /> : <CtaRow lang="es" />}
       </div>
@@ -122,12 +132,12 @@ const description =
         )}
         <li><a href={withBase('/es/partidos/')}>Partidos — agenda de hoy</a></li>
         <li><a href={withBase('/es/bar-deportivo-madrid/')}>Bar deportivo Madrid</a></li>
-        <li><a href={withBase('/es/nfl-madrid/')}>Bar NFL Madrid</a></li>
+        <li><a href={withBase('/es/nfl-madrid/')}>Bar NFL en Madrid cerca de Sol</a></li>
         <li><a href={withBase('/es/premier-league-pub-madrid/')}>Pub Premier League Madrid</a></li>
         <li><a href={withBase('/es/champions-league-bar-madrid/')}>Pantallas Champions League</a></li>
         <li><a href={withBase('/es/estudiantes-internacionales/')}>Erasmus y estudiantes internacionales</a></li>
         <li><a href={withBase('/es/miercoles-chupitos-1-euro/')}>Miércoles chupitos a 1 €</a></li>
-        <li><a href={withBase('/es/pub-irlandes-plaza-mayor/')}>Cómo llegar desde Plaza Mayor</a></li>
+        <li><a href={withBase('/es/pub-irlandes-plaza-mayor/')}>Bar irlandés en Madrid cerca de Plaza Mayor</a></li>
         <li><a href={withBase('/es/noche-cerca-de-sol/')}>Salir de noche cerca de Sol</a></li>
       </ul>
     </div>

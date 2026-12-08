@@ -8,7 +8,9 @@ import { SITE, withBase } from '../../site';
 
 const title = 'NFL bar Madrid | Watch NFL Madrid near Puerta del Sol — Dubliners';
 const description =
-  'Watch NFL Madrid at an Irish pub and sports bar by Puerta del Sol. NFL bar Madrid, Espoz y Mina 7. Named listings: What’s On. GET DIRECTIONS.';
+  'NFL bar in Madrid near Sol: Sunday screens at Dubliners, Espoz y Mina 7. Named listings on What’s On.';
+const barLdDescription =
+  'NFL bar in Madrid near Puerta del Sol: Irish pub and sports bar at Calle de Espoz y Mina 7. Sunday screens when listed on What’s On.';
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -49,6 +51,8 @@ const faqLd = {
   hreflang={{ en: '/nfl-madrid/', es: '/es/nfl-madrid/' }}
   ogImage="/images/facade.jpg"
   extraJsonLd={[faqLd]}
+  jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['NFL bar Madrid']}
 >
   <section class="hero hero-compact">
     <div class="container">

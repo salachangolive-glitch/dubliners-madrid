@@ -28,6 +28,10 @@ interface Props {
   canonicalPath?: string;
   /** Extra JSON-LD graph nodes (e.g. SportsEvent) rendered after BarOrPub. */
   extraJsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Override BarOrPub description on this page only (home keeps the shared Irish-pub copy). */
+  jsonLdDescription?: string;
+  /** Extra BarOrPub alternateName values merged after the shared Irish-pub names. */
+  jsonLdExtraAlternateNames?: string[];
   /** Ads landings: omit menu/shots chrome and hasMenu on this page only. Phone is never shown. */
   hidePhone?: boolean;
 }
@@ -41,6 +45,8 @@ const {
   hreflang: hreflangProp,
   robots: robotsProp,
   extraJsonLd,
+  jsonLdDescription: jsonLdDescriptionProp,
+  jsonLdExtraAlternateNames = [],
   htmlLang,
   website = false,
   canonicalPath,
@@ -69,8 +75,8 @@ const jsonLd = {
   '@type': 'BarOrPub',
   '@id': absUrl('/#pub'),
   name: SITE.name,
-  alternateName: [SITE.fullName, 'Dubliners Irish Pub Madrid'],
-  description: copy.jsonLdDescription,
+  alternateName: [SITE.fullName, 'Dubliners Irish Pub Madrid', ...jsonLdExtraAlternateNames],
+  description: jsonLdDescriptionProp ?? copy.jsonLdDescription,
   slogan: copy.jsonLdSlogan,
   url: absUrl(lang === 'es' ? '/es/' : '/'),
   ...(hidePhone ? {} : { hasMenu: absUrl(lang === 'es' ? '/es/carta/' : '/menu/') }),

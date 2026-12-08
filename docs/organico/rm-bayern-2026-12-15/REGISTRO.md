@@ -11,6 +11,9 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 | 2026-11-25 (T−20) | T−20 | Artículo guía: «Bayern fans in Madrid: what you need to know before the game» | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/what-to-know-before-the-game/ | `32a970c4` |
 | 2026-12-01 (T−14) | T−14 | Plan de la tarde de partido: de Sol al Movistar Arena, antes y después, Dubliners meeting point / Treffpunkt a menos de un minuto de Sol. Emisión en directo en la pantalla grande. | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/bayern-fans-pre-game-meeting-point-sol/ | `74de246` (merge `673dc0d`, PR [#132](https://github.com/salachangolive-glitch/dubliners-madrid/pull/132), gh-pages `d9b085e`) |
 | 2026-12-01 (T−14) | T−14 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/punto-de-encuentro-bayern-baloncesto-sol/ | `74de246` |
+| 2026-12-08 (T−7) | T−7 | De Sol al Movistar Arena en transporte público (punto de encuentro en Dubliners; Metro Goya L2/L4, O’Donnell L6, Cercanías Recoletos según realmadrid.com; horarios en crtm.es / app Metro, sin inventar minutos; volver al pub; LIVE en pantallas). Fuentes: realmadrid.com/es-ES/el-club/movistar-arena; realmadrid.com partido 15-12-2026; feed EuroLeague E2026_166. | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/sol-to-movistar-arena-public-transport/ | (pendiente merge) |
+| 2026-12-08 (T−7) | T−7 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/de-sol-al-movistar-arena/ | (pendiente merge) |
+| 2026-12-08 (T−7) | T−7 | Misma pieza | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/von-der-sol-zur-movistar-arena/ | (pendiente merge) |
 
 Temas/slugs ya usados (no repetir):
 
@@ -18,6 +21,9 @@ Temas/slugs ya usados (no repetir):
 - what-to-know-before-the-game
 - bayern-fans-pre-game-meeting-point-sol
 - punto-de-encuentro-bayern-baloncesto-sol
+- sol-to-movistar-arena-public-transport
+- de-sol-al-movistar-arena
+- von-der-sol-zur-movistar-arena
 - hubs `/bayern-basketball-fans-madrid/`, `/de/bayern-basketball-fans-madrid/`, `/es/aficionados-bayern-baloncesto-madrid/`
 
 ## QA LIVE · 1 dic 2026, 12:25 (Europa/Madrid)

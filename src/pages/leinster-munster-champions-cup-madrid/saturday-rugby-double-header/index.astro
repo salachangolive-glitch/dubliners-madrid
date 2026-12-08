@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import {
+  CHAMPIONS_CUP_GUIDE_EN,
+  CHAMPIONS_CUP_R2_MATCHES,
+} from '../../../data/champions-cup-r2-2026';
+
+const PATH = '/leinster-munster-champions-cup-madrid/saturday-rugby-double-header/';
+const PATH_ES = '/es/champions-cup-rugby-leinster-munster-madrid/sabado-doble-sesion-rugby/';
+const LEINSTER_EN = '/leinster-munster-champions-cup-madrid/leinster-sale-saturday-meeting-point/';
+const MUNSTER_EN = '/leinster-munster-champions-cup-madrid/munster-bristol-saturday-meeting-point/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const leinster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.en.includes('Leinster'))!;
+const munster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.en.includes('Munster'))!;
+const leinsterFixture = 'https://www.leinsterrugby.ie/fixture/view/169';
+const munsterFixture = 'https://www.munsterrugby.ie/fixture/view/1440';
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Saturday 12 Dec: Irish rugby double header near Sol — Leinster–Sale and Bristol–Munster',
+  datePublished: '2026-12-08',
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Saturday 12 Dec: Irish rugby double header near Sol | Dubliners'}
+  description={`Saturday 12 December: ${leinster.en} ${leinster.timeMadrid} and ${munster.en} ${munster.timeMadrid} Madrid time, LIVE on our screens at Dubliners, less than a minute from Sol — meeting point, four days to kick-off.`}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Saturday rugby double header'} schema />
+      <h1>Saturday 12 Dec: Irish rugby double header near Sol — Leinster–Sale and Bristol–Munster</h1>
+      <p class="small">Guide · 8 December 2026 · four days to kick-off</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase(CHAMPIONS_CUP_GUIDE_EN)}>Champions Cup hub</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        Saturday <strong>12 December</strong> is an Irish rugby afternoon and evening in Madrid: <strong>{leinster.en}</strong> then <strong>{munster.en}</strong>, both <strong>LIVE on our screens</strong> at Dubliners, {SITE.address}, <strong>less than a minute from Sol</strong>. Dubliners is the <strong>meeting point</strong> for Leinster and Munster fans in the centre.
+      </p>
+
+      <h2>Afternoon and evening plan</h2>
+      <p>
+        The afternoon session is <strong>{leinster.en}</strong> at <strong>{leinster.timeMadrid}</strong> Madrid time, <strong>LIVE on our screens</strong> and on the big screen. The evening session is <strong>{munster.en}</strong> at <strong>{munster.timeMadrid}</strong>, also <strong>LIVE on our screens</strong>. Stay from the Leinster kick-off through Munster, or join for one province. Saturday hours are {sat.opens}–{sat.closes}.
+      </p>
+
+      <h2>Kick-offs in Madrid time</h2>
+      <ul>
+        {CHAMPIONS_CUP_R2_MATCHES.map((m) => (
+          <li>
+            <strong>{m.timeMadrid}</strong> — {m.en} ({m.venueEn}; {m.kickOffLocal} local time)
+          </li>
+        ))}
+      </ul>
+      <p>
+        Leinster’s <a href={leinsterFixture} rel="noopener noreferrer" target="_blank">fixture list</a> puts kick-off at <strong>17:30</strong> at Laya Arena, Dublin — <strong>18:30</strong> in Madrid in December (CET). Munster’s <a href={munsterFixture} rel="noopener noreferrer" target="_blank">fixture list</a> puts kick-off at <strong>20:00</strong> at Ashton Gate; UK winter time converts to <strong>21:00</strong> in Madrid (CET).
+      </p>
+
+      <h2>Meeting point near Sol</h2>
+      <p>
+        If you follow Leinster, Munster or both — living in Madrid, on Erasmus, or in town for the weekend — Dubliners is the meeting point Irish fans use in the centre for this Champions Cup Saturday: English at the bar, both matches <strong>LIVE on our screens</strong>, and Sale Sharks or Bristol Bears supporters welcome in the same room. Tell your group to meet at the green neon at number 7.
+      </p>
+      <p>
+        Hub: <a href={withBase(CHAMPIONS_CUP_GUIDE_EN)}>Champions Cup rugby near Sol</a>. Leinster afternoon: <a href={withBase(LEINSTER_EN)}>Leinster v Sale Sharks meeting point on Saturday 12 December</a>. Munster evening: <a href={withBase(MUNSTER_EN)}>Bristol Bears v Munster meeting point on Saturday 12 December</a>.
+      </p>
+
+      <h2>How to get here from Sol</h2>
+      <p>
+        Metro <strong>Sol</strong> (lines 1, 2 and 3), Metro Sevilla (line 2) or Cercanías Sol. Dubliners is <strong>less than a minute from Sol</strong>. Open the walking route with <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+      </div>
+
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Sábado 12 dic: doble sesión de rugby irlandés cerca de Sol</a>.</p>
+      <p class="small">Dubliners is an independent pub, not affiliated with the URC, EPCR or the clubs.</p>
+    </div>
+  </section>
+</BaseLayout>

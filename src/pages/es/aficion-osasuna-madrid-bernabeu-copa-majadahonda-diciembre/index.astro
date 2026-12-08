@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+
+const PATH = '/es/aficion-osasuna-madrid-bernabeu-copa-majadahonda-diciembre/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const metroMaps = 'https://www.metromadrid.es/es/viaja-en-metro';
+const crtm = 'https://www.crtm.es/';
+const renfeC3a =
+  'https://www.renfe.com/es/es/cercanias/cercanias-madrid/lineas-cercanias-madrid/linea-c3a/linea-c3a-horarios';
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+const wed = OPENING_HOURS.find((d) => d.day === 'Wednesday')!;
+
+// LaLiga J16: dom 13 dic 2026, 21:00 — laliga.com jornada-16. Copa dieciseisavos: mié 16 dic 2026, 21:00 — rfef.es 4 dic 2026.
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline:
+    'Afición del Osasuna en Madrid: Real Madrid–Osasuna (Bernabéu) y Copa en Majadahonda, diciembre 2026',
+  datePublished: '2026-12-08',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Afición del Osasuna en Madrid: Bernabéu dom 13 y Copa mié 16 | Dubliners'}
+  description={
+    'Desplazamiento rojillo a Madrid: domingo 13 dic 2026 Real Madrid–CA Osasuna 21:00 (Bernabéu, jornada 16) y miércoles 16 dic Rayo Majadahonda–Osasuna 21:00 (Cerro del Espino). Punto de encuentro en Dubliners, Calle de Espoz y Mina 7; en directo en nuestras pantallas.'
+  }
+  path={PATH}
+  lang="es"
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Afición del Osasuna en Madrid'} schema lang="es" />
+      <h1>Dos partidos del Osasuna en Madrid: Bernabéu y Copa del Rey en Majadahonda</h1>
+      <p class="lead">
+        Si viajas desde Pamplona o pasas varios días en la capital, <strong>Dubliners</strong> en <strong>{SITE.address}</strong> queda junto a <strong>Puerta del Sol</strong> como <strong>punto de encuentro antes y después</strong> de los dos encuentros. Ambos arrancan a las <strong>21:00 hora de Madrid</strong> y van <strong>en directo en nuestras pantallas</strong> en el pub.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Calendario confirmado (hora de Madrid)</h2>
+      <ul>
+        <li>
+          <strong>Domingo 13 de diciembre de 2026, 21:00</strong> — <strong>Real Madrid vs CA Osasuna</strong>, Santiago Bernabéu (LaLiga, jornada 16).
+        </li>
+        <li>
+          <strong>Miércoles 16 de diciembre de 2026, 21:00</strong> — <strong>CF Rayo Majadahonda vs CA Osasuna</strong>, Miniestadio Cerro del Espino, Majadahonda (Copa del Rey, dieciseisavos de final).
+        </li>
+      </ul>
+      <p>No nombramos cadena de televisión.</p>
+
+      <h2>En el pub</h2>
+      <p>
+        Los dos saques caen dentro del horario de apertura: domingo {sun.opens}–{sun.closes}, miércoles {wed.opens}–{wed.closes}. Si no sigues el partido en estadio, el mismo local en <strong>Espoz y Mina 7</strong> lo emite <strong>en directo en nuestras pantallas</strong>.
+      </p>
+
+      <h2>Dirección y mapa</h2>
+      <p>
+        <strong>{SITE.address}</strong>, {SITE.postal}, Madrid. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Abrir ruta en Google Maps</a>.
+      </p>
+      <MapEmbed lang="es" />
+
+      <h2>Desde Sol hacia el Santiago Bernabéu (domingo 13)</h2>
+      <p>
+        Dubliners está junto a <strong>Metro Sol</strong> (líneas 1, 2 y 3) y <strong>Metro Sevilla</strong> (línea 2). Hacia el Bernabéu, la combinación habitual usa la <strong>línea 10</strong> de Metro hasta la estación <strong>Santiago Bernabéu</strong> (desde Sol suele pasar por <strong>Cuatro Caminos</strong> o <strong>Nuevos Ministerios</strong>). Comprueba el itinerario del día en <a href={metroMaps} rel="noopener noreferrer" target="_blank">metromadrid.es</a> o <a href={crtm} rel="noopener noreferrer" target="_blank">crtm.es</a>.
+      </p>
+
+      <h2>Desde Sol hacia Majadahonda / Cerro del Espino (miércoles 16)</h2>
+      <p>
+        El miniestadio está en Majadahonda, al oeste de Madrid. Desde Sol, ruta habitual: Metro hasta <strong>Príncipe Pío</strong> (por ejemplo línea <strong>1</strong> o <strong>3</strong> según combinación) y <strong>Cercanías C-3a</strong> hasta la estación <strong>Majadahonda</strong>; desde la estación, autobús o taxi al Cerro del Espino. Horarios y transbordos: <a href={renfeC3a} rel="noopener noreferrer" target="_blank">renfe.com — línea C-3a</a> y <a href={crtm} rel="noopener noreferrer" target="_blank">crtm.es</a>.
+      </p>
+
+      <p>
+        Agenda completa: <a href={withBase('/es/partidos/')}>Partidos</a> · <a href={withBase('/whats-on/')}>What&apos;s On</a> (inglés).
+      </p>
+      <p class="small">
+        Horarios verificados el 8 de diciembre de 2026: LaLiga jornada 16 en laliga.com (Real Madrid–Osasuna, domingo 13 dic, 21:00); Copa del Rey dieciseisavos en rfef.es (4 dic 2026, Rayo Majadahonda–Osasuna, miércoles 16 dic, 21:00). Dubliners es un pub irlandés independiente, sin vínculo con LaLiga, la RFEF, el Real Madrid, el CF Rayo Majadahonda ni el CA Osasuna.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -3,6 +3,7 @@
  * Times: local venue kick-off + winter conversion to Madrid (CET).
  * Sources: leinsterrugby.ie fixture/view/169 (17:30 Dublin → 18:30 Madrid);
  * munsterrugby.ie fixture/view/1440 (20:00 Bristol → 21:00 Madrid).
+ * Revalidated 8 Dec 2026 (T−4): same kick-offs; epcrugby.com match 293335 lists 20:00 Ashton Gate.
  */
 export const CHAMPIONS_CUP_GUIDE_EN = '/leinster-munster-champions-cup-madrid/';
 export const CHAMPIONS_CUP_GUIDE_ES = '/es/champions-cup-rugby-leinster-munster-madrid/';

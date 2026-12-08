@@ -12,6 +12,8 @@ Hora en Europa/Madrid.
 | 2026-11-30 12:22 | T−12 | Misma pieza — punto de encuentro Munster el sábado 12 dic | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/munster-bristol-sabado-punto-de-encuentro/ | `6cf362d` |
 | 2026-12-03 | T−9 | Leinster v Sale Sharks from Madrid: Saturday meeting point near Sol for Irish fans | EN | https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/leinster-sale-saturday-meeting-point/ | `f6cba24` (merge `51e7662`, PR [#142](https://github.com/salachangolive-glitch/dubliners-madrid/pull/142), gh-pages `49a3c7d`) |
 | 2026-12-03 | T−9 | Misma pieza — punto de encuentro Leinster el sábado 12 dic | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/leinster-sale-sabado-punto-de-encuentro/ | `f6cba24` |
+| 2026-12-08 | T−4 | «Saturday 12 Dec: Irish rugby double header near Sol — Leinster–Sale and Bristol–Munster» | EN | https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/saturday-rugby-double-header/ | *(commit al merge)* |
+| 2026-12-08 | T−4 | «Sábado 12 dic: doble sesión de rugby irlandés cerca de Sol — Leinster–Sale y Bristol–Munster» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/sabado-doble-sesion-rugby/ | *(commit al merge)* |
 
 Temas/slugs ya usados (no repetir):
 - leinster-munster-champions-cup-madrid (hub EN)
@@ -22,6 +24,8 @@ Temas/slugs ya usados (no repetir):
 - munster-bristol-sabado-punto-de-encuentro
 - leinster-sale-saturday-meeting-point
 - leinster-sale-sabado-punto-de-encuentro
+- saturday-rugby-double-header
+- sabado-doble-sesion-rugby
 
 ## QA LIVE · 3 dic 2026, 12:12 (Europa/Madrid)
 

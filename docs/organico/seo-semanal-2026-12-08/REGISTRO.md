@@ -70,9 +70,30 @@ CTA nuevo donde se añadió botón: **Request information** / **Pedir informaci�
 
 ## Commits
 
-- `main`: *(se rellena tras el merge)*
-- `gh-pages`: *(se rellena tras `./scripts/deploy-gh-pages.sh`)*
+- `main`: `b14e3053` (merge PR [#162](https://github.com/salachangolive-glitch/dubliners-madrid/pull/162), contenido `685e99ab`)
+- `gh-pages`: `ed95feb7` (`deploy: Pages from b14e3053`)
 
-## QA LIVE
+## QA LIVE · 8 dic 2026, 15:25 (Europa/Madrid)
 
-*(tabla curl anti-caché tras el deploy)*
+Curl anti-caché (UA iPhone, `?nc=$RANDOM`, `Cache-Control: no-cache`). Pages build `ed95feb7` en `status: built` a las 14:25:37Z. Las 16 URLs responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, H1 sin cambios, sitemap-0 incluye las URLs. 0 palabras prohibidas del set de QA (oficial, official, best, mejor, proyector, aforo, reservas, booking, reserve, tel:, walk-in, orden de llegada, NFL House, Falcons House, Irish Rover, por confirmar). Title de portada EN/ES intacto. Metas nuevas de NFL visibles en LIVE.
+
+| URL | HTTP | noindex | GA4 | sitemap | H1 | prohibidas |
+|---|---|---|---|---|---|---|
+| https://dublinersmadrid.es/nfl-madrid/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/es/nfl-madrid/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/where-to-watch-nfl-madrid/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/es/donde-ver-nfl-madrid/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/irish-pub-near-plaza-mayor/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/es/pub-irlandes-plaza-mayor/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/sports-bar-madrid/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/es/bar-deportivo-madrid/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/visit/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/es/visitar/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/about/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/es/sobre-dubliners/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/whats-on/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/es/partidos/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/ | 200 | no | sí | sí | sin cambio | 0 |
+| https://dublinersmadrid.es/es/ | 200 | no | sí | sí | sin cambio | 0 |
+
+LIVE y QA OK.

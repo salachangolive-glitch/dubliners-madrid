@@ -10,21 +10,23 @@ import { OPENING_HOURS, hoursSummary } from '../../data/hours';
 const PATH = '/where-to-watch-nfl-madrid/';
 const PATH_ES = '/es/donde-ver-nfl-madrid/';
 const hoursLine = hoursSummary('en');
-const title = 'Watch NFL Madrid | NFL bar Madrid near Puerta del Sol';
+const title = 'Where to watch NFL in Madrid | NFL bar near Sol — Dubliners';
 const description =
-  'Watch NFL Madrid at an Irish pub and sports bar by Puerta del Sol. NFL bar Madrid, Espoz y Mina 7. Named listings: What’s On.';
+  'Where to watch NFL in Madrid: Irish pub by Puerta del Sol, Espoz y Mina 7. NFL bar near Sol when listed on What’s On.';
+const barLdDescription =
+  'Where to watch NFL in Madrid near Puerta del Sol: NFL bar at Dubliners, Calle de Espoz y Mina 7, Sunday screens when listed.';
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Where to watch NFL in Madrid near Puerta del Sol',
   inLanguage: 'en',
   datePublished: '2026-11-06',
-  dateModified: '2026-11-09',
+  dateModified: '2026-12-08',
   image: absUrl('/images/screens-sports.jpg'),
   mainEntityOfPage: absUrl(PATH),
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
   publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
-  about: 'Where to watch NFL in Madrid near Puerta del Sol, Dubliners Irish Pub, Calle de Espoz y Mina 7',
+  about: 'Where to watch NFL in Madrid near Puerta del Sol, NFL bar at Dubliners Irish Pub, Calle de Espoz y Mina 7',
 };
 const faqLd = {
   '@context': 'https://schema.org',
@@ -66,6 +68,8 @@ const faqLd = {
   hreflang={{ en: PATH, es: PATH_ES }}
   ogImage="/images/screens-sports.jpg"
   extraJsonLd={[articleLd, faqLd]}
+  jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['NFL bar Madrid']}
 >
   <section class="hero hero-compact">
     <div class="container">
@@ -129,6 +133,9 @@ const faqLd = {
       <div class="map-frame"><MapEmbed title="Map of Dubliners Madrid" lang="en" /></div>
       <p>
         Full NFL Sunday list: <a href={withBase('/nfl-madrid/')}>NFL in Madrid</a>.
+      </p>
+      <p>
+        Coming as a group? <a href={withBase('/contact/#request-information')}>Request information</a>.
       </p>
       <p class="small">En español: <a href={withBase(PATH_ES)} hreflang="es" lang="es">Dónde ver la NFL en Madrid junto a Puerta del Sol</a></p>
 

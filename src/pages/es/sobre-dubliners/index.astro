@@ -3,12 +3,22 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase } from '../../../site';
 
-const title = 'La historia detrás de Dubliners | Pub irlandés junto a Sol';
+const title = 'La historia detrás de Dubliners | Bar irlandés junto a Sol';
 const description =
-  'Dubliners ocupa la antigua sastrería Barragán (desde 1885) junto a Puerta del Sol, con su techo pintado original. Pub irlandés con NFL, rugby, deporte en directo y ambiente internacional.';
+  'Dubliners ocupa la antigua sastrería Barragán (desde 1885) junto a Puerta del Sol. Bar irlandés en Madrid con NFL, rugby y deporte en pantalla.';
+const barLdDescription =
+  'Bar irlandés en Madrid en la antigua sastrería Barragán (1885), junto a Puerta del Sol, con su techo pintado original. Calle de Espoz y Mina 7.';
 ---
 
-<BaseLayout title={title} description={description} path="/es/sobre-dubliners/" lang="es" ogImage="/images/mural-hero.jpg">
+<BaseLayout
+  title={title}
+  description={description}
+  path="/es/sobre-dubliners/"
+  lang="es"
+  ogImage="/images/mural-hero.jpg"
+  jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['Bar irlandés en Madrid']}
+>
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Sobre Dubliners" lang="es" />
@@ -50,6 +60,9 @@ const description =
         Hoy, bajo ese mismo techo, se encuentran madrileños, viajeros y estudiantes internacionales —
         un pub irlandés en pleno centro de Madrid.
       </p>
+      <p>
+        La misma puerta del centro que el <a href={withBase('/es/pub-irlandes-plaza-mayor/')}>bar irlandés en Madrid cerca de Plaza Mayor</a>.
+      </p>
 
       <h2>El local</h2>
       <p>
@@ -70,6 +83,7 @@ const description =
       <p>
         <a class="btn btn-secondary" href={withBase('/es/miercoles-chupitos-1-euro/')}>Miércoles chupitos a 1 €</a>
         <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
       </p>
 
       <h2>Deporte a la manera de un pub irlandés</h2>

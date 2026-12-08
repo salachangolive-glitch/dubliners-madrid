@@ -40,10 +40,20 @@ const faqLd = {
   ]
 };
 const title = "Pub irlandés Madrid cerca de Plaza Mayor y Puerta del Sol | Dubliners";
-const description = "Pub irlandés Madrid y bar deportivo a pocos pasos de Plaza Mayor, junto a Puerta del Sol: Espoz y Mina 7. Bar irlandés en Madrid con deporte en directo. CÓMO LLEGAR.";
+const description = "Pub irlandés Madrid y bar deportivo a pocos pasos de Plaza Mayor, junto a Puerta del Sol: Espoz y Mina 7. Bar irlandés en Madrid con deporte en directo.";
+const barLdDescription =
+  'Bar irlandés en Madrid a pocos pasos de Plaza Mayor y Puerta del Sol, en Calle de Espoz y Mina 7. Pub irlandés con atención en inglés y deporte en pantalla.';
 ---
 
-<BaseLayout title={title} description={description} path="/es/pub-irlandes-plaza-mayor/" lang="es" ogImage="/images/facade.jpg">
+<BaseLayout
+  title={title}
+  description={description}
+  path="/es/pub-irlandes-plaza-mayor/"
+  lang="es"
+  ogImage="/images/facade.jpg"
+  jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['Bar irlandés en Madrid']}
+>
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Cerca de Plaza Mayor" lang="es" />
@@ -55,6 +65,7 @@ const description = "Pub irlandés Madrid y bar deportivo a pocos pasos de Plaza
         <div class="cta-row">
           <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">CÓMO LLEGAR</a>
           <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
+          <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
         </div>
       )}
     </div>
@@ -79,6 +90,7 @@ const description = "Pub irlandés Madrid y bar deportivo a pocos pasos de Plaza
           {
             title: 'Planea tu visita',
             items: [
+              { href: '/es/', label: 'Pub irlandés cerca de Sol', note: 'Inicio Dubliners' },
               { href: '/es/visitar/', label: 'FIND US — mapa y CÓMO LLEGAR' },
               { href: '/es/partidos/', label: 'Partidos' },
               { href: '/es/bar-deportivo-madrid/', label: 'Bar deportivo Sol Madrid' },

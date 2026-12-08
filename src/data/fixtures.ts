@@ -289,6 +289,13 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'Highlight. UEFA Champions League at Spotify Camp Nou, 21:00 CET (uefa.com matchday 6). LIVE on our screens.',
     noteEs: 'Destacado. Champions League en el Spotify Camp Nou, 21:00 CET (uefa.com jornada 6). En directo en nuestras pantallas.',
+    link: {
+      href: '/barcelona-manchester-city-champions-tuesday-8-december-sol/',
+      hrefEs: '/es/barcelona-manchester-city-champions-martes-8-diciembre-sol/',
+      labelEn: 'Barcelona v Man City: Tuesday fan guide near Sol',
+      labelEs: 'Barcelona–Man City: guía del martes junto a Sol',
+      hreflang: 'en',
+    },
   },
 {
     dateKey: '2026-12-08',

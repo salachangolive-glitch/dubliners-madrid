@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../site';
+import { OPENING_HOURS } from '../../data/hours';
+import { dublinersOrganizer } from '../../data/schema-event';
+
+const PATH = '/arsenal-real-madrid-champions-wednesday-9-december-sol/';
+const PATH_ES = '/es/arsenal-real-madrid-champions-miercoles-9-diciembre-sol/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const metroMaps = 'https://www.metromadrid.es/es/viaja-en-metro';
+const wed = OPENING_HOURS.find((d) => d.day === 'Wednesday')!;
+
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: 'Arsenal vs Real Madrid — UEFA Champions League (screening at Dubliners Madrid)',
+  description:
+    'Arsenal vs Real Madrid (UEFA Champions League) shown LIVE on the screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol, Madrid.',
+  inLanguage: 'en',
+  startDate: '2026-12-09T21:00:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'BarOrPub',
+    name: 'Dubliners Irish Pub',
+    alternateName: 'Dubliners Madrid',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Calle de Espoz y Mina 7',
+      addressLocality: 'Madrid',
+      postalCode: '28012',
+      addressCountry: 'ES',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: 40.4158342, longitude: -3.7022626 },
+    hasMap: SITE.mapsUrl,
+  },
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: 'Arsenal' },
+  awayTeam: { '@type': 'SportsTeam', name: 'Real Madrid' },
+  url: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Arsenal v Real Madrid Wed 9 Dec, 21:00 Champions near Sol | Dubliners'}
+  description={
+    'Wednesday 9 December 2026, 21:00 Madrid: Arsenal vs Real Madrid (Champions League) LIVE on our screens at Dubliners, Calle de Espoz y Mina 7, by Puerta del Sol. Meeting point before and after kick-off.'
+  }
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/dubliners-champions-night-screens-1200.webp"
+  extraJsonLd={eventLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Arsenal v Real Madrid, Wednesday'} schema />
+      <h1>Arsenal v Real Madrid: Champions League Wednesday from Puerta del Sol</h1>
+      <p class="lead">
+        <strong>Wednesday 9 December 2026</strong>, kick-off <strong>21:00 Madrid time</strong>: <strong>Arsenal vs Real Madrid</strong> (UEFA Champions League, league phase matchday 6, Arsenal Stadium) — <strong>LIVE on our screens</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/whats-on/')}>What&apos;s On</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Before and after the match</h2>
+      <p>
+        The tie is played in London, but Madrid draws neutrals and Madrid supporters who want this fixture on a big screen in the centre. Use Dubliners as a <strong>meeting point before kick-off</strong> — food from mid-afternoon, English at the bar, screens warming up ahead of 21:00. After full time, the same door on <strong>Espoz y Mina 7</strong> stays open until {wed.closes} on Wednesday.
+      </p>
+      <p>We do not name a TV channel. Dubliners is an independent Irish pub, not linked to UEFA, Arsenal or Real Madrid.</p>
+
+      <h2>At the pub tonight</h2>
+      <p>
+        Wednesday we open {wed.opens}–{wed.closes}. Kick-off at 21:00 sits inside those hours, so the full match runs <strong>LIVE on our screens</strong> in the room.
+      </p>
+
+      <h2>Address and map</h2>
+      <p>
+        <strong>{SITE.address}</strong>, {SITE.postal}, Madrid. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Open route in Google Maps</a>.
+      </p>
+      <MapEmbed />
+
+      <h2>Getting here from Sol (metro)</h2>
+      <p>
+        Dubliners sits beside <strong>Metro Sol</strong> (lines 1, 2 and 3) and <strong>Metro Sevilla</strong> (line 2). From the square it is a short walk down Espoz y Mina; plan your return the same way after the match. Full network maps: <a href={metroMaps} rel="noopener noreferrer" target="_blank">metromadrid.es</a> or <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>.
+      </p>
+
+      <p class="small">
+        Kick-off verified 9 December 2026 against the live What&apos;s On board and uefa.com matchday 6 (21:00 Europe/Madrid, Emirates).
+      </p>
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Arsenal–Real Madrid miércoles 9 de diciembre junto a Sol</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

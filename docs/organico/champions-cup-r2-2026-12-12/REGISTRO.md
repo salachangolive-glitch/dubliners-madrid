@@ -14,6 +14,8 @@ Hora en Europa/Madrid.
 | 2026-12-03 | T−9 | Misma pieza — punto de encuentro Leinster el sábado 12 dic | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/leinster-sale-sabado-punto-de-encuentro/ | `f6cba24` |
 | 2026-12-08 | T−4 | «Saturday 12 Dec: Irish rugby double header near Sol — Leinster–Sale and Bristol–Munster» | EN | https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/saturday-rugby-double-header/ | `221d199e` (merge `e8de4160`, PR [#158](https://github.com/salachangolive-glitch/dubliners-madrid/pull/158), gh-pages `80e38e90`) |
 | 2026-12-08 | T−4 | «Sábado 12 dic: doble sesión de rugby irlandés cerca de Sol — Leinster–Sale y Bristol–Munster» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/sabado-doble-sesion-rugby/ | `221d199e` |
+| 2026-12-09 | T−3 | «Champions Cup Round 2 in Madrid time: the full weekend kick-off guide» | EN | https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/champions-cup-round-2-madrid-time/ | *(commit al merge)* |
+| 2026-12-09 | T−3 | «Champions Cup jornada 2 en hora de Madrid: guía de pitidos del fin de semana» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/champions-cup-jornada-2-hora-madrid/ | *(commit al merge)* |
 
 Temas/slugs ya usados (no repetir):
 - leinster-munster-champions-cup-madrid (hub EN)
@@ -26,6 +28,8 @@ Temas/slugs ya usados (no repetir):
 - leinster-sale-sabado-punto-de-encuentro
 - saturday-rugby-double-header
 - sabado-doble-sesion-rugby
+- champions-cup-round-2-madrid-time
+- champions-cup-jornada-2-hora-madrid
 
 ## QA LIVE · 8 dic 2026, 12:26 (Europa/Madrid)
 

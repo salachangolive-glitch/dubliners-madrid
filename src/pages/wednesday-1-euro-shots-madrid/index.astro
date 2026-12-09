@@ -4,15 +4,38 @@ import MapEmbed from '../../components/MapEmbed.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LinkHub from '../../components/LinkHub.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
-import CtaRow from '../../components/CtaRow.astro';
-import { SITE, withBase } from '../../site';
+import { SITE, withBase, absUrl } from '../../site';
 
-const title = 'Wednesday €1 Shots Madrid | Dubliners near Sol';
+const PATH = '/wednesday-1-euro-shots-madrid/';
+const PATH_ES = '/es/miercoles-chupitos-1-euro/';
+const MAPS_CID = 'https://www.google.com/maps?cid=4384002297188950803';
+
+const title = 'Wednesday student night near Puerta del Sol | Dubliners Madrid';
 const description =
-  'Wednesday €1 shots at Dubliners near Sol — Dubliners’ own promo. Espoz y Mina 7, just off Puerta del Sol.';
+  'Wednesday student night at Dubliners, just off Puerta del Sol. Erasmus, study-abroad and international students in Madrid — €1 shots, 18+. Espoz y Mina 7, including 9 December.';
+
+const pageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-09-15',
+  dateModified: '2026-12-09',
+  url: absUrl(PATH),
+  isPartOf: { '@type': 'WebSite', name: SITE.fullName, url: absUrl('/') },
+};
 ---
 
-<BaseLayout title={title} description={description} path="/wednesday-1-euro-shots-madrid/" ogImage="/images/interior-vert.jpg">
+<BaseLayout
+  title={title}
+  description={description}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/interior-vert.jpg"
+  extraJsonLd={pageLd}
+>
   <section class="hero hero-compact">
     <div class="container hero-grid">
       <div>
@@ -23,7 +46,11 @@ const description =
           €1 shots at an Irish pub a short walk from Sol.
           Ask at the bar when you arrive.
         </p>
-        <CtaRow showWednesday={false} />
+        <div class="cta-row">
+          <a class="btn btn-gold" data-track-event="directions_click" href={MAPS_CID} rel="noopener noreferrer" target="_blank">Get directions</a>
+          <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/contact/#request-information')}>Request information</a>
+          <a class="btn btn-secondary" href={withBase('/whats-on/')}>What’s On</a>
+        </div>
       </div>
       <picture>
         <source
@@ -41,7 +68,7 @@ const description =
       <div class="card-grid cols-3">
         <article class="card">
           <h3>The deal</h3>
-          <p>Shots at €1 on Wednesdays. Ask the bar team for details.</p>
+          <p>Shots at €1 on Wednesdays. Adults only (18+). Drink responsibly. Ask the bar team for details.</p>
         </article>
         <article class="card">
           <h3>Where</h3>
@@ -57,11 +84,23 @@ const description =
 
   <section class="section">
     <div class="container prose">
-      <h2>Wednesday night at Dubliners</h2>
+      <h2>Wednesday student night near Puerta del Sol</h2>
       <p>
-        Come for Dubliners’ €1 shots and whatever’s on the screens.
-        International students — Erasmus and study-abroad — often make Wednesday their night:
-        see the <a href={withBase('/international-students-pub-madrid/')}>international students pub</a> page.
+        Every Wednesday is student night at Dubliners, Calle Espoz y Mina 7, a short walk from Puerta del Sol.
+        That includes tonight, Wednesday 9 December 2026.
+      </p>
+      <p>
+        If you are in Madrid on Erasmus, on a study-abroad semester, or you are an American student spending the year here,
+        this is a straightforward midweek night in the centre: English at the bar, other international students around,
+        and €1 shots on Wednesdays. The shots promo is for adults only (18+). Please drink responsibly.
+      </p>
+      <p>
+        <a class="btn btn-gold" data-track-event="directions_click" href={MAPS_CID} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/contact/#request-information')}>Request information</a>
+      </p>
+      <p>
+        More for Erasmus and internationals on the
+        <a href={withBase('/international-students-pub-madrid/')}>international students pub</a> page.
       </p>
       <div class="faq">
         <details>
@@ -86,6 +125,7 @@ const description =
               { href: '/international-students-pub-madrid/', label: 'International students' },
               { href: '/irish-pub-near-plaza-mayor/', label: 'Irish pub near Plaza Mayor' },
               { href: '/night-out-near-sol-madrid/', label: 'Night out near Sol' },
+              { href: '/contact/#request-information', label: 'Request information' },
             ],
           },
         ]}

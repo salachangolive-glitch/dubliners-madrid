@@ -4,15 +4,38 @@ import MapEmbed from '../../../components/MapEmbed.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
-import CtaRow from '../../../components/CtaRow.astro';
-import { SITE, withBase } from '../../../site';
+import { SITE, withBase, absUrl } from '../../../site';
 
-const title = 'Miércoles chupitos a 1 € Madrid | Dubliners cerca de Sol';
+const PATH = '/es/miercoles-chupitos-1-euro/';
+const PATH_EN = '/wednesday-1-euro-shots-madrid/';
+const MAPS_CID = 'https://www.google.com/maps?cid=4384002297188950803';
+
+const title = 'Noche de estudiantes del miércoles junto a Puerta del Sol | Dubliners Madrid';
 const description =
-  'Miércoles con chupitos a 1 € en Dubliners — promo propia del pub. Espoz y Mina 7, junto a Puerta del Sol.';
+  'Noche de estudiantes los miércoles en Dubliners, junto a Puerta del Sol. Erasmus y estudiantes internacionales — chupitos a 1 €, mayores de edad. Espoz y Mina 7, también el 9 de diciembre.';
+
+const pageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  inLanguage: 'es',
+  datePublished: '2026-09-15',
+  dateModified: '2026-12-09',
+  url: absUrl(PATH),
+  isPartOf: { '@type': 'WebSite', name: SITE.fullName, url: absUrl('/') },
+};
 ---
 
-<BaseLayout title={title} description={description} path="/es/miercoles-chupitos-1-euro/" lang="es" ogImage="/images/interior-vert.jpg">
+<BaseLayout
+  title={title}
+  description={description}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/interior-vert.jpg"
+  extraJsonLd={pageLd}
+>
   <section class="hero hero-compact">
     <div class="container hero-grid">
       <div>
@@ -23,7 +46,11 @@ const description =
           Chupitos a 1 € en un pub irlandés a un paseo de Sol.
           Pregunta en barra al llegar.
         </p>
-        <CtaRow lang="es" showWednesday={false} />
+        <div class="cta-row">
+          <a class="btn btn-gold" data-track-event="directions_click" href={MAPS_CID} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+          <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+          <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
+        </div>
       </div>
       <picture>
         <source
@@ -41,7 +68,7 @@ const description =
       <div class="card-grid cols-3">
         <article class="card">
           <h3>La promo</h3>
-          <p>Chupitos a 1 € los miércoles. Pregunta en barra los detalles.</p>
+          <p>Chupitos a 1 € los miércoles. Para mayores de edad. Bebe con responsabilidad. Pregunta en barra los detalles.</p>
         </article>
         <article class="card">
           <h3>Dónde</h3>
@@ -57,11 +84,23 @@ const description =
 
   <section class="section">
     <div class="container prose">
-      <h2>Toda la noche</h2>
+      <h2>Noche de estudiantes junto a Puerta del Sol</h2>
       <p>
-        Ven por los chupitos a 1 € de Dubliners y lo que haya en pantallas.
-        Muchos Erasmus y estudiantes internacionales eligen el miércoles:
-        mira la página de <a href={withBase('/es/estudiantes-internacionales/')}>estudiantes internacionales</a>.
+        Todos los miércoles hay noche de estudiantes en Dubliners, calle Espoz y Mina 7, a un paso de Puerta del Sol.
+        También esta noche, miércoles 9 de diciembre de 2026.
+      </p>
+      <p>
+        Para quien estudia en Madrid: Erasmus, estudiantes americanos que pasan un semestre aquí
+        y otros internacionales. En barra se habla inglés. Los miércoles hay chupitos a 1 €, para mayores de edad.
+        Bebe con responsabilidad.
+      </p>
+      <p>
+        <a class="btn btn-gold" data-track-event="directions_click" href={MAPS_CID} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </p>
+      <p>
+        Más para Erasmus e internacionales en la página de
+        <a href={withBase('/es/estudiantes-internacionales/')}>estudiantes internacionales</a>.
       </p>
       <div class="faq">
         <details>
@@ -86,6 +125,7 @@ const description =
               { href: '/es/estudiantes-internacionales/', label: 'Estudiantes internacionales' },
               { href: '/es/pub-irlandes-plaza-mayor/', label: 'Pub irlandés cerca de Plaza Mayor' },
               { href: '/es/noche-cerca-de-sol/', label: 'Salir de noche cerca de Sol' },
+              { href: '/es/contacto/#request-information', label: 'Pedir información' },
             ],
           },
         ]}

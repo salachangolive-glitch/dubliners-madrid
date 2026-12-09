@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+
+const PATH = '/bayern-basketball-fans-madrid/matchday-madrid-december-plan/';
+const PATH_ES = '/es/aficionados-bayern-baloncesto-madrid/dia-de-partido-madrid-diciembre/';
+const PATH_DE = '/de/bayern-basketball-fans-madrid/spieltag-in-madrid-im-dezember/';
+const HUB = '/bayern-basketball-fans-madrid/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+
+// Tuesday 15 Dec 2026, 20:45 Madrid (CET = 19:45Z), EuroLeague RS round 17, Movistar Arena.
+// api-live.euroleague.net v1/games?seasonCode=E2026&gameCode=166: cetdate=2026-12-15T20:45:00,
+// stadiumname=MOVISTAR ARENA, Round 17, MAD vs MUN. Rechecked 9 Dec 2026.
+// Incrowd feed E2026_166: 2026-12-15T19:45:00.000Z, confirmedDate+confirmedTime true.
+// Christmas lights: esmadrid.com/agenda/navidadmadrid/luces-navidad-madrid (21 Nov–6 Jan;
+// Sun–Thu 18:00–00:00). Plaza Mayor market: esmadrid.com/navidad-madrid (late Nov to late Dec).
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Matchday in Madrid in December: a Tuesday plan around Sol',
+  datePublished: '2026-12-09',
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Matchday in Madrid in December: a Tuesday plan around Sol | Dubliners'}
+  description={'Tuesday 15 December 2026, 20:45 Madrid time: Real Madrid v FC Bayern Munich. Walk Puerta del Sol and Plaza Mayor, then the Dubliners meeting point, less than a minute from Sol; the game live on our screens.'}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES, de: PATH_DE }}
+  ogImage="/images/facade-queue.jpg"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Matchday in Madrid in December'} schema />
+      <h1>Matchday in Madrid in December: a Tuesday plan around Sol</h1>
+      <p class="lead">
+        Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>. EuroLeague basketball, round 17, at the Movistar Arena.
+        Spend matchday in the centre: a walk around Puerta del Sol and the Plaza Mayor area in the Christmas season, then the meeting point at Dubliners — <strong>less than a minute from Sol</strong> — and back to the centre after the game. No ticket for the hall? The game is <strong>live on our screens</strong>.
+      </p>
+      <p class="small">Guide · 9 December 2026 · Calle de Espoz y Mina 7 · Tuesday {tue.opens}–{tue.closes}</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        Fixture, map and Tuesday hours sit on the <a href={withBase(HUB)}>Bayern basketball meeting-point hub</a>.
+        This page is only Tuesday in the centre: Sol, Plaza Mayor, Christmas atmosphere, the pre-game stop at Dubliners, and the same door afterwards.
+      </p>
+
+      <h2>Tuesday around Puerta del Sol</h2>
+      <p>
+        Puerta del Sol is the middle of the centre: the square itself, the kilometre-zero stone, the streets toward Carrera de San Jerónimo and Preciados.
+        On Tuesday 15 December you can spend the afternoon there without watching the clock for the hall — the meeting point is then <strong>less than a minute from Sol</strong>.
+        Dubliners opens at {tue.opens}. English and German are welcome at the bar.
+      </p>
+      <p>
+        Stay in the tight grid around the square. Sol to Calle de Espoz y Mina 7 does not need the Metro: leave toward Carrera de San Jerónimo / Sevilla, then into Espoz y Mina, number 7, green neon.
+        Open the walking route with <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>.
+      </p>
+
+      <h2>Plaza Mayor and the Christmas atmosphere</h2>
+      <p>
+        A few streets west of Sol is Plaza Mayor. In the Christmas season the Plaza Mayor market is there; according to <a href="https://www.esmadrid.com/navidad-madrid" rel="noopener noreferrer" target="_blank">esmadrid.com</a> from late November to late December — 15 December falls in that window. Exact stall hours are not given on this page; check on the square or on the same tourism site.
+      </p>
+      <p>
+        City Christmas lights run, according to <a href="https://www.esmadrid.com/agenda/navidadmadrid/luces-navidad-madrid" rel="noopener noreferrer" target="_blank">esmadrid.com (Luces Navidad Madrid)</a>, from 21 November 2026 to 6 January 2027.
+        On a Tuesday (Sunday to Thursday) they are on from 18:00 to 00:00. Before a 20:45 tip-off the lights are already on; after the hall they stay on in the centre until midnight.
+      </p>
+
+      <h2>Before the game: meeting point at Dubliners, less than a minute from Sol</h2>
+      <p>
+        Dubliners Irish Pub is at {SITE.address}, {SITE.postal} — meeting point / Treffpunkt, <strong>less than a minute from Sol</strong>.
+        Come here after the walk, before you head to the Movistar Arena, or stay if you have no ticket.
+        Tell your group the green neon at number 7 so the meeting point is one street.
+      </p>
+      <p>
+        Going to the hall: public transport from Sol, with times in the Metro de Madrid app or on <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> — not here. The hop is on <a href={withBase('/bayern-basketball-fans-madrid/sol-to-movistar-arena-public-transport/')}>From Sol to the Movistar Arena on public transport</a>.
+        Fixture as published on the <a href="https://www.realmadrid.com/es-ES/baloncesto/partidos/euroliga/real-madrid-fc-bayern-munich/15-12-2026" rel="noopener noreferrer" target="_blank">Real Madrid match page</a> and the EuroLeague feed (game E2026_166, 20:45 in Madrid). Madrid and Munich share the same clock in December.
+      </p>
+
+      <h2>After the game, back to the centre</h2>
+      <p>
+        When you leave the Movistar Arena, the same Sol is an easy place to find your group again.
+        Dubliners is still the meeting point, <strong>less than a minute from Sol</strong>, until {tue.closes} on Tuesday.
+        Christmas lights in the centre run until 00:00 on this Tuesday; the pub stays open after that.
+      </p>
+
+      <h2>Live on our screens if you stay at Sol</h2>
+      <p>
+        No ticket for the hall? Real Madrid v FC Bayern Munich is <strong>live on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
+        Same meeting point, <strong>less than a minute from Sol</strong>: the afternoon walk, then Tuesday night at Sol instead of at the Movistar Arena.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Día de partido en Madrid en diciembre: un plan de martes alrededor de Sol</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Spieltag in Madrid im Dezember: ein Dienstagsplan rund um die Sol</a>.</p>
+      <p class="small">Dubliners is an independent pub, not affiliated with the EuroLeague, Real Madrid or FC Bayern Munich.</p>
+    </div>
+  </section>
+</BaseLayout>

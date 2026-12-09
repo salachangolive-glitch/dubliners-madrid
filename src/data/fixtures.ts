@@ -160,6 +160,9 @@
  *   9 games 19:00, Raiders–Chargers 22:05, Seahawks–Giants + 49ers–Rams 22:25. LIVE on screens. NO channel.
  *   OMITTED (after close / start not ≥1 h before close): Patriots–Vikings 02:15 Fri 11 (Thu night),
  *   Packers–Bills 02:20 Mon 14, Jaguars–Steelers 02:15 Tue 15. AGENDA_BOARD_THROUGH unchanged (17 Dec).
+ * - 9 Dec (DG): + EFL Cup (Carabao Cup) QF Manchester City–Bradford City Tue 15 21:00 and Liverpool–Bournemouth
+ *   Wed 16 21:00 Madrid (efl.com QF schedule: 8pm UK = 20:00 GMT); + Copa del Rey R32 Real Ávila–Real Madrid
+ *   Thu 17 21:00 Madrid (rfef.es dieciseisavos horarios + realmadrid.com 4 Dec 2026). LIVE on screens. NO channel.
  * No invented fixtures / TV channels.
  */
 
@@ -843,6 +846,36 @@ export const FIXTURES: Fixture[] = [
       labelEs: 'Real Madrid–Valencia Basket: punto de encuentro',
       hreflang: 'en',
     },
+  },
+{
+    dateKey: '2026-12-15',
+    whenLabel: 'Tue 15 Dec',
+    competition: 'EFL Cup',
+    teams: 'Manchester City vs Bradford City',
+    madridTime: '21:00',
+    confirmedOnScreens: true,
+    noteEn: 'Carabao Cup quarter-final, 21:00 Madrid (efl.com, 20:00 UK). LIVE on our screens.',
+    noteEs: 'Cuartos de final de la Carabao Cup, 21:00 Madrid (efl.com, 20:00 Reino Unido). En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-16',
+    whenLabel: 'Wed 16 Dec',
+    competition: 'EFL Cup',
+    teams: 'Liverpool vs Bournemouth',
+    madridTime: '21:00',
+    confirmedOnScreens: true,
+    noteEn: 'Carabao Cup quarter-final, 21:00 Madrid (efl.com, 20:00 UK). LIVE on our screens.',
+    noteEs: 'Cuartos de final de la Carabao Cup, 21:00 Madrid (efl.com, 20:00 Reino Unido). En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-17',
+    whenLabel: 'Thu 17 Dec',
+    competition: 'Copa del Rey',
+    teams: 'Real Ávila vs Real Madrid',
+    madridTime: '21:00',
+    confirmedOnScreens: true,
+    noteEn: 'Copa del Rey round of 16, Estadio Adolfo Suárez, Ávila, 21:00 Madrid (rfef.es + realmadrid.com, 4 Dec 2026). LIVE on our screens.',
+    noteEs: 'Copa del Rey, dieciseisavos, Estadio Adolfo Suárez (Ávila), 21:00 Madrid (rfef.es + realmadrid.com, 4 dic 2026). En directo en nuestras pantallas.',
   },
   // Men’s Six Nations 2027 — 15 rows. Times verified 2 Dec 2026 (brief / FIXTURES.md).
   // Kept off the December board: do not raise AGENDA_BOARD_THROUGH for these dates here.

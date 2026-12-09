@@ -324,6 +324,13 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'Top highlight. UEFA Champions League at Arsenal Stadium, 21:00 CET (uefa.com matchday 6). LIVE on our screens.',
     noteEs: 'Destacado de la semana. Champions League en el Emirates, 21:00 CET (uefa.com jornada 6). En directo en nuestras pantallas.',
+    link: {
+      href: '/arsenal-real-madrid-champions-wednesday-9-december-sol/',
+      hrefEs: '/es/arsenal-real-madrid-champions-miercoles-9-diciembre-sol/',
+      labelEn: 'Arsenal v Real Madrid: Wednesday Champions guide near Sol',
+      labelEs: 'Arsenal–Real Madrid: guía del miércoles junto a Sol',
+      hreflang: 'en',
+    },
   },
 {
     dateKey: '2026-12-09',

@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+import {
+  CHAMPIONS_CUP_GUIDE_ES,
+  CHAMPIONS_CUP_R2_FIXTURES_URL,
+  CHAMPIONS_CUP_R2_LEINSTER_URL,
+  CHAMPIONS_CUP_R2_MUNSTER_URL,
+  CHAMPIONS_CUP_R2_TIME_EN,
+  CHAMPIONS_CUP_R2_TIME_ES,
+  CHAMPIONS_CUP_R2_WEEKEND,
+} from '../../../../data/champions-cup-r2-2026';
+
+const PATH = CHAMPIONS_CUP_R2_TIME_ES;
+const PATH_EN = CHAMPIONS_CUP_R2_TIME_EN;
+const LEINSTER_ES = '/es/champions-cup-rugby-leinster-munster-madrid/leinster-sale-sabado-punto-de-encuentro/';
+const MUNSTER_ES = '/es/champions-cup-rugby-leinster-munster-madrid/munster-bristol-sabado-punto-de-encuentro/';
+const DOUBLE_ES = '/es/champions-cup-rugby-leinster-munster-madrid/sabado-doble-sesion-rugby/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const fri = OPENING_HOURS.find((d) => d.day === 'Friday')!;
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Champions Cup jornada 2 en hora de Madrid: guía de pitidos del fin de semana',
+  datePublished: '2026-12-09',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Champions Cup jornada 2 en hora de Madrid | Dubliners'}
+  description={'Champions Cup jornada 2, viernes 11–domingo 13 de diciembre de 2026, pitidos en hora de Madrid (CET). Leinster–Sale 18:30 y Bristol Bears–Munster 21:00 el sábado, en directo en nuestras pantallas, a menos de un minuto de Sol.'}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Jornada 2: guía de pitidos, hora de Madrid'} schema lang="es" />
+      <h1>Champions Cup jornada 2 en hora de Madrid: guía de pitidos del fin de semana</h1>
+      <p class="small">Guía · 9 de diciembre de 2026 · a 3 días del pitido del sábado</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Pedir información</a>
+        <a class="btn btn-secondary" href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Guía Champions Cup</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        La jornada 2 de la Investec Champions Cup va del <strong>viernes 11 al domingo 13 de diciembre de 2026</strong>. Aquí está cada partido de la ronda que hemos podido comprobar en <a href={CHAMPIONS_CUP_R2_FIXTURES_URL} rel="noopener noreferrer" target="_blank">epcrugby.com</a>, pasado a <strong>hora de Madrid (CET)</strong>. Dubliners, {SITE.address}, es el <strong>punto de encuentro</strong> de la afición irlandesa y del rugby en el centro, <strong>a menos de un minuto de Sol</strong>.
+      </p>
+      <p>
+        Los partidos irlandeses del sábado son los que emitimos <strong>en directo en nuestras pantallas</strong>: <strong>Leinster Rugby–Sale Sharks</strong> a las <strong>18:30</strong> y <strong>Bristol Bears–Munster Rugby</strong> a las <strong>21:00</strong>. En el resto de la jornada, el rugby grande se ve en directo en nuestras pantallas — no enumeramos cada partido secundario.
+      </p>
+
+      <h2>Pitidos del fin de semana — hora de Madrid (CET)</h2>
+      <div style="overflow-x: auto">
+        <table class="hours-table">
+          <thead>
+            <tr>
+              <th>Día</th>
+              <th>Madrid</th>
+              <th>Partido</th>
+              <th>Sede (hora local)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CHAMPIONS_CUP_R2_WEEKEND.map((m) => (
+              <tr>
+                <td>{m.dayEs}</td>
+                <td>
+                  {m.highlight ? <strong>{m.timeMadrid}</strong> : m.timeMadrid}
+                </td>
+                <td>
+                  {m.highlight ? <strong>{m.es}</strong> : m.es}
+                  {m.liveIrish ? ' — en directo en nuestras pantallas' : ''}
+                </td>
+                <td>
+                  {m.venueEs} ({m.kickOffLocal} local)
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small">
+        Horarios comprobados el 9 de diciembre de 2026 en epcrugby.com. Leinster: <a href={CHAMPIONS_CUP_R2_LEINSTER_URL} rel="noopener noreferrer" target="_blank">12 dic 17:30 en Laya Arena</a> → <strong>18:30</strong> en Madrid. Munster: <a href={CHAMPIONS_CUP_R2_MUNSTER_URL} rel="noopener noreferrer" target="_blank">12 dic 20:00 en Ashton Gate</a> → <strong>21:00</strong> en Madrid. Reino Unido e Irlanda van en hora de invierno (GMT); Madrid en CET.
+      </p>
+
+      <h2>Sábado: Leinster y después Munster, en directo en nuestras pantallas</h2>
+      <p>
+        La sesión de tarde es <strong>Leinster–Sale Sharks</strong> a las <strong>18:30</strong> hora de Madrid, <strong>en directo en nuestras pantallas</strong> y en la pantalla grande. La sesión de noche es <strong>Bristol Bears–Munster</strong> a las <strong>21:00</strong>, también <strong>en directo en nuestras pantallas</strong>. Quédate desde Leinster hasta Munster, o ven por una sola provincia.
+      </p>
+      <p>
+        Plan del sábado: <a href={withBase(DOUBLE_ES)}>sábado 12 dic: doble sesión de rugby irlandés cerca de Sol</a>. Tarde de Leinster: <a href={withBase(LEINSTER_ES)}>Leinster–Sale Sharks, punto de encuentro el sábado 12 de diciembre</a>. Noche de Munster: <a href={withBase(MUNSTER_ES)}>Bristol Bears–Munster, punto de encuentro el sábado 12 de diciembre</a>. Guía: <a href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Champions Cup rugby junto a Sol</a>.
+      </p>
+
+      <h2>Viernes noche y domingo</h2>
+      <p>
+        El viernes noche hay dos pitidos a las 21:00 hora de Madrid (Stade Français Paris–Northampton Saints y Glasgow Warriors–Section Paloise). El domingo abre <strong>Exeter Chiefs–Connacht Rugby</strong> a las <strong>14:00</strong> hora de Madrid — otra provincia irlandesa en la ronda — y siguen Bordeaux Bègles–Stormers y Racing 92–Gloucester. El rugby grande se ve en directo en nuestras pantallas durante el fin de semana.
+      </p>
+      <p>
+        Horario: viernes {fri.opens}–{fri.closes}, sábado {sat.opens}–{sat.closes}, domingo {sun.opens}–{sun.closes}.
+      </p>
+
+      <h2>Cómo llegar desde Sol</h2>
+      <p>
+        Metro <strong>Sol</strong> (líneas 1, 2 y 3), Metro Sevilla (línea 2) o Cercanías Sol. Dubliners está <strong>a menos de un minuto de Sol</strong>. Abre la ruta a pie con <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Pedir información</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Champions Cup Round 2 in Madrid time: the full weekend kick-off guide</a>.</p>
+      <p class="small">Dubliners es un pub independiente, sin vinculación con la URC, EPCR ni los clubes.</p>
+    </div>
+  </section>
+</BaseLayout>

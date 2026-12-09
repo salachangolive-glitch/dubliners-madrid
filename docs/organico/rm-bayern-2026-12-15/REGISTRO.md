@@ -14,6 +14,9 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 | 2026-12-08 (T−7) | T−7 | De Sol al Movistar Arena en transporte público (punto de encuentro en Dubliners; Metro Goya L2/L4, O’Donnell L6, Cercanías Recoletos según realmadrid.com; horarios en crtm.es / app Metro, sin inventar minutos; volver al pub; LIVE en pantallas). Fuentes: realmadrid.com/es-ES/el-club/movistar-arena; realmadrid.com partido 15-12-2026; feed EuroLeague E2026_166. | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/sol-to-movistar-arena-public-transport/ | `ac2231c3` (merge `c857519b`, PR [#159](https://github.com/salachangolive-glitch/dubliners-madrid/pull/159), gh-pages `dae2ac3a`) |
 | 2026-12-08 (T−7) | T−7 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/de-sol-al-movistar-arena/ | `ac2231c3` |
 | 2026-12-08 (T−7) | T−7 | Misma pieza | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/von-der-sol-zur-movistar-arena/ | `ac2231c3` |
+| 2026-12-09 (T−6) 14:25 | T−6 | Spieltag in Madrid im Dezember: un plan de martes alrededor de Sol (paseo Puerta del Sol y Plaza Mayor en temporada de Navidad; luces 21 nov 2026–6 ene 2027, domingo–jueves 18:00–00:00 según esmadrid.com; mercado Plaza Mayor de finales de noviembre a finales de diciembre según esmadrid.com, sin horas de caseta; Treffpunkt / punto de encuentro en Dubliners a menos de un minuto de Sol; vuelta al centro; live auf unseren Bildschirmen / live on our screens / en directo en nuestras pantallas). Hora verificada 9 dic 2026: api-live.euroleague.net `v1/games?seasonCode=E2026&gameCode=166` cetdate `2026-12-15T20:45:00`; feed E2026_166 `2026-12-15T19:45:00.000Z` confirmedDate+confirmedTime. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/spieltag-in-madrid-im-dezember/ | `ab4b73a1` (merge `d6adfb8a`, PR [#168](https://github.com/salachangolive-glitch/dubliners-madrid/pull/168), gh-pages `a18829b9`) |
+| 2026-12-09 (T−6) 14:25 | T−6 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/matchday-madrid-december-plan/ | `ab4b73a1` |
+| 2026-12-09 (T−6) 14:25 | T−6 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/dia-de-partido-madrid-diciembre/ | `ab4b73a1` |
 
 Temas/slugs ya usados (no repetir):
 
@@ -24,7 +27,27 @@ Temas/slugs ya usados (no repetir):
 - sol-to-movistar-arena-public-transport
 - de-sol-al-movistar-arena
 - von-der-sol-zur-movistar-arena
+- spieltag-in-madrid-im-dezember
+- matchday-madrid-december-plan
+- dia-de-partido-madrid-diciembre
 - hubs `/bayern-basketball-fans-madrid/`, `/de/bayern-basketball-fans-madrid/`, `/es/aficionados-bayern-baloncesto-madrid/`
+
+## QA LIVE · 9 dic 2026, 14:25 (Europa/Madrid)
+
+Commit en `main`: `d6adfb8a` (merge PR [#168](https://github.com/salachangolive-glitch/dubliners-madrid/pull/168), contenido `ab4b73a1`). Publicación `gh-pages`: `a18829b9` (`deploy: Pages from d6adfb8a`). Fecha/hora del partido verificada: api-live.euroleague.net juego 166, `cetdate=2026-12-15T20:45:00` (20:45 hora de Madrid); feed incrowd E2026_166 `2026-12-15T19:45:00.000Z`, confirmedDate y confirmedTime true. Luces de Navidad: esmadrid.com 21 nov 2026–6 ene 2027, domingo a jueves 18:00–00:00. Mercado Plaza Mayor: esmadrid.com, finales de noviembre a finales de diciembre (sin horas de caseta).
+
+Curl anti-caché a las 14:25 (Europa/Madrid): las 3 URLs nuevas + las 3 hubs EN/ES/DE responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas en las piezas nuevas (oficial, official, best, mejor, proyector, projector, Beamer, aforo/capacidad, canal/channel, reservas, reservations, book, walk-in, orden de llegada). Sitemap-0 incluye las tres URLs. Enlazadas desde las hubs EN, ES y DE.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/spieltag-in-madrid-im-dezember/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/matchday-madrid-december-plan/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/dia-de-partido-madrid-diciembre/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+
+LIVE y QA OK.
 
 ## QA LIVE · 8 dic 2026, 12:28 (Europa/Madrid)
 

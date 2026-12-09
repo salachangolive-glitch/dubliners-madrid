@@ -1,0 +1,244 @@
+---
+import MapEmbed from '../../components/MapEmbed.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LinkHub from '../../components/LinkHub.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../site';
+import { hoursSummary } from '../../data/hours';
+
+const PATH = '/fitur-2027-madrid-irish-pub-sol/';
+const PATH_ES = '/es/fitur-2027-madrid-pub-irlandes-sol/';
+const hoursLine = hoursSummary('en');
+
+const title = 'FITUR 2027 Madrid: Irish pub near Sol after IFEMA | Dubliners';
+const description =
+  'After FITUR at IFEMA, meet at Dubliners — an English-speaking Irish pub by Puerta del Sol. 20–24 January 2027. Live sport listed on What’s On.';
+
+const hoursFaq = 'Monday to Thursday and Sunday 12:00–02:00; Friday and Saturday 12:00–02:30.';
+
+const pageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-12-09',
+  dateModified: '2026-12-09',
+  url: absUrl(PATH),
+  isPartOf: { '@type': 'WebSite', name: SITE.fullName, url: absUrl('/') },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'When is FITUR 2027 in Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'FITUR 2027 is at IFEMA Madrid from Wednesday 20 to Sunday 24 January 2027. 20–22 January are trade and professional days; 23–24 January are open to the public.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Where is Dubliners from Puerta del Sol?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Calle de Espoz y Mina 7, 28012 Madrid, just off Puerta del Sol. Metro Sol (lines 1, 2 and 3) or Sevilla (line 2). Look for the green Dubliners neon at number 7.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I get from IFEMA to Sol?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Take Metro Line 8 at Feria de Madrid (the station for IFEMA) to Nuevos Ministerios, then change for Sol. Cercanías trains from Nuevos Ministerios also run to Sol. Check Get directions for a pin on the door.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Do you show live sport during FITUR week?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes, live football and other sport when they are listed. Check What’s On for the agenda in Madrid time.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What are the opening hours?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: hoursFaq,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is English spoken?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Dubliners is an English-speaking Irish pub.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/facade.jpg"
+  extraJsonLd={[pageLd, faqLd]}
+>
+  <section class="hero hero-compact">
+    <div class="container hero-grid">
+      <div>
+        <Breadcrumb current="FITUR 2027" schema />
+        <span class="badge">FITUR 2027 · 20–24 January</span>
+        <h1>Meet after FITUR at an Irish pub next to Puerta del Sol</h1>
+        <p class="lead">
+          IFEMA Madrid, Wednesday 20 to Sunday 24 January 2027. Dubliners is the international Irish pub
+          by Puerta del Sol: English at the bar, a relaxed place to gather after the halls close, and live
+          sport when it is listed on <a href={withBase('/whats-on/')}>What’s On</a>.
+        </p>
+        <p class="small">En español: <a href={withBase(PATH_ES)} hreflang="es" lang="es">FITUR 2027: pub irlandés junto a Sol</a></p>
+        <div class="cta-row">
+          <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Get directions</a>
+          <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/contact/#request-information')}>Request information</a>
+          <a class="btn btn-secondary" href={withBase('/whats-on/')}>What’s On</a>
+        </div>
+      </div>
+      <picture>
+        <source
+          type="image/webp"
+          srcset={`${withBase('/images/facade-sm.webp')} 800w, ${withBase('/images/facade.webp')} 1280w`}
+          sizes="(max-width: 880px) 100vw, 45vw"
+        />
+        <img class="hero-photo landscape" src={withBase('/images/facade.jpg')} alt="Dubliners storefront with green neon on Espoz y Mina 7, next to Puerta del Sol" width="1280" height="720" loading="eager" />
+      </picture>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card-grid cols-3">
+        <article class="card">
+          <h3>FITUR week</h3>
+          <p>Wednesday 20 to Sunday 24 January 2027 at IFEMA Madrid. 20–22 January: trade and professional days. 23–24 January: open to the public.</p>
+        </article>
+        <article class="card">
+          <h3>Where</h3>
+          <p>{SITE.address}, {SITE.postal} — just off Puerta del Sol. Metro Sol (L1, L2, L3) or Sevilla (L2).</p>
+        </article>
+        <article class="card">
+          <h3>Hours</h3>
+          <p>{hoursLine}.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>After the fair, meet next to Sol</h2>
+      <p>
+        FITUR draws exhibitors, buyers, travel professionals and visitors from all over.
+        When the halls close, Dubliners is a straightforward place to meet in the centre:
+        an international Irish pub a short walk from Puerta del Sol, with English at the bar
+        and a relaxed after-fair atmosphere.
+      </p>
+      <p>
+        Questions? Use <a href={withBase('/contact/#request-information')}>Request information</a>.
+      </p>
+
+      <h2>From IFEMA to Puerta del Sol</h2>
+      <p>
+        Take Metro Line 8 at Feria de Madrid (the station for IFEMA) to Nuevos Ministerios, then change for Sol.
+        Cercanías trains from Nuevos Ministerios also run through to Sol. From the square, walk onto Calle de Espoz y Mina
+        toward Carrera de San Jerónimo / Sevilla and look for the green Dubliners neon at number 7.
+      </p>
+      <p>
+        Routes can change — use <a href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Get directions</a> for a pin on the door,
+        or see <a href={withBase('/visit/')}>Visit</a> for hours and the map.
+      </p>
+      <p>
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Get directions</a>
+      </p>
+
+      <h2>Live sport during FITUR week</h2>
+      <p>
+        Those days we show live football and other sport when they are listed.
+        Check the <a href={withBase('/whats-on/')}>What’s On</a> agenda for confirmed matches in Madrid time —
+        we do not list specific fixtures on this page.
+      </p>
+      <picture>
+        <source
+          type="image/webp"
+          srcset={`${withBase('/images/screens-sports-sm.webp')} 800w, ${withBase('/images/screens-sports.webp')} 1400w`}
+          sizes="(max-width: 800px) 100vw, 720px"
+        />
+        <img class="split-photo landscape" src={withBase('/images/screens-sports.jpg')} width="1400" height="788" loading="lazy" decoding="async" alt="Sports on the screens inside Dubliners Madrid" />
+      </picture>
+
+      <h2>Puerto Rico at FITUR 2027</h2>
+      <p>
+        This year’s partner country is Puerto Rico. If you are in Madrid for the fair, Dubliners is a straightforward
+        place to meet after the halls close — English at the bar, next to Sol. We are not running a special programme for it.
+      </p>
+
+      <h2>Hours and address</h2>
+      <p>
+        {hoursFaq}<br />
+        {SITE.address}, {SITE.postal}, by Puerta del Sol.
+      </p>
+      <p>
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/contact/#request-information')}>Request information</a>
+      </p>
+
+      <h2>FAQ</h2>
+      <dl class="faq">
+        <dt><strong>When is FITUR 2027 in Madrid?</strong></dt>
+        <dd>FITUR 2027 is at IFEMA Madrid from Wednesday 20 to Sunday 24 January 2027. 20–22 January are trade and professional days; 23–24 January are open to the public.</dd>
+        <dt><strong>Where is Dubliners from Puerta del Sol?</strong></dt>
+        <dd>Calle de Espoz y Mina 7, 28012 Madrid, just off Puerta del Sol. Metro Sol (lines 1, 2 and 3) or Sevilla (line 2). Look for the green Dubliners neon at number 7.</dd>
+        <dt><strong>How do I get from IFEMA to Sol?</strong></dt>
+        <dd>Take Metro Line 8 at Feria de Madrid (the station for IFEMA) to Nuevos Ministerios, then change for Sol. Cercanías trains from Nuevos Ministerios also run to Sol. Check <a href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Get directions</a> for a pin on the door.</dd>
+        <dt><strong>Do you show live sport during FITUR week?</strong></dt>
+        <dd>Yes, live football and other sport when they are listed. Check <a href={withBase('/whats-on/')}>What’s On</a> for the agenda in Madrid time.</dd>
+        <dt><strong>What are the opening hours?</strong></dt>
+        <dd>{hoursFaq}</dd>
+        <dt><strong>Is English spoken?</strong></dt>
+        <dd>Yes. Dubliners is an English-speaking Irish pub.</dd>
+      </dl>
+
+      <div class="map-frame" style="margin-top:1.5rem">
+        <MapEmbed lang="en" title="Map to Dubliners — FITUR 2027, near Sol" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'Plan the evening',
+            items: [
+              { href: '/visit/', label: 'Visit', note: 'Hours, Metro Sol and map' },
+              { href: '/whats-on/', label: 'What’s On', note: 'Sport agenda in Madrid time' },
+              { href: '/sports-bar-madrid/', label: 'Sports bar Madrid' },
+              { href: '/night-out-near-sol-madrid/', label: 'Night out near Sol' },
+              { href: '/contact/#request-information', label: 'Request information' },
+              { href: PATH_ES, label: 'FITUR 2027 en español', note: 'Misma página', hreflang: 'es', lang: 'es' },
+            ],
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>

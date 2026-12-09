@@ -1,0 +1,244 @@
+---
+import MapEmbed from '../../../components/MapEmbed.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LinkHub from '../../../components/LinkHub.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { hoursSummary } from '../../../data/hours';
+
+const PATH = '/es/fitur-2027-madrid-pub-irlandes-sol/';
+const PATH_EN = '/fitur-2027-madrid-irish-pub-sol/';
+const hoursLine = hoursSummary('es');
+
+const title = 'FITUR 2027 Madrid: pub irlandés junto a Sol después de IFEMA | Dubliners';
+const description =
+  'Después de FITUR en IFEMA, queda en Dubliners — pub irlandés en inglés junto a Puerta del Sol. 20–24 de enero de 2027. Deporte en Partidos.';
+
+const hoursFaq = 'De lunes a jueves y domingo de 12:00 a 02:00; viernes y sábado de 12:00 a 02:30.';
+
+const pageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  inLanguage: 'es',
+  datePublished: '2026-12-09',
+  dateModified: '2026-12-09',
+  url: absUrl(PATH),
+  isPartOf: { '@type': 'WebSite', name: SITE.fullName, url: absUrl('/') },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cuándo es FITUR 2027 en Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'FITUR 2027 es en IFEMA Madrid, del miércoles 20 al domingo 24 de enero de 2027. Los días 20–22 de enero son profesionales; el 23 y 24 de enero están abiertos al público.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Dónde está Dubliners respecto a Puerta del Sol?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Calle de Espoz y Mina 7, 28012 Madrid, junto a Puerta del Sol. Metro Sol (líneas 1, 2 y 3) o Sevilla (línea 2). Busca el neón verde de Dubliners en el número 7.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo se va de IFEMA a Sol?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Toma la línea 8 de Metro en Feria de Madrid (la estación de IFEMA) hasta Nuevos Ministerios y cambia hacia Sol. También hay Cercanías desde Nuevos Ministerios hasta Sol. Usa Cómo llegar para el pin de la puerta.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Hay deporte en pantalla durante FITUR?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí, fútbol y otro deporte en directo cuando figuran en la agenda. Consulta Partidos en hora de Madrid.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Qué horario tiene?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: hoursFaq,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Se habla inglés?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí. Dubliners es un pub irlandés con atención en inglés.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/facade.jpg"
+  extraJsonLd={[pageLd, faqLd]}
+>
+  <section class="hero hero-compact">
+    <div class="container hero-grid">
+      <div>
+        <Breadcrumb current="FITUR 2027" lang="es" schema />
+        <span class="badge">FITUR 2027 · 20–24 de enero</span>
+        <h1>Después de FITUR, un pub irlandés junto a Puerta del Sol</h1>
+        <p class="lead">
+          IFEMA Madrid, del miércoles 20 al domingo 24 de enero de 2027. Dubliners es el pub irlandés
+          internacional junto a Puerta del Sol: inglés en barra, un sitio relajado para quedar cuando cierran
+          los pabellones, y deporte en directo cuando figura en <a href={withBase('/es/partidos/')}>Partidos</a>.
+        </p>
+        <p class="small">In English: <a href={withBase(PATH_EN)} hreflang="en" lang="en">FITUR 2027: Irish pub near Sol</a></p>
+        <div class="cta-row">
+          <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+          <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+          <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
+        </div>
+      </div>
+      <picture>
+        <source
+          type="image/webp"
+          srcset={`${withBase('/images/facade-sm.webp')} 800w, ${withBase('/images/facade.webp')} 1280w`}
+          sizes="(max-width: 880px) 100vw, 45vw"
+        />
+        <img class="hero-photo landscape" src={withBase('/images/facade.jpg')} alt="Fachada de Dubliners con neón verde en Espoz y Mina 7, junto a Puerta del Sol" width="1280" height="720" loading="eager" />
+      </picture>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card-grid cols-3">
+        <article class="card">
+          <h3>La semana de FITUR</h3>
+          <p>Del miércoles 20 al domingo 24 de enero de 2027 en IFEMA Madrid. 20–22 de enero: días profesionales. 23–24 de enero: abiertos al público.</p>
+        </article>
+        <article class="card">
+          <h3>Dónde</h3>
+          <p>{SITE.address}, {SITE.postal} — junto a Puerta del Sol. Metro Sol (L1, L2, L3) o Sevilla (L2).</p>
+        </article>
+        <article class="card">
+          <h3>Horario</h3>
+          <p>{hoursLine}.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Después de la feria, queda junto a Sol</h2>
+      <p>
+        FITUR reúne expositores, compradores, profesionales del viaje y visitantes de muchos países.
+        Cuando cierran los pabellones, Dubliners es un sitio sencillo para quedar en el centro:
+        un pub irlandés internacional a un paseo de Puerta del Sol, con inglés en barra
+        y un ambiente relajado después de IFEMA.
+      </p>
+      <p>
+        ¿Dudas? Usa <a href={withBase('/es/contacto/#request-information')}>Pedir información</a>.
+      </p>
+
+      <h2>De IFEMA a Puerta del Sol</h2>
+      <p>
+        Toma la línea 8 de Metro en Feria de Madrid (la estación de IFEMA) hasta Nuevos Ministerios y cambia hacia Sol.
+        También hay Cercanías desde Nuevos Ministerios hasta Sol. Desde la plaza, entra en la Calle de Espoz y Mina
+        hacia la Carrera de San Jerónimo / Sevilla y busca el neón verde de Dubliners en el número 7.
+      </p>
+      <p>
+        Los trayectos pueden variar — usa <a href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a> para el pin de la puerta,
+        o mira <a href={withBase('/es/visitar/')}>Visitar</a> para horario y mapa.
+      </p>
+      <p>
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+      </p>
+
+      <h2>Deporte en pantalla durante FITUR</h2>
+      <p>
+        Esos días hay fútbol y otro deporte en directo cuando figuran en la agenda.
+        Consulta <a href={withBase('/es/partidos/')}>Partidos</a> para los encuentros confirmados en hora de Madrid —
+        en esta página no listamos partidos concretos.
+      </p>
+      <picture>
+        <source
+          type="image/webp"
+          srcset={`${withBase('/images/screens-sports-sm.webp')} 800w, ${withBase('/images/screens-sports.webp')} 1400w`}
+          sizes="(max-width: 800px) 100vw, 720px"
+        />
+        <img class="split-photo landscape" src={withBase('/images/screens-sports.jpg')} width="1400" height="788" loading="lazy" decoding="async" alt="Deporte en las pantallas de Dubliners Madrid" />
+      </picture>
+
+      <h2>Puerto Rico en FITUR 2027</h2>
+      <p>
+        El país socio de este año es Puerto Rico. Si estás en Madrid por la feria, Dubliners es un sitio sencillo
+        para quedar cuando cierran los pabellones — inglés en barra, junto a Sol. No preparamos un programa especial por ello.
+      </p>
+
+      <h2>Horario y dirección</h2>
+      <p>
+        {hoursFaq}<br />
+        {SITE.address}, {SITE.postal}, junto a Puerta del Sol.
+      </p>
+      <p>
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </p>
+
+      <h2>Preguntas frecuentes</h2>
+      <dl class="faq">
+        <dt><strong>¿Cuándo es FITUR 2027 en Madrid?</strong></dt>
+        <dd>FITUR 2027 es en IFEMA Madrid, del miércoles 20 al domingo 24 de enero de 2027. Los días 20–22 de enero son profesionales; el 23 y 24 de enero están abiertos al público.</dd>
+        <dt><strong>¿Dónde está Dubliners respecto a Puerta del Sol?</strong></dt>
+        <dd>Calle de Espoz y Mina 7, 28012 Madrid, junto a Puerta del Sol. Metro Sol (líneas 1, 2 y 3) o Sevilla (línea 2). Busca el neón verde de Dubliners en el número 7.</dd>
+        <dt><strong>¿Cómo se va de IFEMA a Sol?</strong></dt>
+        <dd>Toma la línea 8 de Metro en Feria de Madrid (la estación de IFEMA) hasta Nuevos Ministerios y cambia hacia Sol. También hay Cercanías desde Nuevos Ministerios hasta Sol. Usa <a href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a> para el pin de la puerta.</dd>
+        <dt><strong>¿Hay deporte en pantalla durante FITUR?</strong></dt>
+        <dd>Sí, fútbol y otro deporte en directo cuando figuran en la agenda. Consulta <a href={withBase('/es/partidos/')}>Partidos</a> en hora de Madrid.</dd>
+        <dt><strong>¿Qué horario tiene?</strong></dt>
+        <dd>{hoursFaq}</dd>
+        <dt><strong>¿Se habla inglés?</strong></dt>
+        <dd>Sí. Dubliners es un pub irlandés con atención en inglés.</dd>
+      </dl>
+
+      <div class="map-frame" style="margin-top:1.5rem">
+        <MapEmbed lang="es" title="Mapa a Dubliners — FITUR 2027, junto a Sol" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'Planifica la tarde',
+            items: [
+              { href: '/es/visitar/', label: 'Visitar', note: 'Horario, Metro Sol y mapa' },
+              { href: '/es/partidos/', label: 'Partidos', note: 'Agenda de deporte en hora de Madrid' },
+              { href: '/es/bar-deportivo-madrid/', label: 'Bar deportivo Madrid' },
+              { href: '/es/noche-cerca-de-sol/', label: 'Salir de noche cerca de Sol' },
+              { href: '/es/contacto/#request-information', label: 'Pedir información' },
+              { href: PATH_EN, label: 'FITUR 2027 in English', note: 'Same page', hreflang: 'en', lang: 'en' },
+            ],
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>

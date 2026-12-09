@@ -3,7 +3,7 @@
  * Home top featured — UEFA Champions League matchday 6 (8–9 Dec 2026), week spotlight 7–13 Dec.
  * Shows from 2026-12-02 23:30 Madrid (after Barça–Atlético video block). Off 14 Dec 00:00 Madrid.
  */
-import { buildNow } from '../data/fixtures';
+import { buildNow, madridToday } from '../data/fixtures';
 import { UCL_HOME_MD6, UCL_HOME_SHOW_FROM, UCL_HOME_SHOW_UNTIL } from '../data/champions-league-home-dec-2026';
 
 interface Props { lang?: 'en' | 'es' }
@@ -12,7 +12,9 @@ const es = lang === 'es';
 const fromMs = new Date(UCL_HOME_SHOW_FROM).getTime();
 const untilMs = new Date(UCL_HOME_SHOW_UNTIL).getTime();
 const nowMs = buildNow().getTime();
-const initiallyHidden = nowMs < fromMs || nowMs >= untilMs;
+const todayKey = madridToday();
+const md6Rows = UCL_HOME_MD6.filter((m) => m.dateKey >= todayKey);
+const initiallyHidden = nowMs < fromMs || nowMs >= untilMs || md6Rows.length === 0;
 
 const mapsCta =
   'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
@@ -31,21 +33,21 @@ const mapsCta =
   <div class="home-ucl-md6__inner">
     {es ? (
       <>
-        <h2 class="home-ucl-md6__title">Champions League · 8 y 9 de diciembre · en directo en nuestras pantallas</h2>
+        <h2 class="home-ucl-md6__title">Champions League · 9 de diciembre · en directo en nuestras pantallas</h2>
         <p class="home-ucl-md6__intro">
           Jornada de liga de la Champions en Madrid (21:00 CET). Punto de encuentro en Dubliners, junto a Puerta del Sol.
         </p>
       </>
     ) : (
       <>
-        <h2 class="home-ucl-md6__title">Champions League · 8 &amp; 9 December · LIVE on our screens</h2>
+        <h2 class="home-ucl-md6__title">Champions League · 9 December · LIVE on our screens</h2>
         <p class="home-ucl-md6__intro">
           League phase matchday in Madrid time (21:00 CET kick-offs below). Meet at Dubliners by Puerta del Sol.
         </p>
       </>
     )}
     <ul class="home-ucl-md6__matches">
-      {UCL_HOME_MD6.map((m) => (
+      {md6Rows.map((m) => (
         <li class="home-ucl-md6__match">
           <span class="home-ucl-md6__teams">{es ? m.teamsEs : m.teamsEn}</span>
           <span class="home-ucl-md6__when">{(es ? m.whenLabelEs : m.whenLabelEn)} · {m.madridTime}</span>

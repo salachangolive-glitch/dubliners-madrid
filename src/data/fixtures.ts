@@ -163,6 +163,7 @@
  * - 9 Dec (DG): + EFL Cup (Carabao Cup) QF Manchester City–Bradford City Tue 15 21:00 and Liverpool–Bournemouth
  *   Wed 16 21:00 Madrid (efl.com QF schedule: 8pm UK = 20:00 GMT); + Copa del Rey R32 Real Ávila–Real Madrid
  *   Thu 17 21:00 Madrid (rfef.es dieciseisavos horarios + realmadrid.com 4 Dec 2026). LIVE on screens. NO channel.
+ * - 9 Dec (evening): Barcelona–Man City Tue 8 21:00 hideFromAgenda (played); fan EN/ES pages stay indexable.
  * No invented fixtures / TV channels.
  */
 
@@ -238,8 +239,9 @@ export const FIXTURES: Fixture[] = [
     teams: 'Barcelona vs Manchester City',
     madridTime: '21:00',
     confirmedOnScreens: true,
- noteEn: 'Highlight. UEFA Champions League at Spotify Camp Nou, 21:00 CET. LIVE on our screens.',
- noteEs: 'Destacado. Champions League en el Spotify Camp Nou, 21:00 CET. En directo en nuestras pantallas.',
+    hideFromAgenda: true,
+    noteEn: 'Highlight. UEFA Champions League at Spotify Camp Nou, 21:00 CET. LIVE on our screens.',
+    noteEs: 'Destacado. Champions League en el Spotify Camp Nou, 21:00 CET. En directo en nuestras pantallas.',
     link: {
       href: '/barcelona-manchester-city-champions-tuesday-8-december-sol/',
       hrefEs: '/es/barcelona-manchester-city-champions-martes-8-diciembre-sol/',

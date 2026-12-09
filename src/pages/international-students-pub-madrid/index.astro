@@ -2,64 +2,93 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LinkHub from '../../components/LinkHub.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
-import { SITE, withBase } from '../../site';
+import { SITE, withBase, absUrl } from '../../site';
+
+const PATH = '/international-students-pub-madrid/';
+const PATH_ES = '/es/estudiantes-internacionales/';
+const MAPS_DIR =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+
+const title = 'Wednesday student night near Puerta del Sol | Dubliners';
+const description =
+  'Wednesday student night at Dubliners, just off Puerta del Sol. Erasmus and study-abroad students in Madrid — Espoz y Mina 7, including 9 December.';
+const jsonLdDescription =
+  'Wednesday student night at Dubliners, Irish pub on Calle de Espoz y Mina 7 near Puerta del Sol. For Erasmus and international students in Madrid.';
+
+const pageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  inLanguage: 'en',
+  datePublished: '2026-09-15',
+  dateModified: '2026-12-09',
+  url: absUrl(PATH),
+  isPartOf: { '@type': 'WebSite', name: SITE.fullName, url: absUrl('/') },
+};
 
 const faqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
     {
-      "@type": "Question",
-      "name": "Where is Dubliners Irish Pub in Madrid?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Calle de Espoz y Mina 7, 28012 Madrid, just off Puerta del Sol. Nearest metro: Sol (L1, L2, L3) or Sevilla (L2)."
-      }
+      '@type': 'Question',
+      name: 'Where is Dubliners Irish Pub in Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Calle de Espoz y Mina 7, 28012 Madrid, just off Puerta del Sol. Nearest metro: Sol (L1, L2, L3) or Sevilla (L2).',
+      },
     },
     {
-      "@type": "Question",
-      "name": "What are the opening hours?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Monday to Thursday and Sunday 12:00–02:00; Friday and Saturday 12:00–02:30."
-      }
+      '@type': 'Question',
+      name: 'What are the opening hours?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Monday to Thursday and Sunday 12:00–02:00; Friday and Saturday 12:00–02:30.',
+      },
     },
     {
-      "@type": "Question",
-      "name": "Can I watch football in English-friendly company?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Dubliners is an English-speaking Irish pub with live sport on DAZN, Movistar and Premier Sports. Check What’s On for confirmed matches and kick-off times (Madrid time)."
-      }
+      '@type': 'Question',
+      name: 'Can I watch football in English-friendly company?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Dubliners is an English-speaking Irish pub with live sport on screens. Check What’s On for confirmed matches and kick-off times (Madrid time).',
+      },
     },
     {
-      "@type": "Question",
-      "name": "Is there a student night?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Every Wednesday the pub runs its €1 shots promo. See the Wednesday €1 page for details."
-      }
-    }
-  ]
+      '@type': 'Question',
+      name: 'Is there a student night?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Every Wednesday is student night at Dubliners, including Wednesday 9 December 2026. €1 shots that night are for adults only (18+). See the Wednesday €1 shots page for details.',
+      },
+    },
+  ],
 };
-const title = 'Erasmus Bar & Irish Pub Madrid near Sol | Football in English | Dubliners';
-const description =
-  'English-speaking Irish pub for Erasmus students and visitors by Puerta del Sol. Football on DAZN, Movistar and Premier Sports. Open daily from 12:00.';
 ---
 
-<BaseLayout title={title} description={description} path="/international-students-pub-madrid/" ogImage="/images/mural-hero.jpg">
+<BaseLayout
+  title={title}
+  description={description}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/mural-hero.jpg"
+  extraJsonLd={[pageLd, faqLd]}
+  jsonLdDescription={jsonLdDescription}
+>
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="International students" schema />
       <h1>Erasmus &amp; international students pub near Sol</h1>
       <p class="lead">
         Dubliners welcomes Erasmus and international students just off Puerta del Sol —
-        English-friendly staff, live sport on screens, and Wednesday €1 shots.
+        English at the bar, sport on the screens, and a Wednesday student night with €1 shots.
       </p>
       <div class="cta-row">
-        <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Directions</a>
+        <a class="btn btn-gold" data-track-event="directions_click" href={MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions on Google Maps</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/contact/#request-information')}>Request information</a>
         <a class="btn btn-secondary" href={withBase('/wednesday-1-euro-shots-madrid/')}>Wednesday €1 shots</a>
-        <a class="btn btn-secondary" href={withBase('/whats-on/')}>What’s On</a>
       </div>
     </div>
   </section>
@@ -85,10 +114,35 @@ const description =
 
   <section class="section">
     <div class="container prose">
+      <h2>Wednesday student night near Puerta del Sol</h2>
+      <p>
+        Every Wednesday is student night at Dubliners, the Irish pub on Calle Espoz y Mina 7,
+        a short walk from Puerta del Sol. That includes tonight, Wednesday 9 December 2026.
+      </p>
+      <p>
+        The night is for people studying in Madrid: Erasmus students, American students on a
+        study-abroad semester, and other internationals who want a midweek evening in the centre.
+        English is spoken at the bar.
+      </p>
+      <p>
+        Wednesdays also have €1 shots. That offer is for adults only (18+). Please drink responsibly.
+        More detail is on the
+        <a href={withBase('/wednesday-1-euro-shots-madrid/')}>Wednesday €1 shots</a> page.
+      </p>
+      <p>
+        <a href={MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions on Google Maps</a>
+        ·
+        <a href={withBase('/contact/#request-information')}>Request information</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
       <h2>International atmosphere</h2>
       <p>
         Locals, travellers and Erasmus students share the same bar: drinks, live football and an easy English-speaking welcome in the centre of Madrid.
-        Grab a seat and ask what’s on the screens.
+        Ask at the bar what’s on the screens.
       </p>
     </div>
   </section>
@@ -99,9 +153,12 @@ const description =
       <ol>
         <li>Take the metro to <strong>Sol</strong> (L1, L2, L3) and exit to Puerta del Sol, or use <strong>Sevilla</strong> (L2).</li>
         <li>From Puerta del Sol, walk onto <strong>Calle de Espoz y Mina</strong>, toward Carrera de San Jerónimo / Sevilla — a short walk.</li>
-        <li>Look for the <strong>green Dubliners neon</strong> at number 7 and come in.</li>
+        <li>Look for the <strong>green Dubliners neon</strong> at number 7.</li>
         <li>Ask at the bar what’s on the screens tonight, or check <a href={withBase('/whats-on/')}>What’s On</a> before you go.</li>
       </ol>
+      <p>
+        <a class="btn btn-gold" data-track-event="directions_click" href={MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions on Google Maps</a>
+      </p>
       <LinkHub
         heading="h2"
         groups={[
@@ -114,6 +171,7 @@ const description =
               { href: '/wednesday-1-euro-shots-madrid/', label: 'Wednesday €1 shots' },
               { href: '/night-out-near-sol-madrid/', label: 'Night out near Sol' },
               { href: '/irish-pub-near-plaza-mayor/', label: 'Coming from Plaza Mayor' },
+              { href: '/contact/#request-information', label: 'Request information' },
             ],
           },
         ]}
@@ -126,11 +184,10 @@ const description =
         <dt><strong>What are the opening hours?</strong></dt>
         <dd>Monday to Thursday and Sunday 12:00–02:00; Friday and Saturday 12:00–02:30.</dd>
         <dt><strong>Can I watch football in English-friendly company?</strong></dt>
-        <dd>Yes. Dubliners is an English-speaking Irish pub with live sport on DAZN, Movistar and Premier Sports. Check What’s On for confirmed matches and kick-off times (Madrid time).</dd>
+        <dd>Yes. Dubliners is an English-speaking Irish pub with live sport on screens. Check What’s On for confirmed matches and kick-off times (Madrid time).</dd>
         <dt><strong>Is there a student night?</strong></dt>
-        <dd>Every Wednesday the pub runs its €1 shots promo. See the Wednesday €1 page for details.</dd>
+        <dd>Every Wednesday is student night at Dubliners, including Wednesday 9 December 2026. €1 shots that night are for adults only (18+). See the <a href={withBase('/wednesday-1-euro-shots-madrid/')}>Wednesday €1 shots</a> page for details.</dd>
       </dl>
-      <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
     </div>
   </section>
 
@@ -138,7 +195,7 @@ const description =
     <div class="container prose">
       <h2>WEDNESDAY · €1 SHOTS</h2>
       <p>
-        Dubliners’ own promo: €1 shots every Wednesday at the pub. Ask at the bar for details.
+        Dubliners’ own promo: €1 shots every Wednesday at the pub. Adults only (18+). Drink responsibly.
       </p>
       <p>
         <a class="btn btn-secondary" href={withBase('/wednesday-1-euro-shots-madrid/')}>Wednesday €1 shots</a>
@@ -157,7 +214,8 @@ const description =
         28012 Madrid · Metro Sol or Sevilla
       </p>
       <p>
-        <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Directions</a>
+        <a class="btn btn-gold" data-track-event="directions_click" href={MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions on Google Maps</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/contact/#request-information')}>Request information</a>
       </p>
     </div>
   </section>

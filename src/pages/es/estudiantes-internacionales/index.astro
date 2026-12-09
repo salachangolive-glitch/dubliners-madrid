@@ -2,64 +2,93 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
-import { SITE, withBase } from '../../../site';
+import { SITE, withBase, absUrl } from '../../../site';
+
+const PATH = '/es/estudiantes-internacionales/';
+const PATH_EN = '/international-students-pub-madrid/';
+const MAPS_DIR =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+
+const title = 'Noche de estudiantes los miércoles cerca de Sol | Dubliners';
+const description =
+  'Todos los miércoles en Dubliners, junto a Puerta del Sol. Erasmus y estudiantes internacionales — Espoz y Mina 7, también el 9 de diciembre.';
+const jsonLdDescription =
+  'Noche de estudiantes los miércoles en Dubliners, pub irlandés en la calle de Espoz y Mina 7, junto a Puerta del Sol. Para Erasmus y estudiantes internacionales en Madrid.';
+
+const pageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  inLanguage: 'es',
+  datePublished: '2026-09-15',
+  dateModified: '2026-12-09',
+  url: absUrl(PATH),
+  isPartOf: { '@type': 'WebSite', name: SITE.fullName, url: absUrl('/') },
+};
 
 const faqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
     {
-      "@type": "Question",
-      "name": "¿Dónde está Dubliners Irish Pub en Madrid?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Calle de Espoz y Mina 7, 28012 Madrid, junto a Puerta del Sol. Metro más cercano: Sol (L1, L2, L3) o Sevilla (L2)."
-      }
+      '@type': 'Question',
+      name: '¿Dónde está Dubliners Irish Pub en Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Calle de Espoz y Mina 7, 28012 Madrid, junto a Puerta del Sol. Metro más cercano: Sol (L1, L2, L3) o Sevilla (L2).',
+      },
     },
     {
-      "@type": "Question",
-      "name": "¿Qué horario tiene?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "De lunes a jueves y domingo de 12:00 a 02:00; viernes y sábado de 12:00 a 02:30."
-      }
+      '@type': 'Question',
+      name: '¿Qué horario tiene?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'De lunes a jueves y domingo de 12:00 a 02:00; viernes y sábado de 12:00 a 02:30.',
+      },
     },
     {
-      "@type": "Question",
-      "name": "¿Se puede ver fútbol en un ambiente en inglés?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí. Dubliners es un pub irlandés con atención en inglés y deporte en directo en DAZN, Movistar y Premier Sports. Consulta Partidos para ver los partidos confirmados y su hora (hora de Madrid)."
-      }
+      '@type': 'Question',
+      name: '¿Se puede ver fútbol en un ambiente en inglés?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí. Dubliners es un pub irlandés con atención en inglés y deporte en pantallas. Consulta Partidos para ver los partidos confirmados y su hora (hora de Madrid).',
+      },
     },
     {
-      "@type": "Question",
-      "name": "¿Hay noche de estudiantes?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Todos los miércoles hay chupitos a 1 €. Mira la página del miércoles para los detalles."
-      }
-    }
-  ]
+      '@type': 'Question',
+      name: '¿Hay noche de estudiantes?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Todos los miércoles hay noche de estudiantes en Dubliners, también el miércoles 9 de diciembre de 2026. Los chupitos a 1 € son para mayores de edad. Mira la página del miércoles para los detalles.',
+      },
+    },
+  ],
 };
-const title = 'Bar Erasmus y pub irlandés en Madrid junto a Sol | Fútbol | Dubliners';
-const description =
-  'Pub irlandés con atención en inglés para Erasmus y turistas, junto a Sol. Fútbol en DAZN, Movistar y Premier Sports. Abierto desde las 12:00.';
 ---
 
-<BaseLayout title={title} description={description} path="/es/estudiantes-internacionales/" lang="es" ogImage="/images/mural-hero.jpg">
+<BaseLayout
+  title={title}
+  description={description}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/mural-hero.jpg"
+  extraJsonLd={[pageLd, faqLd]}
+  jsonLdDescription={jsonLdDescription}
+>
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Estudiantes internacionales" lang="es" schema />
       <h1>Pub Erasmus y estudiantes internacionales cerca de Sol</h1>
       <p class="lead">
         Dubliners recibe a Erasmus y estudiantes internacionales junto a Puerta del Sol —
-        atención en inglés, deporte en pantallas y chupitos a 1 € los miércoles.
+        atención en inglés, deporte en pantallas y noche de estudiantes los miércoles, con chupitos a 1 €.
       </p>
       <div class="cta-row">
-        <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-gold" data-track-event="directions_click" href={MAPS_DIR} rel="noopener noreferrer" target="_blank">Cómo llegar en Google Maps</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
         <a class="btn btn-secondary" href={withBase('/es/miercoles-chupitos-1-euro/')}>Miércoles chupitos a 1 €</a>
-        <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
       </div>
     </div>
   </section>
@@ -85,10 +114,34 @@ const description =
 
   <section class="section">
     <div class="container prose">
+      <h2>Noche de estudiantes los miércoles, junto a Puerta del Sol</h2>
+      <p>
+        Todos los miércoles hay noche de estudiantes en Dubliners, el pub irlandés de la calle Espoz y Mina 7,
+        a un paso de Puerta del Sol. También esta noche, miércoles 9 de diciembre de 2026.
+      </p>
+      <p>
+        Es para quien estudia en Madrid: Erasmus, estudiantes americanos que pasan un semestre aquí
+        y otros internacionales que buscan un miércoles fácil en el centro. En barra se habla inglés.
+      </p>
+      <p>
+        Los miércoles hay chupitos a 1 €, para mayores de edad. Bebe con responsabilidad.
+        Más detalle en la página de
+        <a href={withBase('/es/miercoles-chupitos-1-euro/')}>miércoles chupitos a 1 €</a>.
+      </p>
+      <p>
+        <a href={MAPS_DIR} rel="noopener noreferrer" target="_blank">Cómo llegar en Google Maps</a>
+        ·
+        <a href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
       <h2>Ambiente internacional</h2>
       <p>
         Madrileños, viajeros y estudiantes Erasmus comparten la misma barra: bebidas, fútbol en directo y un ambiente fácil en inglés en el centro de Madrid.
-        Entra, siéntate y pregunta qué hay en pantallas.
+        Pregunta en barra qué hay en pantallas.
       </p>
     </div>
   </section>
@@ -99,9 +152,12 @@ const description =
       <ol>
         <li>Ve en metro a <strong>Sol</strong> (L1, L2, L3) y sal a la Puerta del Sol, o usa <strong>Sevilla</strong> (L2).</li>
         <li>Desde la Puerta del Sol, entra en la <strong>calle de Espoz y Mina</strong>, hacia Carrera de San Jerónimo / Sevilla — a pocos pasos.</li>
-        <li>Busca el <strong>neón verde de Dubliners</strong> en el número 7 y entra.</li>
+        <li>Busca el <strong>neón verde de Dubliners</strong> en el número 7.</li>
         <li>Pregunta en barra qué hay hoy en pantallas, o mira <a href={withBase('/es/partidos/')}>Partidos</a> antes de ir.</li>
       </ol>
+      <p>
+        <a class="btn btn-gold" data-track-event="directions_click" href={MAPS_DIR} rel="noopener noreferrer" target="_blank">Cómo llegar en Google Maps</a>
+      </p>
       <LinkHub
         heading="h2"
         groups={[
@@ -114,6 +170,7 @@ const description =
               { href: '/es/miercoles-chupitos-1-euro/', label: 'Miércoles chupitos a 1 €' },
               { href: '/es/noche-cerca-de-sol/', label: 'Salir de noche cerca de Sol' },
               { href: '/es/pub-irlandes-plaza-mayor/', label: 'Si vienes desde Plaza Mayor' },
+              { href: '/es/contacto/#request-information', label: 'Pedir información' },
             ],
           },
         ]}
@@ -126,11 +183,10 @@ const description =
         <dt><strong>¿Qué horario tiene?</strong></dt>
         <dd>De lunes a jueves y domingo de 12:00 a 02:00; viernes y sábado de 12:00 a 02:30.</dd>
         <dt><strong>¿Se puede ver fútbol en un ambiente en inglés?</strong></dt>
-        <dd>Sí. Dubliners es un pub irlandés con atención en inglés y deporte en directo en DAZN, Movistar y Premier Sports. Consulta Partidos para ver los partidos confirmados y su hora (hora de Madrid).</dd>
+        <dd>Sí. Dubliners es un pub irlandés con atención en inglés y deporte en pantallas. Consulta Partidos para ver los partidos confirmados y su hora (hora de Madrid).</dd>
         <dt><strong>¿Hay noche de estudiantes?</strong></dt>
-        <dd>Todos los miércoles hay chupitos a 1 €. Mira la página del miércoles para los detalles.</dd>
+        <dd>Todos los miércoles hay noche de estudiantes en Dubliners, también el miércoles 9 de diciembre de 2026. Los chupitos a 1 € son para mayores de edad. Mira la página de <a href={withBase('/es/miercoles-chupitos-1-euro/')}>miércoles chupitos a 1 €</a> para los detalles.</dd>
       </dl>
-      <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
     </div>
   </section>
 
@@ -138,7 +194,7 @@ const description =
     <div class="container prose">
       <h2>MIÉRCOLES · CHUPITOS A 1 €</h2>
       <p>
-        Promo propia de Dubliners: chupitos a 1 € todos los miércoles en el pub. Pregunta en barra los detalles.
+        Promo propia de Dubliners: chupitos a 1 € todos los miércoles en el pub. Para mayores de edad. Bebe con responsabilidad.
       </p>
       <p>
         <a class="btn btn-secondary" href={withBase('/es/miercoles-chupitos-1-euro/')}>Miércoles chupitos a 1 €</a>
@@ -157,7 +213,8 @@ const description =
         28012 Madrid · Metro Sol o Sevilla
       </p>
       <p>
-        <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-gold" data-track-event="directions_click" href={MAPS_DIR} rel="noopener noreferrer" target="_blank">Cómo llegar en Google Maps</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
       </p>
     </div>
   </section>

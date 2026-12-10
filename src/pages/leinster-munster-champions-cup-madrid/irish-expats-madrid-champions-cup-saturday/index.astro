@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import {
+  CHAMPIONS_CUP_GUIDE_EN,
+  CHAMPIONS_CUP_R2_EXPATS_EN,
+  CHAMPIONS_CUP_R2_EXPATS_ES,
+  CHAMPIONS_CUP_R2_LEINSTER_URL,
+  CHAMPIONS_CUP_R2_MATCHES,
+  CHAMPIONS_CUP_R2_MUNSTER_URL,
+  CHAMPIONS_CUP_R2_TIME_EN,
+  CHAMPIONS_CUP_R2_XMAS_EN,
+} from '../../../data/champions-cup-r2-2026';
+
+const PATH = CHAMPIONS_CUP_R2_EXPATS_EN;
+const PATH_ES = CHAMPIONS_CUP_R2_EXPATS_ES;
+const DOUBLE_EN = '/leinster-munster-champions-cup-madrid/saturday-rugby-double-header/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const leinster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.en.includes('Leinster'))!;
+const munster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.en.includes('Munster'))!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: "Irish and rugby fans living in Madrid: this Saturday's Champions Cup at Dubliners",
+  datePublished: '2026-12-10',
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={"Irish and rugby fans living in Madrid: Saturday Champions Cup | Dubliners"}
+  description={"Irish and British expats, Erasmus students and residents in Madrid: Leinster v Sale 18:30 and Bristol Bears v Munster 21:00 Madrid time this Saturday, LIVE on our screens at Dubliners, less than a minute from Sol."}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Irish fans in Madrid, Saturday Champions Cup'} schema />
+      <h1>Irish and rugby fans living in Madrid: this Saturday's Champions Cup at Dubliners</h1>
+      <p class="small">Guide · 10 December 2026 · two days to kick-off</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+        <a class="btn btn-secondary" href={withBase(CHAMPIONS_CUP_GUIDE_EN)}>Champions Cup hub</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        If you live in Madrid — Irish or British, on Erasmus, or a resident who follows <strong>Leinster</strong> or <strong>Munster</strong> — Saturday <strong>12 December 2026</strong> is a Champions Cup evening in the centre. Dubliners, {SITE.address}, is the <strong>meeting point</strong> for that crowd, <strong>less than a minute from Sol</strong>. Both matches are <strong>LIVE on our screens</strong> and on the big screen.
+      </p>
+
+      <h2>What’s on this Saturday</h2>
+      <p>
+        Two Irish provincial games, one after the other, <strong>LIVE on our screens</strong>:
+      </p>
+      <ul>
+        <li>
+          <strong>{leinster.timeMadrid}</strong> Madrid time — {leinster.en} ({leinster.venueEn}; {leinster.kickOffLocal} local)
+        </li>
+        <li>
+          <strong>{munster.timeMadrid}</strong> Madrid time — {munster.en} ({munster.venueEn}; {munster.kickOffLocal} local)
+        </li>
+      </ul>
+      <p>
+        Rechecked 10 December 2026 on <a href={CHAMPIONS_CUP_R2_LEINSTER_URL} rel="noopener noreferrer" target="_blank">epcrugby.com (Leinster v Sale)</a>: kick-off <strong>17:30</strong> at Laya Arena, Dublin — <strong>18:30</strong> in Madrid (CET). Same check on <a href={CHAMPIONS_CUP_R2_MUNSTER_URL} rel="noopener noreferrer" target="_blank">epcrugby.com (Bristol Bears v Munster)</a>: <strong>20:00</strong> at Ashton Gate — <strong>21:00</strong> in Madrid (CET). Saturday hours at Dubliners: {sat.opens}–{sat.closes}.
+      </p>
+
+      <h2>When to come along</h2>
+      <p>
+        Come along ahead of <strong>18:30</strong> if you want Leinster and then stay for Munster. Join from <strong>21:00</strong> if Munster is your match. Sale Sharks and Bristol Bears supporters who live in the city are welcome in the same room. English at the bar.
+      </p>
+      <p>
+        Hub: <a href={withBase(CHAMPIONS_CUP_GUIDE_EN)}>Champions Cup rugby near Sol</a>. Double header: <a href={withBase(DOUBLE_EN)}>Saturday 12 Dec: Irish rugby double header near Sol</a>. Every Round 2 kick-off in Madrid time: <a href={withBase(CHAMPIONS_CUP_R2_TIME_EN)}>Champions Cup Round 2 kick-off guide (Fri 11–Sun 13 Dec)</a>. If you are already out in the centre: <a href={withBase(CHAMPIONS_CUP_R2_XMAS_EN)}>Christmas Saturday in central Madrid, then rugby at Dubliners</a>.
+      </p>
+
+      <h2>How to get here from Sol</h2>
+      <p>
+        Metro <strong>Sol</strong> (lines 1, 2 and 3), Metro Sevilla (line 2) or Cercanías Sol. Dubliners is <strong>less than a minute from Sol</strong>: toward Carrera de San Jerónimo / Sevilla, into Espoz y Mina, number 7, green neon. Open the walking route with <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Irlandeses en Madrid: la Champions Cup de este sábado en Dubliners</a>.</p>
+      <p class="small">Dubliners is an independent pub, not affiliated with the URC, EPCR or the clubs.</p>
+    </div>
+  </section>
+</BaseLayout>

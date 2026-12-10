@@ -2,16 +2,18 @@
 /**
  * TEMPORARY home featured — Getafe v Inter Club d'Escaldes, UEFA Conference League MD5,
  * Thu 10 Dec 2026 18:45 CET, Coliseum (uefa.com fixture list; getafecf.com agrees).
- * Off from Fri 11 Dec 2026 (Europe/Madrid). REMOVE after expiry.
+ * Hidden after fixtureEndMs (same past-match rule as agendaAt / PR #170). REMOVE after expiry.
  */
 import { withBase } from '../site';
-import { buildNow, madridToday } from '../data/fixtures';
+import { FIXTURES, buildNow, fixtureEndMs } from '../data/fixtures';
 
 interface Props { lang?: 'en' | 'es' }
 const { lang = 'en' } = Astro.props;
 const es = lang === 'es';
-const SHOW_UNTIL = '2026-12-10';
-if (madridToday(buildNow()) > SHOW_UNTIL) return null;
+const getafeRow = FIXTURES.find(
+  (f) => f.dateKey === '2026-12-10' && f.teams.startsWith('Getafe vs Inter'),
+);
+if (!getafeRow || buildNow().getTime() >= fixtureEndMs(getafeRow)) return null;
 
 const caHref = withBase('/ca/getafe-escaldes-punt-trobada-coliseum/');
 const esHref = withBase('/es/getafe-escaldes-punto-encuentro-coliseum/');
@@ -20,7 +22,6 @@ const esHref = withBase('/es/getafe-escaldes-punto-encuentro-coliseum/');
 <section
   class="section band-gold home-getafe-escaldes-10dec"
   id={es ? 'getafe-escaldes-10-diciembre' : 'getafe-escaldes-10-december'}
-  data-show-until={SHOW_UNTIL}
   data-home-block="getafe-escaldes-10dec"
   aria-label={es ? 'Getafe–Inter Escaldes Conference League' : 'Getafe v Inter Escaldes Conference League'}
 >

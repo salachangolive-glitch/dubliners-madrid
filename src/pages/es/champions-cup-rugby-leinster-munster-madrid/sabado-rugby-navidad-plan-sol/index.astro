@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+import {
+  CHAMPIONS_CUP_GUIDE_ES,
+  CHAMPIONS_CUP_R2_LEINSTER_URL,
+  CHAMPIONS_CUP_R2_MATCHES,
+  CHAMPIONS_CUP_R2_MUNSTER_URL,
+  CHAMPIONS_CUP_R2_TIME_ES,
+  CHAMPIONS_CUP_R2_XMAS_EN,
+  CHAMPIONS_CUP_R2_XMAS_ES,
+} from '../../../../data/champions-cup-r2-2026';
+
+const PATH = CHAMPIONS_CUP_R2_XMAS_ES;
+const PATH_EN = CHAMPIONS_CUP_R2_XMAS_EN;
+const DOUBLE_ES = '/es/champions-cup-rugby-leinster-munster-madrid/sabado-doble-sesion-rugby/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const leinster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.es.includes('Leinster'))!;
+const munster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.es.includes('Munster'))!;
+const leinsterFixture = 'https://www.leinsterrugby.ie/fixture/view/169';
+const munsterFixture = 'https://www.munsterrugby.ie/fixture/view/1440';
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Haz un día de ello: sábado de Navidad en el centro de Madrid, luego rugby en Dubliners',
+  datePublished: '2026-12-10',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Sábado de Navidad en el centro y rugby en Dubliners | Dubliners'}
+  description={'Sábado 12 de diciembre de 2026: ambiente de Navidad en Sol y Plaza Mayor, luego Leinster–Sale 18:30 y Bristol Bears–Munster 21:00 hora de Madrid en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol.'}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Sábado de Navidad, luego rugby'} schema lang="es" />
+      <h1>Haz un día de ello: sábado de Navidad en el centro de Madrid, luego rugby en Dubliners</h1>
+      <p class="small">Guía · 10 de diciembre de 2026 · a 2 días del pitido</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Guía Champions Cup</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        El <strong>sábado 12 de diciembre de 2026</strong> es un sábado de Navidad en el centro y una noche de rugby irlandés en la misma trama. Pasa el día alrededor de <strong>Puerta del Sol</strong> y la <strong>Plaza Mayor</strong>, y luego ven a Dubliners, {SITE.address} — el <strong>punto de encuentro</strong> de la afición de Leinster y Munster, <strong>a menos de un minuto de Sol</strong>. Los dos partidos de la Champions Cup van <strong>en directo en nuestras pantallas</strong>.
+      </p>
+
+      <h2>El día alrededor de Sol y Plaza Mayor</h2>
+      <p>
+        Puerta del Sol es el centro del centro: la plaza, el kilómetro cero, Preciados por un lado y Carrera de San Jerónimo por el otro. Podéis recorrer esa trama estrecha durante horas sin salir del ambiente de Navidad de mediados de diciembre. Dubliners queda después a una calle — de Sol a Espoz y Mina 7 no hace falta Metro. Salid hacia Carrera de San Jerónimo / Sevilla, entrad en Espoz y Mina, número 7, neón verde. La ruta a pie: <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>.
+      </p>
+      <p>
+        A pocas calles al oeste de Sol está la Plaza Mayor. En Navidad está el mercado de la Plaza Mayor; según <a href="https://www.esmadrid.com/navidad-madrid" rel="noopener noreferrer" target="_blank">esmadrid.com</a>, de finales de noviembre a finales de diciembre — el 12 de diciembre cae en esa ventana. Las horas concretas de las casetas no figuran en esta página; consultadlas en la plaza o en la misma web de turismo.
+      </p>
+      <p>
+        El alumbrado navideño de la ciudad, según <a href="https://www.esmadrid.com/agenda/navidadmadrid/luces-navidad-madrid" rel="noopener noreferrer" target="_blank">esmadrid.com (Luces Navidad Madrid)</a>, va del 21 de noviembre de 2026 al 6 de enero de 2027. Los viernes y sábados está encendido de 18:00 a 01:00. Antes del pitido de las 18:30 las luces ya están alrededor de Sol; siguen en el centro durante Munster y después.
+      </p>
+
+      <h2>Luego rugby en Dubliners — en directo en nuestras pantallas</h2>
+      <p>
+        La sesión de tarde es <strong>{leinster.es}</strong> a las <strong>{leinster.timeMadrid}</strong> hora de Madrid, <strong>en directo en nuestras pantallas</strong> y en la pantalla grande. La sesión de noche es <strong>{munster.es}</strong> a las <strong>{munster.timeMadrid}</strong>, también <strong>en directo en nuestras pantallas</strong>. Quédate desde Leinster hasta Munster, o ven por una sola provincia. Horario del sábado: {sat.opens}–{sat.closes}.
+      </p>
+      <ul>
+        {CHAMPIONS_CUP_R2_MATCHES.map((m) => (
+          <li>
+            <strong>{m.timeMadrid}</strong> — {m.es} ({m.venueEs}; {m.kickOffLocal} hora local)
+          </li>
+        ))}
+      </ul>
+      <p>
+        La <a href={leinsterFixture} rel="noopener noreferrer" target="_blank">ficha del partido</a> de Leinster marca el pitido a las <strong>17:30</strong> en Laya Arena, Dublín — las <strong>18:30</strong> en Madrid en diciembre (CET). Rechequeado el 10 de diciembre de 2026, la misma hora en <a href={CHAMPIONS_CUP_R2_LEINSTER_URL} rel="noopener noreferrer" target="_blank">epcrugby.com</a>. La <a href={munsterFixture} rel="noopener noreferrer" target="_blank">ficha</a> de Munster marca las <strong>20:00</strong> en Ashton Gate; la hora de invierno del Reino Unido pasa a las <strong>21:00</strong> en Madrid (CET). La misma hora en <a href={CHAMPIONS_CUP_R2_MUNSTER_URL} rel="noopener noreferrer" target="_blank">epcrugby.com</a>.
+      </p>
+      <p>
+        Doble sesión completa: <a href={withBase(DOUBLE_ES)}>sábado 12 dic: doble sesión de rugby irlandés cerca de Sol</a>. Todos los pitidos de la jornada 2 en hora de Madrid: <a href={withBase(CHAMPIONS_CUP_R2_TIME_ES)}>Champions Cup jornada 2, guía de pitidos (vie 11–dom 13 dic)</a>. Guía: <a href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Champions Cup rugby junto a Sol</a>.
+      </p>
+
+      <h2>Punto de encuentro junto a Sol</h2>
+      <p>
+        Si sigues a Leinster, a Munster o a las dos — vives en Madrid, estás de Erasmus o de visita un fin de semana de Navidad — Dubliners es el punto de encuentro que usa la afición irlandesa en el centro para este sábado de Champions Cup: inglés en la barra, los dos partidos <strong>en directo en nuestras pantallas</strong>, y seguidores de Sale Sharks o Bristol Bears bienvenidos en la misma sala. Queda en el neón verde del número 7 después del paseo por Sol.
+      </p>
+
+      <h2>Cómo llegar desde Sol</h2>
+      <p>
+        Metro <strong>Sol</strong> (líneas 1, 2 y 3), Metro Sevilla (línea 2) o Cercanías Sol. Dubliners está <strong>a menos de un minuto de Sol</strong>. Abre la ruta a pie con <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Make a day of it: Christmas Saturday in central Madrid, then rugby at Dubliners</a>.</p>
+      <p class="small">Dubliners es un pub independiente, sin vinculación con la URC, EPCR ni los clubes.</p>
+    </div>
+  </section>
+</BaseLayout>

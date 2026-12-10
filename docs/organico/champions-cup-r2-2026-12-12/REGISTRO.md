@@ -16,6 +16,8 @@ Hora en Europa/Madrid.
 | 2026-12-08 | T−4 | «Sábado 12 dic: doble sesión de rugby irlandés cerca de Sol — Leinster–Sale y Bristol–Munster» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/sabado-doble-sesion-rugby/ | `221d199e` |
 | 2026-12-09 12:25 | T−3 | «Champions Cup Round 2 in Madrid time: the full weekend kick-off guide» | EN | https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/champions-cup-round-2-madrid-time/ | `2152c56c` (merge `b4c66ff4`, PR [#165](https://github.com/salachangolive-glitch/dubliners-madrid/pull/165), gh-pages `30cc2f8e`) |
 | 2026-12-09 12:25 | T−3 | «Champions Cup jornada 2 en hora de Madrid: guía de pitidos del fin de semana» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/champions-cup-jornada-2-hora-madrid/ | `2152c56c` |
+| 2026-12-10 12:19 | T−2 | «Make a day of it: Christmas Saturday in central Madrid, then rugby at Dubliners» | EN | https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/rugby-saturday-christmas-day-plan-sol/ | `49834b24` (merge `11d8cc0b`, PR [#172](https://github.com/salachangolive-glitch/dubliners-madrid/pull/172), gh-pages `3b302442`) |
+| 2026-12-10 12:19 | T−2 | «Haz un día de ello: sábado de Navidad en el centro de Madrid, luego rugby en Dubliners» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/sabado-rugby-navidad-plan-sol/ | `49834b24` |
 
 Temas/slugs ya usados (no repetir):
 - leinster-munster-champions-cup-madrid (hub EN)
@@ -30,6 +32,27 @@ Temas/slugs ya usados (no repetir):
 - sabado-doble-sesion-rugby
 - champions-cup-round-2-madrid-time
 - champions-cup-jornada-2-hora-madrid
+- rugby-saturday-christmas-day-plan-sol
+- sabado-rugby-navidad-plan-sol
+
+## QA LIVE · 10 dic 2026, 12:19 (Europa/Madrid)
+
+Commit en `main`: `11d8cc0b` (merge PR [#172](https://github.com/salachangolive-glitch/dubliners-madrid/pull/172), contenido `49834b24`). Publicación `gh-pages`: `3b302442` (`deploy: Pages from 11d8cc0 (PR #172 Champions Cup T-2 Christmas Saturday)`). Pages `status: built`; workflow `pages-build-deployment` 48534119707 (37 s, success).
+
+Ficha revalidada 10 dic 2026: Leinster v Sale Sharks, Champions Cup, sáb 12 dic 2026, 17:30 Laya Arena (Dublín) = 18:30 Madrid (CET). Fuentes: [leinsterrugby.ie fixture/view/169](https://www.leinsterrugby.ie/fixture/view/169) (`data-start-time=1797096600`, título «Sat, 12 Dec 2026 - 17:30») y [epcrugby.com match 293332](https://www.epcrugby.com/champions-cup/matches/293332) («Sat, 12 Dec 2026 - 17:30», Laya Arena). Bristol Bears v Munster, 20:00 Ashton Gate = 21:00 Madrid (CET). Fuentes: [munsterrugby.ie fixture/view/1440](https://www.munsterrugby.ie/fixture/view/1440) (`data-start-time=1797105600`, «Sat, 12 Dec 2026 - 20:00») y epcrugby.com (match 293335). Horarios sin cambio respecto a T−3/T−4.
+
+Alumbrado navideño (esmadrid.com Luces Navidad Madrid): 21 nov 2026–6 ene 2027; viernes y sábados 18:00–01:00. Mercado Plaza Mayor (esmadrid.com/navidad-madrid): finales de noviembre a finales de diciembre — sin horas de caseta en esa página; el artículo no las inventa.
+
+Curl anti-caché: las 2 URLs nuevas + las 2 hubs EN/ES responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas en las piezas nuevas (oficial, official, best, mejor, proyector, aforo/capacidad, canal/channel, reservas, book, walk-in, orden de llegada). Sitemap-0 incluye ambas URLs. Enlazadas desde las hubs EN y ES.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/rugby-saturday-christmas-day-plan-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/sabado-rugby-navidad-plan-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+
+LIVE y QA OK.
 
 ## QA LIVE · 9 dic 2026, 12:25 (Europa/Madrid)
 

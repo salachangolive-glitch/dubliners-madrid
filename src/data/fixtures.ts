@@ -164,6 +164,7 @@
  *   Wed 16 21:00 Madrid (efl.com QF schedule: 8pm UK = 20:00 GMT); + Copa del Rey R32 Real Ávila–Real Madrid
  *   Thu 17 21:00 Madrid (rfef.es dieciseisavos horarios + realmadrid.com 4 Dec 2026). LIVE on screens. NO channel.
  * - 9 Dec (evening): Barcelona–Man City Tue 8 21:00 hideFromAgenda (played); fan EN/ES pages stay indexable.
+ * - 10 Dec (morning): Arsenal–RM + PSV–Atlético Wed 9 21:00 hideFromAgenda (played); fan Arsenal EN/ES stay indexable.
  * No invented fixtures / TV channels.
  */
 
@@ -327,8 +328,9 @@ export const FIXTURES: Fixture[] = [
     teams: 'Arsenal vs Real Madrid',
     madridTime: '21:00',
     confirmedOnScreens: true,
- noteEn: 'Top highlight. UEFA Champions League at Arsenal Stadium, 21:00 CET. LIVE on our screens.',
- noteEs: 'Destacado de la semana. Champions League en el Emirates, 21:00 CET. En directo en nuestras pantallas.',
+    hideFromAgenda: true,
+    noteEn: 'Top highlight. UEFA Champions League at Arsenal Stadium, 21:00 CET. LIVE on our screens.',
+    noteEs: 'Destacado de la semana. Champions League en el Emirates, 21:00 CET. En directo en nuestras pantallas.',
     link: {
       href: '/arsenal-real-madrid-champions-wednesday-9-december-sol/',
       hrefEs: '/es/arsenal-real-madrid-champions-miercoles-9-diciembre-sol/',
@@ -344,8 +346,9 @@ export const FIXTURES: Fixture[] = [
     teams: 'PSV Eindhoven vs Atlético de Madrid',
     madridTime: '21:00',
     confirmedOnScreens: true,
- noteEn: 'Highlight. UEFA Champions League, 21:00 CET. LIVE on our screens.',
- noteEs: 'Destacado. Champions League, 21:00 CET. En directo en nuestras pantallas.',
+    hideFromAgenda: true,
+    noteEn: 'Highlight. UEFA Champions League, 21:00 CET. LIVE on our screens.',
+    noteEs: 'Destacado. Champions League, 21:00 CET. En directo en nuestras pantallas.',
   },
 {
     dateKey: '2026-12-09',
@@ -542,6 +545,13 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
+    link: {
+      href: '/manchester-city-chelsea-saturday-evening-sol-12-december/',
+      hrefEs: '/es/manchester-city-chelsea-sabado-tarde-sol-12-diciembre/',
+      labelEn: 'Man City v Chelsea: Saturday evening near Sol',
+      labelEs: 'Man City–Chelsea: sábado tarde junto a Sol',
+      hreflang: 'en',
+    },
   },
 {
     dateKey: '2026-12-12',

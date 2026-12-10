@@ -9,6 +9,11 @@
  * (match ids 293329–293340). Timestamps treated as UTC / UK winter time; Madrid = CET (UTC+1).
  * Leinster 293332 2026-12-12T17:30:00.000Z → 18:30 Madrid.
  * Munster 293335 2026-12-12T20:00:00.000Z → 21:00 Madrid.
+ *
+ * Revalidated 10 Dec 2026 (T−2): leinsterrugby.ie fixture/view/169 still 17:30 Laya Arena
+ * (unix 1797096600 = 2026-12-12 17:30 London / 18:30 Madrid); munsterrugby.ie fixture/view/1440
+ * still 20:00 Ashton Gate (unix 1797105600 = 20:00 London / 21:00 Madrid); epcrugby.com 293332
+ * still “Sat, 12 Dec 2026 - 17:30” Laya Arena. Times unchanged.
  */
 export const CHAMPIONS_CUP_GUIDE_EN = '/leinster-munster-champions-cup-madrid/';
 export const CHAMPIONS_CUP_GUIDE_ES = '/es/champions-cup-rugby-leinster-munster-madrid/';
@@ -22,6 +27,11 @@ export const CHAMPIONS_CUP_R2_MUNSTER_URL = 'https://www.epcrugby.com/champions-
 export const CHAMPIONS_CUP_R2_TIME_EN = '/leinster-munster-champions-cup-madrid/champions-cup-round-2-madrid-time/';
 export const CHAMPIONS_CUP_R2_TIME_ES =
   '/es/champions-cup-rugby-leinster-munster-madrid/champions-cup-jornada-2-hora-madrid/';
+
+export const CHAMPIONS_CUP_R2_XMAS_EN =
+  '/leinster-munster-champions-cup-madrid/rugby-saturday-christmas-day-plan-sol/';
+export const CHAMPIONS_CUP_R2_XMAS_ES =
+  '/es/champions-cup-rugby-leinster-munster-madrid/sabado-rugby-navidad-plan-sol/';
 
 export const CHAMPIONS_CUP_R2_MATCHES = [
   {

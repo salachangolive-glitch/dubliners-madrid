@@ -56,4 +56,5 @@ export const UCL_HOME_MD6: HomeUclRow[] = [
 ];
 
 export const UCL_HOME_SHOW_FROM = '2026-12-02T23:30:00+01:00';
-export const UCL_HOME_SHOW_UNTIL = '2026-12-14T00:00:00+01:00';
+/** Off after MD6 window (9 Dec 2026); past-match rule uses agendaAt / fixtureEndMs — see PR #170 / #171. */
+export const UCL_HOME_SHOW_UNTIL = '2026-12-10T00:00:00+01:00';

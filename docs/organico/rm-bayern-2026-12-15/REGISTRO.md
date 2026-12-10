@@ -17,9 +17,9 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 | 2026-12-09 (T−6) 14:25 | T−6 | Spieltag in Madrid im Dezember: un plan de martes alrededor de Sol (paseo Puerta del Sol y Plaza Mayor en temporada de Navidad; luces 21 nov 2026–6 ene 2027, domingo–jueves 18:00–00:00 según esmadrid.com; mercado Plaza Mayor de finales de noviembre a finales de diciembre según esmadrid.com, sin horas de caseta; Treffpunkt / punto de encuentro en Dubliners a menos de un minuto de Sol; vuelta al centro; live auf unseren Bildschirmen / live on our screens / en directo en nuestras pantallas). Hora verificada 9 dic 2026: api-live.euroleague.net `v1/games?seasonCode=E2026&gameCode=166` cetdate `2026-12-15T20:45:00`; feed E2026_166 `2026-12-15T19:45:00.000Z` confirmedDate+confirmedTime. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/spieltag-in-madrid-im-dezember/ | `ab4b73a1` (merge `d6adfb8a`, PR [#168](https://github.com/salachangolive-glitch/dubliners-madrid/pull/168), gh-pages `a18829b9`) |
 | 2026-12-09 (T−6) 14:25 | T−6 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/matchday-madrid-december-plan/ | `ab4b73a1` |
 | 2026-12-09 (T−6) 14:25 | T−6 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/dia-de-partido-madrid-diciembre/ | `ab4b73a1` |
-| 2026-12-10 (T−5) | T−5 | Sin entrada: ver Real Madrid–Bayern LIVE cerca de Sol (pantalla grande en Dubliners, Treffpunkt / punto de encuentro a menos de un minuto de Sol, pint y comida antes y después; sin reservas ni aforo). Hora verificada 10 dic 2026: api-live.euroleague.net `v1/games?seasonCode=E2026&gameCode=166` cetdate `2026-12-15T20:45:00` (sin cambio); realmadrid.com «15 dic - 19:45» UTC; feed E2026_166 `2026-12-15T19:45:00.000Z` confirmedDate+confirmedTime. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/kein-ticket-live-nahe-sol/ | (PR en curso) |
-| 2026-12-10 (T−5) | T−5 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/no-ticket-watch-live-near-sol/ | (PR en curso) |
-| 2026-12-10 (T−5) | T−5 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/sin-entrada-en-directo-junto-a-sol/ | (PR en curso) |
+| 2026-12-10 (T−5) 12:22 | T−5 | Sin entrada: ver Real Madrid–Bayern LIVE cerca de Sol (pantalla grande / Großbildleinwand en Dubliners; Treffpunkt / punto de encuentro / meeting point a menos de un minuto de Sol; pint y comida antes y después; live auf unseren Bildschirmen / live on our screens / en directo en nuestras pantallas). Hora verificada 10 dic 2026: api-live.euroleague.net `v1/games?seasonCode=E2026&gameCode=166` cetdate `2026-12-15T20:45:00` (sin cambio); realmadrid.com «15 dic - 19:45» UTC; feed E2026_166 `2026-12-15T19:45:00.000Z` confirmedDate+confirmedTime. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/kein-ticket-live-nahe-sol/ | `7fd5bcca` (merge `c9619cc5`, PR [#174](https://github.com/salachangolive-glitch/dubliners-madrid/pull/174), gh-pages `7db86c5c`) |
+| 2026-12-10 (T−5) 12:22 | T−5 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/no-ticket-watch-live-near-sol/ | `7fd5bcca` |
+| 2026-12-10 (T−5) 12:22 | T−5 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/sin-entrada-en-directo-junto-a-sol/ | `7fd5bcca` |
 
 Temas/slugs ya usados (no repetir):
 
@@ -37,6 +37,23 @@ Temas/slugs ya usados (no repetir):
 - no-ticket-watch-live-near-sol
 - sin-entrada-en-directo-junto-a-sol
 - hubs `/bayern-basketball-fans-madrid/`, `/de/bayern-basketball-fans-madrid/`, `/es/aficionados-bayern-baloncesto-madrid/`
+
+## QA LIVE · 10 dic 2026, 12:22 (Europa/Madrid)
+
+Commit en `main`: `c9619cc5` (merge PR [#174](https://github.com/salachangolive-glitch/dubliners-madrid/pull/174), contenido `7fd5bcca`). Publicación `gh-pages`: `7db86c5c` (`deploy: Pages from c9619cc5`). Fecha/hora del partido verificada: api-live.euroleague.net juego 166, `cetdate=2026-12-15T20:45:00` (20:45 hora de Madrid, sin cambio); realmadrid.com «15 dic - 19:45» (UTC); feed incrowd E2026_166 `2026-12-15T19:45:00.000Z`, confirmedDate y confirmedTime true. Pages build 48534464242 success.
+
+Curl anti-caché a las 12:22 (Europa/Madrid): las 3 URLs nuevas + las 3 hubs EN/ES/DE responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas en las piezas nuevas (oficial, official, best, mejor, proyector, projector, Beamer, aforo/capacidad, canal/channel, reservas, reservations, book, walk-in, orden de llegada). Sitemap-0 incluye las tres URLs. Enlazadas desde las hubs EN, ES y DE.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/kein-ticket-live-nahe-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/no-ticket-watch-live-near-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/sin-entrada-en-directo-junto-a-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+
+LIVE y QA OK.
 
 ## QA LIVE · 9 dic 2026, 14:25 (Europa/Madrid)
 

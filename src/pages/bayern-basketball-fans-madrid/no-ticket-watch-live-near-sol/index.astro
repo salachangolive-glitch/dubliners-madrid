@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+
+const PATH = '/bayern-basketball-fans-madrid/no-ticket-watch-live-near-sol/';
+const PATH_ES = '/es/aficionados-bayern-baloncesto-madrid/sin-entrada-en-directo-junto-a-sol/';
+const PATH_DE = '/de/bayern-basketball-fans-madrid/kein-ticket-live-nahe-sol/';
+const HUB = '/bayern-basketball-fans-madrid/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+
+// Tuesday 15 Dec 2026, 20:45 Madrid (CET = 19:45Z), EuroLeague RS round 17, Movistar Arena.
+// Rechecked 10 Dec 2026:
+// - api-live.euroleague.net v1/games?seasonCode=E2026&gameCode=166: cetdate=2026-12-15T20:45:00,
+//   stadiumname=MOVISTAR ARENA, title=Regular Season Round 17, MAD vs MUN. Time unchanged.
+// - realmadrid.com match page: pill «15 dic - 19:45» (UTC instant); dateTime 2026-12-15T19:45:00.000Z.
+// - Incrowd feed E2026_166: 2026-12-15T19:45:00.000Z, confirmedDate+confirmedTime true.
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'No ticket? Watch Real Madrid–Bayern LIVE near Sol',
+  datePublished: '2026-12-10',
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'No ticket? Watch Real Madrid–Bayern LIVE near Sol | Dubliners'}
+  description={'No Movistar Arena ticket on Tuesday 15 December 2026? Real Madrid v FC Bayern Munich, 20:45 Madrid time, live on our screens at Dubliners — meeting point less than a minute from Sol. A pint and food before and after.'}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES, de: PATH_DE }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'No ticket? Watch LIVE near Sol'} schema />
+      <h1>No ticket? Watch Real Madrid–Bayern LIVE near Sol</h1>
+      <p class="lead">
+        Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>. EuroLeague basketball, round 17, at the Movistar Arena.
+        No ticket for the hall? Watch Real Madrid v FC Bayern Munich <strong>live on our screens</strong> at Dubliners — meeting point for Bayern fans and for anyone in Madrid, <strong>less than a minute from Sol</strong>.
+      </p>
+      <p class="small">Guide · 10 December 2026 · Calle de Espoz y Mina 7 · Tuesday {tue.opens}–{tue.closes}</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        Fixture, map and Tuesday hours sit on the <a href={withBase(HUB)}>Bayern basketball meeting-point hub</a>.
+        This page is only for people without an arena ticket — visiting Bayern fans and locals — who want the game <strong>live on our screens</strong> at Sol, with a pint and food before and after.
+      </p>
+
+      <h2>The game live on our screens, less than a minute from Sol</h2>
+      <p>
+        Dubliners Irish Pub is at {SITE.address}, {SITE.postal} — <strong>less than a minute from Sol</strong>.
+        On Tuesday night Real Madrid v FC Bayern Munich is <strong>live on our screens</strong>: on the <strong>big screen</strong> and the other screens in the room, from tip-off.
+        You do not need a Movistar Arena ticket to follow the EuroLeague here.
+      </p>
+      <p>
+        Leave Puerta del Sol toward Carrera de San Jerónimo / Sevilla, then into Calle de Espoz y Mina; the green neon is at number 7.
+        Metro Sol (lines 1, 2 and 3), Metro Sevilla (line 2) or Cercanías Sol. Open the walking route with <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>.
+      </p>
+
+      <h2>Meeting point for Bayern fans — and for Madrid</h2>
+      <p>
+        Dubliners is the meeting point / Treffpunkt for Bayern basketball fans in the centre: shirts from Munich, German and English at the bar, and people who live in Madrid and also want the game.
+        Tell your group the green neon at number 7 so the meeting point is one street, <strong>less than a minute from Sol</strong>.
+      </p>
+      <p>
+        If part of the group has tickets and part does not, the same door works: some head to the hall, the rest stay for the game <strong>live on our screens</strong>. After the arena, the same Sol is where you find each other again.
+      </p>
+
+      <h2>When to come on Tuesday</h2>
+      <ul>
+        <li><strong>{tue.opens}</strong> — Dubliners opens. English and German are welcome at the bar.</li>
+        <li><strong>Afternoon</strong> — A pint and food at the meeting point, <strong>less than a minute from Sol</strong>, before tip-off.</li>
+        <li><strong>20:45</strong> — Tip-off. Real Madrid v FC Bayern Munich <strong>live on our screens</strong>.</li>
+        <li><strong>After the game</strong> — Stay for another pint and food. On Tuesday we are open until {tue.closes}.</li>
+      </ul>
+      <p>
+        Come when it suits the group: from midday, later in the afternoon, or in time for 20:45. The room is the same Irish pub all evening.
+      </p>
+
+      <h2>A pint and food before and after</h2>
+      <p>
+        Before 20:45 there is time for a pint and pub food at the table or at the bar. After the fourth quarter the kitchen and the bar are still there until {tue.closes}.
+        The list is on our <a href={withBase('/menu/')}>food menu</a>.
+      </p>
+      <p>
+        Fixture as published on the <a href="https://www.realmadrid.com/es-ES/baloncesto/partidos/euroliga/real-madrid-fc-bayern-munich/15-12-2026" rel="noopener noreferrer" target="_blank">Real Madrid match page</a> and on the EuroLeague feed (game E2026_166, 20:45 in Madrid). Madrid and Munich share the same clock in December. Rechecked 10 December 2026: the time is still 20:45 Madrid time.
+      </p>
+
+      <h2>Going to the hall instead?</h2>
+      <p>
+        Some of you still go to the Movistar Arena. Public transport from Sol, with times in the Metro de Madrid app or on <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> — not on this page: <a href={withBase('/bayern-basketball-fans-madrid/sol-to-movistar-arena-public-transport/')}>From Sol to the Movistar Arena on public transport</a>.
+        The Tuesday afternoon plan from Sol is on <a href={withBase('/bayern-basketball-fans-madrid/bayern-fans-pre-game-meeting-point-sol/')}>Bayern fans pre-game meeting point at Sol</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">¿Sin entrada? Real Madrid–Bayern en directo junto a Sol</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Kein Ticket? Real Madrid gegen Bayern live nahe der Sol</a>.</p>
+      <p class="small">Dubliners is an independent pub, not affiliated with the EuroLeague, Real Madrid or FC Bayern Munich.</p>
+    </div>
+  </section>
+</BaseLayout>

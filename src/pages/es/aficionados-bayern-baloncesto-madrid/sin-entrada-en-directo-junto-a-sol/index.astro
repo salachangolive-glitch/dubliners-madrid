@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+
+const PATH = '/es/aficionados-bayern-baloncesto-madrid/sin-entrada-en-directo-junto-a-sol/';
+const PATH_EN = '/bayern-basketball-fans-madrid/no-ticket-watch-live-near-sol/';
+const PATH_DE = '/de/bayern-basketball-fans-madrid/kein-ticket-live-nahe-sol/';
+const HUB = '/es/aficionados-bayern-baloncesto-madrid/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+
+// Martes 15 dic 2026, 20:45 Madrid (CET = 19:45Z), EuroLeague jornada 17, Movistar Arena.
+// Recheck 10 dic 2026:
+// - api-live.euroleague.net v1/games?seasonCode=E2026&gameCode=166: cetdate=2026-12-15T20:45:00,
+//   stadiumname=MOVISTAR ARENA, Round 17, MAD vs MUN. Hora sin cambio.
+// - realmadrid.com: «15 dic - 19:45» (instante UTC); dateTime 2026-12-15T19:45:00.000Z.
+// - Feed incrowd E2026_166: 2026-12-15T19:45:00.000Z, confirmedDate+confirmedTime true.
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '¿Sin entrada? Real Madrid–Bayern en directo junto a Sol',
+  datePublished: '2026-12-10',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'¿Sin entrada? Real Madrid–Bayern en directo junto a Sol | Dubliners'}
+  description={'¿Sin entrada al Movistar Arena el martes 15 de diciembre de 2026? Real Madrid–FC Bayern Munich, 20:45 hora de Madrid, en directo en nuestras pantallas en Dubliners — punto de encuentro a menos de un minuto de Sol. Una pinta y comida antes y después.'}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH, de: PATH_DE }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Sin entrada, en directo junto a Sol'} schema lang="es" />
+      <h1>¿Sin entrada? Real Madrid–Bayern en directo junto a Sol</h1>
+      <p class="lead">
+        Martes <strong>15 de diciembre de 2026</strong>, salto inicial a las <strong>20:45 hora de Madrid</strong>. EuroLeague, jornada 17, en el Movistar Arena.
+        ¿Sin entrada para el pabellón? El Real Madrid–FC Bayern Munich se ve <strong>en directo en nuestras pantallas</strong> en Dubliners — punto de encuentro para aficionados del Bayern y para quien viva en Madrid, <strong>a menos de un minuto de Sol</strong>.
+      </p>
+      <p class="small">Guía · 10 de diciembre de 2026 · Calle de Espoz y Mina 7 · martes {tue.opens}–{tue.closes}</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        La ficha, el mapa y el horario del martes están en la <a href={withBase(HUB)}>guía de aficionados del Bayern de baloncesto</a>.
+        Esta página es solo para quien no tiene entrada al pabellón — afición visitante del Bayern y gente de Madrid — y quiere el partido <strong>en directo en nuestras pantallas</strong> en Sol, con una pinta y comida antes y después.
+      </p>
+
+      <h2>El partido en directo en nuestras pantallas, a menos de un minuto de Sol</h2>
+      <p>
+        Dubliners Irish Pub está en {SITE.address}, {SITE.postal} — <strong>a menos de un minuto de Sol</strong>.
+        El martes por la noche el Real Madrid–FC Bayern Munich se ve <strong>en directo en nuestras pantallas</strong>: en la <strong>pantalla grande</strong> y en el resto de pantallas de la sala, desde el salto inicial.
+        Para seguir la EuroLeague aquí no hace falta entrada al Movistar Arena.
+      </p>
+      <p>
+        Salid de Puerta del Sol hacia Carrera de San Jerónimo / Sevilla y entrad en la Calle de Espoz y Mina; el neón verde está en el número 7.
+        Metro Sol (líneas 1, 2 y 3), Metro Sevilla (línea 2) o Cercanías Sol. La ruta a pie: <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>.
+      </p>
+
+      <h2>Punto de encuentro para aficionados del Bayern — y para Madrid</h2>
+      <p>
+        Dubliners es el punto de encuentro / Treffpunkt para aficionados del Bayern de baloncesto en el centro: camisetas de Múnich, alemán e inglés en barra, y gente que vive en Madrid y también quiere el partido.
+        Quedad en el neón verde del número 7 para que el punto de encuentro sea una sola calle, <strong>a menos de un minuto de Sol</strong>.
+      </p>
+      <p>
+        Si una parte del grupo tiene entrada y otra no, vale la misma puerta: unos van al pabellón, el resto se queda con el partido <strong>en directo en nuestras pantallas</strong>. Al volver del pabellón, la misma Sol sirve para encontraros otra vez.
+      </p>
+
+      <h2>Cuándo venir el martes</h2>
+      <ul>
+        <li><strong>{tue.opens}</strong> — Abre Dubliners. En barra se habla inglés, alemán y español.</li>
+        <li><strong>Tarde</strong> — Una pinta y comida en el punto de encuentro, <strong>a menos de un minuto de Sol</strong>, antes del salto inicial.</li>
+        <li><strong>20:45</strong> — Salto inicial. Real Madrid–FC Bayern Munich <strong>en directo en nuestras pantallas</strong>.</li>
+        <li><strong>Después del partido</strong> — Otra pinta y comida. El martes cerramos a las {tue.closes}.</li>
+      </ul>
+      <p>
+        Venid cuando encaje con el grupo: desde mediodía, más tarde por la tarde, o a tiempo para las 20:45. La sala es el mismo pub irlandés toda la noche.
+      </p>
+
+      <h2>Una pinta y comida antes y después</h2>
+      <p>
+        Antes de las 20:45 hay tiempo para una pinta y comida de pub en la mesa o en la barra. Después del último cuarto, cocina y barra siguen hasta las {tue.closes}.
+        La lista está en nuestra <a href={withBase('/es/carta/')}>carta</a>.
+      </p>
+      <p>
+        Datos del partido según la <a href="https://www.realmadrid.com/es-ES/baloncesto/partidos/euroliga/real-madrid-fc-bayern-munich/15-12-2026" rel="noopener noreferrer" target="_blank">página del partido del Real Madrid</a> y el feed de la EuroLeague (partido E2026_166, 20:45 en Madrid). En diciembre, Madrid y Múnich comparten huso horario. Recheck el 10 de diciembre de 2026: la hora sigue siendo 20:45 hora de Madrid.
+      </p>
+
+      <h2>¿Igual vais al pabellón?</h2>
+      <p>
+        Parte del grupo sí va al Movistar Arena. Transporte público desde Sol, horarios en la app de Metro de Madrid o en <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> — no en esta página: <a href={withBase('/es/aficionados-bayern-baloncesto-madrid/de-sol-al-movistar-arena/')}>De Sol al Movistar Arena en transporte público</a>.
+        El plan de la tarde desde Sol está en <a href={withBase('/es/aficionados-bayern-baloncesto-madrid/punto-de-encuentro-bayern-baloncesto-sol/')}>Punto de encuentro Bayern baloncesto en Sol</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">No ticket? Watch Real Madrid–Bayern LIVE near Sol</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Kein Ticket? Real Madrid gegen Bayern live nahe der Sol</a>.</p>
+      <p class="small">Dubliners es un pub independiente, sin vinculación con la EuroLeague, el Real Madrid ni el FC Bayern Munich.</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -14,6 +14,10 @@
  * (unix 1797096600 = 2026-12-12 17:30 London / 18:30 Madrid); munsterrugby.ie fixture/view/1440
  * still 20:00 Ashton Gate (unix 1797105600 = 20:00 London / 21:00 Madrid); epcrugby.com 293332
  * still “Sat, 12 Dec 2026 - 17:30” Laya Arena. Times unchanged.
+ *
+ * Revalidated 10 Dec 2026 (T−2, expats note): epcrugby.com match 293332 still
+ * “Sat, 12 Dec 2026  - 17:30” Laya Arena; match 293335 still
+ * “Sat, 12 Dec 2026  - 20:00” Ashton Gate. Madrid CET: 18:30 / 21:00. Unchanged.
  */
 export const CHAMPIONS_CUP_GUIDE_EN = '/leinster-munster-champions-cup-madrid/';
 export const CHAMPIONS_CUP_GUIDE_ES = '/es/champions-cup-rugby-leinster-munster-madrid/';
@@ -32,6 +36,11 @@ export const CHAMPIONS_CUP_R2_XMAS_EN =
   '/leinster-munster-champions-cup-madrid/rugby-saturday-christmas-day-plan-sol/';
 export const CHAMPIONS_CUP_R2_XMAS_ES =
   '/es/champions-cup-rugby-leinster-munster-madrid/sabado-rugby-navidad-plan-sol/';
+
+export const CHAMPIONS_CUP_R2_EXPATS_EN =
+  '/leinster-munster-champions-cup-madrid/irish-expats-madrid-champions-cup-saturday/';
+export const CHAMPIONS_CUP_R2_EXPATS_ES =
+  '/es/champions-cup-rugby-leinster-munster-madrid/irlandeses-en-madrid-champions-cup-sabado/';
 
 export const CHAMPIONS_CUP_R2_MATCHES = [
   {

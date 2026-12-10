@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+import {
+  CHAMPIONS_CUP_GUIDE_ES,
+  CHAMPIONS_CUP_R2_EXPATS_EN,
+  CHAMPIONS_CUP_R2_EXPATS_ES,
+  CHAMPIONS_CUP_R2_LEINSTER_URL,
+  CHAMPIONS_CUP_R2_MATCHES,
+  CHAMPIONS_CUP_R2_MUNSTER_URL,
+  CHAMPIONS_CUP_R2_TIME_ES,
+  CHAMPIONS_CUP_R2_XMAS_ES,
+} from '../../../../data/champions-cup-r2-2026';
+
+const PATH = CHAMPIONS_CUP_R2_EXPATS_ES;
+const PATH_EN = CHAMPIONS_CUP_R2_EXPATS_EN;
+const DOUBLE_ES = '/es/champions-cup-rugby-leinster-munster-madrid/sabado-doble-sesion-rugby/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const leinster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.es.includes('Leinster'))!;
+const munster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.es.includes('Munster'))!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Irlandeses y afición de rugby en Madrid: la Champions Cup de este sábado en Dubliners',
+  datePublished: '2026-12-10',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Irlandeses en Madrid: Champions Cup de este sábado | Dubliners'}
+  description={'Irlandeses y británicos, Erasmus y residentes en Madrid: Leinster–Sale 18:30 y Bristol Bears–Munster 21:00 hora de Madrid este sábado, en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol.'}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Irlandeses en Madrid, Champions Cup del sábado'} schema lang="es" />
+      <h1>Irlandeses y afición de rugby en Madrid: la Champions Cup de este sábado en Dubliners</h1>
+      <p class="small">Guía · 10 de diciembre de 2026 · a 2 días del pitido</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Pedir información</a>
+        <a class="btn btn-secondary" href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Guía Champions Cup</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        Si vives en Madrid — irlandés o británico, de Erasmus, o residente que sigue a <strong>Leinster</strong> o a <strong>Munster</strong> — el <strong>sábado 12 de diciembre de 2026</strong> hay Champions Cup en el centro. Dubliners, {SITE.address}, es el <strong>punto de encuentro</strong> de esa afición, <strong>a menos de un minuto de Sol</strong>. Los dos partidos van <strong>en directo en nuestras pantallas</strong> y en la pantalla grande.
+      </p>
+
+      <h2>Qué hay este sábado</h2>
+      <p>
+        Dos partidos de provincias irlandesas, uno detrás del otro, <strong>en directo en nuestras pantallas</strong>:
+      </p>
+      <ul>
+        <li>
+          <strong>{leinster.timeMadrid}</strong> hora de Madrid — {leinster.es} ({leinster.venueEs}; {leinster.kickOffLocal} hora local)
+        </li>
+        <li>
+          <strong>{munster.timeMadrid}</strong> hora de Madrid — {munster.es} ({munster.venueEs}; {munster.kickOffLocal} hora local)
+        </li>
+      </ul>
+      <p>
+        Rechequeado el 10 de diciembre de 2026 en <a href={CHAMPIONS_CUP_R2_LEINSTER_URL} rel="noopener noreferrer" target="_blank">epcrugby.com (Leinster–Sale)</a>: pitido a las <strong>17:30</strong> en Laya Arena, Dublín — las <strong>18:30</strong> en Madrid (CET). Misma comprobación en <a href={CHAMPIONS_CUP_R2_MUNSTER_URL} rel="noopener noreferrer" target="_blank">epcrugby.com (Bristol Bears–Munster)</a>: las <strong>20:00</strong> en Ashton Gate — las <strong>21:00</strong> en Madrid (CET). Horario del sábado en Dubliners: {sat.opens}–{sat.closes}.
+      </p>
+
+      <h2>Cuándo venir</h2>
+      <p>
+        Venid antes de las <strong>18:30</strong> si queréis Leinster y luego quedaros a Munster. Entrad a partir de las <strong>21:00</strong> si el partido es el de Munster. Quien vive en la ciudad y sigue a Sale Sharks o a Bristol Bears, bienvenidos en la misma sala. Inglés en la barra.
+      </p>
+      <p>
+        Guía: <a href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Champions Cup rugby junto a Sol</a>. Doble sesión: <a href={withBase(DOUBLE_ES)}>sábado 12 dic: doble sesión de rugby irlandés cerca de Sol</a>. Todos los pitidos de la jornada 2 en hora de Madrid: <a href={withBase(CHAMPIONS_CUP_R2_TIME_ES)}>Champions Cup jornada 2, guía de pitidos (vie 11–dom 13 dic)</a>. Si ya estás por el centro: <a href={withBase(CHAMPIONS_CUP_R2_XMAS_ES)}>sábado de Navidad en el centro de Madrid, luego rugby en Dubliners</a>.
+      </p>
+
+      <h2>Cómo llegar desde Sol</h2>
+      <p>
+        Metro <strong>Sol</strong> (líneas 1, 2 y 3), Metro Sevilla (línea 2) o Cercanías Sol. Dubliners está <strong>a menos de un minuto de Sol</strong>: hacia Carrera de San Jerónimo / Sevilla, Espoz y Mina, número 7, neón verde. Abre la ruta a pie con <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Pedir información</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Irish and rugby fans living in Madrid: this Saturday's Champions Cup at Dubliners</a>.</p>
+      <p class="small">Dubliners es un pub independiente, sin vinculación con la URC, EPCR ni los clubes.</p>
+    </div>
+  </section>
+</BaseLayout>

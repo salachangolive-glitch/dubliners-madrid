@@ -495,6 +495,13 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
+    link: {
+      href: '/elche-sevilla-friday-night-laliga-sol-11-december/',
+      hrefEs: '/es/elche-sevilla-viernes-noche-laliga-sol-11-diciembre/',
+      labelEn: 'Elche v Sevilla: Friday night LaLiga near Sol',
+      labelEs: 'Elche–Sevilla: viernes noche LaLiga junto a Sol',
+      hreflang: 'en',
+    },
   },
 {
     dateKey: '2026-12-12',

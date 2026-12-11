@@ -18,6 +18,12 @@
  * Revalidated 10 Dec 2026 (T−2, expats note): epcrugby.com match 293332 still
  * “Sat, 12 Dec 2026  - 17:30” Laya Arena; match 293335 still
  * “Sat, 12 Dec 2026  - 20:00” Ashton Gate. Madrid CET: 18:30 / 21:00. Unchanged.
+ *
+ * Revalidated 11 Dec 2026 (T−1): epcrugby.com 293332 still “Sat, 12 Dec 2026  - 17:30”
+ * Laya Arena; 293335 still “Sat, 12 Dec 2026  - 20:00” Ashton Gate.
+ * leinsterrugby.ie fixture/view/169 data-start-time=1797096600 (17:30 GMT → 18:30 Madrid);
+ * munsterrugby.ie fixture/view/1440 data-start-time=1797105600 (20:00 GMT → 21:00 Madrid).
+ * Times unchanged.
  */
 export const CHAMPIONS_CUP_GUIDE_EN = '/leinster-munster-champions-cup-madrid/';
 export const CHAMPIONS_CUP_GUIDE_ES = '/es/champions-cup-rugby-leinster-munster-madrid/';
@@ -41,6 +47,11 @@ export const CHAMPIONS_CUP_R2_EXPATS_EN =
   '/leinster-munster-champions-cup-madrid/irish-expats-madrid-champions-cup-saturday/';
 export const CHAMPIONS_CUP_R2_EXPATS_ES =
   '/es/champions-cup-rugby-leinster-munster-madrid/irlandeses-en-madrid-champions-cup-sabado/';
+
+export const CHAMPIONS_CUP_R2_TOMORROW_EN =
+  '/leinster-munster-champions-cup-madrid/rugby-tomorrow-near-sol-quick-guide/';
+export const CHAMPIONS_CUP_R2_TOMORROW_ES =
+  '/es/champions-cup-rugby-leinster-munster-madrid/rugby-manana-junto-a-sol-guia-rapida/';
 
 export const CHAMPIONS_CUP_R2_MATCHES = [
   {

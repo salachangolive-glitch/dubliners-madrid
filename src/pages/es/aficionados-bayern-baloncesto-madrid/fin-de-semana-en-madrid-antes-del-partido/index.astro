@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+
+const PATH = '/es/aficionados-bayern-baloncesto-madrid/fin-de-semana-en-madrid-antes-del-partido/';
+const PATH_EN = '/bayern-basketball-fans-madrid/madrid-weekend-before-the-game/';
+const PATH_DE = '/de/bayern-basketball-fans-madrid/vor-dem-spiel-wochenende-in-madrid/';
+const HUB = '/es/aficionados-bayern-baloncesto-madrid/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+const mon = OPENING_HOURS.find((d) => d.day === 'Monday')!;
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+
+// Martes 15 dic 2026, 20:45 Madrid (CET = 19:45Z), EuroLeague jornada 17, Movistar Arena.
+// Recheck 11 dic 2026:
+// - api-live.euroleague.net v1/games?seasonCode=E2026&gameCode=166: cetdate=2026-12-15T20:45:00,
+//   stadiumname=MOVISTAR ARENA, title=Regular Season Round 17, MAD vs MUN. Hora sin cambio.
+// Luces: esmadrid.com/agenda/navidadmadrid/luces-navidad-madrid (21 nov 2026–6 ene 2027;
+//   domingo–jueves 18:00–00:00, viernes y sábados 18:00–01:00). Mercado Plaza Mayor:
+//   esmadrid.com/navidad-madrid (finales de noviembre a finales de diciembre).
+// Retiro: esmadrid.com, otoño–invierno oct–mar 06:00–22:00 (actualizado 10 dic 2026).
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '¿Llegas antes? Tu fin de semana en Madrid antes del Real Madrid–Bayern',
+  datePublished: '2026-12-11',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'¿Llegas antes? Fin de semana en Madrid antes del Real Madrid–Bayern | Dubliners'}
+  description={'Afición del Bayern en Madrid antes del martes 15 de diciembre de 2026: fin de semana a pie desde Sol — Plaza Mayor, mercadillo y luces de Navidad, Gran Vía, Retiro — y el martes punto de encuentro en Dubliners, a menos de un minuto de Sol; el partido en directo en nuestras pantallas.'}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH, de: PATH_DE }}
+  ogImage="/images/facade-queue.jpg"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Fin de semana en Madrid antes del partido'} schema lang="es" />
+      <h1>¿Llegas antes? Tu fin de semana en Madrid antes del Real Madrid–Bayern</h1>
+      <p class="lead">
+        El partido de EuroLeague es el martes <strong>15 de diciembre de 2026</strong>, salto inicial a las <strong>20:45 hora de Madrid</strong>, en el Movistar Arena.
+        Si aterrizáis el fin de semana o el lunes, esta página es el centro a pie desde Sol — Plaza Mayor, mercadillo y luces de Navidad, Gran Vía, el Retiro — y el martes el punto de encuentro en Dubliners, <strong>a menos de un minuto de Sol</strong>.
+      </p>
+      <p class="small">Guía · 11 de diciembre de 2026 · Calle de Espoz y Mina 7 · martes {tue.opens}–{tue.closes}</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        La ficha, el mapa y el horario están en la <a href={withBase(HUB)}>guía de aficionados del Bayern de baloncesto</a>.
+        Esta página cubre solo los días previos al salto inicial: un fin de semana a pie por el centro para la afición visitante del Bayern, y el martes en Dubliners.
+      </p>
+
+      <h2>A pie desde Sol: Plaza Mayor, mercadillo y luces de Navidad</h2>
+      <p>
+        Puerta del Sol es donde subís del Metro o de Cercanías. Seguid a pie. A pocas calles al oeste está la Plaza Mayor; en Navidad el mercadillo está en la plaza.
+        Según <a href="https://www.esmadrid.com/navidad-madrid" rel="noopener noreferrer" target="_blank">esmadrid.com</a>, de finales de noviembre a finales de diciembre — el 12 al 14 de diciembre caen en esa ventana. Las horas de las casetas no figuran aquí; consultadlas en la plaza.
+      </p>
+      <p>
+        El alumbrado navideño de la ciudad, según <a href="https://www.esmadrid.com/agenda/navidadmadrid/luces-navidad-madrid" rel="noopener noreferrer" target="_blank">esmadrid.com (Luces Navidad Madrid)</a>, va del 21 de noviembre de 2026 al 6 de enero de 2027.
+        Viernes y sábados de 18:00 a 01:00; domingo a jueves de 18:00 a 00:00. El sábado 12 de diciembre es 18:00–01:00; el domingo 13 y el lunes 14, 18:00–00:00.
+      </p>
+
+      <h2>Gran Vía y el Retiro, también a pie desde Sol</h2>
+      <p>
+        Al norte de Sol, la Calle de Preciados lleva hacia Callao y Gran Vía — las mismas luces, una calle ancha, sin Metro para ese tramo.
+        Al este del centro está el Retiro. La ficha del parque en <a href="https://www.esmadrid.com/informacion-turistica/parque-del-retiro" rel="noopener noreferrer" target="_blank">esmadrid.com</a> da el horario de otoño–invierno (octubre a marzo) 06:00–22:00, también en diciembre. Aquí no inventamos tiempos de trayecto; dejad luz de día para el parque y volved a Sol antes de que se apaguen las luces.
+      </p>
+      <p>
+        Dubliners Irish Pub está en {SITE.address}, {SITE.postal} — <strong>a menos de un minuto de Sol</strong> — si el grupo quiere una pinta entre paseos. El sábado abrimos {sat.opens}–{sat.closes}; el domingo {sun.opens}–{sun.closes}; el lunes {mon.opens}–{mon.closes}. En barra se habla inglés, alemán y español.
+        La ruta a pie hasta la puerta: <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>.
+      </p>
+
+      <h2>Sábado, domingo y lunes</h2>
+      <p>
+        El sábado 12 y el domingo 13 de diciembre son para el centro: Sol, Plaza Mayor, Gran Vía cuando anochece, el Retiro mientras está abierto.
+        El lunes 14 es el último día tranquilo antes del pabellón — las mismas calles, las mismas luces hasta las 00:00, la misma puerta <strong>a menos de un minuto de Sol</strong> si queréis el punto de encuentro la víspera.
+      </p>
+      <p>
+        No hace falta un horario cerrado. Un paseo al día, Sol como vuelta, y el martes para el partido.
+      </p>
+
+      <h2>Martes: punto de encuentro en Dubliners antes del Movistar Arena</h2>
+      <p>
+        El martes 15 de diciembre Dubliners es el punto de encuentro / Treffpunkt, <strong>a menos de un minuto de Sol</strong>, desde las {tue.opens}.
+        Quedad en el neón verde del número 7 para que el punto de encuentro sea una sola calle. Desde aquí salís al Movistar Arena en transporte público cuando os encaje — horarios en la app de Metro de Madrid o en <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>, no en esta página. El trayecto está en <a href={withBase('/es/aficionados-bayern-baloncesto-madrid/de-sol-al-movistar-arena/')}>De Sol al Movistar Arena en transporte público</a>.
+      </p>
+      <p>
+        Datos del partido según la <a href="https://www.realmadrid.com/es-ES/baloncesto/partidos/euroliga/real-madrid-fc-bayern-munich/15-12-2026" rel="noopener noreferrer" target="_blank">página del partido del Real Madrid</a> y el feed de la EuroLeague (partido E2026_166, 20:45 en Madrid). Recheck el 11 de diciembre de 2026 en api-live.euroleague.net: la hora sigue siendo 20:45 hora de Madrid. En diciembre, Madrid y Múnich comparten huso horario.
+      </p>
+
+      <h2>¿Sin entrada? El partido en directo en nuestras pantallas</h2>
+      <p>
+        ¿Sin entrada para el pabellón? El Real Madrid–FC Bayern Munich se ve <strong>en directo en nuestras pantallas</strong> en Dubliners — en la <strong>pantalla grande</strong> y en el resto de pantallas de la sala, desde el salto inicial a las 20:45.
+        El mismo punto de encuentro, <strong>a menos de un minuto de Sol</strong>: los paseos del fin de semana y el martes por la noche en Sol, no en el Movistar Arena. El martes cerramos a las {tue.closes}.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Arriving early? Your Madrid weekend before Real Madrid v Bayern</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Kommt ihr früher? Euer Wochenende in Madrid vor Real Madrid gegen Bayern</a>.</p>
+      <p class="small">Dubliners es un pub independiente, sin vinculación con la EuroLeague, el Real Madrid ni el FC Bayern Munich.</p>
+    </div>
+  </section>
+</BaseLayout>

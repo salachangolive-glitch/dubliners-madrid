@@ -22,6 +22,8 @@ Hora en Europa/Madrid.
 | 2026-12-10 18:20 | T−2 | «Irlandeses y afición de rugby en Madrid: la Champions Cup de este sábado en Dubliners» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/irlandeses-en-madrid-champions-cup-sabado/ | `a7fb2b90` |
 | 2026-12-11 12:24 | T−1 | «Tomorrow Saturday: rugby near Sol — the essentials in one minute» | EN | https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/rugby-tomorrow-near-sol-quick-guide/ | `f1b56ce1` (merge `33e8b6a3`, PR [#181](https://github.com/salachangolive-glitch/dubliners-madrid/pull/181), gh-pages `8ff7369a`) |
 | 2026-12-11 12:24 | T−1 | «Mañana sábado: rugby junto a Sol, lo esencial en un minuto» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/rugby-manana-junto-a-sol-guia-rapida/ | `f1b56ce1` |
+| 2026-12-11 | T−1 | «Sale Sharks and Bristol Bears fans in Madrid this weekend: watch your team live near Sol» | EN | https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/sale-bristol-fans-madrid-saturday/ | (pendiente merge/deploy) |
+| 2026-12-11 | T−1 | «Afición de Sale Sharks y Bristol Bears en Madrid este fin de semana: tu equipo en directo junto a Sol» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/aficion-sale-bristol-madrid-sabado/ | (pendiente merge/deploy) |
 
 Temas/slugs ya usados (no repetir):
 - leinster-munster-champions-cup-madrid (hub EN)
@@ -42,6 +44,8 @@ Temas/slugs ya usados (no repetir):
 - irlandeses-en-madrid-champions-cup-sabado
 - rugby-tomorrow-near-sol-quick-guide
 - rugby-manana-junto-a-sol-guia-rapida
+- sale-bristol-fans-madrid-saturday
+- aficion-sale-bristol-madrid-sabado
 
 ## QA LIVE · 11 dic 2026, 12:24 (Europa/Madrid)
 

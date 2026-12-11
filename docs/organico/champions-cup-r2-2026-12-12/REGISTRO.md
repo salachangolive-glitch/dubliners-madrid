@@ -22,8 +22,8 @@ Hora en Europa/Madrid.
 | 2026-12-10 18:20 | T−2 | «Irlandeses y afición de rugby en Madrid: la Champions Cup de este sábado en Dubliners» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/irlandeses-en-madrid-champions-cup-sabado/ | `a7fb2b90` |
 | 2026-12-11 12:24 | T−1 | «Tomorrow Saturday: rugby near Sol — the essentials in one minute» | EN | https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/rugby-tomorrow-near-sol-quick-guide/ | `f1b56ce1` (merge `33e8b6a3`, PR [#181](https://github.com/salachangolive-glitch/dubliners-madrid/pull/181), gh-pages `8ff7369a`) |
 | 2026-12-11 12:24 | T−1 | «Mañana sábado: rugby junto a Sol, lo esencial en un minuto» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/rugby-manana-junto-a-sol-guia-rapida/ | `f1b56ce1` |
-| 2026-12-11 | T−1 | «Sale Sharks and Bristol Bears fans in Madrid this weekend: watch your team live near Sol» | EN | https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/sale-bristol-fans-madrid-saturday/ | (pendiente merge/deploy) |
-| 2026-12-11 | T−1 | «Afición de Sale Sharks y Bristol Bears en Madrid este fin de semana: tu equipo en directo junto a Sol» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/aficion-sale-bristol-madrid-sabado/ | (pendiente merge/deploy) |
+| 2026-12-11 18:30 | T−1 | «Sale Sharks and Bristol Bears fans in Madrid this weekend: watch your team live near Sol» | EN | https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/sale-bristol-fans-madrid-saturday/ | `49cd129b` (merge `19c761b6`, PR [#183](https://github.com/salachangolive-glitch/dubliners-madrid/pull/183), gh-pages `1cb10375`) |
+| 2026-12-11 18:30 | T−1 | «Afición de Sale Sharks y Bristol Bears en Madrid este fin de semana: tu equipo en directo junto a Sol» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/aficion-sale-bristol-madrid-sabado/ | `49cd129b` |
 
 Temas/slugs ya usados (no repetir):
 - leinster-munster-champions-cup-madrid (hub EN)
@@ -46,6 +46,25 @@ Temas/slugs ya usados (no repetir):
 - rugby-manana-junto-a-sol-guia-rapida
 - sale-bristol-fans-madrid-saturday
 - aficion-sale-bristol-madrid-sabado
+
+## QA LIVE · 11 dic 2026, 18:30 (Europa/Madrid)
+
+Commit en `main`: `19c761b6` (merge PR [#183](https://github.com/salachangolive-glitch/dubliners-madrid/pull/183), contenido `49cd129b`). Publicación `gh-pages`: `1cb10375` (`deploy: Pages from 19c761b6 (PR #183 Champions Cup T-1 Sale/Bristol fans)`). Pages `status: completed` / `conclusion: success`; workflow `pages-build-deployment` 48836754783 (47 s, success).
+
+Ficha revalidada 11 dic 2026 (T−1, afición inglesa de viaje): Leinster v Sale Sharks, Champions Cup, sáb 12 dic 2026, 17:30 Laya Arena (Dublín) = 18:30 Madrid (CET). Fuente: [epcrugby.com match 293332](https://www.epcrugby.com/champions-cup/matches/293332) (HTML: «Sat, 12 Dec 2026  - 17:30», Laya Arena). Bristol Bears v Munster, 20:00 Ashton Gate = 21:00 Madrid (CET). Fuente: [epcrugby.com match 293335](https://www.epcrugby.com/champions-cup/matches/293335) (HTML: «Sat, 12 Dec 2026  - 20:00», Ashton Gate). Un fetch en Markdown convirtió esas horas a 12:30 / 15:00 (zona US Eastern); el HTML en crudo sigue en hora local. Horarios sin cambio respecto a T−1 mañana / T−2 / T−3 / T−4.
+
+Ángulo distinto de las piezas T−1 (recordatorio en un minuto) y T−2 (residentes / sábado de Navidad): afición inglesa de Sale Sharks y Bristol Bears de viaje en Madrid este fin de semana; irlandeses de Leinster y Munster bienvenidos en la misma sala.
+
+Curl anti-caché: las 2 URLs nuevas + las 2 hubs EN/ES responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas en las piezas nuevas (oficial, official, best, mejor, proyector, aforo/capacidad, canal/channel, reservas, book, walk-in, orden de llegada). Sitemap-0 incluye ambas URLs. Enlazadas desde las hubs EN y ES.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/sale-bristol-fans-madrid-saturday/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/aficion-sale-bristol-madrid-sabado/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+
+LIVE y QA OK.
 
 ## QA LIVE · 11 dic 2026, 12:24 (Europa/Madrid)
 

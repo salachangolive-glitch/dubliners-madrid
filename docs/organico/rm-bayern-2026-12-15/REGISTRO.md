@@ -20,9 +20,9 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 | 2026-12-10 (T−5) 12:22 | T−5 | Sin entrada: ver Real Madrid–Bayern LIVE cerca de Sol (pantalla grande / Großbildleinwand en Dubliners; Treffpunkt / punto de encuentro / meeting point a menos de un minuto de Sol; pint y comida antes y después; live auf unseren Bildschirmen / live on our screens / en directo en nuestras pantallas). Hora verificada 10 dic 2026: api-live.euroleague.net `v1/games?seasonCode=E2026&gameCode=166` cetdate `2026-12-15T20:45:00` (sin cambio); realmadrid.com «15 dic - 19:45» UTC; feed E2026_166 `2026-12-15T19:45:00.000Z` confirmedDate+confirmedTime. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/kein-ticket-live-nahe-sol/ | `7fd5bcca` (merge `c9619cc5`, PR [#174](https://github.com/salachangolive-glitch/dubliners-madrid/pull/174), gh-pages `7db86c5c`) |
 | 2026-12-10 (T−5) 12:22 | T−5 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/no-ticket-watch-live-near-sol/ | `7fd5bcca` |
 | 2026-12-10 (T−5) 12:22 | T−5 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/sin-entrada-en-directo-junto-a-sol/ | `7fd5bcca` |
-| 2026-12-11 (T−4) | T−4 | ¿Llegas antes? Fin de semana en Madrid antes del Real Madrid–Bayern: afición del Bayern que llega el sábado, el domingo o el lunes; centro a pie desde Sol (Plaza Mayor, mercadillo y luces de Navidad, Gran Vía, Retiro, sin otros bares); martes punto de encuentro en Dubliners antes del Movistar Arena y LIVE / en directo en nuestras pantallas / live auf unseren Bildschirmen si no hay entrada. Hora verificada 11 dic 2026: api-live.euroleague.net `v1/games?seasonCode=E2026&gameCode=166` cetdate `2026-12-15T20:45:00` (sin cambio), stadiumname MOVISTAR ARENA, Round 17, MAD vs MUN. Luces esmadrid.com: vie–sáb 18:00–01:00, dom–jue 18:00–00:00 (21 nov 2026–6 ene 2027). Retiro esmadrid.com oct–mar 06:00–22:00. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/vor-dem-spiel-wochenende-in-madrid/ | (PR en curso) |
-| 2026-12-11 (T−4) | T−4 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/madrid-weekend-before-the-game/ | (PR en curso) |
-| 2026-12-11 (T−4) | T−4 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/fin-de-semana-en-madrid-antes-del-partido/ | (PR en curso) |
+| 2026-12-11 (T−4) 12:24 | T−4 | ¿Llegas antes? Fin de semana en Madrid antes del Real Madrid–Bayern: afición del Bayern que llega el sábado, el domingo o el lunes; centro a pie desde Sol (Plaza Mayor, mercadillo y luces de Navidad, Gran Vía, Retiro, sin otros bares); martes punto de encuentro en Dubliners antes del Movistar Arena y LIVE / en directo en nuestras pantallas / live auf unseren Bildschirmen si no hay entrada. Hora verificada 11 dic 2026: api-live.euroleague.net `v1/games?seasonCode=E2026&gameCode=166` cetdate `2026-12-15T20:45:00` (sin cambio), stadiumname MOVISTAR ARENA, Round 17, MAD vs MUN. Luces esmadrid.com: vie–sáb 18:00–01:00, dom–jue 18:00–00:00 (21 nov 2026–6 ene 2027). Retiro esmadrid.com oct–mar 06:00–22:00. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/vor-dem-spiel-wochenende-in-madrid/ | `a7e91a6e` (merge `029340f7`, PR [#180](https://github.com/salachangolive-glitch/dubliners-madrid/pull/180), gh-pages `8ff7369a`) |
+| 2026-12-11 (T−4) 12:24 | T−4 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/madrid-weekend-before-the-game/ | `a7e91a6e` |
+| 2026-12-11 (T−4) 12:24 | T−4 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/fin-de-semana-en-madrid-antes-del-partido/ | `a7e91a6e` |
 
 Temas/slugs ya usados (no repetir):
 
@@ -43,6 +43,23 @@ Temas/slugs ya usados (no repetir):
 - madrid-weekend-before-the-game
 - fin-de-semana-en-madrid-antes-del-partido
 - hubs `/bayern-basketball-fans-madrid/`, `/de/bayern-basketball-fans-madrid/`, `/es/aficionados-bayern-baloncesto-madrid/`
+
+## QA LIVE · 11 dic 2026, 12:24 (Europa/Madrid)
+
+Commit de contenido: `a7e91a6e`. Merge a `main`: `029340f7` (PR [#180](https://github.com/salachangolive-glitch/dubliners-madrid/pull/180)). Tip de `main` al QA: `33e8b6a3` (incluye el merge posterior de Champions Cup). Publicación `gh-pages` LIVE: `8ff7369a` (`deploy: Pages from 33e8b6a3`; el deploy propio desde `029340f7` fue `847adc50` y quedó subsumido). Fecha/hora del partido verificada: api-live.euroleague.net juego 166, `cetdate=2026-12-15T20:45:00` (20:45 hora de Madrid, sin cambio); stadiumname MOVISTAR ARENA, Round 17, MAD vs MUN. Luces: esmadrid.com 21 nov 2026–6 ene 2027, viernes y sábados 18:00–01:00, domingo a jueves 18:00–00:00. Retiro: esmadrid.com, octubre–marzo 06:00–22:00. Pages build success (`pages-build-deployment` 48772642067).
+
+Curl anti-caché a las 12:24 (Europa/Madrid): las 3 URLs nuevas + las 3 hubs EN/ES/DE responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas en las piezas nuevas (oficial, official, best, mejor, proyector, projector, Beamer, aforo/capacidad, canal/channel, reservas, reservations, book, walk-in, orden de llegada). Sitemap-0 incluye las tres URLs. Enlazadas desde las hubs EN, ES y DE.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/vor-dem-spiel-wochenende-in-madrid/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/madrid-weekend-before-the-game/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/fin-de-semana-en-madrid-antes-del-partido/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+
+LIVE y QA OK.
 
 ## QA LIVE · 10 dic 2026, 12:22 (Europa/Madrid)
 

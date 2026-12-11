@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import {
+  CHAMPIONS_CUP_GUIDE_EN,
+  CHAMPIONS_CUP_R2_LEINSTER_URL,
+  CHAMPIONS_CUP_R2_MATCHES,
+  CHAMPIONS_CUP_R2_MUNSTER_URL,
+  CHAMPIONS_CUP_R2_SALE_BRISTOL_EN,
+  CHAMPIONS_CUP_R2_SALE_BRISTOL_ES,
+  CHAMPIONS_CUP_R2_TOMORROW_EN,
+} from '../../../data/champions-cup-r2-2026';
+
+const PATH = CHAMPIONS_CUP_R2_SALE_BRISTOL_EN;
+const PATH_ES = CHAMPIONS_CUP_R2_SALE_BRISTOL_ES;
+const DOUBLE_EN = '/leinster-munster-champions-cup-madrid/saturday-rugby-double-header/';
+const LEINSTER_EN = '/leinster-munster-champions-cup-madrid/leinster-sale-saturday-meeting-point/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const leinster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.en.includes('Leinster'))!;
+const munster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.en.includes('Munster'))!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Sale Sharks and Bristol Bears fans in Madrid this weekend: watch your team live near Sol',
+  datePublished: '2026-12-11',
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Sale Sharks and Bristol Bears fans in Madrid this weekend | Dubliners'}
+  description={'If you are in Madrid this weekend: Leinster v Sale 18:30 and Bristol Bears v Munster 21:00 Madrid time, LIVE on our big screen at Dubliners, less than a minute from Sol.'}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Sale Sharks and Bristol Bears fans in Madrid'} schema />
+      <h1>Sale Sharks and Bristol Bears fans in Madrid this weekend: watch your team live near Sol</h1>
+      <p class="small">Guide · 11 December 2026 · one day to kick-off</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+        <a class="btn btn-secondary" href={withBase(CHAMPIONS_CUP_GUIDE_EN)}>Champions Cup hub</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        If you’re in Madrid this weekend — visiting from England, or already here — and you follow <strong>Sale Sharks</strong> or <strong>Bristol Bears</strong>, Saturday <strong>12 December 2026</strong> is your Champions Cup night in the centre. Both matches are <strong>LIVE on our screens</strong> and on the big screen at Dubliners, {SITE.address}, a <strong>meeting point</strong> <strong>less than a minute from Sol</strong>. Leinster and Munster supporters are welcome in the same room.
+      </p>
+
+      <h2>Your two kick-offs (Madrid time)</h2>
+      <ul>
+        <li>
+          <strong>{leinster.timeMadrid}</strong> — {leinster.en} ({leinster.venueEn}; {leinster.kickOffLocal} local)
+        </li>
+        <li>
+          <strong>{munster.timeMadrid}</strong> — {munster.en} ({munster.venueEn}; {munster.kickOffLocal} local)
+        </li>
+      </ul>
+      <p>
+        Rechecked 11 December 2026 on <a href={CHAMPIONS_CUP_R2_LEINSTER_URL} rel="noopener noreferrer" target="_blank">epcrugby.com (Leinster v Sale)</a>: kick-off <strong>17:30</strong> at Laya Arena — <strong>18:30</strong> in Madrid (CET). Same check on <a href={CHAMPIONS_CUP_R2_MUNSTER_URL} rel="noopener noreferrer" target="_blank">epcrugby.com (Bristol Bears v Munster)</a>: <strong>20:00</strong> at Ashton Gate — <strong>21:00</strong> in Madrid (CET). Saturday hours: {sat.opens}–{sat.closes}.
+      </p>
+      <p>
+        Come along ahead of <strong>18:30</strong> if Sale is your match, then stay for Bristol at <strong>21:00</strong> — or join for the evening game if that is the one you came for. English at the bar.
+      </p>
+      <p>
+        Hub: <a href={withBase(CHAMPIONS_CUP_GUIDE_EN)}>Champions Cup rugby near Sol</a>. Tomorrow in one minute: <a href={withBase(CHAMPIONS_CUP_R2_TOMORROW_EN)}>rugby near Sol, the essentials</a>. Double header: <a href={withBase(DOUBLE_EN)}>Saturday 12 Dec: Irish rugby double header near Sol</a>. Leinster v Sale from Madrid: <a href={withBase(LEINSTER_EN)}>Saturday meeting point near Sol</a>.
+      </p>
+
+      <h2>How to get here from Sol</h2>
+      <p>
+        Metro <strong>Sol</strong> (lines 1, 2 and 3), Metro Sevilla (line 2) or Cercanías Sol. Dubliners is <strong>less than a minute from Sol</strong>: toward Carrera de San Jerónimo / Sevilla, into Espoz y Mina, number 7, green neon. Open the walking route with <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Afición de Sale y Bristol en Madrid el sábado: tu equipo en directo junto a Sol</a>.</p>
+      <p class="small">Dubliners is an independent pub, not affiliated with the URC, EPCR or the clubs.</p>
+    </div>
+  </section>
+</BaseLayout>

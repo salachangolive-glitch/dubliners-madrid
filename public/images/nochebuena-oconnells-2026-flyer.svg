@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Nochebuena en O'Connell's — 24 de diciembre desde las 18:00</title>
+  <desc id="desc">Flyer Dubliners y O'Connell's: una sola sede en Espoz y Mina 7 junto a Sol, apertura 24 de diciembre a las 18:00.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d2818"/>
+      <stop offset="55%" stop-color="#1a4d2e"/>
+      <stop offset="100%" stop-color="#0f1f14"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5d67b"/>
+      <stop offset="100%" stop-color="#c9a227"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect x="48" y="48" width="1104" height="579" rx="24" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <text x="600" y="118" text-anchor="middle" fill="#e8f5e9" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700">Dubliners</text>
+  <text x="600" y="162" text-anchor="middle" fill="#b8dfc4" font-family="system-ui, sans-serif" font-size="28" letter-spacing="6">+</text>
+  <text x="600" y="218" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="700">O&apos;Connell&apos;s</text>
+  <text x="600" y="278" text-anchor="middle" fill="#d4af37" font-family="system-ui, sans-serif" font-size="28" font-weight="600" letter-spacing="2">UNA SOLA SEDE · ESPOZ Y MINA 7</text>
+  <text x="600" y="390" text-anchor="middle" fill="url(#gold)" font-family="system-ui, sans-serif" font-size="96" font-weight="800" letter-spacing="4">24 DIC</text>
+  <text x="600" y="490" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="58" font-weight="700" letter-spacing="3">DESDE LAS 18:00</text>
+  <text x="600" y="562" text-anchor="middle" fill="#b8dfc4" font-family="system-ui, sans-serif" font-size="26">Equipo Dubliners + equipo O&apos;Connell&apos;s · Nochebuena</text>
+  <text x="600" y="610" text-anchor="middle" fill="#8fbc8f" font-family="system-ui, sans-serif" font-size="22">Puerta del Sol · Madrid</text>
+</svg>

@@ -911,6 +911,77 @@ ul {
   margin: 0;
 }
 
+/* Home — Nochebuena / Christmas Eve at O'Connell's (Dec 2026, single venue). */
+.home-nochebuena-flyer-wrap {
+  margin: 0;
+  background: #0f1f14;
+  border-bottom: 3px solid var(--gold);
+}
+
+.home-nochebuena-flyer__visual {
+  display: block;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.home-nochebuena-flyer__img {
+  display: block;
+  width: 100%;
+  max-height: min(52vh, 520px);
+  object-fit: cover;
+  object-position: center center;
+}
+
+.home-nochebuena-flyer__copy {
+  padding: 1.1rem 1rem 1.35rem;
+  color: #e8f5e9;
+  text-align: center;
+}
+
+.home-nochebuena-flyer__kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b8dfc4;
+}
+
+.home-nochebuena-flyer__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+  color: #fff;
+  line-height: 1.2;
+}
+
+.home-nochebuena-flyer__date {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.5rem, 6vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  line-height: 1.15;
+}
+
+.home-nochebuena-flyer__sub {
+  margin: 0 auto 1rem;
+  max-width: 36rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: #d4e8d8;
+}
+
+.home-nochebuena-flyer__cta {
+  justify-content: center;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .home-nochebuena-flyer__img {
+    max-height: min(42vh, 480px);
+  }
+}
+
 /* Home EN/ES — PSV eve video above hero (temp until PSV_HOME_VIDEO_UNTIL_ISO). */
 .home-psv-eve {
   margin: 0;

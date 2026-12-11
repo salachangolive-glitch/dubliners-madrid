@@ -1,0 +1,66 @@
+---
+/**
+ * P0 home flyer — Christmas Eve at O'Connell's only (24 Dec from 18:00).
+ * Visual + accessible HTML. CTAs → O'Connell's Maps pin.
+ */
+import { withBase } from '../site';
+import {
+  NOCHEBUENA_FLYER_IMAGE,
+  NOCHEBUENA_GUIDE_EN,
+  NOCHEBUENA_GUIDE_ES,
+  NOCHEBUENA_HOME_SHOW_FROM,
+  NOCHEBUENA_HOME_SHOW_UNTIL,
+  OCONNELL_MAPS,
+} from '../data/nochebuena-oconnells-2026';
+import { madridToday } from '../data/fixtures';
+
+interface Props { lang?: 'en' | 'es' }
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const today = madridToday();
+if (today < NOCHEBUENA_HOME_SHOW_FROM || today > NOCHEBUENA_HOME_SHOW_UNTIL) return null;
+
+const guide = withBase(es ? NOCHEBUENA_GUIDE_ES : NOCHEBUENA_GUIDE_EN);
+const alt = es
+  ? "Nochebuena en O'Connell's: 24 de diciembre desde las 18:00. Dubliners y O'Connell's, una sola sede en Calle de Espoz y Mina 7 junto a Sol."
+  : "Christmas Eve at O'Connell's: 24 December from 18:00. Dubliners and O'Connell's — one venue at Calle de Espoz y Mina 7 by Puerta del Sol.";
+const headline = es ? "Nochebuena en O'Connell's" : "Christmas Eve at O'Connell's";
+const sub = es
+  ? 'El equipo de Dubliners se une al de O’Connell’s esa noche. Una sola puerta: Espoz y Mina 7.'
+  : 'The Dubliners team joins O’Connell’s that night. One door: Espoz y Mina 7.';
+const dateLine = es ? '24 DIC · DESDE LAS 18:00' : '24 DEC · FROM 18:00';
+const ctaMaps = es ? "Cómo llegar a O'Connell's" : "Get directions to O'Connell's";
+const ctaGuide = es ? 'Detalles de Nochebuena' : 'Christmas Eve details';
+---
+
+<section
+  class="home-nochebuena-flyer-wrap"
+  id={es ? 'nochebuena-oconnells-2026' : 'christmas-eve-oconnells-2026'}
+  data-home-block="nochebuena-oconnells-2026"
+  data-show-from={NOCHEBUENA_HOME_SHOW_FROM}
+  data-show-until={NOCHEBUENA_HOME_SHOW_UNTIL}
+  aria-label={headline}
+>
+  <a class="home-nochebuena-flyer__visual" href={OCONNELL_MAPS} rel="noopener noreferrer" target="_blank">
+    <img
+      class="home-nochebuena-flyer__img"
+      src={withBase(NOCHEBUENA_FLYER_IMAGE)}
+      alt={alt}
+      width="1200"
+      height="675"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    />
+  </a>
+  <div class="container home-nochebuena-flyer__copy">
+    <p class="home-nochebuena-flyer__kicker">{es ? 'Un solo plan · una sola sede' : 'One plan · one venue'}</p>
+    <h2 class="home-nochebuena-flyer__title">{headline}</h2>
+    <p class="home-nochebuena-flyer__date" aria-hidden="true">{dateLine}</p>
+    <p class="home-nochebuena-flyer__sub">{sub}</p>
+    <div class="home-nochebuena-flyer__cta cta-row">
+      <a class="btn btn-gold" href={OCONNELL_MAPS} rel="noopener noreferrer" target="_blank">{ctaMaps}</a>
+      <a class="btn btn-primary" href={guide}>{ctaGuide}</a>
+    </div>
+  </div>
+</section>

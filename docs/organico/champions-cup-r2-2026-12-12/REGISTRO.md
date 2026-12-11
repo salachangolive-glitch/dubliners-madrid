@@ -20,6 +20,8 @@ Hora en Europa/Madrid.
 | 2026-12-10 12:19 | T−2 | «Haz un día de ello: sábado de Navidad en el centro de Madrid, luego rugby en Dubliners» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/sabado-rugby-navidad-plan-sol/ | `49834b24` |
 | 2026-12-10 18:20 | T−2 | «Irish and rugby fans living in Madrid: this Saturday's Champions Cup at Dubliners» | EN | https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/irish-expats-madrid-champions-cup-saturday/ | `a7fb2b90` (merge `ac31e365`, PR [#176](https://github.com/salachangolive-glitch/dubliners-madrid/pull/176), gh-pages `41ba6556`) |
 | 2026-12-10 18:20 | T−2 | «Irlandeses y afición de rugby en Madrid: la Champions Cup de este sábado en Dubliners» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/irlandeses-en-madrid-champions-cup-sabado/ | `a7fb2b90` |
+| 2026-12-11 12:24 | T−1 | «Tomorrow Saturday: rugby near Sol — the essentials in one minute» | EN | https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/rugby-tomorrow-near-sol-quick-guide/ | `f1b56ce1` (merge `33e8b6a3`, PR [#181](https://github.com/salachangolive-glitch/dubliners-madrid/pull/181), gh-pages `8ff7369a`) |
+| 2026-12-11 12:24 | T−1 | «Mañana sábado: rugby junto a Sol, lo esencial en un minuto» | ES | https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/rugby-manana-junto-a-sol-guia-rapida/ | `f1b56ce1` |
 
 Temas/slugs ya usados (no repetir):
 - leinster-munster-champions-cup-madrid (hub EN)
@@ -38,6 +40,27 @@ Temas/slugs ya usados (no repetir):
 - sabado-rugby-navidad-plan-sol
 - irish-expats-madrid-champions-cup-saturday
 - irlandeses-en-madrid-champions-cup-sabado
+- rugby-tomorrow-near-sol-quick-guide
+- rugby-manana-junto-a-sol-guia-rapida
+
+## QA LIVE · 11 dic 2026, 12:24 (Europa/Madrid)
+
+Commit en `main`: `33e8b6a3` (merge PR [#181](https://github.com/salachangolive-glitch/dubliners-madrid/pull/181), contenido `f1b56ce1`). Publicación `gh-pages`: `8ff7369a` (`deploy: Pages from 33e8b6a3 (PR #181 Champions Cup T-1 rugby tomorrow Sol)`). Pages `status: completed` / `conclusion: success`; workflow `pages-build-deployment` 48772642067 (44 s, success).
+
+Ficha revalidada 11 dic 2026 (T−1): Leinster v Sale Sharks, Champions Cup, sáb 12 dic 2026, 17:30 Laya Arena (Dublín) = 18:30 Madrid (CET). Fuentes: [epcrugby.com match 293332](https://www.epcrugby.com/champions-cup/matches/293332) (HTML: «Sat, 12 Dec 2026  - 17:30», Laya Arena) y [leinsterrugby.ie fixture/view/169](https://www.leinsterrugby.ie/fixture/view/169) (`data-start-time=1797096600`, «12.12.26» / «17:30»). Bristol Bears v Munster, 20:00 Ashton Gate = 21:00 Madrid (CET). Fuentes: [epcrugby.com match 293335](https://www.epcrugby.com/champions-cup/matches/293335) (HTML: «Sat, 12 Dec 2026  - 20:00», Ashton Gate) y [munsterrugby.ie fixture/view/1440](https://www.munsterrugby.ie/fixture/view/1440) (`data-start-time=1797105600`, «20:00»). Horarios sin cambio respecto a T−2 / T−3 / T−4.
+
+Ángulo distinto de las piezas T−2 (residentes / sábado de Navidad): recordatorio de último momento, lo esencial en un minuto — las dos horas en hora de Madrid, punto de encuentro y cómo llegar desde Sol.
+
+Curl anti-caché: las 2 URLs nuevas + las 2 hubs EN/ES responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas en las piezas nuevas (oficial, official, best, mejor, proyector, aforo/capacidad, canal/channel, reservas, book, walk-in, orden de llegada). Sitemap-0 incluye ambas URLs. Enlazadas desde las hubs EN y ES.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/rugby-tomorrow-near-sol-quick-guide/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/rugby-manana-junto-a-sol-guia-rapida/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/leinster-munster-champions-cup-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/es/champions-cup-rugby-leinster-munster-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+
+LIVE y QA OK.
 
 ## QA LIVE · 10 dic 2026, 18:20 (Europa/Madrid)
 

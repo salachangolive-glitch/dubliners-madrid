@@ -30,6 +30,13 @@
  * 293335 still “Sat, 12 Dec 2026  - 20:00” Ashton Gate. Madrid CET: 18:30 / 21:00.
  * Markdown converters may show 12:30 / 15:00 (US Eastern); the raw HTML is local.
  * Times unchanged.
+ *
+ * Revalidated 12 Dec 2026 (T0, today at Sol): raw HTML on
+ * epcrugby.com 293332 still “Sat, 12 Dec 2026  - 17:30” Laya Arena
+ * (`2026-12-12T17:30:00.000Z`); 293335 still “Sat, 12 Dec 2026  - 20:00”
+ * Ashton Gate (`2026-12-12T20:00:00.000Z`). Madrid CET: 18:30 / 21:00.
+ * Markdown converters may show 12:30 / 15:00 (US Eastern); the raw HTML is local.
+ * Times unchanged.
  */
 export const CHAMPIONS_CUP_GUIDE_EN = '/leinster-munster-champions-cup-madrid/';
 export const CHAMPIONS_CUP_GUIDE_ES = '/es/champions-cup-rugby-leinster-munster-madrid/';
@@ -63,6 +70,11 @@ export const CHAMPIONS_CUP_R2_SALE_BRISTOL_EN =
   '/leinster-munster-champions-cup-madrid/sale-bristol-fans-madrid-saturday/';
 export const CHAMPIONS_CUP_R2_SALE_BRISTOL_ES =
   '/es/champions-cup-rugby-leinster-munster-madrid/aficion-sale-bristol-madrid-sabado/';
+
+export const CHAMPIONS_CUP_R2_TODAY_EN =
+  '/leinster-munster-champions-cup-madrid/rugby-today-champions-cup-near-sol/';
+export const CHAMPIONS_CUP_R2_TODAY_ES =
+  '/es/champions-cup-rugby-leinster-munster-madrid/rugby-hoy-champions-cup-junto-a-sol/';
 
 export const CHAMPIONS_CUP_R2_MATCHES = [
   {

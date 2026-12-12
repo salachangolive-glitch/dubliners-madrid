@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+
+const PATH = '/bayern-basketball-fans-madrid/euroleague-preview-real-madrid-bayern/';
+const PATH_ES = '/es/aficionados-bayern-baloncesto-madrid/previa-euroleague-real-madrid-bayern/';
+const PATH_DE = '/de/bayern-basketball-fans-madrid/euroleague-vorschau-real-madrid-bayern/';
+const HUB = '/bayern-basketball-fans-madrid/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+
+// Tuesday 15 Dec 2026, 20:45 Madrid (CET = 19:45Z), EuroLeague RS round 17, Movistar Arena.
+// Rechecked 12 Dec 2026:
+// - api-live.euroleague.net v1/games?seasonCode=E2026&gameCode=166: cetdate=2026-12-15T20:45:00,
+//   stadiumname=MOVISTAR ARENA, title=Regular Season Round 17, MAD vs MUN, played=false.
+// - Incrowd feed E2026_166: date 2026-12-15T19:45:00.000Z, confirmedDate+confirmedTime true,
+//   venue MOVISTAR ARENA, status confirmed, Round 17.
+// Standings (api-live.euroleague.net v1/standings?seasonCode=E2026, group Regular Season,
+//   gamenumber=16): Real Madrid ranking 8, 9-7, +97; FC Bayern Munich ranking 17, 4-12, -106.
+// Recent results (incrowd team feeds, status=result): MAD Paris 80-75, Madrid 89-77 Barcelona,
+//   Madrid 108-93 Zalgiris; MUN Milan 81-66, Bayern 77-87 Paris, Bayern 79-87 Maccabi.
+// H2H in game-166 history: 2026-02-26 MAD 93-70 MUN; 2025-10-28 MUN 90-84 MAD.
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'EuroLeague preview: Real Madrid v Bayern — what’s at stake, LIVE by Sol',
+  datePublished: '2026-12-12',
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'EuroLeague preview: Real Madrid v Bayern — what’s at stake, LIVE by Sol | Dubliners'}
+  description={'Real Madrid v FC Bayern Munich, EuroLeague round 17, Tuesday 15 December 2026, 20:45 Madrid time, Movistar Arena. Table after 16 games, recent scores, and the game LIVE on our screens at Dubliners — meeting point less than a minute from Sol.'}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES, de: PATH_DE }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'EuroLeague preview: Real Madrid v Bayern'} schema />
+      <h1>EuroLeague preview: Real Madrid v Bayern — what’s at stake, LIVE by Sol</h1>
+      <p class="lead">
+        Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>. EuroLeague Regular Season round 17, Real Madrid v FC Bayern Munich at the Movistar Arena.
+        Table and recent scores as published by the EuroLeague after 16 games — and the match <strong>LIVE on our screens</strong> at Dubliners, <strong>less than a minute from Sol</strong>.
+      </p>
+      <p class="small">Guide · 12 December 2026 · Calle de Espoz y Mina 7 · Tuesday {tue.opens}–{tue.closes}</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        Fixture, map and Tuesday hours sit on the <a href={withBase(HUB)}>Bayern basketball meeting-point hub</a>.
+        This page is only the EuroLeague table and recent results before tip-off, plus where the game is <strong>LIVE on our screens</strong> by Sol.
+      </p>
+
+      <h2>The fixture: Tuesday 15 December, 20:45, Movistar Arena</h2>
+      <p>
+        Real Madrid host FC Bayern Munich in EuroLeague Regular Season round 17. Tip-off is <strong>20:45 Madrid time</strong> at the Movistar Arena.
+        Rechecked 12 December 2026 on the EuroLeague live API (season E2026, game 166): 15 December 2026, 20:45; stadium MOVISTAR ARENA; Real Madrid v FC Bayern Munich; not yet played.
+        The EuroLeague feed lists the same instant as 15 December 2026, 19:45 UTC, with date and time confirmed. Madrid and Munich share the same clock in December.
+      </p>
+
+      <h2>What’s at stake after 16 Regular Season games</h2>
+      <p>
+        EuroLeague Regular Season standings after 16 games (same API, 12 December 2026), 20 teams:
+      </p>
+      <ul>
+        <li><strong>Real Madrid</strong> — 8th, 9 wins and 7 losses, points 1499–1402 (+97).</li>
+        <li><strong>FC Bayern Munich</strong> — 17th, 4 wins and 12 losses, points 1378–1484 (−106).</li>
+      </ul>
+      <p>
+        Round 17 is this meeting in Madrid. No forecast here: only the published table and the published scores.
+      </p>
+
+      <h2>Recent EuroLeague results</h2>
+      <p>Real Madrid, last three Regular Season games (EuroLeague feed, status result):</p>
+      <ul>
+        <li>10 December 2026 — Paris Basketball 80–75 Real Madrid (away).</li>
+        <li>3 December 2026 — Real Madrid 89–77 FC Barcelona (home).</li>
+        <li>25 November 2026 — Real Madrid 108–93 Zalgiris Kaunas (home).</li>
+      </ul>
+      <p>FC Bayern Munich, last three Regular Season games:</p>
+      <ul>
+        <li>10 December 2026 — Armani Olimpia Milan 81–66 FC Bayern Munich (away).</li>
+        <li>3 December 2026 — FC Bayern Munich 77–87 Paris Basketball (home).</li>
+        <li>24 November 2026 — FC Bayern Munich 79–87 Maccabi Rapyd Tel Aviv (home).</li>
+      </ul>
+      <p>
+        Last two meetings in the EuroLeague history attached to game 166: 26 February 2026, Real Madrid 93–70 FC Bayern Munich; 28 October 2025, FC Bayern Munich 90–84 Real Madrid.
+      </p>
+
+      <h2>Where to watch it LIVE, less than a minute from Sol</h2>
+      <p>
+        Dubliners Irish Pub is at {SITE.address}, {SITE.postal} — <strong>less than a minute from Sol</strong>.
+        On Tuesday night Real Madrid v FC Bayern Munich is <strong>LIVE on our screens</strong>: on the <strong>big screen</strong> and the other screens in the room, from tip-off.
+        Meeting point / Treffpunkt for Bayern basketball fans in the centre, and for anyone in Madrid who wants the same game.
+      </p>
+      <p>
+        Leave Puerta del Sol toward Carrera de San Jerónimo / Sevilla, then into Calle de Espoz y Mina; the green neon is at number 7.
+        Metro Sol (lines 1, 2 and 3), Metro Sevilla (line 2) or Cercanías Sol. Open the walking route with <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>.
+      </p>
+      <ul>
+        <li><strong>{tue.opens}</strong> — Dubliners opens. English and German are welcome at the bar.</li>
+        <li><strong>20:45</strong> — Tip-off. Real Madrid v FC Bayern Munich <strong>LIVE on our screens</strong>.</li>
+        <li><strong>After the game</strong> — Tuesday we are open until {tue.closes}.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Previa EuroLeague: Real Madrid–Bayern, qué hay en juego y en directo junto a Sol</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">EuroLeague-Vorschau: Real Madrid gegen Bayern, was auf dem Spiel steht, LIVE an der Sol</a>.</p>
+      <p class="small">Dubliners is an independent pub, not affiliated with the EuroLeague, Real Madrid or FC Bayern Munich.</p>
+    </div>
+  </section>
+</BaseLayout>

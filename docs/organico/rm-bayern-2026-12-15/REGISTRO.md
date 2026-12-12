@@ -23,6 +23,9 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 | 2026-12-11 (T−4) 12:24 | T−4 | ¿Llegas antes? Fin de semana en Madrid antes del Real Madrid–Bayern: afición del Bayern que llega el sábado, el domingo o el lunes; centro a pie desde Sol (Plaza Mayor, mercadillo y luces de Navidad, Gran Vía, Retiro, sin otros bares); martes punto de encuentro en Dubliners antes del Movistar Arena y LIVE / en directo en nuestras pantallas / live auf unseren Bildschirmen si no hay entrada. Hora verificada 11 dic 2026: api-live.euroleague.net `v1/games?seasonCode=E2026&gameCode=166` cetdate `2026-12-15T20:45:00` (sin cambio), stadiumname MOVISTAR ARENA, Round 17, MAD vs MUN. Luces esmadrid.com: vie–sáb 18:00–01:00, dom–jue 18:00–00:00 (21 nov 2026–6 ene 2027). Retiro esmadrid.com oct–mar 06:00–22:00. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/vor-dem-spiel-wochenende-in-madrid/ | `a7e91a6e` (merge `029340f7`, PR [#180](https://github.com/salachangolive-glitch/dubliners-madrid/pull/180), gh-pages `8ff7369a`) |
 | 2026-12-11 (T−4) 12:24 | T−4 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/madrid-weekend-before-the-game/ | `a7e91a6e` |
 | 2026-12-11 (T−4) 12:24 | T−4 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/fin-de-semana-en-madrid-antes-del-partido/ | `a7e91a6e` |
+| 2026-12-12 (T−3) 12:18 | T−3 | Previa del partido: Real Madrid–Bayern, qué hay en juego en la EuroLeague, y dónde verlo en directo junto a Sol. Solo datos API/feed EuroLeague: jornada 17, 20:45 Madrid, Movistar Arena; clasificación tras 16 jornadas (MAD 8º 9-7, MUN 17º 4-12); últimos resultados y dos H2H del historial del juego 166; LIVE / en directo en nuestras pantallas / big screen; punto de encuentro a menos de un minuto de Sol. Hora verificada 12 dic 2026: api-live.euroleague.net `v1/games?seasonCode=E2026&gameCode=166` cetdate `2026-12-15T20:45:00` (sin cambio); feed E2026_166 `2026-12-15T19:45:00.000Z` confirmedDate+confirmedTime; standings `gamenumber=16`. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/euroleague-vorschau-real-madrid-bayern/ | `a597e164` (merge `826e37c3`, PR [#189](https://github.com/salachangolive-glitch/dubliners-madrid/pull/189), gh-pages `757af3bc`) |
+| 2026-12-12 (T−3) 12:18 | T−3 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/euroleague-preview-real-madrid-bayern/ | `a597e164` |
+| 2026-12-12 (T−3) 12:18 | T−3 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/previa-euroleague-real-madrid-bayern/ | `a597e164` |
 
 Temas/slugs ya usados (no repetir):
 
@@ -42,7 +45,27 @@ Temas/slugs ya usados (no repetir):
 - vor-dem-spiel-wochenende-in-madrid
 - madrid-weekend-before-the-game
 - fin-de-semana-en-madrid-antes-del-partido
+- euroleague-vorschau-real-madrid-bayern
+- euroleague-preview-real-madrid-bayern
+- previa-euroleague-real-madrid-bayern
 - hubs `/bayern-basketball-fans-madrid/`, `/de/bayern-basketball-fans-madrid/`, `/es/aficionados-bayern-baloncesto-madrid/`
+
+## QA LIVE · 12 dic 2026, 12:18 (Europa/Madrid)
+
+Commit de contenido: `a597e164`. Merge a `main`: `826e37c3` (PR [#189](https://github.com/salachangolive-glitch/dubliners-madrid/pull/189), MERGED). Publicación `gh-pages` LIVE: `757af3bc` (`deploy: Pages from 826e37c3`). Fecha/hora del partido verificada: api-live.euroleague.net juego 166, `cetdate=2026-12-15T20:45:00` (20:45 hora de Madrid, sin cambio); stadiumname MOVISTAR ARENA, Round 17, MAD vs MUN, played=false. Feed incrowd E2026_166 `2026-12-15T19:45:00.000Z`, confirmedDate+confirmedTime true. Clasificación `v1/standings?seasonCode=E2026` tras 16 jornadas: Real Madrid 8º 9-7 +97; FC Bayern Munich 17º 4-12 −106. Pages build success (`pages-build-deployment` 48967803050).
+
+Curl anti-caché a las 12:18 (Europa/Madrid): las 3 URLs nuevas + las 3 hubs EN/ES/DE responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas en las piezas nuevas (oficial, official, best, mejor, proyector, projector, Beamer, aforo/capacidad, canal/channel, reservas, reservations, book, walk-in, orden de llegada). Sitemap-0 incluye las tres URLs. Enlazadas desde las hubs EN, ES y DE.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/euroleague-vorschau-real-madrid-bayern/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/euroleague-preview-real-madrid-bayern/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/previa-euroleague-real-madrid-bayern/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+
+LIVE y QA OK.
 
 ## QA LIVE · 11 dic 2026, 12:24 (Europa/Madrid)
 

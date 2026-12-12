@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../site';
+import { OPENING_HOURS } from '../../data/hours';
+import { dublinersOrganizer } from '../../data/schema-event';
+
+const PATH = '/liverpool-leeds-saturday-afternoon-sol-12-december/';
+const PATH_ES = '/es/liverpool-leeds-sabado-tarde-sol-12-diciembre/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const metroMaps = 'https://www.metromadrid.es/en/travel-on-metro';
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: 'Liverpool vs Leeds United — Premier League (screening at Dubliners Madrid)',
+  description:
+    'Liverpool vs Leeds United (Premier League) shown LIVE on the screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol, Madrid.',
+  inLanguage: 'en',
+  startDate: '2026-12-12T16:00:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'BarOrPub',
+    name: 'Dubliners Irish Pub',
+    alternateName: 'Dubliners Madrid',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Calle de Espoz y Mina 7',
+      addressLocality: 'Madrid',
+      postalCode: '28012',
+      addressCountry: 'ES',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: 40.4158342, longitude: -3.7022626 },
+    hasMap: SITE.mapsUrl,
+  },
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: 'Liverpool' },
+  awayTeam: { '@type': 'SportsTeam', name: 'Leeds United' },
+  url: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Liverpool v Leeds Sat 12 Dec, 16:00 — afternoon Premier near Sol | Dubliners'}
+  description={
+    'Saturday 12 December 2026, 16:00 Madrid: Liverpool vs Leeds United on our screens at Dubliners by Puerta del Sol — the early Premier League kick-off before Saturday night football and rugby.'
+  }
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={eventLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Liverpool v Leeds, Saturday afternoon'} schema />
+      <h1>Saturday afternoon: Liverpool v Leeds from Puerta del Sol</h1>
+      <p class="lead">
+        <strong>Saturday 12 December 2026</strong>, kick-off <strong>16:00 Madrid time</strong>: <strong>Liverpool vs Leeds United</strong> at Anfield — <strong>LIVE on our screens</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/whats-on/')}>What&apos;s On</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Tea-time Premier in the centre</h2>
+      <p>
+        This is the <strong>16:00</strong> slot on a busy Madrid Saturday: the game at Anfield finishes with evening still ahead on the screens — more Premier League, LaLiga and Champions Cup rugby are listed for later. Settle in from mid-afternoon for Liverpool and Leeds; we do not name a TV broadcaster.
+      </p>
+      <p>
+        English football weekends draw a mixed crowd by Sol — Erasmus students, UK visitors and regulars who follow the Premier League from Spain. Dubliners is an independent Irish pub, not linked to Liverpool FC or Leeds United.
+      </p>
+
+      <h2>At the pub</h2>
+      <p>
+        Saturday hours {sat.opens}–{sat.closes}. Kick-off at 16:00 is inside those hours, so the full match runs <strong>LIVE on our screens</strong> in the room. See <a href={withBase('/whats-on/')}>What&apos;s On</a> for every confirmed kick-off today in Madrid time.
+      </p>
+
+      <h2>Address and map</h2>
+      <p>
+        <strong>{SITE.address}</strong>, {SITE.postal}, Madrid. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Open route in Google Maps</a>.
+      </p>
+      <MapEmbed />
+
+      <h2>Getting here from Sol (metro)</h2>
+      <p>
+        Dubliners sits beside <strong>Metro Sol</strong> (lines 1, 2 and 3) and <strong>Metro Sevilla</strong> (line 2). From the square it is a short walk down Espoz y Mina. Network maps: <a href={metroMaps} rel="noopener noreferrer" target="_blank">metromadrid.es</a> or <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>.
+      </p>
+
+      <p class="small">
+        Kick-off verified 12 December 2026 against the live What&apos;s On board (16:00 Europe/Madrid).
+      </p>
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Liverpool–Leeds sábado por la tarde junto a Sol</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

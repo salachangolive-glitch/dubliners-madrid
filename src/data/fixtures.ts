@@ -522,6 +522,13 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
+    link: {
+      href: '/liverpool-leeds-saturday-afternoon-sol-12-december/',
+      hrefEs: '/es/liverpool-leeds-sabado-tarde-sol-12-diciembre/',
+      labelEn: 'Liverpool v Leeds: Saturday afternoon near Sol',
+      labelEs: 'Liverpool–Leeds: sábado por la tarde junto a Sol',
+      hreflang: 'en',
+    },
   },
 {
     dateKey: '2026-12-12',

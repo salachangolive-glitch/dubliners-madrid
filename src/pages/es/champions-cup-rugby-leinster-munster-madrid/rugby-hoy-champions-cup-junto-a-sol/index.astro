@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+import {
+  CHAMPIONS_CUP_GUIDE_ES,
+  CHAMPIONS_CUP_R2_LEINSTER_URL,
+  CHAMPIONS_CUP_R2_MATCHES,
+  CHAMPIONS_CUP_R2_MUNSTER_URL,
+  CHAMPIONS_CUP_R2_TODAY_EN,
+  CHAMPIONS_CUP_R2_TODAY_ES,
+} from '../../../../data/champions-cup-r2-2026';
+
+const PATH = CHAMPIONS_CUP_R2_TODAY_ES;
+const PATH_EN = CHAMPIONS_CUP_R2_TODAY_EN;
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const leinster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.es.includes('Leinster'))!;
+const munster = CHAMPIONS_CUP_R2_MATCHES.find((m) => m.es.includes('Munster'))!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Hoy en Sol: Champions Cup en directo esta tarde y esta noche',
+  datePublished: '2026-12-12',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Hoy en Sol: Champions Cup en directo esta tarde y esta noche | Dubliners'}
+  description={'Hoy sábado 12 de diciembre: Leinster–Sale 18:30 y Bristol Bears–Munster 21:00 hora de Madrid, en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol.'}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Hoy en Sol: Champions Cup en directo'} schema lang="es" />
+      <h1>Hoy en Sol: Champions Cup en directo esta tarde y esta noche</h1>
+      <p class="small">Guía · sábado 12 de diciembre de 2026 · día de partido</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Pedir información</a>
+        <a class="btn btn-secondary" href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Guía Champions Cup</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        <strong>Hoy, sábado 12 de diciembre de 2026</strong>, dos partidos de la Champions Cup van <strong>en directo en nuestras pantallas</strong> y en la pantalla grande en Dubliners, {SITE.address} — <strong>punto de encuentro</strong> para aficiones irlandesas, inglesas y para quien sigue el rugby en Madrid, <strong>a menos de un minuto de Sol</strong>.
+      </p>
+
+      <h2>Pitidos de hoy (hora de Madrid)</h2>
+      <ul>
+        <li>
+          <strong>{leinster.timeMadrid}</strong> — {leinster.es}
+        </li>
+        <li>
+          <strong>{munster.timeMadrid}</strong> — {munster.es}
+        </li>
+      </ul>
+      <p>
+        Rechequeado el 12 de diciembre de 2026 en <a href={CHAMPIONS_CUP_R2_LEINSTER_URL} rel="noopener noreferrer" target="_blank">epcrugby.com (Leinster–Sale)</a>: pitido a las <strong>17:30</strong> en Laya Arena — las <strong>18:30</strong> en Madrid (CET). Misma comprobación en <a href={CHAMPIONS_CUP_R2_MUNSTER_URL} rel="noopener noreferrer" target="_blank">epcrugby.com (Bristol Bears–Munster)</a>: las <strong>20:00</strong> en Ashton Gate — las <strong>21:00</strong> en Madrid (CET). Horario del sábado: {sat.opens}–{sat.closes}.
+      </p>
+      <p>
+        Guía completa: <a href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Champions Cup rugby junto a Sol</a>.
+      </p>
+
+      <h2>A qué hora acercarse</h2>
+      <p>
+        Acércate antes de las <strong>18:30</strong> si quieres Leinster–Sale desde el primer pitido. Quédate para Munster a las <strong>21:00</strong>, o entra más tarde si ese es el partido que vienes a ver. Inglés en la barra.
+      </p>
+
+      <h2>Punto de encuentro hoy</h2>
+      <p>
+        Afición irlandesa de provincias, afición inglesa de club y rugby en general coinciden hoy en la misma sala, esta tarde y esta noche. Leinster y Munster, Sale Sharks y Bristol Bears, y quien siga la Champions Cup desde Madrid: Dubliners es el <strong>punto de encuentro</strong>, <strong>a menos de un minuto de Sol</strong>.
+      </p>
+
+      <h2>Cómo llegar desde Sol</h2>
+      <p>
+        Metro <strong>Sol</strong> (líneas 1, 2 y 3), Metro Sevilla (línea 2) o Cercanías Sol. Dubliners está <strong>a menos de un minuto de Sol</strong>: hacia Carrera de San Jerónimo / Sevilla, Espoz y Mina, número 7, neón verde. Abre la ruta a pie con <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Pedir información</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Today at Sol: Champions Cup LIVE this afternoon and tonight</a>.</p>
+      <p class="small">Dubliners es un pub independiente, sin vinculación con la URC, EPCR ni los clubes.</p>
+    </div>
+  </section>
+</BaseLayout>

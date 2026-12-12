@@ -18,5 +18,7 @@ export const NOCHEBUENA_GUIDE_EN = '/christmas-eve-oconnells-sol-24-december/';
 export const NOCHEBUENA_GUIDE_ES = '/es/nochebuena-oconnells-sol-24-diciembre/';
 
 export const NOCHEBUENA_FLYER_IMAGE = '/images/nochebuena-oconnells-2026-flyer.svg';
+/** Compact home banner (Ovidio 12 Dec 2026). */
+export const NOCHEBUENA_FLYER_IMAGE_COMPACT = '/images/nochebuena-oconnells-2026-flyer-compact.svg';
 
 export const OCONNELL_ADDRESS = 'Calle de Espoz y Mina 7, 28012 Madrid';

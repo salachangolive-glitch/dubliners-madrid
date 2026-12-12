@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+
+const PATH = '/es/aficionados-bayern-baloncesto-madrid/previa-euroleague-real-madrid-bayern/';
+const PATH_EN = '/bayern-basketball-fans-madrid/euroleague-preview-real-madrid-bayern/';
+const PATH_DE = '/de/bayern-basketball-fans-madrid/euroleague-vorschau-real-madrid-bayern/';
+const HUB = '/es/aficionados-bayern-baloncesto-madrid/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+
+// Martes 15 dic 2026, 20:45 Madrid (CET = 19:45Z), EuroLeague jornada 17, Movistar Arena.
+// Recheck 12 dic 2026:
+// - api-live.euroleague.net v1/games?seasonCode=E2026&gameCode=166: cetdate=2026-12-15T20:45:00,
+//   stadiumname=MOVISTAR ARENA, title=Regular Season Round 17, MAD vs MUN, played=false.
+// - Feed incrowd E2026_166: 2026-12-15T19:45:00.000Z, confirmedDate+confirmedTime true.
+// Clasificación (api-live v1/standings?seasonCode=E2026, jornada 16): MAD 8º 9-7 +97; MUN 17º 4-12 −106.
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Previa EuroLeague: Real Madrid–Bayern, qué hay en juego y en directo junto a Sol',
+  datePublished: '2026-12-12',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Previa EuroLeague: Real Madrid–Bayern, qué hay en juego y en directo junto a Sol | Dubliners'}
+  description={'Real Madrid–FC Bayern Munich, EuroLeague jornada 17, martes 15 de diciembre de 2026, 20:45 hora de Madrid, Movistar Arena. Clasificación tras 16 jornadas, resultados recientes y el partido en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol.'}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH, de: PATH_DE }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Previa EuroLeague: Real Madrid–Bayern'} schema lang="es" />
+      <h1>Previa EuroLeague: Real Madrid–Bayern, qué hay en juego y en directo junto a Sol</h1>
+      <p class="lead">
+        Martes <strong>15 de diciembre de 2026</strong>, salto inicial a las <strong>20:45 hora de Madrid</strong>. EuroLeague, temporada regular, jornada 17, Real Madrid–FC Bayern Munich en el Movistar Arena.
+        Clasificación y resultados recientes según la EuroLeague tras 16 jornadas — y el partido <strong>en directo en nuestras pantallas</strong> en Dubliners, <strong>a menos de un minuto de Sol</strong>.
+      </p>
+      <p class="small">Guía · 12 de diciembre de 2026 · Calle de Espoz y Mina 7 · martes {tue.opens}–{tue.closes}</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        La ficha, el mapa y el horario del martes están en la <a href={withBase(HUB)}>guía de aficionados del Bayern de baloncesto</a>.
+        Esta página es solo la clasificación y los resultados recientes antes del salto inicial, y dónde se ve el partido <strong>en directo en nuestras pantallas</strong> junto a Sol.
+      </p>
+
+      <h2>El partido: martes 15 de diciembre, 20:45, Movistar Arena</h2>
+      <p>
+        El Real Madrid recibe al FC Bayern Munich en la jornada 17 de la temporada regular de la EuroLeague. El salto inicial es a las <strong>20:45 hora de Madrid</strong> en el Movistar Arena.
+        Recheck el 12 de diciembre de 2026 en la API en vivo de la EuroLeague (temporada E2026, partido 166): 15 de diciembre de 2026, 20:45; pabellón MOVISTAR ARENA; Real Madrid–FC Bayern Munich; aún no disputado.
+        El feed de la EuroLeague marca el mismo instante como 15 de diciembre de 2026, 19:45 UTC, con fecha y hora confirmadas. En diciembre, Madrid y Múnich comparten huso horario.
+      </p>
+
+      <h2>Qué hay en juego tras 16 jornadas</h2>
+      <p>
+        Clasificación de la temporada regular de la EuroLeague tras 16 jornadas (misma API, 12 de diciembre de 2026), 20 equipos:
+      </p>
+      <ul>
+        <li><strong>Real Madrid</strong> — 8º, 9 victorias y 7 derrotas, puntos 1499–1402 (+97).</li>
+        <li><strong>FC Bayern Munich</strong> — 17º, 4 victorias y 12 derrotas, puntos 1378–1484 (−106).</li>
+      </ul>
+      <p>
+        La jornada 17 es este partido en Madrid. Aquí no hay pronóstico: solo la tabla publicada y los marcadores publicados.
+      </p>
+
+      <h2>Resultados recientes en la EuroLeague</h2>
+      <p>Real Madrid, últimos tres partidos de la temporada regular (feed EuroLeague, estado result):</p>
+      <ul>
+        <li>10 de diciembre de 2026 — Paris Basketball 80–75 Real Madrid (fuera).</li>
+        <li>3 de diciembre de 2026 — Real Madrid 89–77 FC Barcelona (casa).</li>
+        <li>25 de noviembre de 2026 — Real Madrid 108–93 Zalgiris Kaunas (casa).</li>
+      </ul>
+      <p>FC Bayern Munich, últimos tres partidos de la temporada regular:</p>
+      <ul>
+        <li>10 de diciembre de 2026 — Armani Olimpia Milan 81–66 FC Bayern Munich (fuera).</li>
+        <li>3 de diciembre de 2026 — FC Bayern Munich 77–87 Paris Basketball (casa).</li>
+        <li>24 de noviembre de 2026 — FC Bayern Munich 79–87 Maccabi Rapyd Tel Aviv (casa).</li>
+      </ul>
+      <p>
+        Los dos últimos enfrentamientos en el historial del partido 166: 26 de febrero de 2026, Real Madrid 93–70 FC Bayern Munich; 28 de octubre de 2025, FC Bayern Munich 90–84 Real Madrid.
+      </p>
+
+      <h2>Dónde verlo en directo, a menos de un minuto de Sol</h2>
+      <p>
+        Dubliners Irish Pub está en {SITE.address}, {SITE.postal} — <strong>a menos de un minuto de Sol</strong>.
+        El martes por la noche el Real Madrid–FC Bayern Munich se ve <strong>en directo en nuestras pantallas</strong>: en la <strong>pantalla grande</strong> y en el resto de pantallas de la sala, desde el salto inicial.
+        Punto de encuentro / Treffpunkt para aficionados del Bayern de baloncesto en el centro, y para quien viva en Madrid y quiera el mismo partido.
+      </p>
+      <p>
+        Salid de Puerta del Sol hacia Carrera de San Jerónimo / Sevilla y entrad en la Calle de Espoz y Mina; el neón verde está en el número 7.
+        Metro Sol (líneas 1, 2 y 3), Metro Sevilla (línea 2) o Cercanías Sol. La ruta a pie: <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>.
+      </p>
+      <ul>
+        <li><strong>{tue.opens}</strong> — Abre Dubliners. En barra se habla inglés, alemán y español.</li>
+        <li><strong>20:45</strong> — Salto inicial. Real Madrid–FC Bayern Munich <strong>en directo en nuestras pantallas</strong>.</li>
+        <li><strong>Después del partido</strong> — El martes cerramos a las {tue.closes}.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">EuroLeague preview: Real Madrid v Bayern — what’s at stake, LIVE by Sol</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">EuroLeague-Vorschau: Real Madrid gegen Bayern, was auf dem Spiel steht, LIVE an der Sol</a>.</p>
+      <p class="small">Dubliners es un pub independiente, sin vinculación con la EuroLeague, el Real Madrid ni el FC Bayern Munich.</p>
+    </div>
+  </section>
+</BaseLayout>

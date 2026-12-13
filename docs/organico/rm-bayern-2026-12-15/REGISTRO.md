@@ -26,6 +26,9 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 | 2026-12-12 (T−3) 12:18 | T−3 | Previa del partido: Real Madrid–Bayern, qué hay en juego en la EuroLeague, y dónde verlo en directo junto a Sol. Solo datos API/feed EuroLeague: jornada 17, 20:45 Madrid, Movistar Arena; clasificación tras 16 jornadas (MAD 8º 9-7, MUN 17º 4-12); últimos resultados y dos H2H del historial del juego 166; LIVE / en directo en nuestras pantallas / big screen; punto de encuentro a menos de un minuto de Sol. Hora verificada 12 dic 2026: api-live.euroleague.net `v1/games?seasonCode=E2026&gameCode=166` cetdate `2026-12-15T20:45:00` (sin cambio); feed E2026_166 `2026-12-15T19:45:00.000Z` confirmedDate+confirmedTime; standings `gamenumber=16`. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/euroleague-vorschau-real-madrid-bayern/ | `a597e164` (merge `826e37c3`, PR [#189](https://github.com/salachangolive-glitch/dubliners-madrid/pull/189), gh-pages `757af3bc`) |
 | 2026-12-12 (T−3) 12:18 | T−3 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/euroleague-preview-real-madrid-bayern/ | `a597e164` |
 | 2026-12-12 (T−3) 12:18 | T−3 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/previa-euroleague-real-madrid-bayern/ | `a597e164` |
+| 2026-12-13 (T−2) | T−2 | Después del partido: de vuelta a Sol. Transporte público de vuelta hacia Sol (mismas paradas realmadrid.com, sin horarios inventados; enlace al artículo Sol–Movistar Arena); el centro en Navidad por la noche (luces esmadrid.com 21 nov 2026–6 ene 2027, dom–jue 18:00–00:00); Dubliners punto de encuentro / Treffpunkt / meeting point a menos de un minuto de Sol; LIVE / en directo en nuestras pantallas / Großbildleinwand si no hay entrada. Sin grupos organizados ni quedadas de peñas. Hora verificada 13 dic 2026: api-live.euroleague.net `v2/competitions/E/seasons/E2026/games/166` localDate `2026-12-15T20:45:00` (sin cambio), utc `2026-12-15T19:45:00Z`, Confirmed, Round 17, MAD vs MUN, MOVISTAR ARENA. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/nach-dem-spiel-zurueck-nach-sol/ | (pendiente merge) |
+| 2026-12-13 (T−2) | T−2 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/after-the-game-back-to-sol/ | (pendiente merge) |
+| 2026-12-13 (T−2) | T−2 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/despues-del-partido-de-vuelta-a-sol/ | (pendiente merge) |
 
 Temas/slugs ya usados (no repetir):
 
@@ -48,6 +51,9 @@ Temas/slugs ya usados (no repetir):
 - euroleague-vorschau-real-madrid-bayern
 - euroleague-preview-real-madrid-bayern
 - previa-euroleague-real-madrid-bayern
+- nach-dem-spiel-zurueck-nach-sol
+- after-the-game-back-to-sol
+- despues-del-partido-de-vuelta-a-sol
 - hubs `/bayern-basketball-fans-madrid/`, `/de/bayern-basketball-fans-madrid/`, `/es/aficionados-bayern-baloncesto-madrid/`
 
 ## QA LIVE · 12 dic 2026, 12:18 (Europa/Madrid)

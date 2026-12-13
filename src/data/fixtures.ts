@@ -792,6 +792,13 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
+    link: {
+      href: '/crystal-palace-manchester-united-sunday-evening-sol-13-december/',
+      hrefEs: '/es/crystal-palace-manchester-united-domingo-noche-sol-13-diciembre/',
+      labelEn: 'Palace v Man United: Sunday evening near Sol',
+      labelEs: 'Palace–Man United: domingo noche junto a Sol',
+      hreflang: 'en',
+    },
   },
 {
     dateKey: '2026-12-13',

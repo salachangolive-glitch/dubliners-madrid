@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../site';
+import { OPENING_HOURS } from '../../data/hours';
+import { dublinersOrganizer } from '../../data/schema-event';
+
+const PATH = '/crystal-palace-manchester-united-sunday-evening-sol-13-december/';
+const PATH_ES = '/es/crystal-palace-manchester-united-domingo-noche-sol-13-diciembre/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const metroMaps = 'https://www.metromadrid.es/en/travel-on-metro';
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: 'Crystal Palace vs Manchester United — Premier League (screening at Dubliners Madrid)',
+  description:
+    'Crystal Palace vs Manchester United (Premier League) shown LIVE on the screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol, Madrid.',
+  inLanguage: 'en',
+  startDate: '2026-12-13T20:00:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'BarOrPub',
+    name: 'Dubliners Irish Pub',
+    alternateName: 'Dubliners Madrid',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Calle de Espoz y Mina 7',
+      addressLocality: 'Madrid',
+      postalCode: '28012',
+      addressCountry: 'ES',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: 40.4158342, longitude: -3.7022626 },
+    hasMap: SITE.mapsUrl,
+  },
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: 'Crystal Palace' },
+  awayTeam: { '@type': 'SportsTeam', name: 'Manchester United' },
+  url: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Palace v Man United Sun 13 Dec, 20:00 — Sunday Premier near Sol | Dubliners'}
+  description={
+    'Sunday 13 December 2026, 20:00 Madrid: Crystal Palace vs Manchester United on our screens at Dubliners by Puerta del Sol — Sunday night Premier before the late LaLiga kick-offs on the board.'
+  }
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={eventLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Palace v Man United, Sunday evening'} schema />
+      <h1>Sunday evening Premier: Crystal Palace v Manchester United from Puerta del Sol</h1>
+      <p class="lead">
+        <strong>Sunday 13 December 2026</strong>, kick-off <strong>20:00 Madrid time</strong>: <strong>Crystal Palace vs Manchester United</strong> at Selhurst Park — <strong>LIVE on our screens</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/whats-on/')}>What&apos;s On</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Sunday night football in the centre</h2>
+      <p>
+        A full Sunday on the screens: NFL from 19:00, this Premier League match at 20:00, and more football listed later — see <a href={withBase('/whats-on/')}>What&apos;s On</a> for every confirmed kick-off in Madrid time. The game is played in London; in Madrid you watch it indoors by Sol. We do not name a TV broadcaster.
+      </p>
+      <p>
+        Dubliners is an independent Irish pub, not linked to the Premier League, Crystal Palace or Manchester United.
+      </p>
+
+      <h2>At the pub</h2>
+      <p>
+        Sunday hours {sun.opens}–{sun.closes}. Kick-off at 20:00 is inside those hours, so the full match runs <strong>LIVE on our screens</strong> in the room.
+      </p>
+
+      <h2>Address and map</h2>
+      <p>
+        <strong>{SITE.address}</strong>, {SITE.postal}, Madrid. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Open route in Google Maps</a>.
+      </p>
+      <MapEmbed />
+
+      <h2>Getting here from Sol (metro)</h2>
+      <p>
+        Dubliners sits beside <strong>Metro Sol</strong> (lines 1, 2 and 3) and <strong>Metro Sevilla</strong> (line 2). From the square it is a short walk down Espoz y Mina. Network maps: <a href={metroMaps} rel="noopener noreferrer" target="_blank">metromadrid.es</a> or <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>.
+      </p>
+
+      <p class="small">
+        Kick-off verified 13 December 2026 against the live What&apos;s On board (20:00 Europe/Madrid).
+      </p>
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Crystal Palace–Manchester United domingo por la noche junto a Sol</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

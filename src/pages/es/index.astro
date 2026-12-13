@@ -131,6 +131,11 @@ const description =
             Deporte en directo (mar 24–dom 29 nov, hora de Madrid), en directo en nuestras pantallas: <strong>Real Madrid–PSV</strong> martes 24 a las 21:00 (Champions, punto de encuentro) · <strong>Atlético–Viking</strong> miércoles 25 a las 21:00 (Champions, punto de encuentro) · <strong>Arsenal–Man City</strong> domingo 29 a las 17:30 (Premier). También rugby: <a href={withBase('/es/rugby-nations-finals-fin-de-semana-sol/')}>seis pruebas Nations Championship 27–29</a> en el cuadro. Confirmados en pantallas; si coinciden, pantallas distintas.
           </p>
         )}
+        {todayKey >= '2026-12-13' && todayKey <= '2026-12-20' && (
+          <p data-show-until="2026-12-20">
+            Deporte en directo esta semana (lun 14–dom 20 dic, hora de Madrid), en directo en nuestras pantallas: EuroLeague <strong>Real Madrid–FC Bayern Munich</strong> martes 15 a las 20:45 (punto de encuentro / Treffpunkt) · LaLiga <strong>Barcelona–Real Sociedad</strong> sábado 19 a las 21:00 y <strong>Deportivo–Real Madrid</strong> domingo 20 a las 21:00. Lista completa en <a href={withBase('/es/partidos/')}>Partidos</a>.
+          </p>
+        )}
         <div class="cta-row">
           <a class="btn btn-gold" data-track-event="whats_on_cta_click" href={withBase('/es/partidos/')}>Partidos de esta semana</a>
           <a class="btn btn-secondary" href={withBase('/es/bar-deportivo-madrid/')}>Bar deportivo Madrid</a>

@@ -31,11 +31,19 @@ const faqLd = {
         "@type": "Answer",
         "text": "Confirmed matches and kick-off times (Madrid time) are listed on What’s On."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I go out near Puerta del Sol?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dubliners is an Irish pub on Calle de Espoz y Mina 7, a short walk from Puerta del Sol. Open daily from 12:00 until 02:00 (02:30 Friday and Saturday). Locals, visitors and students use the same bar."
+      }
     }
   ]
 };
 const title = "Night Out near Sol, Madrid | Late Irish Pub until 02:30 — Dubliners";
-const description = "Things to do at night near Puerta del Sol: an English-speaking Irish pub open until 02:00 (02:30 Fri–Sat), live football, Wednesday €1 shots.";
+const description = "Where to go out near Puerta del Sol: English-speaking Irish pub on Espoz y Mina 7. Open daily from 12:00 until 02:00 (02:30 Fri–Sat). Locals, visitors and Erasmus."
 ---
 
 <BaseLayout title={title} description={description} path="/night-out-near-sol-madrid/" ogImage="/images/facade.jpg">
@@ -43,7 +51,7 @@ const description = "Things to do at night near Puerta del Sol: an English-speak
     <div class="container">
       <Breadcrumb current="Night out near Sol" />
       <h1>Night out near Sol: a late Irish pub in the centre</h1>
-      <p class="lead">Looking for somewhere to go tonight around Puerta del Sol? Dubliners on Espoz y Mina 7 stays open late, shows live sport and welcomes visitors in English.</p>
+      <p class="lead">Looking for bars near Puerta del Sol, or somewhere to go out in Madrid centre tonight? Dubliners on Espoz y Mina 7 stays open late every day, shows live sport when listed, and welcomes visitors in English.</p>
       <div class="cta-row">
         <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Directions</a>
         <a class="btn btn-secondary" href={withBase('/whats-on/')}>What’s On</a>
@@ -55,11 +63,13 @@ const description = "Things to do at night near Puerta del Sol: an English-speak
       <h2>Open late, every day</h2>
       <p>Monday to Thursday and Sunday 12:00–02:00; Friday and Saturday 12:00–02:30.</p>
       <h2>Match nights</h2>
-      <p>Live football and more on DAZN, Movistar and Premier Sports. Check <a href={withBase('/whats-on/')}>What’s On</a> for confirmed matches in Madrid time.</p>
+      <p>Live football and other confirmed sport go on the screens. Check <a href={withBase('/whats-on/')}>What’s On</a> for named fixtures in Madrid time; if a slot is empty, ask at the bar.</p>
+      <h2>Tourists, locals and Erasmus — every day</h2>
+      <p>This is not only a match-night room. Visitors staying around Sol, people who live in Madrid centre and Erasmus students use the same Irish pub from 12:00. English at the bar, a short walk from the square, indoor space when Plaza Mayor is busy or wet.</p>
       <h2>Wednesday: €1 shots</h2>
       <p>Every Wednesday the pub runs its €1 shots promo — see <a href={withBase('/wednesday-1-euro-shots-madrid/')}>Wednesday €1 shots</a>.</p>
-      <h2>Going to a gig? Pre- and post-gig Irish pub in Sol</h2>
-      <p>Heading to a concert at the Movistar Arena — like Deep Purple on Tuesday 20 October 2026 (21:00) or Fontaines D.C. on Thursday 22 October 2026 (20:45), per the venue? Over from the UK or Ireland for the gig? Start or finish your night at Dubliners, an Irish pub on Calle de Espoz y Mina 7, off Puerta del Sol. Open until 02:00 Monday to Thursday.</p>
+      <h2>After a concert or a walk around Sol</h2>
+      <p>If you are heading to a gig in the centre, or you have already walked Puerta del Sol and Plaza Mayor, start or finish at Dubliners on Calle de Espoz y Mina 7. Open until 02:00 Monday to Thursday and Sunday; 02:30 Friday and Saturday.</p>
       <h2>Getting here</h2>
       <p>Metro Sol (L1, L2, L3) or Sevilla (L2); from Puerta del Sol take Calle de Espoz y Mina and look for the green neon at number 7.</p>
       <LinkHub
@@ -84,6 +94,8 @@ const description = "Things to do at night near Puerta del Sol: an English-speak
         <dd>Yes, Dubliners is an English-speaking Irish pub.</dd>
         <dt><strong>What’s on tonight?</strong></dt>
         <dd>Confirmed matches and kick-off times (Madrid time) are listed on What’s On.</dd>
+        <dt><strong>Where can I go out near Puerta del Sol?</strong></dt>
+        <dd>Dubliners is an Irish pub on Calle de Espoz y Mina 7, a short walk from the square. Open daily from 12:00 until 02:00 (02:30 Friday and Saturday).</dd>
       </dl>
       <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
     </div>

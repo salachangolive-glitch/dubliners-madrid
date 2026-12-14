@@ -32,9 +32,9 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 | 2026-12-13 (T−2) 18:17 | T−2 | Llegas el lunes? Primera tarde junto a Sol: afición del Bayern que aterriza el lunes 14 dic o el martes por la mañana; aeropuerto/estaciones a Sol (Metro/Cercanías Sol, crtm.es, sin minutos inventados); paseo corto Sol / Plaza Mayor / luces de Navidad (esmadrid.com 21 nov 2026–6 ene 2027, dom–jue 18:00–00:00); Dubliners meeting point / Treffpunkt / punto de encuentro a menos de un minuto de Sol el día de partido; LIVE / en directo en nuestras pantallas / Großbildleinwand. Hora verificada 13 dic 2026: api-live.euroleague.net `v2/competitions/E/seasons/E2026/games/166` localDate `2026-12-15T20:45:00` (sin cambio), utc `2026-12-15T19:45:00Z`, confirmedHour true, Confirmed, Round 17, MAD vs MUN, MOVISTAR ARENA. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/ankunft-am-montag-erster-abend-an-der-sol/ | `b3310d24` (merge `166d10c9`, PR [#196](https://github.com/salachangolive-glitch/dubliners-madrid/pull/196), gh-pages `69698f7f`) |
 | 2026-12-13 (T−2) 18:17 | T−2 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/arriving-monday-first-evening-near-sol/ | `b3310d24` |
 | 2026-12-13 (T−2) 18:17 | T−2 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/llegas-el-lunes-primera-tarde-junto-a-sol/ | `b3310d24` |
-| 2026-12-14 (T−1) | T−1 | Mañana, día de partido: el martes hora a hora desde Sol (tarde por el centro/Sol; punto de encuentro en Dubliners antes del partido; ir al Movistar Arena — Metro Goya L2/L4, O’Donnell L6, crtm.es, sin minutos inventados; sin entrada: LIVE / en directo en nuestras pantallas / Großbildleinwand). Hora verificada 14 dic 2026: api-live.euroleague.net `v2/competitions/E/seasons/E2026/games?teamCode=MAD` identifier E2026_166 `localDate=2026-12-15T20:45:00` (sin cambio), utc `2026-12-15T19:45:00Z`, confirmedDate+confirmedHour true, Confirmed, Round 17, MAD vs MUN, MOVISTAR ARENA. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/morgen-ist-spieltag-dienstag-ab-sol/ | `f91e09ff` |
-| 2026-12-14 (T−1) | T−1 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/matchday-tomorrow-tuesday-from-sol/ | `f91e09ff` |
-| 2026-12-14 (T−1) | T−1 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/manana-dia-de-partido-martes-desde-sol/ | `f91e09ff` |
+| 2026-12-14 (T−1) 12:21 | T−1 | Mañana, día de partido: el martes hora a hora desde Sol (tarde por el centro/Sol; punto de encuentro en Dubliners antes del partido; ir al Movistar Arena — Metro Goya L2/L4, O’Donnell L6, crtm.es, sin minutos inventados; sin entrada: LIVE / en directo en nuestras pantallas / Großbildleinwand). Hora verificada 14 dic 2026: api-live.euroleague.net `v2/competitions/E/seasons/E2026/games?teamCode=MAD` identifier E2026_166 `localDate=2026-12-15T20:45:00` (sin cambio), utc `2026-12-15T19:45:00Z`, confirmedDate+confirmedHour true, Confirmed, Round 17, MAD vs MUN, MOVISTAR ARENA. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/morgen-ist-spieltag-dienstag-ab-sol/ | `f91e09ff` (merge `0f0baf09`, PR [#199](https://github.com/salachangolive-glitch/dubliners-madrid/pull/199), gh-pages `f69e49bb`) |
+| 2026-12-14 (T−1) 12:21 | T−1 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/matchday-tomorrow-tuesday-from-sol/ | `f91e09ff` |
+| 2026-12-14 (T−1) 12:21 | T−1 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/manana-dia-de-partido-martes-desde-sol/ | `f91e09ff` |
 
 Temas/slugs ya usados (no repetir):
 
@@ -67,6 +67,23 @@ Temas/slugs ya usados (no repetir):
 - matchday-tomorrow-tuesday-from-sol
 - manana-dia-de-partido-martes-desde-sol
 - hubs `/bayern-basketball-fans-madrid/`, `/de/bayern-basketball-fans-madrid/`, `/es/aficionados-bayern-baloncesto-madrid/`
+
+## QA LIVE · 14 dic 2026, 12:21 (Europa/Madrid)
+
+Commit de contenido: `f91e09ff`. Merge a `main`: `0f0baf09` (PR [#199](https://github.com/salachangolive-glitch/dubliners-madrid/pull/199), MERGED). Publicación `gh-pages` LIVE: `f69e49bb` (`deploy: Pages from 0f0baf09`). Fecha/hora del partido verificada: api-live.euroleague.net `v2/competitions/E/seasons/E2026/games?teamCode=MAD` identifier E2026_166 `localDate=2026-12-15T20:45:00` (20:45 hora de Madrid, sin cambio); utc `2026-12-15T19:45:00Z`; `confirmedDate=true`; `confirmedHour=true`; Confirmed; stadiumname MOVISTAR ARENA; Round 17; MAD vs MUN. Pages build success (`pages-build-deployment` 49274370632).
+
+Curl anti-caché a las 12:21 (Europa/Madrid): las 3 URLs nuevas + las 3 hubs EN/ES/DE responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas en las piezas nuevas (oficial, official, best, mejor, proyector, projector, Beamer, aforo/capacidad, canal/channel, reservas, reservations, book, walk-in, orden de llegada). Sitemap-0 incluye las tres URLs. Enlazadas desde las hubs EN, ES y DE.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/morgen-ist-spieltag-dienstag-ab-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/matchday-tomorrow-tuesday-from-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/manana-dia-de-partido-martes-desde-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+
+LIVE y QA OK.
 
 ## QA LIVE · 13 dic 2026, 18:17 (Europa/Madrid)
 

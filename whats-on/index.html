@@ -589,10 +589,21 @@
     var todayYmd = madridTodayYmd(now);
     var boards = document.querySelectorAll('[data-fixture-board]');
     for (var b = 0; b < boards.length; b++) refreshBoard(boards[b], now, todayYmd);
+    function expireEl(el, hide) {
+      if (!el) return;
+      if (!hide) {
+        el.hidden = false;
+        el.removeAttribute('aria-hidden');
+        return;
+      }
+      el.hidden = true;
+      el.setAttribute('aria-hidden', 'true');
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }
     var timed = document.querySelectorAll('[data-show-until]');
     for (var k = 0; k < timed.length; k++) {
       var until = timed[k].getAttribute('data-show-until');
-      timed[k].hidden = !todayYmd || todayYmd > until;
+      expireEl(timed[k], !todayYmd || (until != null && until !== '' && todayYmd > until));
     }
     var nowMs = now.getTime();
     var untilMsEls = document.querySelectorAll('[data-show-until-ms]');
@@ -601,9 +612,7 @@
       var fromAttr = untilMsEls[u].getAttribute('data-show-from-ms');
       var fm = fromAttr != null && fromAttr !== '' ? Number(fromAttr) : NaN;
       var hideMs = !isFinite(um) || nowMs >= um || (isFinite(fm) && nowMs < fm);
-      untilMsEls[u].hidden = hideMs;
-      if (hideMs) untilMsEls[u].setAttribute('aria-hidden', 'true');
-      else untilMsEls[u].removeAttribute('aria-hidden');
+      expireEl(untilMsEls[u], hideMs);
     }
     var fromOnlyEls = document.querySelectorAll('[data-show-from-ms]:not([data-show-until-ms])');
     for (var f = 0; f < fromOnlyEls.length; f++) {
@@ -693,12 +702,7 @@
               <span class="link-list__label">Brighton fans in Madrid</span>
               
             </a>
-          </li><li>
-            <a href="/zalgiris-fans-madrid/">
-              <span class="link-list__label">Žalgiris fans in Madrid</span>
-              <span class="link-list__note">EuroLeague · 25 November, 20:45</span>
-            </a>
-          </li><li>
+          </li><li data-show-until="2026-12-15" data-show-until-ms="1797375600000">
             <a href="/bayern-basketball-fans-madrid/">
               <span class="link-list__label">Bayern basketball fans in Madrid</span>
               <span class="link-list__note">EuroLeague · 15 December, 20:45 · meeting point</span>
@@ -708,7 +712,7 @@
               <span class="link-list__label">Ireland rugby in Madrid</span>
               <span class="link-list__note">November games (played)</span>
             </a>
-          </li><li>
+          </li><li data-show-until="2027-03-13" data-show-until-ms="1804978800000">
             <a href="/six-nations-madrid/">
               <span class="link-list__label">Six Nations 2027 in Madrid</span>
               <span class="link-list__note">5 Feb–13 Mar · 15 matches LIVE on our screens</span>
@@ -755,32 +759,32 @@
       <h3 class="link-group__title">Offers &amp; events</h3>
       
       <ul class="link-list">
-        <li data-show-until="2026-12-16">
+        <li data-show-until="2026-12-16" data-show-until-ms="1797458400000">
             <a href="/es/aficion-osasuna-madrid-bernabeu-copa-majadahonda-diciembre/">
-              <span class="link-list__label">Osasuna fans in Madrid: LaLiga Bernabéu &amp; Copa Majadahonda (ES)</span>
-              <span class="link-list__note">Sun 13 &amp; Wed 16 December · both 21:00 Madrid</span>
+              <span class="link-list__label">Osasuna fans in Madrid: Copa Majadahonda (ES)</span>
+              <span class="link-list__note">Rayo Majadahonda vs Osasuna · Copa del Rey round of 32 · Wed 16 December 2026, 21:00 Madrid</span>
             </a>
-          </li><li data-show-until="2026-12-15">
+          </li><li data-show-until="2026-12-15" data-show-until-ms="1797375600000">
             <a href="/bayern-basketball-fans-madrid/">
               <span class="link-list__label">Bayern basketball fans in Madrid</span>
               <span class="link-list__note">Real Madrid v FC Bayern Munich · Tuesday 15 December, 20:45 · meeting point</span>
             </a>
-          </li><li data-show-until="2026-12-20">
+          </li><li data-show-until="2026-12-20" data-show-until-ms="1797807600000">
             <a href="/es/rayo-malaga-aficion-malaguena-vallecas-20-diciembre/">
               <span class="link-list__label">Rayo v Málaga: Malaga fans meeting point (ES)</span>
               <span class="link-list__note">LaLiga · Sunday 20 December, 14:00 Vallecas</span>
             </a>
-          </li><li data-show-until="2026-12-20">
+          </li><li data-show-until="2026-12-20" data-show-until-ms="1797807600000">
             <a href="/es/getafe-levante-aficion-levantinista-coliseum-20-diciembre/">
               <span class="link-list__label">Getafe v Levante: Levante fans meeting point (ES)</span>
               <span class="link-list__note">LaLiga · Sunday 20 December, 18:30 Coliseum Getafe</span>
             </a>
-          </li><li data-show-until="2027-03-13">
+          </li><li data-show-until="2027-03-13" data-show-until-ms="1804978800000">
             <a href="/six-nations-madrid/">
               <span class="link-list__label">Six Nations 2027 in Madrid</span>
               <span class="link-list__note">5 Feb–13 Mar · 15 matches LIVE on our screens</span>
             </a>
-          </li><li data-show-until="2027-01-01">
+          </li><li data-show-until="2027-01-01" data-show-until-ms="1798844400000">
             <a href="/new-years-eve-sol-madrid/">
               <span class="link-list__label">New Year’s Eve near Sol</span>
               <span class="link-list__note">31 Dec 2026 → 1 Jan 2027 · practical guide</span>
@@ -811,7 +815,7 @@
               <span class="link-list__label">Plaza Mayor Christmas market, pint near Sol</span>
               <span class="link-list__note">December tourist loop — not Sol lights walk</span>
             </a>
-          </li><li>
+          </li><li data-show-until="2027-01-06" data-show-until-ms="1799276400000">
             <a href="/sol-christmas-lights-evening-walk/">
               <span class="link-list__label">Sol Christmas lights evening walk</span>
               <span class="link-list__note">From Sat 21 Nov — loop near Puerta del Sol, indoor pint</span>
@@ -821,7 +825,7 @@
               <span class="link-list__label">Night out near Sol</span>
               
             </a>
-          </li><li data-show-until="2027-01-01">
+          </li><li data-show-until="2027-01-01" data-show-until-ms="1798844400000">
             <a href="/new-years-eve-sol-madrid/">
               <span class="link-list__label">New Year’s Eve near Sol</span>
               <span class="link-list__note">31 Dec 2026 → 1 Jan 2027 · practical guide</span>
@@ -1190,10 +1194,21 @@ const emailTrackingEnabled = true;
     var todayYmd = madridTodayYmd(now);
     var boards = document.querySelectorAll('[data-fixture-board]');
     for (var b = 0; b < boards.length; b++) refreshBoard(boards[b], now, todayYmd);
+    function expireEl(el, hide) {
+      if (!el) return;
+      if (!hide) {
+        el.hidden = false;
+        el.removeAttribute('aria-hidden');
+        return;
+      }
+      el.hidden = true;
+      el.setAttribute('aria-hidden', 'true');
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }
     var timed = document.querySelectorAll('[data-show-until]');
     for (var k = 0; k < timed.length; k++) {
       var until = timed[k].getAttribute('data-show-until');
-      timed[k].hidden = !todayYmd || todayYmd > until;
+      expireEl(timed[k], !todayYmd || (until != null && until !== '' && todayYmd > until));
     }
     var nowMs = now.getTime();
     var untilMsEls = document.querySelectorAll('[data-show-until-ms]');
@@ -1202,9 +1217,7 @@ const emailTrackingEnabled = true;
       var fromAttr = untilMsEls[u].getAttribute('data-show-from-ms');
       var fm = fromAttr != null && fromAttr !== '' ? Number(fromAttr) : NaN;
       var hideMs = !isFinite(um) || nowMs >= um || (isFinite(fm) && nowMs < fm);
-      untilMsEls[u].hidden = hideMs;
-      if (hideMs) untilMsEls[u].setAttribute('aria-hidden', 'true');
-      else untilMsEls[u].removeAttribute('aria-hidden');
+      expireEl(untilMsEls[u], hideMs);
     }
     var fromOnlyEls = document.querySelectorAll('[data-show-from-ms]:not([data-show-until-ms])');
     for (var f = 0; f < fromOnlyEls.length; f++) {

@@ -589,10 +589,21 @@
     var todayYmd = madridTodayYmd(now);
     var boards = document.querySelectorAll('[data-fixture-board]');
     for (var b = 0; b < boards.length; b++) refreshBoard(boards[b], now, todayYmd);
+    function expireEl(el, hide) {
+      if (!el) return;
+      if (!hide) {
+        el.hidden = false;
+        el.removeAttribute('aria-hidden');
+        return;
+      }
+      el.hidden = true;
+      el.setAttribute('aria-hidden', 'true');
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }
     var timed = document.querySelectorAll('[data-show-until]');
     for (var k = 0; k < timed.length; k++) {
       var until = timed[k].getAttribute('data-show-until');
-      timed[k].hidden = !todayYmd || todayYmd > until;
+      expireEl(timed[k], !todayYmd || (until != null && until !== '' && todayYmd > until));
     }
     var nowMs = now.getTime();
     var untilMsEls = document.querySelectorAll('[data-show-until-ms]');
@@ -601,9 +612,7 @@
       var fromAttr = untilMsEls[u].getAttribute('data-show-from-ms');
       var fm = fromAttr != null && fromAttr !== '' ? Number(fromAttr) : NaN;
       var hideMs = !isFinite(um) || nowMs >= um || (isFinite(fm) && nowMs < fm);
-      untilMsEls[u].hidden = hideMs;
-      if (hideMs) untilMsEls[u].setAttribute('aria-hidden', 'true');
-      else untilMsEls[u].removeAttribute('aria-hidden');
+      expireEl(untilMsEls[u], hideMs);
     }
     var fromOnlyEls = document.querySelectorAll('[data-show-from-ms]:not([data-show-until-ms])');
     for (var f = 0; f < fromOnlyEls.length; f++) {
@@ -693,7 +702,7 @@
               <span class="link-list__label">Aficionados del Brighton en Madrid</span>
               
             </a>
-          </li><li>
+          </li><li data-show-until="2026-12-15" data-show-until-ms="1797375600000">
             <a href="/es/aficionados-bayern-baloncesto-madrid/">
               <span class="link-list__label">Aficionados del Bayern de baloncesto</span>
               <span class="link-list__note">EuroLeague · 15 de diciembre, 20:45 — punto de encuentro</span>
@@ -703,7 +712,7 @@
               <span class="link-list__label">Rugby de Irlanda en Madrid</span>
               <span class="link-list__note">Partidos de noviembre (ya jugados)</span>
             </a>
-          </li><li>
+          </li><li data-show-until="2027-03-13" data-show-until-ms="1804978800000">
             <a href="/es/seis-naciones-madrid/">
               <span class="link-list__label">Seis Naciones 2027 en Madrid</span>
               <span class="link-list__note">5 feb–13 mar · 15 partidos en directo en nuestras pantallas</span>
@@ -750,32 +759,32 @@
       <h3 class="link-group__title">Partidos y eventos</h3>
       
       <ul class="link-list">
-        <li data-show-until="2026-12-15">
+        <li data-show-until="2026-12-15" data-show-until-ms="1797375600000">
             <a href="/es/aficionados-bayern-baloncesto-madrid/">
               <span class="link-list__label">Aficionados del Bayern de baloncesto</span>
               <span class="link-list__note">Real Madrid–FC Bayern Munich · martes 15 dic, 20:45 — punto de encuentro</span>
             </a>
-          </li><li data-show-until="2026-12-16">
+          </li><li data-show-until="2026-12-16" data-show-until-ms="1797458400000">
             <a href="/es/aficion-osasuna-madrid-bernabeu-copa-majadahonda-diciembre/">
               <span class="link-list__label">Afición del Osasuna en Madrid</span>
-              <span class="link-list__note">Dom 13 Bernabéu · mié 16 Copa Majadahonda · 21:00</span>
+              <span class="link-list__note">Rayo Majadahonda vs Osasuna · Copa del Rey dieciseisavos · mié 16 dic 2026, 21:00 Madrid</span>
             </a>
-          </li><li data-show-until="2026-12-20">
+          </li><li data-show-until="2026-12-20" data-show-until-ms="1797807600000">
             <a href="/es/rayo-malaga-aficion-malaguena-vallecas-20-diciembre/">
               <span class="link-list__label">Rayo–Málaga: afición malagueña</span>
               <span class="link-list__note">LaLiga · domingo 20 dic, 14:00 Vallecas</span>
             </a>
-          </li><li data-show-until="2026-12-20">
+          </li><li data-show-until="2026-12-20" data-show-until-ms="1797807600000">
             <a href="/es/getafe-levante-aficion-levantinista-coliseum-20-diciembre/">
               <span class="link-list__label">Getafe–Levante: afición levantinista</span>
               <span class="link-list__note">LaLiga · domingo 20 dic, 18:30 Coliseum</span>
             </a>
-          </li><li data-show-until="2027-03-13">
+          </li><li data-show-until="2027-03-13" data-show-until-ms="1804978800000">
             <a href="/es/seis-naciones-madrid/">
               <span class="link-list__label">Seis Naciones 2027 en Madrid</span>
               <span class="link-list__note">5 feb–13 mar · 15 partidos en directo en nuestras pantallas</span>
             </a>
-          </li><li data-show-until="2027-01-01">
+          </li><li data-show-until="2027-01-01" data-show-until-ms="1798844400000">
             <a href="/es/nochevieja-sol-madrid/">
               <span class="link-list__label">Nochevieja junto a Sol</span>
               <span class="link-list__note">31 dic 2026 → 1 ene 2027 · guía práctica</span>
@@ -806,7 +815,7 @@
               <span class="link-list__label">Mercadillo Navidad Plaza Mayor, pinta junto a Sol</span>
               <span class="link-list__note">Recorrido diciembre — no paseo luces Sol</span>
             </a>
-          </li><li>
+          </li><li data-show-until="2027-01-06" data-show-until-ms="1799276400000">
             <a href="/es/paseo-luces-navidad-sol-desde-21-nov/">
               <span class="link-list__label">Paseo luces Navidad Sol</span>
               <span class="link-list__note">Desde sáb 21 nov — vuelta junto a Sol, pinta interior</span>
@@ -816,7 +825,7 @@
               <span class="link-list__label">Salir de noche cerca de Sol</span>
               
             </a>
-          </li><li data-show-until="2027-01-01">
+          </li><li data-show-until="2027-01-01" data-show-until-ms="1798844400000">
             <a href="/es/nochevieja-sol-madrid/">
               <span class="link-list__label">Nochevieja junto a Sol</span>
               <span class="link-list__note">31 dic 2026 → 1 ene 2027 · guía práctica</span>
@@ -1185,10 +1194,21 @@ const emailTrackingEnabled = true;
     var todayYmd = madridTodayYmd(now);
     var boards = document.querySelectorAll('[data-fixture-board]');
     for (var b = 0; b < boards.length; b++) refreshBoard(boards[b], now, todayYmd);
+    function expireEl(el, hide) {
+      if (!el) return;
+      if (!hide) {
+        el.hidden = false;
+        el.removeAttribute('aria-hidden');
+        return;
+      }
+      el.hidden = true;
+      el.setAttribute('aria-hidden', 'true');
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }
     var timed = document.querySelectorAll('[data-show-until]');
     for (var k = 0; k < timed.length; k++) {
       var until = timed[k].getAttribute('data-show-until');
-      timed[k].hidden = !todayYmd || todayYmd > until;
+      expireEl(timed[k], !todayYmd || (until != null && until !== '' && todayYmd > until));
     }
     var nowMs = now.getTime();
     var untilMsEls = document.querySelectorAll('[data-show-until-ms]');
@@ -1197,9 +1217,7 @@ const emailTrackingEnabled = true;
       var fromAttr = untilMsEls[u].getAttribute('data-show-from-ms');
       var fm = fromAttr != null && fromAttr !== '' ? Number(fromAttr) : NaN;
       var hideMs = !isFinite(um) || nowMs >= um || (isFinite(fm) && nowMs < fm);
-      untilMsEls[u].hidden = hideMs;
-      if (hideMs) untilMsEls[u].setAttribute('aria-hidden', 'true');
-      else untilMsEls[u].removeAttribute('aria-hidden');
+      expireEl(untilMsEls[u], hideMs);
     }
     var fromOnlyEls = document.querySelectorAll('[data-show-from-ms]:not([data-show-until-ms])');
     for (var f = 0; f < fromOnlyEls.length; f++) {

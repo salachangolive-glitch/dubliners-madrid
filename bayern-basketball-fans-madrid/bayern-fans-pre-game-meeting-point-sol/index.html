@@ -494,10 +494,21 @@ const emailTrackingEnabled = true;
     var todayYmd = madridTodayYmd(now);
     var boards = document.querySelectorAll('[data-fixture-board]');
     for (var b = 0; b < boards.length; b++) refreshBoard(boards[b], now, todayYmd);
+    function expireEl(el, hide) {
+      if (!el) return;
+      if (!hide) {
+        el.hidden = false;
+        el.removeAttribute('aria-hidden');
+        return;
+      }
+      el.hidden = true;
+      el.setAttribute('aria-hidden', 'true');
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }
     var timed = document.querySelectorAll('[data-show-until]');
     for (var k = 0; k < timed.length; k++) {
       var until = timed[k].getAttribute('data-show-until');
-      timed[k].hidden = !todayYmd || todayYmd > until;
+      expireEl(timed[k], !todayYmd || (until != null && until !== '' && todayYmd > until));
     }
     var nowMs = now.getTime();
     var untilMsEls = document.querySelectorAll('[data-show-until-ms]');
@@ -506,9 +517,7 @@ const emailTrackingEnabled = true;
       var fromAttr = untilMsEls[u].getAttribute('data-show-from-ms');
       var fm = fromAttr != null && fromAttr !== '' ? Number(fromAttr) : NaN;
       var hideMs = !isFinite(um) || nowMs >= um || (isFinite(fm) && nowMs < fm);
-      untilMsEls[u].hidden = hideMs;
-      if (hideMs) untilMsEls[u].setAttribute('aria-hidden', 'true');
-      else untilMsEls[u].removeAttribute('aria-hidden');
+      expireEl(untilMsEls[u], hideMs);
     }
     var fromOnlyEls = document.querySelectorAll('[data-show-from-ms]:not([data-show-until-ms])');
     for (var f = 0; f < fromOnlyEls.length; f++) {

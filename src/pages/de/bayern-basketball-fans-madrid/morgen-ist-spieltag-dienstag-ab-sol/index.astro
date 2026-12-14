@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+
+const PATH = '/de/bayern-basketball-fans-madrid/morgen-ist-spieltag-dienstag-ab-sol/';
+const PATH_EN = '/bayern-basketball-fans-madrid/matchday-tomorrow-tuesday-from-sol/';
+const PATH_ES = '/es/aficionados-bayern-baloncesto-madrid/manana-dia-de-partido-martes-desde-sol/';
+const HUB = '/de/bayern-basketball-fans-madrid/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+
+// Dienstag 15. Dez. 2026, 20:45 Madrid (CET = 19:45Z), EuroLeague 17. Spieltag, Movistar Arena.
+// Erneut geprüft 14. Dez. 2026:
+// - api-live.euroleague.net v2/competitions/E/seasons/E2026/games?teamCode=MAD
+//   identifier E2026_166: localDate=2026-12-15T20:45:00, utc=2026-12-15T19:45:00Z,
+//   confirmedDate true, confirmedHour true, Confirmed, Round 17, MAD vs MUN, MOVISTAR ARENA.
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Morgen ist Spieltag: Dienstag Stunde für Stunde von der Sol',
+  datePublished: '2026-12-14',
+  inLanguage: 'de',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Morgen ist Spieltag: Dienstag Stunde für Stunde von der Sol | Dubliners'}
+  description={'Morgen ist Dienstag, 15. Dezember 2026: Real Madrid gegen FC Bayern München, 20:45 Uhr Madrider Zeit. Stunde für Stunde von der Sol — Nachmittag im Zentrum, Treffpunkt bei Dubliners (weniger als eine Minute von der Sol), dann die Movistar Arena, oder LIVE auf unseren Bildschirmen.'}
+  path={PATH}
+  htmlLang="de"
+  hreflang={{ en: PATH_EN, es: PATH_ES, de: PATH }}
+  ogImage="/images/facade-queue.jpg"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Morgen ist Spieltag: Dienstag ab der Sol'} schema />
+      <h1>Morgen ist Spieltag: Dienstag Stunde für Stunde von der Sol</h1>
+      <p class="lead">
+        Morgen ist Dienstag, <strong>15. Dezember 2026</strong>. Real Madrid gegen FC Bayern München, Spielbeginn <strong>20:45 Uhr Madrider Zeit</strong>, EuroLeague 17. Spieltag in der Movistar Arena.
+        Diese Seite ist die Dienstagsuhr von der Puerta del Sol: Nachmittag im Zentrum, der Treffpunkt bei Dubliners — <strong>weniger als eine Minute von der Sol</strong> — dann die Halle, oder dasselbe Spiel <strong>LIVE auf unseren Bildschirmen</strong>, wenn ihr keine Eintrittskarte habt.
+      </p>
+      <p class="small">Leitfaden · 14. Dezember 2026 · Calle de Espoz y Mina 7 · Dienstag {tue.opens}–{tue.closes} Uhr</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Route</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Informationen anfordern</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        Spiel, Karte und Öffnungszeiten stehen im <a href={withBase(HUB)}>Treffpunkt-Leitfaden für Bayern-Basketball-Fans</a>.
+        Diese Seite gilt nur für den Dienstag, der Reihe nach: Nachmittag an der Sol, die Tür vor dem Spielbeginn, öffentlicher Verkehr zur Movistar Arena, und LIVE bei Dubliners, wenn ihr bleibt.
+        Ein weiterer Dezember-Rundgang (Plaza Mayor, Weihnachtsbeleuchtung) steht unter
+        <a href={withBase('/de/bayern-basketball-fans-madrid/spieltag-in-madrid-im-dezember/')}>Spieltag in Madrid im Dezember: ein Dienstagsplan rund um die Sol</a>.
+        Ankunft am Montag? Zuerst
+        <a href={withBase('/de/bayern-basketball-fans-madrid/ankunft-am-montag-erster-abend-an-der-sol/')}>Ankunft am Montag? Euer erster Abend an der Sol</a>.
+      </p>
+
+      <h2>Ab {tue.opens} Uhr — Nachmittag an der Sol</h2>
+      <p>
+        Dubliners öffnet am Dienstag um {tue.opens} Uhr. Der Treffpunkt ist schon da: Calle de Espoz y Mina 7, <strong>weniger als eine Minute von der Sol</strong>.
+        Den Nachmittag bleibt ihr zu Fuß. Die Puerta del Sol ist der Orientierungspunkt; bleibt in den Straßen um den Platz, bis ihr zum Pub oder zur Halle wollt.
+        Wir erfinden keine Gehzeiten. Die Tür öffnen: <a href={mapsCta} rel="noopener noreferrer" target="_blank">Route</a>.
+      </p>
+      <p>
+        Vom Platz: raus in Richtung Carrera de San Jerónimo / Sevilla, in die Calle de Espoz y Mina, grünes Neon an der Nummer 7.
+        Dubliners Irish Pub liegt in der {SITE.address}, {SITE.postal}. Deutsch und Englisch sind an der Bar willkommen.
+      </p>
+
+      <h2>Treffpunkt bei Dubliners vor dem Spiel</h2>
+      <p>
+        Vor 20:45 Uhr ist Dubliners der Treffpunkt / meeting point, <strong>weniger als eine Minute von der Sol</strong>.
+        Kommt nach dem Nachmittag im Zentrum hierher, zur Tür an der Nummer 7, und fahrt zur Movistar Arena, wenn ihr soweit seid — oder bleibt.
+        Dieselbe Tür den ganzen Dienstag, ab {tue.opens} Uhr.
+      </p>
+
+      <h2>Zur Movistar Arena</h2>
+      <p>
+        Die Halle liegt an der Avenida de Felipe II, 28009 Madrid. Öffentlicher Verkehr von der Sol: Metro <strong>Goya (Linien 2 und 4)</strong> und <strong>O’Donnell (Linie 6)</strong>.
+        Wir erfinden keine Minuten und keine letzten Züge. Lest die Verbindung, die dann fährt, in der App von Metro de Madrid oder auf
+        <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>.
+        Die Strecke steht unter
+        <a href={withBase('/de/bayern-basketball-fans-madrid/von-der-sol-zur-movistar-arena/')}>Von der Sol zur Movistar Arena mit öffentlichen Verkehrsmitteln</a>.
+      </p>
+      <p>
+        Spiel erneut geprüft am 14. Dezember 2026 in der EuroLeague-Live-API (Saison E2026, Feed teamCode MAD, Kennung E2026_166): 15. Dezember 2026, 20:45 Uhr Madrider Zeit; Halle MOVISTAR ARENA; Real Madrid gegen FC Bayern München; Datum und Uhrzeit geprüft, ohne Änderung.
+        Madrid und München liegen im Dezember in derselben Zeitzone.
+      </p>
+
+      <h2>20:45 Uhr — Spielbeginn, oder LIVE auf unseren Bildschirmen</h2>
+      <p>
+        Um 20:45 Uhr beginnt das Spiel in der Movistar Arena. Keine Eintrittskarte für die Halle? Dann bleibt an der Sol.
+        Real Madrid gegen FC Bayern München läuft <strong>LIVE auf unseren Bildschirmen</strong> bei Dubliners — auf der <strong>Großbildleinwand</strong> und den weiteren Bildschirmen im Raum, ab Spielbeginn.
+        Derselbe Treffpunkt, <strong>weniger als eine Minute von der Sol</strong>. Am Dienstag haben wir bis {tue.closes} Uhr geöffnet.
+        Wer an der Sol bleibt, liest
+        <a href={withBase('/de/bayern-basketball-fans-madrid/kein-ticket-live-nahe-sol/')}>Kein Ticket? Real Madrid gegen Bayern live nahe der Sol</a>.
+      </p>
+      <p>
+        Nach der Halle zurück zur Sol:
+        <a href={withBase('/de/bayern-basketball-fans-madrid/nach-dem-spiel-zurueck-nach-sol/')}>Nach dem Spiel: zurück zur Sol</a>.
+      </p>
+      <ul>
+        <li><strong>{tue.opens} Uhr</strong> — Dubliners öffnet. Treffpunkt, <strong>weniger als eine Minute von der Sol</strong>. Nachmittag zu Fuß an der Puerta del Sol.</li>
+        <li><strong>Nachmittag</strong> — Zentrum / Sol, dann das grüne Neon in der Espoz y Mina 7. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Route</a>.</li>
+        <li><strong>Vor 20:45 Uhr</strong> — Treffpunkt bei Dubliners, dann Metro Goya (Linien 2 und 4) oder O’Donnell (Linie 6); Fahrzeiten auf <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>.</li>
+        <li><strong>20:45 Uhr</strong> — Spielbeginn in der Movistar Arena. Bei Dubliners dasselbe Spiel <strong>LIVE auf unseren Bildschirmen</strong> / <strong>Großbildleinwand</strong>.</li>
+        <li><strong>Nach dem Spiel</strong> — Zurück zur Sol. Dubliners bis {tue.closes} Uhr.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Route</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Informationen anfordern</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Matchday tomorrow: Tuesday hour by hour from Sol</a>. En español: <a href={withBase(PATH_ES)} hreflang="es">Mañana, día de partido: el martes hora a hora desde Sol</a>.</p>
+      <p class="small">Dubliners ist ein unabhängiger Pub, ohne Verbindung zur EuroLeague, zu Real Madrid oder zum FC Bayern München.</p>
+    </div>
+  </section>
+</BaseLayout>

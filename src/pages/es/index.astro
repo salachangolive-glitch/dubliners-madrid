@@ -7,7 +7,6 @@ import LinkHub from '../../components/LinkHub.astro';
 import HomeFixtureCards from '../../components/HomeFixtureCards.astro';
 import HomeBarcaAtleticoVideo2Dec from '../../components/HomeBarcaAtleticoVideo2Dec.astro';
 import HomeChampionsLeagueVideoDec from '../../components/HomeChampionsLeagueVideoDec.astro';
-import HomeChampionsLeagueMd6Dec from '../../components/HomeChampionsLeagueMd6Dec.astro';
 import HomeBayernBasketball15Dec from '../../components/HomeBayernBasketball15Dec.astro';
 import HomeNochebuenaOconnellsFlyer from '../../components/HomeNochebuenaOconnellsFlyer.astro';
 import HomeGetafeEscaldes10Dec from '../../components/HomeGetafeEscaldes10Dec.astro';
@@ -27,7 +26,6 @@ const description =
   <HomeNochebuenaOconnellsFlyer lang="es" />
   <HomeBarcaAtleticoVideo2Dec lang="en" />
   <HomeChampionsLeagueVideoDec lang="es" />
-  <HomeChampionsLeagueMd6Dec lang="es" />
   <!-- 1. Hero -->
   <section class="hero-photo-band" aria-label="Interior del bar">
     <picture>
@@ -275,7 +273,7 @@ const description =
           {
             title: 'Luces de Navidad en Sol',
             items: [
-              { href: '/es/paseo-luces-navidad-sol-desde-21-nov/', label: 'Luces en Sol, pinta interior', note: 'Desde el sáb 21 nov — no mercadillo Plaza Mayor' },
+              { href: '/es/paseo-luces-navidad-sol-desde-21-nov/', label: 'Luces en Sol, pinta interior', note: 'Desde el sáb 21 nov — no mercadillo Plaza Mayor', until: '2027-01-06', endsAt: '2027-01-07T00:00:00+01:00' },
             ],
           },
           {
@@ -291,24 +289,28 @@ const description =
           {
             title: 'Pausa de selecciones',
             until: '2026-11-13',
+            endsAt: '2026-11-14T00:00:00+01:00',
             items: [
               {
                 href: '/es/republica-checa-espana-nations-league-jueves-sol/',
                 label: 'Chequia–España jue 20:45 (La 1)',
                 note: 'La Roja en Praga — desde Sol',
                 until: '2026-11-13',
+                endsAt: '2026-11-14T00:00:00+01:00',
               },
             ],
           },
           {
             title: 'Jueves 12 de noviembre',
             until: '2026-11-13',
+            endsAt: '2026-11-14T00:00:00+01:00',
             items: [
               {
                 href: '/es/jueves-12-noviembre-2045-luego-2100-baloncesto-sol/',
                 label: '20:45 fútbol, 21:00 baloncesto',
                 note: 'La 1 y Movistar+ Baloncesto — un pub',
                 until: '2026-11-13',
+                endsAt: '2026-11-14T00:00:00+01:00',
               },
             ],
           },

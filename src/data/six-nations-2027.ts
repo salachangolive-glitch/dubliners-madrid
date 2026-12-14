@@ -16,6 +16,8 @@ export const SIX_NATIONS_GUIDE_ES = '/es/seis-naciones-madrid/';
 
 /** Day after Super Saturday (Sat 13 Mar 2027). Pages retire when Madrid date is after this. */
 export const SIX_NATIONS_RETIRE_AFTER = '2027-03-14';
+/** Hide What’s On / Partidos cards at Madrid midnight after Super Saturday. */
+export const SIX_NATIONS_ENDS_AT = '2027-03-14T00:00:00+01:00';
 
 export const SIX_NATIONS_FAN_PATHS = [SIX_NATIONS_GUIDE_EN, SIX_NATIONS_GUIDE_ES] as const;
 

@@ -2,11 +2,13 @@
 /**
  * Organised link sections (owner order 22 Oct 2026): internal guides are linked
  * from clean, labelled lists — never piled into commercial paragraphs.
- * Each item keeps its keyword anchor; `until` (YYYY-MM-DD, Madrid) is omitted
- * from HTML once that date has passed (crawlers ignore data-show-until).
+ * Each item keeps its keyword anchor. One-off events require `endsAt` (ISO,
+ * Europe/Madrid). `until` (YYYY-MM-DD, Madrid, inclusive) is the legacy day gate.
+ * Past items are omitted from HTML at build (crawlers) and removed client-side.
  */
 import { withBase } from '../site';
-import { madridYmd } from '../data/fourBars';
+import { buildNow } from '../data/fixtures';
+import { hideMsFromItem, isTimedEventLive } from '../data/timedEvents';
 
 export interface HubItem {
   href: string;
@@ -15,6 +17,8 @@ export interface HubItem {
   hreflang?: string;
   lang?: string;
   until?: string;
+  /** ISO hide instant with Europe/Madrid offset. Required for event-type items. */
+  endsAt?: string;
   track?: string;
 }
 export interface HubGroup {
@@ -22,6 +26,7 @@ export interface HubGroup {
   id?: string;
   intro?: string;
   until?: string;
+  endsAt?: string;
   items: HubItem[];
 }
 interface Props {
@@ -31,24 +36,31 @@ interface Props {
   compact?: boolean;
 }
 const { groups: rawGroups, heading = 'h2', label, compact = false } = Astro.props;
-const today = madridYmd();
-const stillLive = (until?: string) => !until || today <= until;
+const now = buildNow();
+const stillLive = (item: { until?: string; endsAt?: string }) => isTimedEventLive(item, now);
 const groups = rawGroups
-  .filter((g) => stillLive(g.until))
-  .map((g) => ({ ...g, items: g.items.filter((it) => stillLive(it.until)) }))
+  .filter((g) => stillLive(g))
+  .map((g) => ({ ...g, items: g.items.filter((it) => stillLive(it)) }))
   .filter((g) => g.items.length > 0);
+const hideAttr = (item: { until?: string; endsAt?: string }) => {
+  const ms = hideMsFromItem(item);
+  return {
+    'data-show-until': item.until,
+    'data-show-until-ms': ms != null ? String(ms) : undefined,
+  };
+};
 const H = heading;
 const href = (h: string) => (h.startsWith('http') ? h : withBase(h));
 ---
 
 <div class:list={['link-hub', { 'link-hub--single': groups.length === 1, 'link-hub--compact': compact }]} aria-label={label}>
   {groups.map((g) => (
-    <nav class="link-group" id={g.id} aria-label={g.title} data-show-until={g.until}>
+    <nav class="link-group" id={g.id} aria-label={g.title} {...hideAttr(g)}>
       <H class="link-group__title">{g.title}</H>
       {g.intro && <p class="link-group__intro">{g.intro}</p>}
       <ul class="link-list">
         {g.items.map((it) => (
-          <li data-show-until={it.until}>
+          <li {...hideAttr(it)}>
             <a href={href(it.href)} hreflang={it.hreflang} lang={it.lang} data-track-event={it.track}>
               <span class="link-list__label">{it.label}</span>
               {it.note && <span class="link-list__note">{it.note}</span>}

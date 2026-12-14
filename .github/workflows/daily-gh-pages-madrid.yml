@@ -1,9 +1,9 @@
-# Daily rebuild so date-gated home bands drop on schedule (rugby 30 Nov, Barça 3 Dec, Bayern 16 Dec).
-# 03:00 UTC ≈ 04:00 Europe/Madrid in winter (CET); ≈ 05:00 in summer (CEST).
+# Daily rebuild so date-gated home / What’s On blocks drop after kick-off (owner 14 Dec 2026).
+# 05:00 UTC ≈ 06:00 Europe/Madrid in winter (CET); ≈ 07:00 in summer (CEST).
 name: Daily gh-pages rebuild (Madrid)
 on:
   schedule:
-    - cron: '0 3 * * *'
+    - cron: '0 5 * * *'
   workflow_dispatch:
 permissions:
   contents: write

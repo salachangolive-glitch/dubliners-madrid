@@ -69,6 +69,8 @@ export const FOUR_BARS = [
 ] as const;
 
 export const SHOW_UNTIL_FAN_WEEKEND = '2026-11-08';
+/** Hide after Sunday 8 Nov 2026 (next Madrid midnight). */
+export const FAN_WEEKEND_ENDS_AT = '2026-11-09T00:00:00+01:00';
 
 export const FAN_WEEKEND_HUB = {
   en: '/4-bars-one-fan-weekend/',

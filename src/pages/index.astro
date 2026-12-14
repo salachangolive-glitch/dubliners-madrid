@@ -7,7 +7,6 @@ import LinkHub from '../components/LinkHub.astro';
 import HomeFixtureCards from '../components/HomeFixtureCards.astro';
 import HomeBarcaAtleticoVideo2Dec from '../components/HomeBarcaAtleticoVideo2Dec.astro';
 import HomeChampionsLeagueVideoDec from '../components/HomeChampionsLeagueVideoDec.astro';
-import HomeChampionsLeagueMd6Dec from '../components/HomeChampionsLeagueMd6Dec.astro';
 import HomeBayernBasketball15Dec from '../components/HomeBayernBasketball15Dec.astro';
 import HomeNochebuenaOconnellsFlyer from '../components/HomeNochebuenaOconnellsFlyer.astro';
 import HomeGetafeEscaldes10Dec from '../components/HomeGetafeEscaldes10Dec.astro';
@@ -27,7 +26,6 @@ const description =
   <HomeNochebuenaOconnellsFlyer lang="en" />
   <HomeBarcaAtleticoVideo2Dec lang="en" />
   <HomeChampionsLeagueVideoDec lang="en" />
-  <HomeChampionsLeagueMd6Dec lang="en" />
   <!-- 1. Hero -->
   <section class="hero-photo-band" aria-label="Dubliners Madrid">
     <picture>
@@ -276,7 +274,7 @@ const description =
           {
             title: 'Sol Christmas lights',
             items: [
-              { href: '/sol-christmas-lights-evening-walk/', label: 'Lights at Sol, indoor pint', note: 'From Sat 21 Nov — not Plaza Mayor market' },
+              { href: '/sol-christmas-lights-evening-walk/', label: 'Lights at Sol, indoor pint', note: 'From Sat 21 Nov — not Plaza Mayor market', until: '2027-01-06', endsAt: '2027-01-07T00:00:00+01:00' },
             ],
           },
           {
@@ -292,24 +290,28 @@ const description =
           {
             title: 'International break',
             until: '2026-11-13',
+            endsAt: '2026-11-14T00:00:00+01:00',
             items: [
               {
                 href: '/czechia-spain-nations-league-thursday-sol/',
                 label: 'Czechia v Spain Thu 20:45 (La 1)',
                 note: 'La Roja away in Prague — from Sol',
                 until: '2026-11-13',
+                endsAt: '2026-11-14T00:00:00+01:00',
               },
             ],
           },
           {
             title: 'Thursday 12 November',
             until: '2026-11-13',
+            endsAt: '2026-11-14T00:00:00+01:00',
             items: [
               {
                 href: '/thursday-12-november-2045-then-2100-basketball-sol/',
                 label: '20:45 football, 21:00 basketball',
                 note: 'La 1 then Movistar+ Baloncesto — one pub',
                 until: '2026-11-13',
+                endsAt: '2026-11-14T00:00:00+01:00',
               },
             ],
           },

@@ -986,6 +986,13 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
+    link: {
+      href: '/espanyol-celta-monday-night-laliga-sol-14-december/',
+      hrefEs: '/es/espanyol-celta-lunes-noche-laliga-sol-14-diciembre/',
+      labelEn: 'Espanyol v Celta: Monday night LaLiga near Sol',
+      labelEs: 'Espanyol–Celta: lunes noche LaLiga junto a Sol',
+      hreflang: 'en',
+    },
   },
 {
     dateKey: '2026-12-14',

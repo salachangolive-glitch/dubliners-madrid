@@ -1,0 +1,62 @@
+/**
+ * Timed-event hide helpers — fail closed on missing/invalid endsAt.
+ * Run: node --experimental-strip-types --test scripts/timed-events.test.mjs
+ */
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import {
+  endsAtMs,
+  hideMsFromItem,
+  isTimedEventLive,
+  madridDateInclusiveEndIso,
+} from '../src/data/timedEvents.ts';
+
+describe('endsAtMs', () => {
+  it('parses Madrid ISO with offset', () => {
+    assert.equal(endsAtMs('2026-12-16T23:00:00+01:00'), Date.parse('2026-12-16T23:00:00+01:00'));
+  });
+  it('throws on empty or invalid ISO', () => {
+    assert.throws(() => endsAtMs(''), /Invalid endsAt/);
+    assert.throws(() => endsAtMs('16 December'), /Invalid endsAt/);
+  });
+});
+
+describe('madridDateInclusiveEndIso', () => {
+  it('hides at next Madrid midnight after the inclusive until date (CET)', () => {
+    assert.equal(madridDateInclusiveEndIso('2026-12-16'), '2026-12-17T00:00:00+01:00');
+  });
+});
+
+describe('isTimedEventLive', () => {
+  const now = new Date('2026-12-14T12:00:00+01:00');
+  it('hides a one-off after its endsAt instant', () => {
+    assert.equal(isTimedEventLive({ endsAt: '2026-11-25T22:45:00+01:00' }, now), false);
+  });
+  it('keeps a one-off before its endsAt instant', () => {
+    assert.equal(isTimedEventLive({ endsAt: '2026-12-16T23:00:00+01:00' }, now), true);
+  });
+  it('hides at the endsAt instant (not after)', () => {
+    const kickEnd = new Date('2026-12-16T23:00:00+01:00');
+    assert.equal(isTimedEventLive({ endsAt: '2026-12-16T23:00:00+01:00' }, kickEnd), false);
+  });
+  it('treats until YYYY-MM-DD as inclusive Madrid calendar day', () => {
+    assert.equal(isTimedEventLive({ until: '2026-12-13' }, now), false);
+    assert.equal(isTimedEventLive({ until: '2026-12-14' }, now), true);
+  });
+  it('prefers endsAt over until when both are set', () => {
+    const item = { until: '2026-12-16', endsAt: '2026-12-13T23:00:00+01:00' };
+    assert.equal(isTimedEventLive(item, now), false);
+  });
+  it('keeps evergreen items that have neither endsAt nor until', () => {
+    assert.equal(isTimedEventLive({ href: '/menu/' }, now), true);
+  });
+});
+
+describe('hideMsFromItem', () => {
+  it('returns epoch ms for endsAt', () => {
+    assert.equal(hideMsFromItem({ endsAt: '2026-12-16T23:00:00+01:00' }), Date.parse('2026-12-16T23:00:00+01:00'));
+  });
+  it('returns null when no hide field is set', () => {
+    assert.equal(hideMsFromItem({}), null);
+  });
+});

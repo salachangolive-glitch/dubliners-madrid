@@ -44,6 +44,7 @@ export const NYE_LINK = {
   noteEn: '31 Dec 2026 → 1 Jan 2027 · practical guide',
   noteEs: '31 dic 2026 → 1 ene 2027 · guía práctica',
   until: '2027-01-01',
+  endsAt: '2027-01-02T00:00:00+01:00',
 } as const;
 
 export type NyeFaq = { q: string; a: string };

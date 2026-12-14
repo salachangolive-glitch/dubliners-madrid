@@ -212,6 +212,8 @@ export type Fixture = {
   hideFromAgenda?: boolean;
 };
 
+/** Agenda hide instant is fixtureEndMs (kick-off + duration). One-off cards use timedEvents.endsAt. */
+
 export const FIXTURES: Fixture[] = [
   // Landing pages still read this played row (not on the Dec board).
 {

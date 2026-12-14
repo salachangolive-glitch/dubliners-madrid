@@ -35,6 +35,9 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 | 2026-12-14 (T−1) 12:21 | T−1 | Mañana, día de partido: el martes hora a hora desde Sol (tarde por el centro/Sol; punto de encuentro en Dubliners antes del partido; ir al Movistar Arena — Metro Goya L2/L4, O’Donnell L6, crtm.es, sin minutos inventados; sin entrada: LIVE / en directo en nuestras pantallas / Großbildleinwand). Hora verificada 14 dic 2026: api-live.euroleague.net `v2/competitions/E/seasons/E2026/games?teamCode=MAD` identifier E2026_166 `localDate=2026-12-15T20:45:00` (sin cambio), utc `2026-12-15T19:45:00Z`, confirmedDate+confirmedHour true, Confirmed, Round 17, MAD vs MUN, MOVISTAR ARENA. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/morgen-ist-spieltag-dienstag-ab-sol/ | `f91e09ff` (merge `0f0baf09`, PR [#199](https://github.com/salachangolive-glitch/dubliners-madrid/pull/199), gh-pages `f69e49bb`) |
 | 2026-12-14 (T−1) 12:21 | T−1 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/matchday-tomorrow-tuesday-from-sol/ | `f91e09ff` |
 | 2026-12-14 (T−1) 12:21 | T−1 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/manana-dia-de-partido-martes-desde-sol/ | `f91e09ff` |
+| 2026-12-14 (T−1) | T−1 | ¿Te quedas el miércoles? Última mañana junto a Sol antes de volver a casa: afición del Bayern que se queda el mié 16 dic; paseo corto Sol / Plaza Mayor / Gran Vía (ambiente navideño, sin luces de mañana); aeropuerto en transporte público — Metro L8 Nuevos Ministerios–Aeropuerto T4 (Aena + CRTM), Cercanías C-1 a Aeropuerto T4 (Aena + CRTM; C-10 no citada: no figura hoy en esas fichas); horarios en crtm.es / metromadrid.es / renfe.com, sin minutos ni tarifas; Dubliners punto de encuentro / Treffpunkt / meeting point a menos de un minuto de Sol; martes LIVE / en directo / Großbildleinwand. Hora verificada 14 dic 2026: api-live.euroleague.net `v2/competitions/E/seasons/E2026/games/166` identifier E2026_166 `localDate=2026-12-15T20:45:00` (sin cambio), utc `2026-12-15T19:45:00Z`, confirmedDate+confirmedHour true, Confirmed, Round 17, MAD vs MUN, MOVISTAR ARENA. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/mittwoch-letzter-vormittag-an-der-sol/ | (PR pendiente) |
+| 2026-12-14 (T−1) | T−1 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/wednesday-last-morning-near-sol/ | (PR pendiente) |
+| 2026-12-14 (T−1) | T−1 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/miercoles-ultima-manana-junto-a-sol/ | (PR pendiente) |
 
 Temas/slugs ya usados (no repetir):
 
@@ -66,6 +69,9 @@ Temas/slugs ya usados (no repetir):
 - morgen-ist-spieltag-dienstag-ab-sol
 - matchday-tomorrow-tuesday-from-sol
 - manana-dia-de-partido-martes-desde-sol
+- mittwoch-letzter-vormittag-an-der-sol
+- wednesday-last-morning-near-sol
+- miercoles-ultima-manana-junto-a-sol
 - hubs `/bayern-basketball-fans-madrid/`, `/de/bayern-basketball-fans-madrid/`, `/es/aficionados-bayern-baloncesto-madrid/`
 
 ## QA LIVE · 14 dic 2026, 12:21 (Europa/Madrid)

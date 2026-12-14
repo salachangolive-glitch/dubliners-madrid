@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+
+const PATH = '/de/bayern-basketball-fans-madrid/mittwoch-letzter-vormittag-an-der-sol/';
+const PATH_EN = '/bayern-basketball-fans-madrid/wednesday-last-morning-near-sol/';
+const PATH_ES = '/es/aficionados-bayern-baloncesto-madrid/miercoles-ultima-manana-junto-a-sol/';
+const HUB = '/de/bayern-basketball-fans-madrid/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const wed = OPENING_HOURS.find((d) => d.day === 'Wednesday')!;
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+
+// Dienstag 15. Dez. 2026, 20:45 Madrid (CET = 19:45Z), EuroLeague 17. Spieltag, Movistar Arena.
+// Erneut geprüft 14. Dez. 2026:
+// - api-live.euroleague.net v2/competitions/E/seasons/E2026/games/166
+//   identifier E2026_166: localDate=2026-12-15T20:45:00, utc=2026-12-15T19:45:00Z,
+//   confirmedDate true, confirmedHour true, Confirmed, Round 17, MAD vs MUN, MOVISTAR ARENA.
+// Flughafen (14. Dez. 2026; keine erfundenen Minuten oder Preise):
+// - AENA Metro: Linie 8 Nuevos Ministerios–Aeropuerto T4
+// - AENA Zug: Cercanías C1 Príncipe Pío–Atocha–Chamartín–Aeropuerto T4
+// - CRTM T4: Metro 8; C-1 Chamartín–Aeropuerto T4
+// C-10 auf AENA-Zugseite und CRTM-T4 heute nicht gelistet → nicht zitiert.
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Bleibt ihr am Mittwoch? Letzter Vormittag an der Sol, bevor es nach Hause geht',
+  datePublished: '2026-12-14',
+  inLanguage: 'de',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Bleibt ihr am Mittwoch? Letzter Vormittag an der Sol | Dubliners'}
+  description={'Bayern-Fans, die am Mittwoch, 16. Dezember, noch in Madrid sind: kurzer Rundgang von der Sol (Puerta del Sol, Plaza Mayor, Gran Vía) und mit öffentlichen Verkehrsmitteln zum Flughafen. Treffpunkt Dubliners, weniger als eine Minute von der Sol. Das EuroLeague-Spiel am Dienstag LIVE auf unseren Bildschirmen.'}
+  path={PATH}
+  htmlLang="de"
+  hreflang={{ en: PATH_EN, es: PATH_ES, de: PATH }}
+  ogImage="/images/facade-queue.jpg"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Mittwoch: letzter Vormittag an der Sol'} schema />
+      <h1>Bleibt ihr am Mittwoch? Letzter Vormittag an der Sol, bevor es nach Hause geht</h1>
+      <p class="lead">
+        Das Spiel ist Dienstag, <strong>15. Dezember 2026</strong>, Spielbeginn <strong>20:45 Uhr Madrider Zeit</strong>, EuroLeague 17. Spieltag, Real Madrid gegen FC Bayern München in der Movistar Arena.
+        Wenn ihr am <strong>Mittwoch, 16. Dezember</strong>, noch in Madrid seid, ist diese Seite der kurze letzte Vormittag von der Puerta del Sol — danach mit öffentlichen Verkehrsmitteln zum Flughafen, ohne erfundene Minuten oder Preise.
+        Dubliners bleibt der Treffpunkt, <strong>weniger als eine Minute von der Sol</strong>.
+      </p>
+      <p class="small">Leitfaden · 14. Dezember 2026 · Calle de Espoz y Mina 7 · Mittwoch {wed.opens}–{wed.closes} Uhr</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Route</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Informationen anfordern</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        Spiel, Karte und Öffnungszeiten stehen im <a href={withBase(HUB)}>Treffpunkt-Leitfaden für Bayern-Basketball-Fans</a>.
+        Diese Seite gilt nur für den Mittwochvormittag: ein kurzer Rundgang im Zentrum, dann der Flughafen. Dienstag Stunde für Stunde:
+        <a href={withBase('/de/bayern-basketball-fans-madrid/morgen-ist-spieltag-dienstag-ab-sol/')}>Morgen ist Spieltag: Dienstag Stunde für Stunde von der Sol</a>.
+        Nach der Halle:
+        <a href={withBase('/de/bayern-basketball-fans-madrid/nach-dem-spiel-zurueck-nach-sol/')}>Nach dem Spiel: zurück zur Sol</a>.
+      </p>
+
+      <h2>Ein kurzer Vormittag zu Fuß von der Sol</h2>
+      <p>
+        Start an der Puerta del Sol. Bleibt zu Fuß. Ein paar Straßen westlich liegt die Plaza Mayor; nach Norden führt die Calle de Preciados Richtung Callao und Gran Vía.
+        Diese Runde reicht für den letzten Vormittag: der Platz, die Plaza, die Gran Vía, zurück zur Sol.
+        Wir erfinden nicht, wie lange es dauert. Der Platz bleibt der Rückkehrpunkt.
+      </p>
+      <p>
+        Madrid ist in der Weihnachtszeit. Das Zentrum ist dafür geschmückt — Sol, Plaza Mayor, Gran Vía — auch an einem Mittwochvormittag, an dem die Abendbeleuchtung nicht das Thema ist.
+        Vom Platz aus reicht eine Straße: raus in Richtung Carrera de San Jerónimo / Sevilla, in die Calle de Espoz y Mina, grünes Neon an der Nummer 7.
+        Dubliners Irish Pub liegt in der {SITE.address}, {SITE.postal} — <strong>weniger als eine Minute von der Sol</strong>.
+        Fußweg öffnen: <a href={mapsCta} rel="noopener noreferrer" target="_blank">Route</a>.
+      </p>
+      <p>
+        Am Mittwoch öffnen wir um {wed.opens} Uhr. Wenn euer Flug später ist, steht dieselbe Tür ab Mittag. Deutsch und Englisch sind an der Bar willkommen.
+      </p>
+
+      <h2>Zum Flughafen mit öffentlichen Verkehrsmitteln</h2>
+      <p>
+        Adolfo Suárez Madrid-Barajas erreicht ihr mit Metro und Cercanías. Was wir heute prüfen können, ohne Minuten oder Preise:
+      </p>
+      <p>
+        Die Metro <strong>Linie 8</strong> fährt <strong>Nuevos Ministerios–Aeropuerto T4</strong>, so steht es bei
+        <a href="https://www.aena.es/es/adolfo-suarez-madrid-barajas/como-llegar/metro.html" rel="noopener noreferrer" target="_blank">Aena (Metro zum Flughafen)</a>
+        und auf
+        <a href="https://www.crtm.es/tu-transporte-publico/intermodalidad/aeropuerto/aeropuerto-t4/" rel="noopener noreferrer" target="_blank">crtm.es (Aeropuerto T4)</a>.
+        Dieselbe Linie bedient auch die Station <strong>Aeropuerto T1–T2–T3</strong>, so steht es auf
+        <a href="https://www.crtm.es/tu-transporte-publico/intermodalidad/aeropuerto/aeropuerto-t1-t2-t3/" rel="noopener noreferrer" target="_blank">crtm.es (T1–T2–T3)</a>.
+      </p>
+      <p>
+        Cercanías <strong>C-1</strong> fährt zum <strong>Aeropuerto T4</strong>: Chamartín–Aeropuerto T4 auf
+        <a href="https://www.crtm.es/tu-transporte-publico/cercanias-renfe/lineas/" rel="noopener noreferrer" target="_blank">crtm.es (Cercanías-Linien)</a>,
+        und Príncipe Pío–Atocha–Chamartín–Aeropuerto T4 bei
+        <a href="https://www.aena.es/es/adolfo-suarez-madrid-barajas/como-llegar/tren.html" rel="noopener noreferrer" target="_blank">Aena (Zug zum Flughafen)</a>.
+        Den Zug, der fährt, prüft ihr auf
+        <a href="https://www.renfe.com/es/es/cercanias/cercanias-madrid" rel="noopener noreferrer" target="_blank">renfe.com (Cercanías Madrid)</a>
+        oder im
+        <a href="https://www.renfe.com/es/es/cercanias/cercanias-madrid/horarios" rel="noopener noreferrer" target="_blank">Renfe-Cercanías-Fahrplan</a>.
+      </p>
+      <p>
+        An der Sol seid ihr an der Metro Sol (Linien 1, 2 und 3), Metro Sevilla (Linie 2) oder Cercanías Sol.
+        Die Linie 8 beginnt nicht an der Sol; die C-1 zum Flughafen ist ab Chamartín gelistet (bei Aena auch ab Príncipe Pío und Atocha).
+        Wir erfinden keine Umstiege, keine letzten Züge und kein „wie lange es dauert“. Öffnet
+        <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>,
+        die App von Metro de Madrid oder
+        <a href="https://www.metromadrid.es/es/viaja-en-metro" rel="noopener noreferrer" target="_blank">metromadrid.es</a>,
+        wenn ihr losgeht, und lest die Verbindung, die dann fährt.
+      </p>
+
+      <h2>Treffpunkt bei Dubliners, weniger als eine Minute von der Sol</h2>
+      <p>
+        Dubliners ist der Treffpunkt / meeting point, <strong>weniger als eine Minute von der Sol</strong>.
+        Wir organisieren keine Fan-Gruppen und keine Vereins-Treffen. Wenn eure Leute das grüne Neon an der Nummer 7 schon kennen, ist das die Straße.
+        Am Dienstag haben wir bis {tue.closes} Uhr geöffnet. Mittwoch {wed.opens}–{wed.closes} Uhr.
+      </p>
+      <p>
+        Spiel erneut geprüft am 14. Dezember 2026 in der EuroLeague-Live-API (Saison E2026, Spiel 166): 15. Dezember 2026, 20:45 Uhr Madrider Zeit; Halle MOVISTAR ARENA; Real Madrid gegen FC Bayern München; Datum und Uhrzeit ohne Änderung.
+        Madrid und München liegen im Dezember in derselben Zeitzone.
+      </p>
+      <p>
+        Am Dienstag läuft dasselbe Spiel <strong>LIVE auf unseren Bildschirmen</strong> bei Dubliners — auf der <strong>Großbildleinwand</strong> und den weiteren Bildschirmen im Raum, ab Spielbeginn.
+        Derselbe Treffpunkt, <strong>weniger als eine Minute von der Sol</strong>, bevor ihr am Mittwoch nach Hause fahrt.
+      </p>
+      <ul>
+        <li><strong>Dienstag, 15. Dezember, 20:45 Uhr</strong> — Spielbeginn in der Movistar Arena. Bei Dubliners dasselbe Spiel <strong>LIVE auf unseren Bildschirmen</strong> / <strong>Großbildleinwand</strong>.</li>
+        <li><strong>Mittwochvormittag</strong> — Kurzer Rundgang: Puerta del Sol, Plaza Mayor, Gran Vía. Treffpunkt, <strong>weniger als eine Minute von der Sol</strong>. Dubliners ab {wed.opens} Uhr.</li>
+        <li><strong>Flughafen</strong> — Metro Linie 8 (Nuevos Ministerios–Aeropuerto T4) und Cercanías C-1 (zum Aeropuerto T4). Fahrzeiten auf crtm.es, metromadrid.es und renfe.com — nicht auf dieser Seite.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Route</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Informationen anfordern</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Staying Wednesday? Last morning near Sol before you head home</a>. En español: <a href={withBase(PATH_ES)} hreflang="es">¿Te quedas el miércoles? Última mañana junto a Sol antes de volver a casa</a>.</p>
+      <p class="small">Dubliners ist ein unabhängiger Pub, ohne Verbindung zur EuroLeague, zu Real Madrid oder zum FC Bayern München.</p>
+    </div>
+  </section>
+</BaseLayout>

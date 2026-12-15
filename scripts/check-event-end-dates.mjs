@@ -56,6 +56,8 @@ for (const name of fs.readdirSync(homeDir).filter((n) => n.startsWith('Home') &&
 const distHome = [
   ['dist/index.html', 'EN home'],
   ['dist/es/index.html', 'ES home'],
+  ['dist/whats-on/index.html', 'EN What’s On'],
+  ['dist/es/partidos/index.html', 'ES Partidos'],
 ];
 const nowMs = Date.now();
 for (const [rel, label] of distHome) {

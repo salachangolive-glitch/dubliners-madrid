@@ -5,6 +5,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import CtaRow from '../../components/CtaRow.astro';
 import FixtureBoard from '../../components/FixtureBoard.astro';
 import HomeRugbyNationsFinalsWeek from '../../components/HomeRugbyNationsFinalsWeek.astro';
+import HomeShotsNight16Dec from '../../components/HomeShotsNight16Dec.astro';
 import LinkHub from '../../components/LinkHub.astro';
 import { SITE, withBase, absUrl } from '../../site';
 import { agendaAt, sportsEventsJsonLd } from '../../data/fixtures';
@@ -37,6 +38,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
         See this week’s live sport at this Irish pub and sports bar near Puerta del Sol — football, NFL, NBA, rugby, Formula 1, tennis and more.
         Times are Madrid time. Matches marked LIVE are on our screens. Named listings are on this page only.
       </p>
+      <HomeShotsNight16Dec lang="en" />
       <CtaRow showWhatsOn={false} />
     </div>
   </section>

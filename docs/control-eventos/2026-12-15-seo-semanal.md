@@ -155,7 +155,12 @@ EN: `Nearby on the same block: O’Connell’s (Espoz y Mina 7) and O’Reilly�
 
 ES: `En el mismo tramo: O’Connell’s (Espoz y Mina 7) y O’Reilly’s Restaurant Bar (Pasaje de Matheu 4).`
 
-- PR restore: (se rellena tras merge)
-- merge SHA:
-- `gh-pages`:
-- QA LIVE: (se rellena tras curl)
+- PR restore: [#223](https://github.com/salachangolive-glitch/dubliners-madrid/pull/223)
+- merge SHA `main`: `4b35ba1dfac39c894f83d76429ef3d5aff3de579`
+- `gh-pages`: `77ab7007` (`deploy: Pages from 4b35ba1d`)
+- QA LIVE · 15 dic 2026 ~13:34 Europe/Madrid. UA iPhone Safari 17, `?nc=1797338073`, `Cache-Control: no-cache`. Last-Modified `Tue, 15 Dec 2026 12:32:47 GMT`.
+
+| URL | HTTP | robots | menciones | localo.site |
+|---|---|---|---|---|
+| https://dublinersmadrid.es/where-to-watch-nfl-madrid/?nc=1797338073 | 200 | index,follow | `Nearby on the same block: O’Connell’s (Espoz y Mina 7) and O’Reilly’s Restaurant Bar (Pasaje de Matheu 4).` | 0 |
+| https://dublinersmadrid.es/es/donde-ver-nfl-madrid/?nc=1797338073 | 200 | index,follow | `En el mismo tramo: O’Connell’s (Espoz y Mina 7) y O’Reilly’s Restaurant Bar (Pasaje de Matheu 4).` | 0 |

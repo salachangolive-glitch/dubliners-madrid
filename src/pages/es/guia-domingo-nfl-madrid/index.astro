@@ -1,15 +1,211 @@
 ---
-import PastWeekendArchive from '../../../components/PastWeekendArchive.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import LinkHub from '../../../components/LinkHub.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { hoursFor, hoursSummary } from '../../../data/hours';
+
+const PATH = '/es/guia-domingo-nfl-madrid/';
+const PATH_EN = '/nfl-sunday-madrid-guide/';
+const sundayHours = hoursFor('Sunday');
+const hoursLine = hoursSummary('es');
+const title = 'Domingo NFL en Madrid | Guía hora a hora junto a Sol — Dubliners';
+const description =
+  'Ver la NFL en directo cualquier domingo de temporada en Dubliners, Espoz y Mina 7, junto a Sol. Guía hora a hora en hora de Madrid, en pantalla grande.';
+const barLdDescription =
+  'Guía del domingo NFL junto a Puerta del Sol: ver la NFL en directo en Dubliners, Calle de Espoz y Mina 7, cualquier domingo de temporada en pantalla grande.';
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Domingo NFL en Madrid, junto a Sol',
+  inLanguage: 'es',
+  datePublished: '2026-10-28',
+  dateModified: '2026-12-15',
+  image: absUrl('/images/screens-sports.jpg'),
+  mainEntityOfPage: absUrl(PATH),
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  about: 'Guía hora a hora del domingo NFL en Dubliners Irish Pub, Calle de Espoz y Mina 7, junto a Puerta del Sol',
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Dónde ver la NFL un domingo en Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'En Dubliners, pub irlandés en Calle de Espoz y Mina 7, a un paseo de Puerta del Sol (Metro Sol L1/L2/L3 o Sevilla L2). La NFL del domingo va en pantalla grande cuando figura en Partidos.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo encaja un domingo NFL típico en hora de Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Abrimos a las 12:00. Los partidos de Londres, cuando caen en domingo, suelen ser a media tarde. La ventana temprana de EE. UU. y NFL RedZone suelen empezar hacia las 19:00 hora de Madrid; la ventana tardía hacia las 22:00–22:25. Cerramos a las 02:00.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Echáis el partido de Sunday night?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'A menudo empieza después de las 02:00 hora de Madrid, cuando ya hemos cerrado, así que no está en pantalla. Los listados con nombre están en Partidos.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo llego a Dubliners?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Calle de Espoz y Mina 7, 28012 Madrid. Metro Sol (L1, L2, L3) o Sevilla (L2). Cómo llegar usa Google Maps CID 4384002297188950803.',
+      },
+    },
+  ],
+};
 ---
 
-<PastWeekendArchive
+<BaseLayout
+  title={title}
+  description={description}
+  path={PATH}
   lang="es"
-  path="/es/guia-domingo-nfl-madrid/"
-  pathAlt="/nfl-sunday-madrid-guide/"
-  title="Domingo NFL en Madrid, 8 nov: guía hora a hora | Dubliners"
-  description="Archivo. Domingo NFL en Madrid: guía hora a hora del 8 de noviembre. El sábado 7 y el domingo 8 de noviembre de 2026 ya pasaron. NFL los domingos: Ver NFL en Madrid. Esta semana: Partidos."
-  h1="Domingo NFL en Madrid: guía hora a hora del 8 de noviembre"
-  crumb="Guía del domingo NFL"
-  summary="Domingo NFL en Madrid: guía hora a hora del 8 de noviembre. Esta página cubría el sábado 7 y el domingo 8 de noviembre de 2026 junto a Puerta del Sol. Ese fin de semana ya pasó. Dubliners puso NFL y fútbol en pantalla en Espoz y Mina 7 cuando figuraba en Partidos. Los bares hermanos O’Reilly’s, O’Connell’s y Four Corner están en las mismas calles — contexto geográfico, no una quedada de esta semana. Para la NFL de los domingos, ver NFL en Madrid. Para el deporte confirmado de esta semana, consulta Partidos."
-  variant="guide"
-/>
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={[articleLd, faqLd]}
+  jsonLdDescription={barLdDescription}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Guía del domingo NFL" lang="es" schema />
+      <h1>Domingo NFL en Madrid, junto a Sol</h1>
+      <p class="lead">
+        Guía hora a hora para ver la NFL en directo en Dubliners, Calle de Espoz y Mina 7, a un paseo de Puerta del Sol.
+        Cualquier domingo de temporada, los partidos van en <strong>pantalla grande</strong> cuando figuran en
+        <a href={withBase('/es/partidos/')}>Partidos</a>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>El reloj del domingo en hora de Madrid</h2>
+      <p>
+        Los domingos NFL en Madrid siguen la hora del Este de EE. UU. más seis horas. Esta página es la forma del día en Dubliners — no la crónica de un fin de semana.
+        Los saques con nombre están en <a href={withBase('/es/partidos/')}>Partidos</a>. La página permanente del bar NFL es
+        <a href={withBase('/es/nfl-madrid/')}>Ver NFL en Madrid</a>.
+      </p>
+
+      <h2>12:00 — abrimos</h2>
+      <p>
+        Los domingos abrimos {sundayHours}. Desde mediodía la sala está lista: cerveza, comida de pub y pantallas ya encendidas si hay un listado temprano.
+        Metro Sol (L1, L2, L3) o Sevilla (L2). Desde Puerta del Sol, calle de Espoz y Mina hasta el neón verde.
+      </p>
+      <img
+        class="split-photo tall"
+        src={withBase('/images/dubliners-main-room-madrid-v2-1200.webp')}
+        srcset={`${withBase('/images/dubliners-main-room-madrid-v2-800.webp')} 800w, ${withBase('/images/dubliners-main-room-madrid-v2-1200.webp')} 1200w`}
+        sizes="(max-width: 800px) 100vw, 720px"
+        width="1200"
+        height="1600"
+        loading="lazy"
+        decoding="async"
+        alt="Sala principal con la pantalla grande en Dubliners, Madrid"
+      />
+
+      <h2>Tarde — Londres y Europa cuando caen en domingo</h2>
+      <p>
+        Algunos domingos la NFL juega en Londres o en otro punto de Europa, casi siempre a media tarde hora de Madrid. Cuando ese partido figura en la lista, va en nuestras pantallas —
+        sin salir de Sol. Otros domingos la tarde está más tranquila hasta la ventana de EE. UU.
+      </p>
+
+      <h2>19:00 — ventana temprana de EE. UU. y NFL RedZone</h2>
+      <p>
+        La ventana temprana del domingo estadounidense suele caer hacia las <strong>19:00 hora de Madrid</strong> (1:00 p.m. ET). Varios partidos empiezan a la vez.
+        NFL RedZone, cuando está en la lista, salta entre las ocasiones de anotar de esa ventana y de los partidos tardíos. Pregunta en barra qué hay en cada pantalla.
+      </p>
+
+      <h2>22:00 — la ventana tardía</h2>
+      <p>
+        Los partidos tardíos de la tarde estadounidense suelen sacar hacia las <strong>22:00–22:25 hora de Madrid</strong> (4:00–4:25 p.m. ET). RedZone sigue en esa franja cuando está en el cartel.
+      </p>
+      <img
+        class="split-photo tall"
+        src={withBase('/images/dubliners-screens-sol-1200.webp')}
+        srcset={`${withBase('/images/dubliners-screens-sol-800.webp')} 800w, ${withBase('/images/dubliners-screens-sol-1200.webp')} 1200w`}
+        sizes="(max-width: 800px) 100vw, 720px"
+        width="1200"
+        height="1600"
+        loading="lazy"
+        decoding="async"
+        alt="Pantalla grande y más pantallas en Dubliners, junto a Sol"
+      />
+
+      <h2>02:00 — cierre</h2>
+      <p>
+        El domingo por la noche cerramos a las 02:00. El Sunday night de EE. UU. suele empezar después en hora de Madrid, así que no está en pantalla.
+        Mira <a href={withBase('/es/partidos/')}>Partidos</a> si un listado se alarga.
+      </p>
+
+      <h2>Pantalla grande junto a Sol</h2>
+      <p>
+        Dubliners es un pub irlandés y bar deportivo a un paseo de Puerta del Sol. La NFL del domingo va en <strong>pantalla grande</strong> y en el resto de pantallas de la sala.
+        ¿Venís en grupo? <a href={withBase('/es/contacto/#request-information')}>Pedir información</a>.
+      </p>
+
+      <h2 id="como-llegar">Cómo llegar</h2>
+      <p>
+        Dubliners · <strong>{SITE.address}</strong> · {SITE.postal}.
+        Metro Sol (L1, L2, L3) o Sevilla (L2). Horario habitual: {hoursLine}.
+      </p>
+      <div class="map-frame">
+        <MapEmbed title="Mapa de Dubliners Madrid" lang="es" />
+      </div>
+      <p class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </p>
+
+      <h2>Preguntas frecuentes</h2>
+      <dl class="faq">
+        <dt><strong>¿Dónde ver la NFL un domingo en Madrid?</strong></dt>
+        <dd>
+          Dubliners, Espoz y Mina 7, junto a Puerta del Sol. Listados con nombre:
+          <a href={withBase('/es/partidos/')}>Partidos</a>.
+        </dd>
+        <dt><strong>¿Cómo encaja un domingo NFL típico en hora de Madrid?</strong></dt>
+        <dd>Apertura 12:00; partidos de Europa por la tarde cuando figuran; ventana temprana hacia las 19:00; ventana tardía hacia las 22:00–22:25; cierre 02:00.</dd>
+        <dt><strong>¿Echáis el partido de Sunday night?</strong></dt>
+        <dd>A menudo empieza después de las 02:00, cuando ya hemos cerrado. Consulta Partidos ese domingo.</dd>
+        <dt><strong>¿Cómo llego?</strong></dt>
+        <dd>
+          {SITE.address}, {SITE.postal}.
+          <a href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank" data-track-event="directions_click">Cómo llegar</a>
+          (CID 4384002297188950803).
+        </dd>
+      </dl>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'Más NFL en Dubliners',
+            items: [
+              { href: '/es/nfl-madrid/', label: 'Ver NFL en Madrid', note: 'Bar NFL junto a Sol' },
+              { href: '/es/partidos/', label: 'Partidos', note: 'Domingos con nombre' },
+              { href: '/es/visitar/', label: 'Visitar', note: SITE.address },
+              { href: '/es/contacto/#request-information', label: 'Pedir información', note: 'Grupos y consultas' },
+            ],
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>

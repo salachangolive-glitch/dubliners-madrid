@@ -3,6 +3,7 @@
  * (1 Nov Sunday; 7–8 Nov Madrid Game weekend incl. Bengals–Falcons). Kept online (HTTP 200) with
  * noindex,follow and a link to the permanent NFL page (/nfl-madrid/ · /es/nfl-madrid/); excluded from the sitemap.
  * Used by astro.config.mjs (sitemap filter), PastWeekendArchive.astro and /nfl-sunday-madrid-1-november/.
+ * 15 Dec 2026: /nfl-sunday-madrid-guide/ and /es/guia-domingo-nfl-madrid/ left this list (evergreen, index,follow).
  */
 export const NFL_PAST_PAGES = [
   '/4-bars-one-fan-weekend/',
@@ -18,7 +19,6 @@ export const NFL_PAST_PAGES = [
   '/nfl-madrid-four-sister-bars/',
   '/nfl-on-now-1900-then-hop-atleti-2100/',
   '/nfl-sunday-madrid-1-november/',
-  '/nfl-sunday-madrid-guide/',
   '/nfl-visitors-sol-atletico-barcelona/',
   '/nfl-weekend-madrid-screens-only/',
   '/pick-sunday-nfl-clock-sol/',
@@ -41,7 +41,6 @@ export const NFL_PAST_PAGES = [
   '/es/espoz-mina-7-dos-puertas-reparte-premier-luego-nfl/',
   '/es/fin-de-semana-nfl-ya-se-vive/',
   '/es/fin-semana-nfl-madrid-en-pantalla/',
-  '/es/guia-domingo-nfl-madrid/',
   '/es/nfl-domingo-cerca-sol-8-nov/',
   '/es/nfl-en-pantalla-ahora-1900-luego-saltar-atleti-2100/',
   '/es/nfl-madrid-cuatro-bares-hermanos/',

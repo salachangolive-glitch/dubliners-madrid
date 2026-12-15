@@ -1,15 +1,211 @@
 ---
-import PastWeekendArchive from '../../components/PastWeekendArchive.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import LinkHub from '../../components/LinkHub.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../site';
+import { hoursFor, hoursSummary } from '../../data/hours';
+
+const PATH = '/nfl-sunday-madrid-guide/';
+const PATH_ES = '/es/guia-domingo-nfl-madrid/';
+const sundayHours = hoursFor('Sunday');
+const hoursLine = hoursSummary('en');
+const title = 'NFL Sunday in Madrid | Hour-by-hour guide near Sol — Dubliners';
+const description =
+  'Watch NFL live any Sunday of the season at Dubliners, Espoz y Mina 7, near Sol. Hour-by-hour Madrid-time guide on a big screen.';
+const barLdDescription =
+  'Sunday NFL guide near Puerta del Sol: watch NFL live at Dubliners, Calle de Espoz y Mina 7, any Sunday of the season on a big screen.';
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Sunday NFL in Madrid, near Sol',
+  inLanguage: 'en',
+  datePublished: '2026-10-28',
+  dateModified: '2026-12-15',
+  image: absUrl('/images/screens-sports.jpg'),
+  mainEntityOfPage: absUrl(PATH),
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  about: 'Hour-by-hour Sunday NFL guide at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol',
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Where can I watch NFL on a Sunday in Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'At Dubliners, an Irish pub on Calle de Espoz y Mina 7, a short walk from Puerta del Sol (Metro Sol L1/L2/L3 or Sevilla L2). Sunday NFL goes on a big screen when listed on What’s On.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How does a typical NFL Sunday run in Madrid time?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'We open at 12:00. London games, when they fall on a Sunday, are usually mid-afternoon. The early US window and NFL RedZone typically start around 19:00 Madrid time; the late window around 22:00–22:25. We close at 02:00.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Do you show the Sunday night game?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Often it kicks off after we close at 02:00 Madrid time, so it is not on the screens. Named listings stay on What’s On.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I get to Dubliners?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Calle de Espoz y Mina 7, 28012 Madrid. Metro Sol (L1, L2, L3) or Sevilla (L2). Cómo llegar uses Google Maps CID 4384002297188950803.',
+      },
+    },
+  ],
+};
 ---
 
-<PastWeekendArchive
+<BaseLayout
+  title={title}
+  description={description}
+  path={PATH}
   lang="en"
-  path="/nfl-sunday-madrid-guide/"
-  pathAlt="/es/guia-domingo-nfl-madrid/"
-  title="NFL Sunday in Madrid, 8 Nov: Hour-by-Hour Guide | Dubliners"
-  description="Archive. NFL Sunday in Madrid: an hour-by-hour guide to 8 November. Saturday 7 and Sunday 8 November 2026 have passed. Sunday NFL: Watch NFL Madrid. This week: What’s On."
-  h1="NFL Sunday in Madrid: an hour-by-hour guide to 8 November"
-  crumb="NFL Sunday guide"
-  summary="NFL Sunday in Madrid: an hour-by-hour guide to 8 November. This page covered Saturday 7 and Sunday 8 November 2026 near Puerta del Sol. That weekend has passed. Dubliners showed NFL and football on screens at Espoz y Mina 7 when listed. Sister bars O’Reilly’s, O’Connell’s and Four Corner sat on the same streets — geographic context, not a meetup for this week. For Sunday NFL from here on, see Watch NFL Madrid. For this week’s confirmed sport, see What’s On."
-  variant="guide"
-/>
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={[articleLd, faqLd]}
+  jsonLdDescription={barLdDescription}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="NFL Sunday guide" lang="en" schema />
+      <h1>Sunday NFL in Madrid, near Sol</h1>
+      <p class="lead">
+        An hour-by-hour guide to watching NFL live at Dubliners, Calle de Espoz y Mina 7, a short walk from Puerta del Sol.
+        Any Sunday of the season, games go on a <strong>big screen</strong> when they are listed on
+        <a href={withBase('/whats-on/')}>What’s On</a>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>The Sunday clock in Madrid time</h2>
+      <p>
+        NFL Sundays in Madrid follow US Eastern Time plus six hours. This page is the shape of the day at Dubliners — not a recap of one weekend.
+        Named kick-offs stay on <a href={withBase('/whats-on/')}>What’s On</a>. The permanent NFL bar page is
+        <a href={withBase('/nfl-madrid/')}>Watch NFL Madrid</a>.
+      </p>
+
+      <h2>12:00 — open</h2>
+      <p>
+        Sundays we are open {sundayHours}. From midday the room is ready: cold beer, pub food, and screens already on if there is an early listing.
+        Metro Sol (L1, L2, L3) or Sevilla (L2). From Puerta del Sol, walk Calle de Espoz y Mina to the green neon.
+      </p>
+      <img
+        class="split-photo tall"
+        src={withBase('/images/dubliners-main-room-madrid-v2-1200.webp')}
+        srcset={`${withBase('/images/dubliners-main-room-madrid-v2-800.webp')} 800w, ${withBase('/images/dubliners-main-room-madrid-v2-1200.webp')} 1200w`}
+        sizes="(max-width: 800px) 100vw, 720px"
+        width="1200"
+        height="1600"
+        loading="lazy"
+        decoding="async"
+        alt="Main room with the big screen at Dubliners, Madrid"
+      />
+
+      <h2>Afternoon — London and Europe when they fall on Sunday</h2>
+      <p>
+        Some Sundays the NFL plays in London or elsewhere in Europe, usually mid-afternoon Madrid time. When that game is listed, it is on the screens here —
+        no need to leave Sol. Other Sundays the afternoon is quieter until the US window.
+      </p>
+
+      <h2>19:00 — early US games and NFL RedZone</h2>
+      <p>
+        The early US Sunday window typically lands around <strong>19:00 Madrid time</strong> (1:00 p.m. ET). Several games start together.
+        NFL RedZone, when listed, jumps between scoring chances across that window and the late games. Ask at the bar which game is on which screen.
+      </p>
+
+      <h2>22:00 — the late window</h2>
+      <p>
+        The late US afternoon games usually kick off around <strong>22:00–22:25 Madrid time</strong> (4:00–4:25 p.m. ET). RedZone stays on through this block when it is on the board.
+      </p>
+      <img
+        class="split-photo tall"
+        src={withBase('/images/dubliners-screens-sol-1200.webp')}
+        srcset={`${withBase('/images/dubliners-screens-sol-800.webp')} 800w, ${withBase('/images/dubliners-screens-sol-1200.webp')} 1200w`}
+        sizes="(max-width: 800px) 100vw, 720px"
+        width="1200"
+        height="1600"
+        loading="lazy"
+        decoding="async"
+        alt="Big screen and other screens at Dubliners near Sol"
+      />
+
+      <h2>02:00 — close</h2>
+      <p>
+        Sunday night we close at 02:00. The US Sunday-night game often starts after that in Madrid time, so it is not on the screens.
+        Check <a href={withBase('/whats-on/')}>What’s On</a> if a listing runs later.
+      </p>
+
+      <h2>Big screen near Sol</h2>
+      <p>
+        Dubliners is an Irish pub and sports bar a short walk from Puerta del Sol. Sunday NFL is on a <strong>big screen</strong> and the other screens around the room.
+        Coming as a group? <a href={withBase('/contact/#request-information')}>Request information</a>.
+      </p>
+
+      <h2 id="how-to-get">Cómo llegar</h2>
+      <p>
+        Dubliners · <strong>{SITE.address}</strong> · {SITE.postal}.
+        Metro Sol (L1, L2, L3) or Sevilla (L2). Usual hours: {hoursLine}.
+      </p>
+      <div class="map-frame">
+        <MapEmbed title="Map of Dubliners Madrid" lang="en" />
+      </div>
+      <p class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/contact/#request-information')}>Request information</a>
+      </p>
+
+      <h2>FAQ</h2>
+      <dl class="faq">
+        <dt><strong>Where can I watch NFL on a Sunday in Madrid?</strong></dt>
+        <dd>
+          Dubliners, Espoz y Mina 7, near Puerta del Sol. Named listings:
+          <a href={withBase('/whats-on/')}>What’s On</a>.
+        </dd>
+        <dt><strong>How does a typical NFL Sunday run in Madrid time?</strong></dt>
+        <dd>Open 12:00; afternoon Europe games when listed; early US window around 19:00; late window around 22:00–22:25; close 02:00.</dd>
+        <dt><strong>Do you show the Sunday night game?</strong></dt>
+        <dd>Often it starts after we close at 02:00. Check What’s On for that Sunday.</dd>
+        <dt><strong>How do I get there?</strong></dt>
+        <dd>
+          {SITE.address}, {SITE.postal}.
+          <a href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank" data-track-event="directions_click">Cómo llegar</a>
+          (CID 4384002297188950803).
+        </dd>
+      </dl>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'More NFL at Dubliners',
+            items: [
+              { href: '/nfl-madrid/', label: 'Watch NFL Madrid', note: 'NFL bar near Sol' },
+              { href: '/whats-on/', label: 'What’s On', note: 'Named Sundays' },
+              { href: '/visit/', label: 'Visit', note: SITE.address },
+              { href: '/contact/#request-information', label: 'Request information', note: 'Groups and questions' },
+            ],
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>

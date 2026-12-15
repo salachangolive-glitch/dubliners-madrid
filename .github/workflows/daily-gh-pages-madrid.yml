@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: '0 5 * * *'
   workflow_dispatch:
+  # Same job as cron: a merge to main also rebuilds Pages (AGENDA_NOW = Europe/Madrid now).
+  push:
+    branches: [main]
 permissions:
   contents: write
 jobs:

@@ -4,15 +4,16 @@ import MapEmbed from '../../../components/MapEmbed.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
+import ShotsNightNextDate from '../../../components/ShotsNightNextDate.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 
 const PATH = '/es/miercoles-chupitos-1-euro/';
 const PATH_EN = '/wednesday-1-euro-shots-madrid/';
 const MAPS_CID = 'https://www.google.com/maps?cid=4384002297188950803';
 
-const title = 'Noche de estudiantes del miércoles junto a Puerta del Sol | Dubliners Madrid';
+const title = 'Noche Erasmus e internacional del miércoles junto a Puerta del Sol | Dubliners Madrid';
 const description =
-  'Noche de estudiantes los miércoles en Dubliners, junto a Puerta del Sol. Erasmus y estudiantes internacionales — chupitos a 1 €, mayores de edad. Espoz y Mina 7, todos los miércoles.';
+  'Noche Erasmus e internacional los miércoles en Dubliners, junto a Puerta del Sol. Erasmus y viajeros internacionales — chupitos a 1 €, +18. Espoz y Mina 7, todos los miércoles.';
 
 const pageLd = {
   '@context': 'https://schema.org',
@@ -21,7 +22,7 @@ const pageLd = {
   description,
   inLanguage: 'es',
   datePublished: '2026-09-15',
-  dateModified: '2026-12-14',
+  dateModified: '2026-12-15',
   url: absUrl(PATH),
   isPartOf: { '@type': 'WebSite', name: SITE.fullName, url: absUrl('/') },
 };
@@ -40,8 +41,9 @@ const pageLd = {
     <div class="container hero-grid">
       <div>
         <Breadcrumb current="Miércoles chupitos a 1 €" lang="es" />
-        <span class="badge">Todos los miércoles</span>
+        <span class="badge">Todos los miércoles · +18</span>
         <h1>MIÉRCOLES · CHUPITOS A 1 €</h1>
+        <ShotsNightNextDate lang="es" />
         <p class="lead">
           Chupitos a 1 € en un pub irlandés a un paseo de Sol.
           Pregunta en barra al llegar.
@@ -84,13 +86,12 @@ const pageLd = {
 
   <section class="section">
     <div class="container prose">
-      <h2>Noche de estudiantes junto a Puerta del Sol</h2>
+      <h2>Noche Erasmus e internacional junto a Puerta del Sol</h2>
       <p>
-        Todos los miércoles hay noche de estudiantes en Dubliners, calle Espoz y Mina 7, a un paso de Puerta del Sol.
+        Todos los miércoles hay noche Erasmus e internacional en Dubliners, calle Espoz y Mina 7, a un paso de Puerta del Sol.
       </p>
       <p>
-        Para quien estudia en Madrid: Erasmus, estudiantes americanos que pasan un semestre aquí
-        y otros internacionales. En barra se habla inglés. Los miércoles hay chupitos a 1 €, para mayores de edad.
+        Para Erasmus, americanos y viajeros en Madrid: en barra se habla inglés. Los miércoles hay chupitos a 1 €, +18.
         Bebe con responsabilidad.
       </p>
       <p>

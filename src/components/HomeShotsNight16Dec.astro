@@ -1,0 +1,80 @@
+---
+/**
+ * TEMPORARY featured — Wednesday 16 December 2026 Shots Night.
+ * Off from Thursday 17 Dec 2026 02:00 Europe/Madrid (data-show-until-ms + build gate).
+ * Audience: Erasmus, Americans and travellers. No students/estudiantes in this copy.
+ */
+import { withBase } from '../site';
+import { buildNow } from '../data/fixtures';
+import {
+  SHOTS_NIGHT_16_DEC_ENDS_AT,
+  SHOTS_NIGHT_16_DEC_UNTIL_MS,
+  isShotsNight16DecLive,
+} from '../data/shots-night';
+
+interface Props {
+  lang?: 'en' | 'es';
+}
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const SHOW_UNTIL_MS = SHOTS_NIGHT_16_DEC_UNTIL_MS;
+const ENDS_AT = SHOTS_NIGHT_16_DEC_ENDS_AT;
+if (!isShotsNight16DecLive(buildNow())) return null;
+
+const href = es ? '/es/miercoles-chupitos-1-euro/' : '/wednesday-1-euro-shots-madrid/';
+---
+
+<section
+  class="home-shots-16dec"
+  id={es ? 'noche-chupitos-16-diciembre' : 'shots-night-16-december'}
+  data-home-block="shots-night-16dec"
+  data-show-until-ms={String(SHOW_UNTIL_MS)}
+  data-ends-at={ENDS_AT}
+  aria-label={es ? 'Noche de Chupitos el 16 de diciembre' : 'Shots Night on 16 December'}
+>
+  <p class="home-shots-16dec__date">
+    {es
+      ? 'Miércoles 16 de diciembre: Noche de Chupitos en Dubliners, junto a Puerta del Sol.'
+      : 'Wednesday 16 December: Shots Night at Dubliners, by Puerta del Sol.'}
+  </p>
+  <p class="home-shots-16dec__copy">
+    {es
+      ? 'Erasmus, americanos y viajeros en Madrid: tu noche de mitad de semana en el centro. +18.'
+      : 'Erasmus, Americans and travellers in Madrid, this is your midweek night out in the centre. 18+.'}
+  </p>
+  <div class="home-shots-16dec__cta">
+    <a class="btn btn-gold" href={withBase(href)}>{es ? 'Noche de chupitos' : 'Shots Night'}</a>
+  </div>
+</section>
+
+<style>
+  .home-shots-16dec {
+    margin: 0.85rem 0 0;
+    padding: 0.75rem 0.9rem 0.85rem;
+    background: var(--bg-elev, #1a2218);
+    color: var(--text, #f3efe6);
+    border: 1px solid var(--accent-2, #c9a227);
+    border-radius: var(--radius, 12px);
+  }
+  .home-shots-16dec__date {
+    margin: 0 0 0.35rem;
+    color: var(--accent-2, #c9a227);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+  .home-shots-16dec__copy {
+    margin: 0 0 0.65rem;
+    color: var(--text, #f3efe6);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  .home-shots-16dec__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .home-shots-16dec__cta .btn {
+    min-height: 44px;
+  }
+</style>

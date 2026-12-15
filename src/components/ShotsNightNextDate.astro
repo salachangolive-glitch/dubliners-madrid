@@ -1,0 +1,32 @@
+---
+/**
+ * Secondary next-Wednesday line for the evergreen shots pages.
+ * Build-time date + data-show-until-ms (Thursday 02:00 Madrid) so a stale snapshot hides.
+ */
+import { buildNow } from '../data/fixtures';
+import { nextWednesdayShotsNight } from '../data/shots-night';
+
+interface Props {
+  lang?: 'en' | 'es';
+}
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const next = nextWednesdayShotsNight(buildNow());
+---
+
+<p class="shots-next-date" data-show-until-ms={String(next.untilMs)} data-ends-at={next.endsAt}>
+  {
+    es
+      ? `Próxima: ${next.labelEs}. Erasmus, americanos y viajeros en Madrid. +18.`
+      : `Next: ${next.labelEn}. Erasmus, Americans and travellers in Madrid. 18+.`
+  }
+</p>
+
+<style>
+  .shots-next-date {
+    margin: 0.35rem 0 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--muted, #b8b09e);
+  }
+</style>

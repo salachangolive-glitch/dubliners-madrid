@@ -5,6 +5,7 @@ import Breadcrumb from '../../../components/Breadcrumb.astro';
 import CtaRow from '../../../components/CtaRow.astro';
 import FixtureBoard from '../../../components/FixtureBoard.astro';
 import HomeRugbyNationsFinalsWeek from '../../../components/HomeRugbyNationsFinalsWeek.astro';
+import HomeShotsNight16Dec from '../../../components/HomeShotsNight16Dec.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { agendaAt, sportsEventsJsonLd } from '../../../data/fixtures';
@@ -38,6 +39,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
         Consulta el deporte en directo esta semana en este pub irlandés y bar deportivo cerca de Puerta del Sol: fútbol, NFL, NBA, rugby, Fórmula 1, tenis y más.
         Horarios en hora de Madrid. Los partidos marcados EN DIRECTO se emiten en nuestras pantallas. Los listados con nombre están solo en esta página.
       </p>
+      <HomeShotsNight16Dec lang="es" />
       <CtaRow lang="es" showWhatsOn={false} />
     </div>
   </section>

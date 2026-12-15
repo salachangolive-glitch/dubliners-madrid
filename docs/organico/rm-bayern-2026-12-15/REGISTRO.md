@@ -38,9 +38,9 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 | 2026-12-14 (T−1) 18:24 | T−1 | ¿Te quedas el miércoles? Última mañana junto a Sol antes de volver a casa: afición del Bayern que se queda el mié 16 dic; paseo corto Sol / Plaza Mayor / Gran Vía (ambiente navideño, sin luces de mañana); aeropuerto en transporte público — Metro L8 Nuevos Ministerios–Aeropuerto T4 (Aena + CRTM), Cercanías C-1 a Aeropuerto T4 (Aena + CRTM; C-10 no citada: no figura hoy en esas fichas); horarios en crtm.es / metromadrid.es / renfe.com, sin minutos ni tarifas; Dubliners punto de encuentro / Treffpunkt / meeting point a menos de un minuto de Sol; martes LIVE / en directo / Großbildleinwand. Hora verificada 14 dic 2026: api-live.euroleague.net `v2/competitions/E/seasons/E2026/games/166` identifier E2026_166 `localDate=2026-12-15T20:45:00` (sin cambio), utc `2026-12-15T19:45:00Z`, confirmedDate+confirmedHour true, Confirmed, Round 17, MAD vs MUN, MOVISTAR ARENA. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/mittwoch-letzter-vormittag-an-der-sol/ | `b11db698` (merge `7449f22e`, PR [#206](https://github.com/salachangolive-glitch/dubliners-madrid/pull/206), gh-pages `cbe7dc9e`) |
 | 2026-12-14 (T−1) 18:24 | T−1 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/wednesday-last-morning-near-sol/ | `b11db698` |
 | 2026-12-14 (T−1) 18:24 | T−1 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/miercoles-ultima-manana-junto-a-sol/ | `b11db698` |
-| 2026-12-15 (T0) | T0 | Llegas el día del partido: de Barajas a Sol antes del salto a las 20:45. Afición del Bayern que vuela el martes 15 dic; Metro L8 Nuevos Ministerios–Aeropuerto T4 (Aena + CRTM), Cercanías C-1 a Aeropuerto T4 (Aena + CRTM; C-10 no citada), EMT 203 Exprés Aeropuerto Atocha Renfe–Aeropuerto (Aena + CRTM); dejar equipaje; rato corto junto a Sol; punto de encuentro / Treffpunkt / meeting point en Dubliners a menos de un minuto de Sol; Sol → Movistar Arena (enlace T−7); vuelta (enlace T−2); LIVE / en directo en nuestras pantallas / live auf unseren Bildschirmen. Hora verificada 15 dic 2026: api-live.euroleague.net `v2/competitions/E/seasons/E2026/games/166` identifier E2026_166 `localDate=2026-12-15T20:45:00` (sin cambio), utc `2026-12-15T19:45:00Z`, confirmedDate+confirmedHour true, Confirmed, Round 17, MAD vs MUN, MOVISTAR ARENA. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/ankunft-am-spieltag-vom-flughafen-zur-sol/ | (pendiente PR) |
-| 2026-12-15 (T0) | T0 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/arriving-on-matchday-airport-to-sol/ | (pendiente PR) |
-| 2026-12-15 (T0) | T0 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/llegas-el-dia-del-partido-del-aeropuerto-a-sol/ | (pendiente PR) |
+| 2026-12-15 (T0) 12:25 | T0 | Llegas el día del partido: de Barajas a Sol antes del salto a las 20:45. Afición del Bayern que vuela el martes 15 dic; Metro L8 Nuevos Ministerios–Aeropuerto T4 (Aena + CRTM), Cercanías C-1 a Aeropuerto T4 (Aena + CRTM; C-10 no citada), EMT 203 Exprés Aeropuerto Atocha Renfe–Aeropuerto (Aena + CRTM); dejar equipaje; rato corto junto a Sol; punto de encuentro / Treffpunkt / meeting point en Dubliners a menos de un minuto de Sol; Sol → Movistar Arena (enlace T−7); vuelta (enlace T−2); LIVE / en directo en nuestras pantallas / live auf unseren Bildschirmen. Hora verificada 15 dic 2026: api-live.euroleague.net `v2/competitions/E/seasons/E2026/games/166` identifier E2026_166 `localDate=2026-12-15T20:45:00` (sin cambio), utc `2026-12-15T19:45:00Z`, confirmedDate+confirmedHour true, Confirmed, Round 17, MAD vs MUN, MOVISTAR ARENA. | DE | https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/ankunft-am-spieltag-vom-flughafen-zur-sol/ | `52b947ec` (merge `0e17d390`, PR [#217](https://github.com/salachangolive-glitch/dubliners-madrid/pull/217), gh-pages `8e1ce02a`) |
+| 2026-12-15 (T0) 12:25 | T0 | Misma pieza | EN | https://dublinersmadrid.es/bayern-basketball-fans-madrid/arriving-on-matchday-airport-to-sol/ | `52b947ec` |
+| 2026-12-15 (T0) 12:25 | T0 | Misma pieza | ES | https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/llegas-el-dia-del-partido-del-aeropuerto-a-sol/ | `52b947ec` |
 
 Temas/slugs ya usados (no repetir):
 
@@ -79,6 +79,23 @@ Temas/slugs ya usados (no repetir):
 - arriving-on-matchday-airport-to-sol
 - llegas-el-dia-del-partido-del-aeropuerto-a-sol
 - hubs `/bayern-basketball-fans-madrid/`, `/de/bayern-basketball-fans-madrid/`, `/es/aficionados-bayern-baloncesto-madrid/`
+
+## QA LIVE · 15 dic 2026, 12:25 (Europa/Madrid)
+
+Commit de contenido: `52b947ec`. Merge a `main`: `0e17d390` (PR [#217](https://github.com/salachangolive-glitch/dubliners-madrid/pull/217), MERGED). Publicación `gh-pages` LIVE: `8e1ce02a` (`deploy: Pages from 0e17d390`). Fecha/hora del partido verificada: api-live.euroleague.net `v2/competitions/E/seasons/E2026/games/166` identifier E2026_166 `localDate=2026-12-15T20:45:00` (20:45 hora de Madrid, sin cambio); utc `2026-12-15T19:45:00Z`; `confirmedDate=true`; `confirmedHour=true`; Confirmed; stadiumname MOVISTAR ARENA; Round 17; MAD vs MUN. Transporte aeropuerto recheck 15 dic 2026: Aena metro Línea 8 Nuevos Ministerios–Aeropuerto T4; Aena tren Cercanías C1 Príncipe Pío–Atocha–Chamartín–Aeropuerto T4; Aena bus 203 Exprés Aeropuerto Atocha Renfe–Aeropuerto; CRTM T4 Metro 8 + C-1 Chamartín–Aeropuerto T4 + 203 Exprés Aeropuerto; C-10 no citada. Pages build success (`pages-build-deployment` 49528790590).
+
+Curl anti-caché a las 12:25 (Europa/Madrid): las 3 URLs nuevas + las 3 hubs EN/ES/DE responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas en las piezas nuevas (oficial, official, best, mejor, proyector, projector, Beamer, aforo/capacidad, canal/channel, reservas, reservations, book, walk-in, orden de llegada). Sitemap-0 incluye las tres URLs. Enlazadas desde las hubs EN, ES y DE.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/ankunft-am-spieltag-vom-flughafen-zur-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/arriving-on-matchday-airport-to-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/llegas-el-dia-del-partido-del-aeropuerto-a-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/bayern-basketball-fans-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/es/aficionados-bayern-baloncesto-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+| https://dublinersmadrid.es/de/bayern-basketball-fans-madrid/ | 200 | no | sí | 0 | (hub previa; enlaza el artículo nuevo) |
+
+LIVE y QA OK.
 
 ## QA LIVE · 14 dic 2026, 18:24 (Europa/Madrid)
 

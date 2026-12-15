@@ -146,3 +146,16 @@ Nota: la portada EN/ES incluye el flyer vigente de Nochebuena en O’Connell’s
 | https://dublinersmadrid.es/es/miercoles-chupitos-1-euro/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | — | intacta | 0 |
 
 JSON-LD: `BarOrPub` parseable; `sameAs` Instagram + Maps CID; `servesCuisine` = Irish, Pub food en hubs. H1 Erasmus y portada intactos. LIVE y QA OK.
+
+## Restore · O’Connell’s y O’Reilly’s (mismo dueño)
+
+El pase #219 sustituyó, en `/where-to-watch-nfl-madrid/` y `/es/donde-ver-nfl-madrid/`, la frase de las salas hermanas por indicaciones al neón verde. Esas menciones son del mismo dueño y estaban a propósito. Se restaura el wording exacto de `685e99ab` (antes de #219). Nada más.
+
+EN: `Nearby on the same block: O’Connell’s (Espoz y Mina 7) and O’Reilly’s Restaurant Bar (Pasaje de Matheu 4).`
+
+ES: `En el mismo tramo: O’Connell’s (Espoz y Mina 7) y O’Reilly’s Restaurant Bar (Pasaje de Matheu 4).`
+
+- PR restore: (se rellena tras merge)
+- merge SHA:
+- `gh-pages`:
+- QA LIVE: (se rellena tras curl)

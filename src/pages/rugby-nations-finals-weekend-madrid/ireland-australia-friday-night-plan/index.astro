@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -28,7 +29,7 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Ireland v Australia Friday Night near Sol: Rugby Weekend Plan | Dubliners'}
+  title={'Ireland v Australia Friday 27 Nov — shown near Sol | Dubliners'}
   description={'Ireland v Australia, Friday 27 November, 21:10 Madrid time, live on our screens at Dubliners, less than a minute from Sol. All six Nations Championship finals Tests in Madrid time, meeting point.'}
   path={PATH}
   lang="en"
@@ -39,17 +40,14 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Ireland v Australia: Friday night plan'} schema />
-      <h1>Ireland v Australia on Friday night near Sol: your plan for the rugby weekend</h1>
+      <h1>Ireland v Australia on Friday 27 November near Sol (shown)</h1>
       <p class="small">Guide · 25 November 2026 · two days to the first kick-off</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase(RUGBY_FINALS_GUIDE_EN)}>Full rugby weekend</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
-      <p>The Nations Championship finals weekend starts on <strong>Friday 27 November</strong>, and the Friday night Test is the one Irish and Australian fans in Madrid have circled: <strong>Ireland v Australia at 21:10 Madrid time</strong>. Dubliners, {SITE.address}, is <strong>less than a minute from Sol</strong>, and every one of the six Tests of the weekend is <strong>confirmed LIVE on our screens</strong>. Here is the plan, in Madrid time, from Friday tea-time to Sunday’s final.</p>
+      <p>The Nations Championship finals weekend starts on <strong>Friday 27 November</strong>, and the Friday night Test is the one Irish and Australian fans in Madrid have circled: <strong>Ireland v Australia at 21:10 Madrid time</strong>. Dubliners, {SITE.address}, is <strong>less than a minute from Sol</strong>, and every one of the six Tests of the weekend is <strong>confirmed was on the big screen</strong>. Here is the plan, in Madrid time, from Friday tea-time to Sunday’s final.</p>
 
       <h2>The six Tests in Madrid time</h2>
       {RUGBY_FINALS_WEEKEND.map((day) => (

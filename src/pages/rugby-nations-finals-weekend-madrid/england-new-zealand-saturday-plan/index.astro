@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -27,8 +28,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'England v New Zealand Saturday near Sol: Rugby Weekend Plan | Dubliners'}
-  description={'England v New Zealand, Saturday 28 November, 17:40 Madrid time, LIVE on our screens at Dubliners, less than a minute from Sol. Wales v Japan at 14:10 the same day — your Saturday plan near Sol.'}
+  title={'England v New Zealand Saturday 28 Nov — shown near Sol | Dubliners'}
+  description={'England v New Zealand, Saturday 28 November, 17:40 Madrid time, was on the big screen at Dubliners, less than a minute from Sol. Wales v Japan at 14:10 the same day — your Saturday plan near Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -38,18 +39,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'England v New Zealand: Saturday plan'} schema />
-      <h1>England v New Zealand on Saturday near Sol: your plan for the rugby weekend</h1>
+      <h1>England v New Zealand on Saturday 28 November near Sol (shown)</h1>
       <p class="small">Guide · 26 November 2026 · one day to kick-off</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase(RUGBY_FINALS_GUIDE_EN)}>Full rugby weekend</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        Saturday <strong>28 November</strong> is the big English and All Blacks day at Twickenham: <strong>England v New Zealand at 17:40 Madrid time</strong>, LIVE on our screens. Dubliners, {SITE.address}, is <strong>less than a minute from Sol</strong> — a meeting point for English, Kiwi and neutral rugby fans before the Sunday final. Wales v Japan at <strong>14:10</strong> opens the Saturday double header; both Tests are confirmed on our screens.
+        Saturday <strong>28 November</strong> is the big English and All Blacks day at Twickenham: <strong>England v New Zealand at 17:40 Madrid time</strong>, was on the big screen. Dubliners, {SITE.address}, is <strong>less than a minute from Sol</strong> — a meeting point for English, Kiwi and neutral rugby fans before the Sunday final. Wales v Japan at <strong>14:10</strong> opens the Saturday double header; both Tests are confirmed on our screens.
       </p>
 
       <h2>Saturday in Madrid time</h2>

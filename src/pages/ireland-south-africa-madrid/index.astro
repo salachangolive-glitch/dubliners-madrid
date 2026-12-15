@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../components/ChronicleCta.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import LinkHub from '../../components/LinkHub.astro';
 import { SITE, withBase, absUrl } from '../../site';
@@ -26,8 +27,8 @@ const weekdayLong = WEEKDAYS_LONG[new Date(Date.UTC(yearN, monthN - 1, dayN)).ge
 const longDate = `${weekdayLong} ${dayN} ${MONTHS_LONG[monthN - 1]}`;
 const year = String(yearN);
 
-const title = `Ireland v South Africa in Madrid: ${rugby.whenLabel} | Dubliners`;
-const description = `${longDate}: Ireland v South Africa at ${rugby.madridTime} Madrid time. Watch LIVE at Dubliners Irish pub, by Puerta del Sol.`;
+const title = 'Ireland v South Africa — shown at Dubliners near Sol | Dubliners';
+const description = 'Saturday 21 November 2026: Ireland v South Africa at 17:40 Madrid time was shown on the big screen at Dubliners, by Puerta del Sol.';
 
 const venue = {
   '@type': 'BarOrPub',
@@ -49,7 +50,7 @@ const rugbyLd = {
   '@type': 'SportsEvent',
   name: 'Ireland v South Africa — Rugby Nations Championship (screening at Dubliners Madrid)',
   description:
-    'Ireland v South Africa (Rugby Nations Championship) shown LIVE on the screens at Dubliners Irish Pub, Espoz y Mina 7, by Puerta del Sol, Madrid.',
+    'Ireland v South Africa (Rugby Nations Championship) was shown on the big screen at Dubliners Irish Pub, Espoz y Mina 7, by Puerta del Sol, Madrid.',
   startDate: madridIsoWithOffset(rugby.dateKey, rugby.madridTime),
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -77,7 +78,7 @@ const faqLd = {
       name: 'Are you showing Ireland v South Africa live?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Ireland v South Africa is LIVE on our screens at Dubliners, Calle de Espoz y Mina 7, a short walk from Puerta del Sol.',
+        text: 'Yes. Ireland v South Africa is was on the big screen at Dubliners, Calle de Espoz y Mina 7, a short walk from Puerta del Sol.',
       },
     },
     {
@@ -104,15 +105,12 @@ const faqLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Ireland v South Africa in Madrid" schema />
-      <h1>Ireland v South Africa in Madrid: {longDate}</h1>
+      <h1>Ireland v South Africa was shown in Madrid</h1>
       <p class="lead">
-        Living in Madrid or visiting for the weekend? Ireland play South Africa at {rugby.madridTime} Madrid time ({rugbyIe} in Ireland) on {longDate} {year} — LIVE on our screens at Dubliners, a short walk from Puerta del Sol.
+        Ireland played South Africa at {rugby.madridTime} Madrid time ({rugbyIe} in Ireland) on {longDate} {year} — it was on the big screen at Dubliners, a short walk from Puerta del Sol.
       </p>
       <p class="small">{longDate} {year} · Madrid time · On <a href={withBase('/whats-on/')}>What’s On</a></p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
-        <a class="btn btn-primary" href={withBase('/whats-on/')}>What’s On</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
 
@@ -127,7 +125,7 @@ const faqLd = {
         </p>
         <h2>Watch at Dubliners</h2>
         <p>
-          Dubliners is an Irish pub at {SITE.address}, a short walk from Puerta del Sol. The game is LIVE on our screens.
+          Dubliners is an Irish pub at {SITE.address}, a short walk from Puerta del Sol. The game is was on the big screen.
           On Saturday we are open {sat.opens}–{sat.closes}. Come early — big rugby nights fill the bar.
         </p>
         <h2>More Ireland rugby in November</h2>

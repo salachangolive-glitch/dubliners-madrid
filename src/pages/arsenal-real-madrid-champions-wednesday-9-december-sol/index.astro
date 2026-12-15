@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../components/ChronicleCta.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../site';
@@ -18,7 +19,7 @@ const eventLd = {
   '@type': 'SportsEvent',
   name: 'Arsenal vs Real Madrid — UEFA Champions League (screening at Dubliners Madrid)',
   description:
-    'Arsenal vs Real Madrid (UEFA Champions League) shown LIVE on the screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol, Madrid.',
+    'Arsenal vs Real Madrid (UEFA Champions League) was shown on the big screen at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol, Madrid.',
   inLanguage: 'en',
   startDate: '2026-12-09T21:00:00+01:00',
   eventStatus: 'https://schema.org/EventScheduled',
@@ -45,10 +46,8 @@ const eventLd = {
 ---
 
 <BaseLayout
-  title={'Arsenal v Real Madrid Wed 9 Dec, 21:00 Champions near Sol | Dubliners'}
-  description={
-    'Wednesday 9 December 2026, 21:00 Madrid: Arsenal vs Real Madrid (Champions League) LIVE on our screens at Dubliners, Calle de Espoz y Mina 7, by Puerta del Sol. Meeting point before and after kick-off.'
-  }
+  title={'Arsenal v Real Madrid, Wed 9 Dec — shown at Dubliners near Sol | Dubliners'}
+  description={'Wednesday 9 December 2026, 21:00 Madrid: Arsenal vs Real Madrid (Champions League) was shown on the big screen at Dubliners, Calle de Espoz y Mina 7, by Puerta del Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -58,14 +57,11 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Arsenal v Real Madrid, Wednesday'} schema />
-      <h1>Arsenal v Real Madrid: Champions League Wednesday from Puerta del Sol</h1>
+      <h1>Arsenal v Real Madrid was shown from Puerta del Sol</h1>
       <p class="lead">
-        <strong>Wednesday 9 December 2026</strong>, kick-off <strong>21:00 Madrid time</strong>: <strong>Arsenal vs Real Madrid</strong> (UEFA Champions League, league phase matchday 6, Arsenal Stadium) — <strong>LIVE on our screens</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
+        <strong>Wednesday 9 December 2026</strong>, kick-off <strong>21:00 Madrid time</strong>: <strong>Arsenal vs Real Madrid</strong> (UEFA Champions League, league phase matchday 6, Arsenal Stadium) — <strong>was on the big screen</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase('/whats-on/')}>What&apos;s On</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
 
@@ -79,7 +75,7 @@ const eventLd = {
 
       <h2>At the pub tonight</h2>
       <p>
-        Wednesday we open {wed.opens}–{wed.closes}. Kick-off at 21:00 sits inside those hours, so the full match runs <strong>LIVE on our screens</strong> in the room.
+        Wednesday we open {wed.opens}–{wed.closes}. Kick-off at 21:00 sits inside those hours, so the full match runs <strong>was on the big screen</strong> in the room.
       </p>
 
       <h2>Address and map</h2>

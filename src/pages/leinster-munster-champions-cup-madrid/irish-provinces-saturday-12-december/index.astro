@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -27,8 +28,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Leinster & Munster Saturday 12 Dec near Sol | Dubliners'}
-  description={'Champions Cup round 2: Leinster v Sale Sharks 18:30 and Bristol Bears v Munster 21:00 Madrid time, LIVE on our screens at Dubliners, less than a minute from Sol — 16 days to kick-off.'}
+  title={'Leinster & Munster Sat 12 Dec — shown near Sol | Dubliners'}
+  description={'Champions Cup round 2: Leinster v Sale Sharks 18:30 and Bristol Bears v Munster 21:00 Madrid time, was on the big screen at Dubliners, less than a minute from Sol — 16 days to kick-off.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -38,18 +39,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Irish provinces: Saturday 12 December'} schema />
-      <h1>Irish provinces on Saturday 12 December near Sol: your Champions Cup plan</h1>
+      <h1>Irish provinces on Saturday 12 December near Sol (shown)</h1>
       <p class="small">Guide · 26 November 2026 · sixteen days to kick-off</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase(CHAMPIONS_CUP_GUIDE_EN)}>Champions Cup hub</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        Saturday <strong>12 December</strong> is a rare double for Irish provincial fans in Madrid: <strong>Leinster v Sale Sharks</strong> and <strong>Bristol Bears v Munster</strong> on the same evening, both <strong>LIVE on our screens</strong> at Dubliners, {SITE.address}, <strong>less than a minute from Sol</strong>.
+        Saturday <strong>12 December</strong> is a rare double for Irish provincial fans in Madrid: <strong>Leinster v Sale Sharks</strong> and <strong>Bristol Bears v Munster</strong> on the same evening, both <strong>was on the big screen</strong> at Dubliners, {SITE.address}, <strong>less than a minute from Sol</strong>.
       </p>
 
       <h2>Kick-offs in Madrid time</h2>

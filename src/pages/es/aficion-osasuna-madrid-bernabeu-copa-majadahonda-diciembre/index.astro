@@ -12,7 +12,6 @@ const metroMaps = 'https://www.metromadrid.es/es/viaja-en-metro';
 const crtm = 'https://www.crtm.es/';
 const renfeC3a =
   'https://www.renfe.com/es/es/cercanias/cercanias-madrid/lineas-cercanias-madrid/linea-c3a/linea-c3a-horarios';
-const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
 const wed = OPENING_HOURS.find((d) => d.day === 'Wednesday')!;
 
 // LaLiga J16: dom 13 dic 2026, 21:00 — laliga.com jornada-16. Copa dieciseisavos: mié 16 dic 2026, 21:00 — rfef.es 4 dic 2026.
@@ -20,7 +19,7 @@ const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline:
-    'Afición del Osasuna en Madrid: Real Madrid–Osasuna (Bernabéu) y Copa en Majadahonda, diciembre 2026',
+    'Afición del Osasuna en Madrid: Copa del Rey en Majadahonda, miércoles 16 de diciembre',
   datePublished: '2026-12-08',
   inLanguage: 'es',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -30,9 +29,9 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Afición del Osasuna en Madrid: Bernabéu dom 13 y Copa mié 16 | Dubliners'}
+  title={'Afición del Osasuna en Madrid: Copa mié 16 Majadahonda | Dubliners'}
   description={
-    'Desplazamiento rojillo a Madrid: domingo 13 dic 2026 Real Madrid–CA Osasuna 21:00 (Bernabéu, jornada 16) y miércoles 16 dic Rayo Majadahonda–Osasuna 21:00 (Cerro del Espino). Punto de encuentro en Dubliners, Calle de Espoz y Mina 7; en directo en nuestras pantallas.'
+    'Miércoles 16 dic 2026, 21:00: Rayo Majadahonda–Osasuna (Copa, Cerro del Espino). Punto de encuentro en Dubliners, Espoz y Mina 7, junto a Sol; en pantalla grande. El domingo 13 en el Bernabéu ya se jugó.'
   }
   path={PATH}
   lang="es"
@@ -42,33 +41,35 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Afición del Osasuna en Madrid'} schema lang="es" />
-      <h1>Dos partidos del Osasuna en Madrid: Bernabéu y Copa del Rey en Majadahonda</h1>
+      <h1>Copa del Rey en Majadahonda: Osasuna el miércoles 16</h1>
       <p class="lead">
-        Si viajas desde Pamplona o pasas varios días en la capital, <strong>Dubliners</strong> en <strong>{SITE.address}</strong> queda junto a <strong>Puerta del Sol</strong> como <strong>punto de encuentro antes y después</strong> de los dos encuentros. Ambos arrancan a las <strong>21:00 hora de Madrid</strong> y van <strong>en directo en nuestras pantallas</strong> en el pub.
+        <strong>Miércoles 16 de diciembre de 2026</strong>, saque <strong>21:00 hora de Madrid</strong>: <strong>Rayo Majadahonda vs CA Osasuna</strong> (Copa del Rey, dieciseisavos, Cerro del Espino). <strong>Dubliners</strong>, <strong>{SITE.address}</strong>, junto a <strong>Puerta del Sol</strong>, es el punto de encuentro; el partido va en <strong>pantalla grande</strong>. El domingo 13 en el Bernabéu ya se jugó.
       </p>
       <div class="cta-row">
-        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
+        <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container prose">
-      <h2>Calendario confirmado (hora de Madrid)</h2>
+      <h2>Miércoles 16 — Copa en Majadahonda (hora de Madrid)</h2>
       <ul>
-        <li>
-          <strong>Domingo 13 de diciembre de 2026, 21:00</strong> — <strong>Real Madrid vs CA Osasuna</strong>, Santiago Bernabéu (LaLiga, jornada 16).
-        </li>
         <li>
           <strong>Miércoles 16 de diciembre de 2026, 21:00</strong> — <strong>CF Rayo Majadahonda vs CA Osasuna</strong>, Miniestadio Cerro del Espino, Majadahonda (Copa del Rey, dieciseisavos de final).
         </li>
       </ul>
-      <p>No nombramos cadena de televisión.</p>
+      <p>No nombramos cadena de televisión. Lo próximo en el pub: <a href={withBase('/es/partidos/')}>Partidos</a>.</p>
+
+      <h2>Domingo 13 — ya se jugó</h2>
+      <p>
+        El <strong>domingo 13 de diciembre de 2026, 21:00</strong>, <strong>Real Madrid vs CA Osasuna</strong> en el Santiago Bernabéu (LaLiga, jornada 16) ya se jugó. Esa noche se emitió en pantalla grande en Dubliners.
+      </p>
 
       <h2>En el pub</h2>
       <p>
-        Los dos saques caen dentro del horario de apertura: domingo {sun.opens}–{sun.closes}, miércoles {wed.opens}–{wed.closes}. Si no sigues el partido en estadio, el mismo local en <strong>Espoz y Mina 7</strong> lo emite <strong>en directo en nuestras pantallas</strong>.
+        El saque del miércoles cae dentro del horario: miércoles {wed.opens}–{wed.closes}. Si no sigues el partido en estadio, el mismo local en <strong>Espoz y Mina 7</strong> lo emite en <strong>pantalla grande</strong>.
       </p>
 
       <h2>Dirección y mapa</h2>

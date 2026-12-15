@@ -1,34 +1,106 @@
 /**
- * Thanksgiving NFL at Dubliners — single source for /thanksgiving-madrid/ (EN) and /es/thanksgiving-madrid/ (ES).
- * REUSE EVERY YEAR: update YEAR, DATE_KEY (fourth Thursday of November), the games (Madrid time) and SOURCES,
- * only from a primary source verified by Radar (nfl.com schedules).
- * 2026 (DG 26 Nov, nfl.com REG11 Thu 26 Madrid):
- *   Bears @ Lions 19:00 · Eagles @ Cowboys 22:30 — LIVE on our screens (owner 26 Nov).
- *   Chiefs @ Bills Fri 27 02:20 is on nfl.com but omitted here and on the pub board (kick-off after close 02:00).
- * Do not name US TV networks on Dubliners pages (usTv kept for internal Radar only; not rendered).
+ * Thanksgiving NFL at Dubliners — EN /es/thanksgiving-madrid/.
+ * Evergreen: fourth Thursday of November, next date from Europe/Madrid now.
+ * Do not put a past year in title, H1 or meta. Traditional Thursday slate
+ * (Detroit, then Dallas) is named without last year's kick-off clock.
+ * Do not name US TV networks on Dubliners pages.
  */
-export type TgGame = { madridTime: string; away: string; home: string; usTv: string; source: string; dayNoteEn?: string; dayNoteEs?: string };
+
+export type TgGame = {
+  madridTime?: string;
+  away: string;
+  home: string;
+  usTv?: string;
+  source?: string;
+  dayNoteEn?: string;
+  dayNoteEs?: string;
+};
+
+function defaultNow(): Date {
+  const v = typeof process !== 'undefined' ? process.env?.AGENDA_NOW : undefined;
+  return v ? new Date(v) : new Date();
+}
+
+function pad(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+/** Fourth Thursday of November (UTC calendar date = Madrid calendar in November). */
+export function fourthThursdayOfNovember(year: number): { year: number; month: number; day: number; dateKey: string } {
+  const nov1 = new Date(Date.UTC(year, 10, 1));
+  const dow = nov1.getUTCDay();
+  const firstThu = dow <= 4 ? 1 + (4 - dow) : 1 + (11 - dow);
+  const day = firstThu + 21;
+  return { year, month: 11, day, dateKey: `${year}-11-${pad(day)}` };
+}
+
+function madridYear(d: Date): number {
+  return Number(
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric' }).format(d),
+  );
+}
+
+/** Hide 2026 once Thanksgiving night in Madrid has closed (Fri 00:00 CET). */
+function thanksgivingEndMs(dateKey: string): number {
+  return Date.parse(`${dateKey}T23:59:59+01:00`);
+}
+
+export function nextThanksgiving(now: Date = defaultNow()): {
+  year: number;
+  dateKey: string;
+  dateEn: string;
+  dateEs: string;
+  hasListedTimes: boolean;
+} {
+  const y0 = madridYear(now);
+  let info = fourthThursdayOfNovember(y0);
+  if (now.getTime() >= thanksgivingEndMs(info.dateKey)) {
+    info = fourthThursdayOfNovember(y0 + 1);
+  }
+  const monthsEn = 'November';
+  const dateEn = `Thursday ${info.day} ${monthsEn} ${info.year}`;
+  const dateEs = `jueves ${info.day} de noviembre de ${info.year}`;
+  return {
+    year: info.year,
+    dateKey: info.dateKey,
+    dateEn,
+    dateEs,
+    hasListedTimes: info.year === 2026,
+  };
+}
+
+const NEXT = nextThanksgiving();
+
+/** Traditional Thursday NFL Thanksgiving slate — names only when times are not listed yet. */
+export const TG_TRADITIONAL: TgGame[] = [
+  { away: 'Chicago Bears', home: 'Detroit Lions' },
+  { away: 'Philadelphia Eagles', home: 'Dallas Cowboys' },
+];
+
 export const TG = {
-  year: 2026,
-  dateKey: '2026-11-26',
-  dateEn: 'Thursday 26 November 2026',
-  dateEs: 'jueves 26 de noviembre de 2026',
-  updatedEn: '26 November 2026',
-  updatedEs: '26 de noviembre de 2026',
-  games: [
-    { madridTime: '19:00', away: 'Chicago Bears', home: 'Detroit Lions', usTv: 'CBS', source: 'https://www.nfl.com/schedules/2026/REG11/' },
-    { madridTime: '22:30', away: 'Philadelphia Eagles', home: 'Dallas Cowboys', usTv: 'FOX', source: 'https://www.nfl.com/schedules/2026/REG11/' },
-  ] as TgGame[],
-  /** Radar-only / not shown on Dubliners pages (after-hours kick-off). */
-  excluded: [
-    {
-      madridTime: '02:20',
-      away: 'Kansas City Chiefs',
-      home: 'Buffalo Bills',
-      usTv: 'NBC',
-      source: 'https://www.nfl.com/schedules/2026/REG11/',
-      dayNoteEn: 'Friday 27 November (after close)',
-      dayNoteEs: 'viernes 27 de noviembre (tras cierre)',
-    },
-  ] as TgGame[],
+  year: NEXT.year,
+  dateKey: NEXT.dateKey,
+  dateEn: NEXT.dateEn,
+  dateEs: NEXT.dateEs,
+  hasListedTimes: NEXT.hasListedTimes,
+  updatedEn: '15 December 2026',
+  updatedEs: '15 de diciembre de 2026',
+  games: NEXT.hasListedTimes
+    ? ([
+        {
+          madridTime: '19:00',
+          away: 'Chicago Bears',
+          home: 'Detroit Lions',
+          usTv: 'CBS',
+          source: 'https://www.nfl.com/schedules/2026/REG11/',
+        },
+        {
+          madridTime: '22:30',
+          away: 'Philadelphia Eagles',
+          home: 'Dallas Cowboys',
+          usTv: 'FOX',
+          source: 'https://www.nfl.com/schedules/2026/REG11/',
+        },
+      ] as TgGame[])
+    : TG_TRADITIONAL,
 };

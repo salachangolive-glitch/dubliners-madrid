@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../../site';
@@ -42,10 +43,8 @@ const eventLd = {
 ---
 
 <BaseLayout
-  title={'Sevilla–Málaga lun 7 dic, 21:00 — LaLiga de lunes junto a Sol | Dubliners'}
-  description={
-    'Lunes 7 de diciembre de 2026, 21:00 Madrid: Sevilla–Málaga en nuestras pantallas en Dubliners junto a Sol — tarde de LaLiga antes de la Champions entre semana. Abrimos desde las 12:00.'
-  }
+  title={'Sevilla–Málaga, lun 7 dic — se emitió en Dubliners junto a Sol | Dubliners'}
+  description={'Lunes 7 de diciembre de 2026, 21:00 hora de Madrid: Sevilla–Málaga (LaLiga) se emitió en pantalla grande en Dubliners junto a Sol.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -55,14 +54,11 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Sevilla–Málaga, lunes'} schema lang="es" />
-      <h1>LaLiga de lunes por la noche: Sevilla–Málaga desde Puerta del Sol</h1>
+      <h1>Sevilla–Málaga se emitió desde Puerta del Sol</h1>
       <p class="lead">
-        <strong>Lunes 7 de diciembre de 2026</strong>, saque <strong>21:00 hora de Madrid</strong>: <strong>Sevilla vs Málaga</strong> — <strong>en directo en nuestras pantallas</strong> en Dubliners, {SITE.address}, a menos de un minuto de <strong>Puerta del Sol</strong>.
+        <strong>Lunes 7 de diciembre de 2026</strong>, saque <strong>21:00 hora de Madrid</strong>: <strong>Sevilla vs Málaga</strong> — <strong>se emitió en pantalla grande</strong> en Dubliners, {SITE.address}, a menos de un minuto de <strong>Puerta del Sol</strong>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">

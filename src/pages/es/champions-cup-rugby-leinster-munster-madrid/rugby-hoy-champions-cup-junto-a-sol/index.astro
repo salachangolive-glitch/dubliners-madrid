@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -33,8 +34,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Hoy en Sol: Champions Cup en directo esta tarde y esta noche | Dubliners'}
-  description={'Hoy sábado 12 de diciembre: Leinster–Sale 18:30 y Bristol Bears–Munster 21:00 hora de Madrid, en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol.'}
+  title={'Sáb 12 dic en Sol: Champions Cup se emitió | Dubliners'}
+  description={'Hoy sábado 12 de diciembre: Leinster–Sale 18:30 y Bristol Bears–Munster 21:00 hora de Madrid, se emitió en pantalla grande en Dubliners, a menos de un minuto de Sol.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -44,19 +45,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Hoy en Sol: Champions Cup en directo'} schema lang="es" />
-      <h1>Hoy en Sol: Champions Cup en directo esta tarde y esta noche</h1>
+      <h1>Sábado 12 dic en Sol: Champions Cup se emitió</h1>
       <p class="small">Guía · sábado 12 de diciembre de 2026 · día de partido</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Pedir información</a>
-        <a class="btn btn-secondary" href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Guía Champions Cup</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        <strong>Hoy, sábado 12 de diciembre de 2026</strong>, dos partidos de la Champions Cup van <strong>en directo en nuestras pantallas</strong> y en la pantalla grande en Dubliners, {SITE.address} — <strong>punto de encuentro</strong> para aficiones irlandesas, inglesas y para quien sigue el rugby en Madrid, <strong>a menos de un minuto de Sol</strong>.
+        <strong>Hoy, sábado 12 de diciembre de 2026</strong>, dos partidos de la Champions Cup van <strong>se emitió en pantalla grande</strong> y en la pantalla grande en Dubliners, {SITE.address} — <strong>punto de encuentro</strong> para aficiones irlandesas, inglesas y para quien sigue el rugby en Madrid, <strong>a menos de un minuto de Sol</strong>.
       </p>
 
       <h2>Pitidos de hoy (hora de Madrid)</h2>

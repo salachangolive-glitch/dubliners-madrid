@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -37,8 +38,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Christmas Saturday in central Madrid, then rugby at Dubliners | Dubliners'}
-  description={'Saturday 12 December 2026: Christmas atmosphere around Sol and Plaza Mayor, then Leinster v Sale 18:30 and Bristol Bears v Munster 21:00 Madrid time LIVE on our screens at Dubliners, less than a minute from Sol.'}
+  title={'Christmas Saturday then rugby at Dubliners — shown | Dubliners'}
+  description={'Saturday 12 December 2026: Christmas atmosphere around Sol and Plaza Mayor, then Leinster v Sale 18:30 and Bristol Bears v Munster 21:00 Madrid time was on the big screen at Dubliners, less than a minute from Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -48,18 +49,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Christmas Saturday, then rugby'} schema />
-      <h1>Make a day of it: Christmas Saturday in central Madrid, then rugby at Dubliners</h1>
+      <h1>Christmas Saturday in central Madrid, then rugby at Dubliners (shown)</h1>
       <p class="small">Guide · 10 December 2026 · two days to kick-off</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase(CHAMPIONS_CUP_GUIDE_EN)}>Champions Cup hub</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        Saturday <strong>12 December 2026</strong> is a Christmas Saturday in the centre and an Irish rugby evening in the same grid. Spend the daytime around <strong>Puerta del Sol</strong> and <strong>Plaza Mayor</strong>, then come to Dubliners, {SITE.address} — the <strong>meeting point</strong> for Leinster and Munster fans, <strong>less than a minute from Sol</strong>. Both Champions Cup games are <strong>LIVE on our screens</strong>.
+        Saturday <strong>12 December 2026</strong> is a Christmas Saturday in the centre and an Irish rugby evening in the same grid. Spend the daytime around <strong>Puerta del Sol</strong> and <strong>Plaza Mayor</strong>, then come to Dubliners, {SITE.address} — the <strong>meeting point</strong> for Leinster and Munster fans, <strong>less than a minute from Sol</strong>. Both Champions Cup games are <strong>was on the big screen</strong>.
       </p>
 
       <h2>Daytime around Sol and Plaza Mayor</h2>
@@ -73,9 +71,9 @@ const articleLd = {
         City Christmas lights run, according to <a href="https://www.esmadrid.com/agenda/navidadmadrid/luces-navidad-madrid" rel="noopener noreferrer" target="_blank">esmadrid.com (Luces Navidad Madrid)</a>, from 21 November 2026 to 6 January 2027. On Fridays and Saturdays they are on from 18:00 to 01:00. Before the 18:30 kick-off they are already on around Sol; they stay on in the centre through Munster and after.
       </p>
 
-      <h2>Then rugby at Dubliners — LIVE on our screens</h2>
+      <h2>Then rugby at Dubliners — was on the big screen</h2>
       <p>
-        The afternoon session is <strong>{leinster.en}</strong> at <strong>{leinster.timeMadrid}</strong> Madrid time, <strong>LIVE on our screens</strong> and on the big screen. The evening session is <strong>{munster.en}</strong> at <strong>{munster.timeMadrid}</strong>, also <strong>LIVE on our screens</strong>. Stay from Leinster through Munster, or join for one province. Saturday hours are {sat.opens}–{sat.closes}.
+        The afternoon session is <strong>{leinster.en}</strong> at <strong>{leinster.timeMadrid}</strong> Madrid time, <strong>was on the big screen</strong> and on the big screen. The evening session is <strong>{munster.en}</strong> at <strong>{munster.timeMadrid}</strong>, also <strong>was on the big screen</strong>. Stay from Leinster through Munster, or join for one province. Saturday hours are {sat.opens}–{sat.closes}.
       </p>
       <ul>
         {CHAMPIONS_CUP_R2_MATCHES.map((m) => (
@@ -93,7 +91,7 @@ const articleLd = {
 
       <h2>Meeting point near Sol</h2>
       <p>
-        If you follow Leinster, Munster or both — living in Madrid, on Erasmus, or in town for a Christmas weekend — Dubliners is the meeting point Irish fans use in the centre for this Champions Cup Saturday: English at the bar, both matches <strong>LIVE on our screens</strong>, and Sale Sharks or Bristol Bears supporters welcome in the same room. Tell your group to meet at the green neon at number 7 after the walk around Sol.
+        If you follow Leinster, Munster or both — living in Madrid, on Erasmus, or in town for a Christmas weekend — Dubliners is the meeting point Irish fans use in the centre for this Champions Cup Saturday: English at the bar, both matches <strong>was on the big screen</strong>, and Sale Sharks or Bristol Bears supporters welcome in the same room. Tell your group to meet at the green neon at number 7 after the walk around Sol.
       </p>
 
       <h2>How to get here from Sol</h2>

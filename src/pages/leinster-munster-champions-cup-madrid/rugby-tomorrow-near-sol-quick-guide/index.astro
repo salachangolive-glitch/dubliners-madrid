@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -33,7 +34,7 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Tomorrow Saturday: rugby near Sol, one-minute guide | Dubliners'}
+  title={'Saturday 12 Dec rugby near Sol — shown at Dubliners | Dubliners'}
   description={'Tomorrow Saturday 12 December: Leinster v Sale 18:30 and Bristol Bears v Munster 21:00 Madrid time, LIVE on our big screen at Dubliners, less than a minute from Sol.'}
   path={PATH}
   lang="en"
@@ -44,19 +45,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Tomorrow Saturday: rugby near Sol'} schema />
-      <h1>Tomorrow Saturday: rugby near Sol — the essentials in one minute</h1>
+      <h1>Saturday 12 December: rugby near Sol (shown)</h1>
       <p class="small">Guide · 11 December 2026 · one day to kick-off</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
-        <a class="btn btn-secondary" href={withBase(CHAMPIONS_CUP_GUIDE_EN)}>Champions Cup hub</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        Tomorrow, <strong>Saturday 12 December 2026</strong>, two Champions Cup matches are <strong>LIVE on our screens</strong> and on the big screen at Dubliners, {SITE.address} — a <strong>meeting point</strong> for Irish and British fans and anyone in Madrid who follows rugby, <strong>less than a minute from Sol</strong>.
+        Tomorrow, <strong>Saturday 12 December 2026</strong>, two Champions Cup matches are <strong>was on the big screen</strong> and on the big screen at Dubliners, {SITE.address} — a <strong>meeting point</strong> for Irish and British fans and anyone in Madrid who follows rugby, <strong>less than a minute from Sol</strong>.
       </p>
 
       <h2>The two kick-offs (Madrid time)</h2>

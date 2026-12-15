@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -27,8 +28,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Leinster y Munster sáb 12 dic junto a Sol | Dubliners'}
-  description={'Champions Cup jornada 2: Leinster–Sale Sharks 18:30 y Bristol Bears–Munster 21:00 hora de Madrid, en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol — a 16 días del pitido.'}
+  title={'Leinster y Munster sáb 12 dic — se emitió junto a Sol | Dubliners'}
+  description={'Champions Cup jornada 2: Leinster–Sale Sharks 18:30 y Bristol Bears–Munster 21:00 hora de Madrid, se emitió en pantalla grande en Dubliners, a menos de un minuto de Sol — a 16 días del pitido.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -38,18 +39,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Provincias irlandesas: 12 de diciembre'} schema />
-      <h1>Provincias irlandesas el sábado 12 de diciembre junto a Sol: plan Champions Cup</h1>
+      <h1>Provincias irlandesas el sábado 12 de diciembre junto a Sol (se emitió)</h1>
       <p class="small">Guía · 26 de noviembre de 2026 · a 16 días del pitido inicial</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Guía Champions Cup</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        El <strong>sábado 12 de diciembre</strong> concentra a las dos provincias irlandesas en la misma tarde: <strong>Leinster–Sale Sharks</strong> y <strong>Bristol Bears–Munster</strong>, los dos <strong>en directo en nuestras pantallas</strong> en Dubliners, {SITE.address}, <strong>a menos de un minuto de Sol</strong>.
+        El <strong>sábado 12 de diciembre</strong> concentra a las dos provincias irlandesas en la misma tarde: <strong>Leinster–Sale Sharks</strong> y <strong>Bristol Bears–Munster</strong>, los dos <strong>se emitió en pantalla grande</strong> en Dubliners, {SITE.address}, <strong>a menos de un minuto de Sol</strong>.
       </p>
 
       <h2>Pitidos en hora de Madrid</h2>

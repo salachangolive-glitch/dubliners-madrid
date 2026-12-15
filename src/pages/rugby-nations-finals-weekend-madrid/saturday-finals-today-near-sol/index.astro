@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -25,8 +26,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Today: Wales v Japan & England v New Zealand near Sol | Dubliners'}
-  description={'Saturday 28 November 2026: Wales v Japan 14:10 and England v New Zealand 17:40 Madrid time, LIVE on our screens at Dubliners, less than a minute from Sol.'}
+  title={'Sat 28 Nov near Sol: Wales v Japan & England v New Zealand — shown | Dubliners'}
+  description={'Saturday 28 November 2026: Wales v Japan 14:10 and England v New Zealand 17:40 Madrid time, was on the big screen at Dubliners, less than a minute from Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -36,18 +37,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Saturday finals today'} schema />
-      <h1>Today near Sol: Saturday finals — Wales v Japan and England v New Zealand</h1>
+      <h1>Saturday 28 November near Sol: Wales v Japan and England v New Zealand (shown)</h1>
       <p class="small">Saturday 28 November 2026 · Madrid time · Nations Championship</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase(RUGBY_FINALS_GUIDE_EN)}>Rugby finals weekend hub</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        <strong>Saturday 28 November</strong> is the Welsh–Japanese opener and the England–All Blacks headline at Twickenham — both <strong>LIVE on our screens</strong> at Dubliners, {SITE.address}, <strong>less than a minute from Sol</strong>. Kick-offs in Madrid time: <strong>Wales v Japan at 14:10</strong>, then <strong>England v New Zealand at 17:40</strong>. We do not name a TV channel.
+        <strong>Saturday 28 November</strong> is the Welsh–Japanese opener and the England–All Blacks headline at Twickenham — both <strong>was on the big screen</strong> at Dubliners, {SITE.address}, <strong>less than a minute from Sol</strong>. Kick-offs in Madrid time: <strong>Wales v Japan at 14:10</strong>, then <strong>England v New Zealand at 17:40</strong>. We do not name a TV channel.
       </p>
 
       <h2>Today’s kick-offs (Madrid time)</h2>

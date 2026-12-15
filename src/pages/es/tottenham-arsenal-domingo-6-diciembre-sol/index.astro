@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../../site';
@@ -42,10 +43,8 @@ const eventLd = {
 ---
 
 <BaseLayout
-  title={'Tottenham–Arsenal dom 6 dic, 17:30 junto a Sol | Dubliners'}
-  description={
-    'Derbi del norte de Londres el domingo 6 de diciembre de 2026, 17:30 hora de Madrid: Tottenham–Arsenal en nuestras pantallas en Dubliners, a menos de un minuto de Puerta del Sol. Abrimos desde las 12:00.'
-  }
+  title={'Tottenham–Arsenal, dom 6 dic — se emitió en Dubliners junto a Sol | Dubliners'}
+  description={'Domingo 6 de diciembre de 2026, 17:30 hora de Madrid: Tottenham–Arsenal se emitió en pantalla grande en Dubliners junto a Sol.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -55,14 +54,11 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Tottenham–Arsenal, domingo'} schema lang="es" />
-      <h1>Derbi del norte de Londres el domingo: Tottenham–Arsenal desde Puerta del Sol</h1>
+      <h1>Tottenham–Arsenal se emitió desde Puerta del Sol</h1>
       <p class="lead">
-        <strong>Domingo 6 de diciembre de 2026</strong>, saque <strong>17:30 hora de Madrid</strong>: <strong>Tottenham Hotspur vs Arsenal</strong> en la Premier League — <strong>en directo en nuestras pantallas</strong> en Dubliners, {SITE.address}, a dos calles de <strong>Puerta del Sol</strong>.
+        <strong>Domingo 6 de diciembre de 2026</strong>, saque <strong>17:30 hora de Madrid</strong>: <strong>Tottenham Hotspur vs Arsenal</strong> en la Premier League — <strong>se emitió en pantalla grande</strong> en Dubliners, {SITE.address}, a dos calles de <strong>Puerta del Sol</strong>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../../site';
@@ -45,10 +46,8 @@ const eventLd = {
 ---
 
 <BaseLayout
-  title={'Espanyol–Celta lun 14 dic, 21:00 — LaLiga de lunes junto a Sol | Dubliners'}
-  description={
-    'Lunes 14 de diciembre de 2026, 21:00 Madrid: Espanyol–Celta en nuestras pantallas en Dubliners junto a Sol — LaLiga de lunes noche en el centro.'
-  }
+  title={'Espanyol–Celta, lun 14 dic — se emitió en Dubliners junto a Sol | Dubliners'}
+  description={'Lunes 14 de diciembre de 2026, 21:00 hora de Madrid: Espanyol–Celta (LaLiga) se emitió en pantalla grande en Dubliners junto a Sol.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -58,14 +57,11 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Espanyol–Celta, lunes noche'} schema lang="es" />
-      <h1>Lunes por la noche: Espanyol–Celta desde Puerta del Sol</h1>
+      <h1>Espanyol–Celta se emitió desde Puerta del Sol</h1>
       <p class="lead">
-        <strong>Lunes 14 de diciembre de 2026</strong>, saque <strong>21:00 hora de Madrid</strong>: <strong>Espanyol vs Celta</strong> en LaLiga — <strong>en directo en nuestras pantallas</strong> en Dubliners, <strong>{SITE.address}</strong>, a menos de un minuto de <strong>Puerta del Sol</strong>.
+        <strong>Lunes 14 de diciembre de 2026</strong>, saque <strong>21:00 hora de Madrid</strong>: <strong>Espanyol vs Celta</strong> en LaLiga — <strong>se emitió en pantalla grande</strong> en Dubliners, <strong>{SITE.address}</strong>, a menos de un minuto de <strong>Puerta del Sol</strong>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
 
@@ -79,7 +75,7 @@ const eventLd = {
 
       <h2>En el pub</h2>
       <p>
-        Horario del lunes {lun.opens}–{lun.closes}. El saque a las 21:00 entra en ese horario, así que el partido completo queda <strong>en directo en nuestras pantallas</strong> en la sala.
+        Horario del lunes {lun.opens}–{lun.closes}. El saque a las 21:00 entra en ese horario, así que el partido completo queda <strong>se emitió en pantalla grande</strong> en la sala.
       </p>
 
       <h2>Dirección y mapa</h2>

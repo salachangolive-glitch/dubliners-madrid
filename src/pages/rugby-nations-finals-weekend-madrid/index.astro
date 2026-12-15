@@ -1,6 +1,7 @@
 ---
 import GettingHere from '../../components/GettingHere.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../components/ChronicleCta.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import LinkHub from '../../components/LinkHub.astro';
@@ -18,7 +19,7 @@ const sportsEventsLd = RUGBY_FINALS_WEEKEND.flatMap((day) =>
     '@context': 'https://schema.org',
     '@type': 'SportsEvent',
     name: `${m.en} — Rugby Nations Championship (screening at Dubliners Madrid)`,
-    description: `${m.en} (Rugby Nations Championship) shown LIVE on the screens at Dubliners Irish Pub, Espoz y Mina 7, by Puerta del Sol, Madrid.`,
+    description: `${m.en} (Rugby Nations Championship) was shown on the big screen at Dubliners Irish Pub, Espoz y Mina 7, by Puerta del Sol, Madrid.`,
     startDate: `${day.dateKey}T${m.time}:00+01:00`,
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -50,7 +51,7 @@ const faqLd = {
       name: 'Are all six Nations Championship Tests live on screen in Madrid?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes — all six Tests in this finals weekend slate are confirmed LIVE on our screens at Dubliners: Italy v Fiji, Ireland v Australia, Wales v Japan, England v New Zealand, Scotland v Argentina and France v South Africa (final). Kick-offs are Madrid time. Clashes go on different TVs — ask at the bar. We do not name a TV channel.',
+        text: 'Yes — all six Tests in this finals weekend slate are confirmed was on the big screen at Dubliners: Italy v Fiji, Ireland v Australia, Wales v Japan, England v New Zealand, Scotland v Argentina and France v South Africa (final). Kick-offs are Madrid time. Clashes go on different TVs — ask at the bar. We do not name a TV channel.',
       },
     },
     {
@@ -66,8 +67,8 @@ const faqLd = {
 ---
 
 <BaseLayout
-  title={'Meeting point for rugby fans in Madrid: Nations Championship 27–29 Nov | Dubliners'}
-  description={'Meeting point for rugby fans in Madrid by Puerta del Sol: six Nations Championship Tests Fri–Sun 27–29 November live on our screens at Dubliners, Espoz y Mina 7. Meet before and after every match — all visiting nations welcome.'}
+  title={'Nations Championship 27–29 Nov — shown at Dubliners near Sol | Dubliners'}
+  description={'Rugby Nations Championship weekend 27–29 November 2026 was shown on the big screen at Dubliners, Espoz y Mina 7, by Puerta del Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: RUGBY_FINALS_GUIDE_ES }}
@@ -77,7 +78,7 @@ const faqLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Meeting point for rugby fans" schema />
-      <h1>Meeting point for rugby fans in Madrid — Nations Championship weekend 27–29 November</h1>
+      <h1>Nations Championship weekend 27–29 November — shown at Dubliners</h1>
       <p class="lead">
         <strong>Dubliners</strong> is a <strong>meeting point for rugby fans in Madrid</strong> by{' '}
         <strong>Puerta del Sol</strong> — {SITE.address} — before and after <strong>each</strong> of the six Nations
@@ -86,10 +87,7 @@ const faqLd = {
         <strong>live on our screens</strong>. Sunday’s slate ends with the <strong>France v South Africa</strong> final at
         17:40. English at the bar. We do not name a TV channel.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
-        <a class="btn btn-secondary" href={withBase('/whats-on/')}>What’s On</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <GettingHere lang="en" />
@@ -139,7 +137,7 @@ const faqLd = {
         <>
           <h2>Update 26 November 2026</h2>
           <p class="small">Tomorrow: Italy v Fiji 17:40 and Ireland v Australia 21:10.</p>
-          <p>Thanksgiving is on Thursday (NFL LIVE on our screens); Friday opens the rugby finals window with back-to-back Tests.</p>
+          <p>Thanksgiving is on Thursday (NFL was on the big screen); Friday opens the rugby finals window with back-to-back Tests.</p>
         </>
       )}
       {todayKey === '2026-11-27' && (
@@ -213,7 +211,7 @@ const faqLd = {
       <h2>FAQ</h2>
       <dl class="faq">
         <dt><strong>Is Ireland v Australia on Friday?</strong></dt>
-        <dd>Yes — 21:10 Madrid time, LIVE on our screens when listed.</dd>
+        <dd>Yes — 21:10 Madrid time, was on the big screen when listed.</dd>
         <dt><strong>What time is the France v South Africa final?</strong></dt>
         <dd>17:40 Madrid time on Sunday 29 November.</dd>
       </dl>

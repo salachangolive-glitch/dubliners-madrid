@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../../site';
@@ -45,10 +46,8 @@ const eventLd = {
 ---
 
 <BaseLayout
-  title={'Arsenal–Real Madrid mié 9 dic, 21:00 Champions junto a Sol | Dubliners'}
-  description={
-    'Miércoles 9 de diciembre de 2026, 21:00 Madrid: Arsenal vs Real Madrid (Champions League) en directo en nuestras pantallas en Dubliners, Calle de Espoz y Mina 7, junto a Puerta del Sol. Punto de encuentro antes y después del partido.'
-  }
+  title={'Arsenal–Real Madrid, mié 9 dic — se emitió en Dubliners junto a Sol | Dubliners'}
+  description={'Miércoles 9 de diciembre de 2026, 21:00 hora de Madrid: Arsenal–Real Madrid (Champions) se emitió en pantalla grande en Dubliners, Calle de Espoz y Mina 7, junto a Sol.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -58,14 +57,11 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Arsenal–Real Madrid, miércoles'} schema lang="es" />
-      <h1>Arsenal–Real Madrid: Champions League el miércoles desde Puerta del Sol</h1>
+      <h1>Arsenal–Real Madrid se emitió desde Puerta del Sol</h1>
       <p class="lead">
-        <strong>Miércoles 9 de diciembre de 2026</strong>, saque <strong>21:00 hora de Madrid</strong>: <strong>Arsenal vs Real Madrid</strong> (Champions League, jornada 6 de la fase de liga, Emirates) — <strong>en directo en nuestras pantallas</strong> en Dubliners, <strong>{SITE.address}</strong>, a menos de un minuto de <strong>Puerta del Sol</strong>.
+        <strong>Miércoles 9 de diciembre de 2026</strong>, saque <strong>21:00 hora de Madrid</strong>: <strong>Arsenal vs Real Madrid</strong> (Champions League, jornada 6 de la fase de liga, Emirates) — <strong>se emitió en pantalla grande</strong> en Dubliners, <strong>{SITE.address}</strong>, a menos de un minuto de <strong>Puerta del Sol</strong>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
 
@@ -79,7 +75,7 @@ const eventLd = {
 
       <h2>En el pub esta noche</h2>
       <p>
-        El miércoles abrimos de {wed.opens} a {wed.closes}. El saque a las 21:00 cae dentro de ese horario, así que el partido completo va <strong>en directo en nuestras pantallas</strong> en sala.
+        El miércoles abrimos de {wed.opens} a {wed.closes}. El saque a las 21:00 cae dentro de ese horario, así que el partido completo va <strong>se emitió en pantalla grande</strong> en sala.
       </p>
 
       <h2>Dirección y mapa</h2>

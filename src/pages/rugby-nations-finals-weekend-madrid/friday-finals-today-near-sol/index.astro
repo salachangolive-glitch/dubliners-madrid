@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -25,8 +26,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Today: Italy v Fiji & Ireland v Australia near Sol | Dubliners'}
-  description={'Friday 27 November 2026: Italy v Fiji 17:40 and Ireland v Australia 21:10 Madrid time, LIVE on our screens at Dubliners, less than a minute from Sol.'}
+  title={'Fri 27 Nov near Sol: Italy v Fiji & Ireland v Australia — shown | Dubliners'}
+  description={'Friday 27 November 2026: Italy v Fiji 17:40 and Ireland v Australia 21:10 Madrid time, was on the big screen at Dubliners, less than a minute from Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -36,18 +37,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Friday finals today'} schema />
-      <h1>Today near Sol: Friday finals — Italy v Fiji and Ireland v Australia</h1>
+      <h1>Friday 27 November near Sol: Italy v Fiji and Ireland v Australia (shown)</h1>
       <p class="small">Friday 27 November 2026 · Madrid time · Nations Championship</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase(RUGBY_FINALS_GUIDE_EN)}>Rugby finals weekend hub</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        <strong>Friday 27 November</strong> opens the Twickenham finals weekend at Dubliners, {SITE.address} — <strong>less than a minute from Sol</strong>. Two Tests today, both <strong>LIVE on our screens</strong>: <strong>Italy v Fiji at 17:40</strong> and the evening headline <strong>Ireland v Australia at 21:10</strong> (Madrid time). We do not name a TV channel.
+        <strong>Friday 27 November</strong> opens the Twickenham finals weekend at Dubliners, {SITE.address} — <strong>less than a minute from Sol</strong>. Two Tests today, both <strong>was on the big screen</strong>: <strong>Italy v Fiji at 17:40</strong> and the evening headline <strong>Ireland v Australia at 21:10</strong> (Madrid time). We do not name a TV channel.
       </p>
 
       <h2>Today’s kick-offs (Madrid time)</h2>

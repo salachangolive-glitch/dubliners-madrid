@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -24,8 +25,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Hoy: Escocia–Argentina y final Francia–Sudáfrica junto a Sol | Dubliners'}
-  description={'Domingo 29 de noviembre de 2026: Escocia–Argentina 14:10 y final Francia–Sudáfrica 17:40 hora de Madrid, en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol.'}
+  title={'Dom 29 nov junto a Sol: Escocia–Argentina y Francia–Sudáfrica — se emitió | Dubliners'}
+  description={'Domingo 29 de noviembre de 2026: Escocia–Argentina 14:10 y final Francia–Sudáfrica 17:40 hora de Madrid, se emitió en pantalla grande en Dubliners, a menos de un minuto de Sol.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -35,18 +36,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Domingo finales hoy'} schema />
-      <h1>Hoy junto a Sol: finales del domingo — Escocia–Argentina y el partido por el título Francia–Sudáfrica</h1>
+      <h1>Domingo 29 de noviembre junto a Sol: Escocia–Argentina y Francia–Sudáfrica (se emitió)</h1>
       <p class="small">Domingo 29 de noviembre de 2026 · hora de Madrid · Nations Championship · último día en Twickenham</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase(RUGBY_FINALS_GUIDE_ES)}>Guía del fin de semana de rugby</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        El <strong>domingo 29 de noviembre</strong> cierra el fin de semana de finales del Nations Championship en Twickenham. En Dubliners, {SITE.address} — <strong>a menos de un minuto de Sol</strong> — los dos partidos que quedan van <strong>en directo en nuestras pantallas</strong>: <strong>Escocia–Argentina a las 14:10</strong> y la <strong>final Francia–Sudáfrica a las 17:40</strong> (hora de Madrid). No nombramos emisora.
+        El <strong>domingo 29 de noviembre</strong> cierra el fin de semana de finales del Nations Championship en Twickenham. En Dubliners, {SITE.address} — <strong>a menos de un minuto de Sol</strong> — los dos partidos que quedan van <strong>se emitió en pantalla grande</strong>: <strong>Escocia–Argentina a las 14:10</strong> y la <strong>final Francia–Sudáfrica a las 17:40</strong> (hora de Madrid). No nombramos emisora.
       </p>
 
       <h2>Pitidos de hoy (hora de Madrid)</h2>

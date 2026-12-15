@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../components/ChronicleCta.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../site';
@@ -18,7 +19,7 @@ const eventLd = {
   '@type': 'SportsEvent',
   name: 'Espanyol vs Celta — LaLiga (screening at Dubliners Madrid)',
   description:
-    'Espanyol vs Celta (LaLiga) shown LIVE on the screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol, Madrid.',
+    'Espanyol vs Celta (LaLiga) was shown on the big screen at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol, Madrid.',
   inLanguage: 'en',
   startDate: '2026-12-14T21:00:00+01:00',
   eventStatus: 'https://schema.org/EventScheduled',
@@ -45,10 +46,8 @@ const eventLd = {
 ---
 
 <BaseLayout
-  title={'Espanyol v Celta Mon 14 Dec, 21:00 — Monday LaLiga near Sol | Dubliners'}
-  description={
-    'Monday 14 December 2026, 21:00 Madrid: Espanyol vs Celta on our screens at Dubliners by Puerta del Sol — the Catalan derby in the table meets Galicia on a Monday night in the centre.'
-  }
+  title={'Espanyol v Celta, Mon 14 Dec — shown at Dubliners near Sol | Dubliners'}
+  description={'Monday 14 December 2026, 21:00 Madrid: Espanyol vs Celta (LaLiga) was shown on the big screen at Dubliners by Puerta del Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -58,14 +57,11 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Espanyol v Celta, Monday night'} schema />
-      <h1>Monday-night LaLiga: Espanyol v Celta from Puerta del Sol</h1>
+      <h1>Espanyol v Celta was shown from Puerta del Sol</h1>
       <p class="lead">
-        <strong>Monday 14 December 2026</strong>, kick-off <strong>21:00 Madrid time</strong>: <strong>Espanyol vs Celta</strong> in LaLiga — <strong>LIVE on our screens</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
+        <strong>Monday 14 December 2026</strong>, kick-off <strong>21:00 Madrid time</strong>: <strong>Espanyol vs Celta</strong> in LaLiga — <strong>was on the big screen</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase('/whats-on/')}>What&apos;s On</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
 
@@ -79,7 +75,7 @@ const eventLd = {
 
       <h2>At the pub</h2>
       <p>
-        Monday hours {mon.opens}–{mon.closes}. Kick-off at 21:00 sits inside those hours, so the full match runs <strong>LIVE on our screens</strong> in the room.
+        Monday hours {mon.opens}–{mon.closes}. Kick-off at 21:00 sits inside those hours, so the full match runs <strong>was on the big screen</strong> in the room.
       </p>
 
       <h2>Address and map</h2>

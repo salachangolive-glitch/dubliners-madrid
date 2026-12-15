@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -31,7 +32,7 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Leinster v Sale Sharks Sat 12 Dec near Sol | Dubliners'}
+  title={'Leinster v Sale Sharks, Sat 12 Dec — shown near Sol | Dubliners'}
   description={`Leinster v Sale Sharks ${leinster.timeMadrid} Madrid time on Saturday 12 December, LIVE on the big screen at Dubliners, less than a minute from Sol — meeting point for Irish fans, nine days to kick-off.`}
   path={PATH}
   lang="en"
@@ -42,12 +43,9 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Leinster Saturday meeting point'} schema />
-      <h1>Leinster v Sale Sharks from Madrid: Saturday meeting point near Sol for Irish fans</h1>
+      <h1>Leinster v Sale Sharks was shown from Madrid on Saturday 12 December</h1>
       <p class="small">Guide · 3 December 2026 · nine days to kick-off</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <section class="section">

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -24,8 +25,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Hoy: Gales–Japón e Inglaterra–Nueva Zelanda junto a Sol | Dubliners'}
-  description={'Sábado 28 de noviembre de 2026: Gales–Japón 14:10 e Inglaterra–Nueva Zelanda 17:40 hora de Madrid, en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol.'}
+  title={'Sáb 28 nov junto a Sol: Gales–Japón e Inglaterra–Nueva Zelanda — se emitió | Dubliners'}
+  description={'Sábado 28 de noviembre de 2026: Gales–Japón 14:10 e Inglaterra–Nueva Zelanda 17:40 hora de Madrid, se emitió en pantalla grande en Dubliners, a menos de un minuto de Sol.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -35,18 +36,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Sábado finales hoy'} schema />
-      <h1>Hoy junto a Sol: finales del sábado — Gales–Japón e Inglaterra–Nueva Zelanda</h1>
+      <h1>Sábado 28 de noviembre junto a Sol: Gales–Japón e Inglaterra–Nueva Zelanda (se emitió)</h1>
       <p class="small">Sábado 28 de noviembre de 2026 · hora de Madrid · Nations Championship</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase(RUGBY_FINALS_GUIDE_ES)}>Guía del fin de semana de rugby</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        El <strong>sábado 28 de noviembre</strong> tocan Gales–Japón por la tarde y el gran partido Inglaterra–All Blacks en Twickenham — los dos <strong>en directo en nuestras pantallas</strong> en Dubliners, {SITE.address}, <strong>a menos de un minuto de Sol</strong>. Pitidos en hora de Madrid: <strong>Gales–Japón a las 14:10</strong> e <strong>Inglaterra–Nueva Zelanda a las 17:40</strong>. No nombramos emisora.
+        El <strong>sábado 28 de noviembre</strong> tocan Gales–Japón por la tarde y el gran partido Inglaterra–All Blacks en Twickenham — los dos <strong>se emitió en pantalla grande</strong> en Dubliners, {SITE.address}, <strong>a menos de un minuto de Sol</strong>. Pitidos en hora de Madrid: <strong>Gales–Japón a las 14:10</strong> e <strong>Inglaterra–Nueva Zelanda a las 17:40</strong>. No nombramos emisora.
       </p>
 
       <h2>Pitidos de hoy (hora de Madrid)</h2>

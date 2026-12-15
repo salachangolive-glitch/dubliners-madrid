@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -36,8 +37,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={"Irish and rugby fans living in Madrid: Saturday Champions Cup | Dubliners"}
-  description={"Irish and British expats, Erasmus students and residents in Madrid: Leinster v Sale 18:30 and Bristol Bears v Munster 21:00 Madrid time this Saturday, LIVE on our screens at Dubliners, less than a minute from Sol."}
+  title={'Irish rugby fans in Madrid: Champions Cup Sat 12 Dec — shown | Dubliners'}
+  description={"Irish and British expats, Erasmus students and residents in Madrid: Leinster v Sale 18:30 and Bristol Bears v Munster 21:00 Madrid time this Saturday, was on the big screen at Dubliners, less than a minute from Sol."}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -47,24 +48,20 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Irish fans in Madrid, Saturday Champions Cup'} schema />
-      <h1>Irish and rugby fans living in Madrid: this Saturday's Champions Cup at Dubliners</h1>
+      <h1>Irish rugby fans in Madrid: Champions Cup Saturday 12 December (shown)</h1>
       <p class="small">Guide · 10 December 2026 · two days to kick-off</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
-        <a class="btn btn-secondary" href={withBase(CHAMPIONS_CUP_GUIDE_EN)}>Champions Cup hub</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        If you live in Madrid — Irish or British, on Erasmus, or a resident who follows <strong>Leinster</strong> or <strong>Munster</strong> — Saturday <strong>12 December 2026</strong> is a Champions Cup evening in the centre. Dubliners, {SITE.address}, is the <strong>meeting point</strong> for that crowd, <strong>less than a minute from Sol</strong>. Both matches are <strong>LIVE on our screens</strong> and on the big screen.
+        If you live in Madrid — Irish or British, on Erasmus, or a resident who follows <strong>Leinster</strong> or <strong>Munster</strong> — Saturday <strong>12 December 2026</strong> is a Champions Cup evening in the centre. Dubliners, {SITE.address}, is the <strong>meeting point</strong> for that crowd, <strong>less than a minute from Sol</strong>. Both matches are <strong>was on the big screen</strong> and on the big screen.
       </p>
 
       <h2>What’s on this Saturday</h2>
       <p>
-        Two Irish provincial games, one after the other, <strong>LIVE on our screens</strong>:
+        Two Irish provincial games, one after the other, <strong>was on the big screen</strong>:
       </p>
       <ul>
         <li>

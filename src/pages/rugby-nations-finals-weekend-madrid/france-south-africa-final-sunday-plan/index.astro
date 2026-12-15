@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -25,8 +26,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'France v South Africa Final Sunday near Sol | Dubliners'}
-  description={'France v South Africa final, Sunday 29 November, 17:40 Madrid time, LIVE on our screens at Dubliners, less than a minute from Sol. Scotland v Argentina at 14:10 — your Sunday plan near Sol.'}
+  title={'France v South Africa Sunday 29 Nov — shown near Sol | Dubliners'}
+  description={'France v South Africa final, Sunday 29 November, 17:40 Madrid time, was on the big screen at Dubliners, less than a minute from Sol. Scotland v Argentina at 14:10 — your Sunday plan near Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -36,18 +37,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'France v South Africa: Sunday final plan'} schema />
-      <h1>France v South Africa final on Sunday near Sol: your plan for the rugby weekend</h1>
+      <h1>France v South Africa final on Sunday 29 November near Sol (shown)</h1>
       <p class="small">Guide · 26 November 2026 · three days to the final</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase(RUGBY_FINALS_GUIDE_EN)}>Full rugby weekend</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        Sunday <strong>29 November</strong> closes the Nations Championship finals weekend with the <strong>France v South Africa final at 17:40 Madrid time</strong>, LIVE on our screens. Dubliners, {SITE.address}, is <strong>less than a minute from Sol</strong> — meeting point for French, South African and every other visiting nation that has been in Madrid all weekend.
+        Sunday <strong>29 November</strong> closes the Nations Championship finals weekend with the <strong>France v South Africa final at 17:40 Madrid time</strong>, was on the big screen. Dubliners, {SITE.address}, is <strong>less than a minute from Sol</strong> — meeting point for French, South African and every other visiting nation that has been in Madrid all weekend.
       </p>
 
       <h2>Sunday in Madrid time</h2>

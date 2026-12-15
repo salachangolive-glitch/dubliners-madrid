@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -37,8 +38,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Champions Cup jornada 2 en hora de Madrid | Dubliners'}
-  description={'Champions Cup jornada 2, viernes 11–domingo 13 de diciembre de 2026, pitidos en hora de Madrid (CET). Leinster–Sale 18:30 y Bristol Bears–Munster 21:00 el sábado, en directo en nuestras pantallas, a menos de un minuto de Sol.'}
+  title={'Champions Cup jornada 2 en hora de Madrid — se emitió | Dubliners'}
+  description={'Champions Cup jornada 2, viernes 11–domingo 13 de diciembre de 2026, pitidos en hora de Madrid (CET). Leinster–Sale 18:30 y Bristol Bears–Munster 21:00 el sábado, se emitió en pantalla grande, a menos de un minuto de Sol.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -48,13 +49,9 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Jornada 2: guía de pitidos, hora de Madrid'} schema lang="es" />
-      <h1>Champions Cup jornada 2 en hora de Madrid: guía de pitidos del fin de semana</h1>
+      <h1>Champions Cup jornada 2 en hora de Madrid (se emitió)</h1>
       <p class="small">Guía · 9 de diciembre de 2026 · a 3 días del pitido del sábado</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Pedir información</a>
-        <a class="btn btn-secondary" href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Guía Champions Cup</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">
@@ -63,7 +60,7 @@ const articleLd = {
         La jornada 2 de la Investec Champions Cup va del <strong>viernes 11 al domingo 13 de diciembre de 2026</strong>. Aquí está cada partido de la ronda que hemos podido comprobar en <a href={CHAMPIONS_CUP_R2_FIXTURES_URL} rel="noopener noreferrer" target="_blank">epcrugby.com</a>, pasado a <strong>hora de Madrid (CET)</strong>. Dubliners, {SITE.address}, es el <strong>punto de encuentro</strong> de la afición irlandesa y del rugby en el centro, <strong>a menos de un minuto de Sol</strong>.
       </p>
       <p>
-        Los partidos irlandeses del sábado son los que emitimos <strong>en directo en nuestras pantallas</strong>: <strong>Leinster Rugby–Sale Sharks</strong> a las <strong>18:30</strong> y <strong>Bristol Bears–Munster Rugby</strong> a las <strong>21:00</strong>. En el resto de la jornada, el rugby grande se ve en directo en nuestras pantallas — no enumeramos cada partido secundario.
+        Los partidos irlandeses del sábado son los que emitimos <strong>se emitió en pantalla grande</strong>: <strong>Leinster Rugby–Sale Sharks</strong> a las <strong>18:30</strong> y <strong>Bristol Bears–Munster Rugby</strong> a las <strong>21:00</strong>. En el resto de la jornada, el rugby grande se ve se emitió en pantalla grande — no enumeramos cada partido secundario.
       </p>
 
       <h2>Pitidos del fin de semana — hora de Madrid (CET)</h2>
@@ -86,7 +83,7 @@ const articleLd = {
                 </td>
                 <td>
                   {m.highlight ? <strong>{m.es}</strong> : m.es}
-                  {m.liveIrish ? ' — en directo en nuestras pantallas' : ''}
+                  {m.liveIrish ? ' — se emitió en pantalla grande' : ''}
                 </td>
                 <td>
                   {m.venueEs} ({m.kickOffLocal} local)
@@ -100,9 +97,9 @@ const articleLd = {
         Horarios comprobados el 9 de diciembre de 2026 en epcrugby.com. Leinster: <a href={CHAMPIONS_CUP_R2_LEINSTER_URL} rel="noopener noreferrer" target="_blank">12 dic 17:30 en Laya Arena</a> → <strong>18:30</strong> en Madrid. Munster: <a href={CHAMPIONS_CUP_R2_MUNSTER_URL} rel="noopener noreferrer" target="_blank">12 dic 20:00 en Ashton Gate</a> → <strong>21:00</strong> en Madrid. Reino Unido e Irlanda van en hora de invierno (GMT); Madrid en CET.
       </p>
 
-      <h2>Sábado: Leinster y después Munster, en directo en nuestras pantallas</h2>
+      <h2>Sábado: Leinster y después Munster, se emitió en pantalla grande</h2>
       <p>
-        La sesión de tarde es <strong>Leinster–Sale Sharks</strong> a las <strong>18:30</strong> hora de Madrid, <strong>en directo en nuestras pantallas</strong> y en la pantalla grande. La sesión de noche es <strong>Bristol Bears–Munster</strong> a las <strong>21:00</strong>, también <strong>en directo en nuestras pantallas</strong>. Quédate desde Leinster hasta Munster, o ven por una sola provincia.
+        La sesión de tarde es <strong>Leinster–Sale Sharks</strong> a las <strong>18:30</strong> hora de Madrid, <strong>se emitió en pantalla grande</strong> y en la pantalla grande. La sesión de noche es <strong>Bristol Bears–Munster</strong> a las <strong>21:00</strong>, también <strong>se emitió en pantalla grande</strong>. Quédate desde Leinster hasta Munster, o ven por una sola provincia.
       </p>
       <p>
         Plan del sábado: <a href={withBase(DOUBLE_ES)}>sábado 12 dic: doble sesión de rugby irlandés cerca de Sol</a>. Tarde de Leinster: <a href={withBase(LEINSTER_ES)}>Leinster–Sale Sharks, punto de encuentro el sábado 12 de diciembre</a>. Noche de Munster: <a href={withBase(MUNSTER_ES)}>Bristol Bears–Munster, punto de encuentro el sábado 12 de diciembre</a>. Guía: <a href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Champions Cup rugby junto a Sol</a>.
@@ -110,7 +107,7 @@ const articleLd = {
 
       <h2>Viernes noche y domingo</h2>
       <p>
-        El viernes noche hay dos pitidos a las 21:00 hora de Madrid (Stade Français Paris–Northampton Saints y Glasgow Warriors–Section Paloise). El domingo abre <strong>Exeter Chiefs–Connacht Rugby</strong> a las <strong>14:00</strong> hora de Madrid — otra provincia irlandesa en la ronda — y siguen Bordeaux Bègles–Stormers y Racing 92–Gloucester. El rugby grande se ve en directo en nuestras pantallas durante el fin de semana.
+        El viernes noche hay dos pitidos a las 21:00 hora de Madrid (Stade Français Paris–Northampton Saints y Glasgow Warriors–Section Paloise). El domingo abre <strong>Exeter Chiefs–Connacht Rugby</strong> a las <strong>14:00</strong> hora de Madrid — otra provincia irlandesa en la ronda — y siguen Bordeaux Bègles–Stormers y Racing 92–Gloucester. El rugby grande se ve se emitió en pantalla grande durante el fin de semana.
       </p>
       <p>
         Horario: viernes {fri.opens}–{fri.closes}, sábado {sat.opens}–{sat.closes}, domingo {sun.opens}–{sun.closes}.

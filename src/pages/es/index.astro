@@ -22,7 +22,16 @@ const description =
   'Pub irlandés Madrid, a menos de un minuto de Sol: bar deportivo en la sastrería Barragán (1885). Fútbol, NFL y rugby en directo en nuestras pantallas. Desde las 12:00.';
 ---
 
-<BaseLayout title={title} description={description} path="/es/" lang="es" ogImage="/images/bar-interior.jpg" website>
+<BaseLayout
+  title={title}
+  description={description}
+  path="/es/"
+  lang="es"
+  ogImage="/images/bar-interior.jpg"
+  website
+  jsonLdExtraAlternateNames={['Pub irlandés Madrid']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
+>
   <HomeNochebuenaOconnellsFlyer lang="es" />
   <HomeBarcaAtleticoVideo2Dec lang="en" />
   <HomeChampionsLeagueVideoDec lang="es" />
@@ -192,7 +201,7 @@ const description =
             items: [
               { href: '/es/premier-league-pub-madrid/', label: 'Premier League', note: 'Fútbol inglés cada fin de semana' },
               { href: '/es/champions-league-bar-madrid/', label: 'Champions League', note: 'Noches europeas en nuestras pantallas' },
-              { href: '/es/bar-deportivo-madrid/', label: 'Bar deportivo en Madrid', note: 'Pantallas, deportes y cómo funciona' },
+              { href: '/es/bar-deportivo-madrid/', label: 'Bar deportivo Sol Madrid', note: 'Ver fútbol cerca de Sol' },
               { href: '/es/rugby-irlanda-madrid/', label: 'Rugby de Irlanda en Madrid', note: 'Test matches de noviembre' },
             ],
           },
@@ -200,8 +209,9 @@ const description =
             title: 'NFL y deportes americanos',
             id: 'nfl-deportes-americanos',
             items: [
-              { href: '/es/nfl-madrid/', label: 'Bar NFL en Madrid cerca de Sol', note: 'Pantallas del domingo' },
+              { href: '/es/nfl-madrid/', label: 'Bar NFL Madrid', note: 'Pantallas del domingo junto a Sol' },
               { href: '/es/donde-ver-nfl-madrid/', label: 'Dónde ver la NFL en Madrid', note: 'Pub irlandés junto a Puerta del Sol' },
+              { href: '/es/guia-domingo-nfl-madrid/', label: 'Guía del domingo NFL junto a Sol', note: 'Hora a hora en hora de Madrid' },
             ],
           },
           {
@@ -250,6 +260,12 @@ const description =
             title: 'Cumpleaños junto a Sol',
             items: [
               { href: '/es/mesa-cumpleanos-idiomas-mezclados-junto-a-sol/', label: 'Mesa cumpleaños, idiomas mezclados', note: 'Brindis en grupo en Espoz y Mina 7' },
+            ],
+          },
+          {
+            title: 'Pub Erasmus Madrid',
+            items: [
+              { href: '/es/estudiantes-internacionales/', label: 'Pub Erasmus Madrid', note: 'Estudiantes internacionales junto a Sol' },
             ],
           },
           {
@@ -481,8 +497,8 @@ const description =
           <a data-track-event="maps_listing_click" href={SITE.gbpUrl} rel="noopener noreferrer" target="_blank">Google Maps</a>
         </p>
         <p>
-          ¿Estudias en Madrid? Mira nuestras
-          <a href={withBase('/es/estudiantes-internacionales/')}>noches para estudiantes y Erasmus</a>.
+          ¿Estudias en Madrid? Mira nuestro
+          <a href={withBase('/es/estudiantes-internacionales/')}>pub Erasmus Madrid</a>.
         </p>
         <picture>
           <source

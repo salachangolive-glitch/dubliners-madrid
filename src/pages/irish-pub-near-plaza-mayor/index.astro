@@ -31,10 +31,10 @@ const faqLd = {
     },
     {
       "@type": "Question",
-      "name": "Which sports channels do you have?",
+      "name": "Do you show live sport?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "DAZN, Movistar and Premier Sports. Confirmed matches and Madrid kick-off times are on What’s On."
+        "text": "Yes. Football, NFL and rugby go on the screens when listed on What’s On, in Madrid time."
       }
     }
   ]
@@ -52,6 +52,7 @@ const barLdDescription =
   ogImage="/images/facade.jpg"
   jsonLdDescription={barLdDescription}
   jsonLdExtraAlternateNames={['Irish bar Madrid']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
 >
   <section class="hero hero-compact">
     <div class="container">
@@ -78,7 +79,7 @@ const barLdDescription =
       <p>Sol (L1, L2, L3) or Sevilla (L2), both a short street-level walk.</p>
       <h2>Why stop by</h2>
       <p>
-        Live sport on DAZN, Movistar and Premier Sports, a historic painted ceiling from the old Barragán tailor shop (1885), and €1 shots every Wednesday.
+        Live sport on the screens, a historic painted ceiling from the old Barragán tailor shop (1885), and €1 shots every Wednesday.
         Same door as the <a href={withBase('/sports-bar-madrid/')}>sports bar Sol Madrid</a>,
         <a href={withBase('/premier-league-pub-madrid/')}>Premier League pub Madrid</a> and
         <a href={withBase('/nfl-madrid/')}>NFL bar Madrid</a> pages. Named listings: <a href={withBase('/whats-on/')}>What’s On</a>.
@@ -95,7 +96,7 @@ const barLdDescription =
               { href: '/sports-bar-madrid/', label: 'Sports bar Sol Madrid' },
               { href: '/premier-league-pub-madrid/', label: 'Premier League pub Madrid' },
               { href: '/wednesday-1-euro-shots-madrid/', label: 'Wednesday €1 shots' },
-              { href: '/international-students-pub-madrid/', label: 'Erasmus & international students' },
+              { href: '/international-students-pub-madrid/', label: 'Erasmus pub Madrid' },
             ],
           },
         ]}
@@ -106,8 +107,8 @@ const barLdDescription =
         <dd>A short walk: via Puerta del Sol to Calle de Espoz y Mina 7.</dd>
         <dt><strong>What are the opening hours?</strong></dt>
         <dd>Monday to Thursday and Sunday 12:00–02:00; Friday and Saturday 12:00–02:30.</dd>
-        <dt><strong>Which sports channels do you have?</strong></dt>
-        <dd>DAZN, Movistar and Premier Sports. Confirmed matches and Madrid kick-off times are on What’s On.</dd>
+        <dt><strong>Do you show live sport?</strong></dt>
+        <dd>Yes. Football, NFL and rugby go on the screens when listed on What’s On, in Madrid time.</dd>
       </dl>
       <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
     </div>

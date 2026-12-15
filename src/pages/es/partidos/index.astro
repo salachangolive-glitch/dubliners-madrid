@@ -84,7 +84,10 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
         en barra si buscas un partido concreto. Los listados con nombre se quedan aquí.
       </p>
       <p>
-        Cómo funcionan las pantallas y qué deportes ponemos: <a href={withBase('/es/bar-deportivo-madrid/')}>nuestro bar deportivo en Madrid</a>.
+        Cómo funcionan las pantallas y qué deportes ponemos: <a href={withBase('/es/bar-deportivo-madrid/')}>bar deportivo Sol Madrid</a>
+        — la página para ver fútbol cerca de Sol. NFL del domingo: <a href={withBase('/es/nfl-madrid/')}>bar NFL Madrid</a>
+        y la <a href={withBase('/es/guia-domingo-nfl-madrid/')}>guía hora a hora del domingo NFL</a>.
+        Erasmus y estudio en el extranjero: <a href={withBase('/es/estudiantes-internacionales/')}>pub Erasmus Madrid</a>.
       </p>
       {todayKey <= '2026-10-31' && (
         <p data-show-until="2026-10-31"><strong>Halloween en Dubliners: sábado 31 de octubre, desde las 19:00.</strong> Disfraces, decoración y música. <a href={withBase('/es/halloween-madrid-2026/')}>Halloween en Madrid junto a Sol</a></p>
@@ -139,7 +142,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
             items: [
               { href: '/es/premier-league-pub-madrid/', label: 'Pub Premier League Madrid' },
               { href: '/es/champions-league-bar-madrid/', label: 'Champions League' },
-              { href: '/es/bar-deportivo-madrid/', label: 'Bar deportivo Madrid' },
+              { href: '/es/bar-deportivo-madrid/', label: 'Bar deportivo Sol Madrid' },
               { href: '/es/ver-el-clasico-madrid/', label: 'Ver El Clásico cerca de Sol' },
               { href: '/es/aficionados-brighton-madrid/', label: 'Aficionados del Brighton en Madrid' },
               { href: '/es/aficionados-bayern-baloncesto-madrid/', label: 'Aficionados del Bayern de baloncesto', note: 'EuroLeague · 15 de diciembre, 20:45 — punto de encuentro', until: '2026-12-15', endsAt: '2026-12-16T00:00:00+01:00' },
@@ -151,8 +154,9 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
             title: 'NFL y deportes americanos',
             id: 'nfl-deportes-americanos',
             items: [
-              { href: '/es/nfl-madrid/', label: 'Bar NFL en Madrid cerca de Sol', note: 'Pantallas del domingo' },
+              { href: '/es/nfl-madrid/', label: 'Bar NFL Madrid', note: 'Pantallas del domingo' },
               { href: '/es/donde-ver-nfl-madrid/', label: 'Dónde ver la NFL en Madrid', note: 'Junto a Puerta del Sol' },
+              { href: '/es/guia-domingo-nfl-madrid/', label: 'Guía del domingo NFL junto a Sol', note: 'Hora a hora en hora de Madrid' },
             ],
           },
           {
@@ -221,7 +225,8 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
             title: 'Visitar',
             items: [
               { href: '/es/visitar/', label: 'Horario y mapa', note: `${SITE.address}, ${SITE.postal}` },
-              { href: '/es/pub-irlandes-plaza-mayor/', label: 'Pub irlandés cerca de Plaza Mayor' },
+              { href: '/es/pub-irlandes-plaza-mayor/', label: 'Bar irlandés en Madrid cerca de Plaza Mayor' },
+              { href: '/es/estudiantes-internacionales/', label: 'Pub Erasmus Madrid' },
               {
                 href: '/es/diciembre-mercadillo-navidad-plaza-mayor-pinta-junto-sol/',
                 label: 'Mercadillo Navidad Plaza Mayor, pinta junto a Sol',

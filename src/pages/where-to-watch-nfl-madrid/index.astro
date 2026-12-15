@@ -21,7 +21,7 @@ const articleLd = {
   headline: 'Where to watch NFL in Madrid near Puerta del Sol',
   inLanguage: 'en',
   datePublished: '2026-11-06',
-  dateModified: '2026-12-08',
+  dateModified: '2026-12-15',
   image: absUrl('/images/screens-sports.jpg'),
   mainEntityOfPage: absUrl(PATH),
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
@@ -70,6 +70,7 @@ const faqLd = {
   extraJsonLd={[articleLd, faqLd]}
   jsonLdDescription={barLdDescription}
   jsonLdExtraAlternateNames={['NFL bar Madrid']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
 >
   <section class="hero hero-compact">
     <div class="container">
@@ -82,8 +83,8 @@ const faqLd = {
       <p class="small">Dubliners Irish Pub · Espoz y Mina 7 · {hoursLine}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
-        <a class="btn btn-secondary" href={withBase('/nfl-madrid/')}>NFL in Madrid</a>
-        <a class="btn btn-secondary" href={withBase('/whats-on/')}>What’s On</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/contact/#request-information')}>Request information</a>
+        <a class="btn btn-secondary" href={withBase('/nfl-madrid/')}>NFL bar Madrid</a>
       </div>
     </div>
   </section>
@@ -128,11 +129,12 @@ const faqLd = {
       <h2>Practical info</h2>
       <p>
         Address: Calle de Espoz y Mina 7, 28012 Madrid. Metro Sol (L1, L2, L3) or Sevilla (L2).
-        Nearby on the same block: O’Connell’s (Espoz y Mina 7) and O’Reilly’s Restaurant Bar (Pasaje de Matheu 4).
+        From Puerta del Sol, walk Calle de Espoz y Mina to the green neon at number 7.
       </p>
       <div class="map-frame"><MapEmbed title="Map of Dubliners Madrid" lang="en" /></div>
       <p>
-        Full NFL Sunday list: <a href={withBase('/nfl-madrid/')}>NFL in Madrid</a>.
+        Full NFL Sunday list: <a href={withBase('/nfl-madrid/')}>NFL bar Madrid</a>.
+        Hour-by-hour Sunday shape: <a href={withBase('/nfl-sunday-madrid-guide/')}>NFL Sunday guide near Sol</a>.
       </p>
       <p>
         Coming as a group? <a href={withBase('/contact/#request-information')}>Request information</a>.
@@ -155,7 +157,8 @@ const faqLd = {
           {
             title: 'NFL at Dubliners',
             items: [
-              { href: '/nfl-madrid/', label: 'NFL in Madrid', note: 'Sunday schedule' },
+              { href: '/nfl-madrid/', label: 'NFL bar Madrid', note: 'Sunday schedule' },
+              { href: '/nfl-sunday-madrid-guide/', label: 'NFL Sunday guide near Sol', note: 'Hour-by-hour Madrid time' },
               { href: '/whats-on/', label: "What's On", note: 'Confirmed fixtures' },
               { href: PATH_ES, label: 'Dónde ver la NFL en Madrid', note: 'En español', hreflang: 'es', lang: 'es' },
             ],

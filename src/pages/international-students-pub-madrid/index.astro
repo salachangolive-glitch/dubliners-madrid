@@ -42,14 +42,33 @@ const faqLd = {
         text: 'Every Wednesday the pub runs its student night with €1 shots (18+). See the Wednesday €1 shots page for details.',
       },
     },
+    {
+      '@type': 'Question',
+      name: 'Is Dubliners an Erasmus pub in Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Dubliners is an Erasmus pub Madrid in the centre: English at the bar, international students in the room, and live football on the screens a short walk from Puerta del Sol.',
+      },
+    },
   ],
 };
-const title = 'Erasmus Bar & Irish Pub Madrid near Sol | Football in English | Dubliners';
+const title = 'Erasmus pub Madrid | Irish pub near Sol — Dubliners';
 const description =
-  'English-speaking Irish pub for Erasmus and international students by Puerta del Sol. Wednesday student night with €1 shots. Open daily from 12:00.';
+  'Erasmus pub Madrid by Puerta del Sol: English-speaking Irish pub for international students. Wednesday student night with €1 shots. Espoz y Mina 7.';
+const barLdDescription =
+  'Erasmus pub Madrid near Puerta del Sol: English-speaking Irish pub for international students at Calle de Espoz y Mina 7. Wednesday student night with €1 shots.';
 ---
 
-<BaseLayout title={title} description={description} path="/international-students-pub-madrid/" ogImage="/images/mural-hero.jpg" extraJsonLd={faqLd}>
+<BaseLayout
+  title={title}
+  description={description}
+  path="/international-students-pub-madrid/"
+  ogImage="/images/mural-hero.jpg"
+  extraJsonLd={faqLd}
+  jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['Erasmus pub Madrid']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
+>
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="International students" schema />
@@ -113,10 +132,10 @@ const description =
             items: [
               { href: '/visit/', label: 'Map & directions' },
               { href: '/whats-on/', label: 'What’s On', note: 'Matches in Madrid time' },
-              { href: '/sports-bar-madrid/', label: 'Sports screens near Sol' },
+              { href: '/sports-bar-madrid/', label: 'Sports bar Sol Madrid' },
               { href: '/wednesday-1-euro-shots-madrid/', label: 'Wednesday student night · €1 shots' },
               { href: '/night-out-near-sol-madrid/', label: 'Night out near Sol' },
-              { href: '/irish-pub-near-plaza-mayor/', label: 'Coming from Plaza Mayor' },
+              { href: '/irish-pub-near-plaza-mayor/', label: 'Irish bar Madrid near Plaza Mayor' },
             ],
           },
         ]}
@@ -132,6 +151,8 @@ const description =
         <dd>Yes. Dubliners is an English-speaking Irish pub with live sport on screens. Check What’s On for confirmed matches and kick-off times (Madrid time).</dd>
         <dt><strong>Is there a student night?</strong></dt>
         <dd>Every Wednesday. See the <a href={withBase('/wednesday-1-euro-shots-madrid/')}>Wednesday €1 shots</a> page for details.</dd>
+        <dt><strong>Is Dubliners an Erasmus pub in Madrid?</strong></dt>
+        <dd>Yes — English at the bar, international students in the room, live football on the screens, a short walk from Puerta del Sol.</dd>
       </dl>
     </div>
   </section>
@@ -145,6 +166,14 @@ const description =
       </p>
       <p>
         <a class="btn btn-secondary" href={withBase('/wednesday-1-euro-shots-madrid/')}>Wednesday €1 shots</a>
+      </p>
+
+      <h2>Semester nights by Sol</h2>
+      <p>
+        If you searched for an Erasmus pub Madrid, this is the centro door: Espoz y Mina 7, English at the bar,
+        and Wednesday €1 shots for adults. Named football listings stay on
+        <a href={withBase('/whats-on/')}>What’s On</a>.
+        Same room as the <a href={withBase('/sports-bar-madrid/')}>sports bar Sol Madrid</a> on match nights.
       </p>
 
       <h2>A piece of Madrid history</h2>

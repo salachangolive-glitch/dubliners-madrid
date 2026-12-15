@@ -22,7 +22,15 @@ const description =
   'Irish pub Madrid, less than a minute from Sol: sports bar in the former Barragán tailor shop (1885). Football, NFL and rugby LIVE on our screens. Open from 12:00.';
 ---
 
-<BaseLayout title={title} description={description} path="/" ogImage="/images/bar-interior.jpg" website>
+<BaseLayout
+  title={title}
+  description={description}
+  path="/"
+  ogImage="/images/bar-interior.jpg"
+  website
+  jsonLdExtraAlternateNames={['Irish pub Madrid']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
+>
   <HomeNochebuenaOconnellsFlyer lang="en" />
   <HomeBarcaAtleticoVideo2Dec lang="en" />
   <HomeChampionsLeagueVideoDec lang="en" />
@@ -193,7 +201,7 @@ const description =
             items: [
               { href: '/premier-league-pub-madrid/', label: 'Premier League', note: 'English football weekends' },
               { href: '/champions-league-bar-madrid/', label: 'Champions League', note: 'European nights on our screens' },
-              { href: '/sports-bar-madrid/', label: 'Sports bar near Sol', note: 'Football, NFL and rugby on our screens' },
+              { href: '/sports-bar-madrid/', label: 'Sports bar Sol Madrid', note: 'Watch football near Sol' },
               { href: '/ireland-rugby-madrid/', label: 'Ireland rugby in Madrid', note: 'November Tests' },
             ],
           },
@@ -201,8 +209,9 @@ const description =
             title: 'NFL & American sports',
             id: 'nfl-american-sports',
             items: [
-              { href: '/nfl-madrid/', label: 'NFL bar in Madrid near Sol', note: 'Sunday screens' },
+              { href: '/nfl-madrid/', label: 'NFL bar Madrid', note: 'Sunday screens near Sol' },
               { href: '/where-to-watch-nfl-madrid/', label: 'Where to watch NFL in Madrid', note: 'Irish pub near Puerta del Sol' },
+              { href: '/nfl-sunday-madrid-guide/', label: 'NFL Sunday guide near Sol', note: 'Hour-by-hour Madrid time' },
             ],
           },
           {
@@ -251,6 +260,12 @@ const description =
             title: 'Birthday near Sol',
             items: [
               { href: '/mixed-language-birthday-table-near-sol/', label: 'Mixed-language birthday table', note: 'Irish pub group toast at Espoz y Mina 7' },
+            ],
+          },
+          {
+            title: 'Erasmus pub Madrid',
+            items: [
+              { href: '/international-students-pub-madrid/', label: 'Erasmus pub Madrid', note: 'International students by Sol' },
             ],
           },
           {
@@ -483,7 +498,7 @@ const description =
         </p>
         <p>
           Studying in Madrid? See our
-          <a href={withBase('/international-students-pub-madrid/')}>student &amp; Erasmus nights</a>.
+          <a href={withBase('/international-students-pub-madrid/')}>Erasmus pub Madrid</a>.
         </p>
         <picture>
           <source

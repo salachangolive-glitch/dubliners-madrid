@@ -83,7 +83,10 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
         if you’re looking for a specific game. Named listings stay here.
       </p>
       <p>
-        How the screens work and which sports we show: <a href={withBase('/sports-bar-madrid/')}>our sports bar in Madrid</a>.
+        How the screens work and which sports we show: <a href={withBase('/sports-bar-madrid/')}>sports bar Sol Madrid</a>
+        — the page to watch football near Sol. Sunday NFL: <a href={withBase('/nfl-madrid/')}>NFL bar Madrid</a>
+        and the <a href={withBase('/nfl-sunday-madrid-guide/')}>NFL Sunday hour-by-hour guide</a>.
+        Erasmus and study-abroad: <a href={withBase('/international-students-pub-madrid/')}>Erasmus pub Madrid</a>.
       </p>
       {todayKey <= '2026-10-31' && (
         <p data-show-until="2026-10-31"><strong>Halloween at Dubliners: Saturday 31 October, from 19:00.</strong> Costumes, decorations and music. <a href={withBase('/halloween-madrid-2026/')}>Halloween in Madrid near Sol</a></p>
@@ -138,7 +141,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
             items: [
               { href: '/premier-league-pub-madrid/', label: 'Premier League pub Madrid' },
               { href: '/champions-league-bar-madrid/', label: 'Champions League' },
-              { href: '/sports-bar-madrid/', label: 'Sports bar Madrid' },
+              { href: '/sports-bar-madrid/', label: 'Sports bar Sol Madrid' },
               { href: '/el-clasico-madrid/', label: 'Watch El Clásico near Sol' },
               { href: '/brighton-fans-madrid/', label: 'Brighton fans in Madrid' },
               { href: '/bayern-basketball-fans-madrid/', label: 'Bayern basketball fans in Madrid', note: 'EuroLeague · 15 December, 20:45 · meeting point', until: '2026-12-15', endsAt: '2026-12-16T00:00:00+01:00' },
@@ -150,8 +153,9 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
             title: 'NFL & American sports',
             id: 'nfl-american-sports',
             items: [
-              { href: '/nfl-madrid/', label: 'NFL bar in Madrid near Sol', note: 'Sunday screens' },
+              { href: '/nfl-madrid/', label: 'NFL bar Madrid', note: 'Sunday screens' },
               { href: '/where-to-watch-nfl-madrid/', label: 'Where to watch NFL in Madrid', note: 'Near Puerta del Sol' },
+              { href: '/nfl-sunday-madrid-guide/', label: 'NFL Sunday guide near Sol', note: 'Hour-by-hour Madrid time' },
             ],
           },
           {
@@ -227,7 +231,8 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
             title: 'Visit',
             items: [
               { href: '/visit/', label: 'Hours & map', note: `${SITE.address}, ${SITE.postal}` },
-              { href: '/irish-pub-near-plaza-mayor/', label: 'Irish pub near Plaza Mayor' },
+              { href: '/irish-pub-near-plaza-mayor/', label: 'Irish bar Madrid near Plaza Mayor' },
+              { href: '/international-students-pub-madrid/', label: 'Erasmus pub Madrid' },
               {
                 href: '/plaza-mayor-december-christmas-market-pint-near-sol/',
                 label: 'Plaza Mayor Christmas market, pint near Sol',

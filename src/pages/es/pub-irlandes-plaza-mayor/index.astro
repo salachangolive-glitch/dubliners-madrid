@@ -31,10 +31,10 @@ const faqLd = {
     },
     {
       "@type": "Question",
-      "name": "¿Qué canales de deporte tenéis?",
+      "name": "¿Echáis deporte en directo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "DAZN, Movistar y Premier Sports. Los partidos confirmados y su hora de Madrid están en Partidos."
+        "text": "Sí. Fútbol, NFL y rugby van en pantallas cuando figuran en Partidos, en hora de Madrid."
       }
     }
   ]
@@ -53,6 +53,7 @@ const barLdDescription =
   ogImage="/images/facade.jpg"
   jsonLdDescription={barLdDescription}
   jsonLdExtraAlternateNames={['Bar irlandés en Madrid']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
 >
   <section class="hero hero-compact">
     <div class="container">
@@ -79,7 +80,7 @@ const barLdDescription =
       <p>Sol (L1, L2, L3) o Sevilla (L2), ambas a un paseo corto.</p>
       <h2>Por qué pasar</h2>
       <p>
-        Deporte en directo en DAZN, Movistar y Premier Sports, el techo pintado histórico de la antigua sastrería Barragán (1885) y chupitos a 1 € todos los miércoles.
+        Deporte en directo en las pantallas, el techo pintado histórico de la antigua sastrería Barragán (1885) y chupitos a 1 € todos los miércoles.
         La misma puerta que las páginas de <a href={withBase('/es/bar-deportivo-madrid/')}>bar deportivo Sol Madrid</a>,
         <a href={withBase('/es/premier-league-pub-madrid/')}>pub Premier League Madrid</a> y
         <a href={withBase('/es/nfl-madrid/')}>bar NFL Madrid</a>. Listados con nombre: <a href={withBase('/es/partidos/')}>Partidos</a>.
@@ -96,7 +97,7 @@ const barLdDescription =
               { href: '/es/bar-deportivo-madrid/', label: 'Bar deportivo Sol Madrid' },
               { href: '/es/premier-league-pub-madrid/', label: 'Pub Premier League Madrid' },
               { href: '/es/miercoles-chupitos-1-euro/', label: 'Miércoles chupitos a 1 €' },
-              { href: '/es/estudiantes-internacionales/', label: 'Erasmus y estudiantes internacionales' },
+              { href: '/es/estudiantes-internacionales/', label: 'Pub Erasmus Madrid' },
             ],
           },
         ]}
@@ -107,8 +108,8 @@ const barLdDescription =
         <dd>A pocos pasos: por la Puerta del Sol hasta la calle de Espoz y Mina 7.</dd>
         <dt><strong>¿Qué horario tiene?</strong></dt>
         <dd>De lunes a jueves y domingo de 12:00 a 02:00; viernes y sábado de 12:00 a 02:30.</dd>
-        <dt><strong>¿Qué canales de deporte tenéis?</strong></dt>
-        <dd>DAZN, Movistar y Premier Sports. Los partidos confirmados y su hora de Madrid están en Partidos.</dd>
+        <dt><strong>¿Echáis deporte en directo?</strong></dt>
+        <dd>Sí. Fútbol, NFL y rugby van en pantallas cuando figuran en Partidos, en hora de Madrid.</dd>
       </dl>
       <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
     </div>

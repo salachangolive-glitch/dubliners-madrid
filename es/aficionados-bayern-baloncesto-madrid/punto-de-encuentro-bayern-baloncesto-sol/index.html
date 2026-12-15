@@ -453,7 +453,11 @@ const emailTrackingEnabled = true;
     } catch (e) { return null; }
   }
   function startOf(li) { return Number(li.getAttribute('data-start-ms')); }
-  function endOf(li) { return Number(li.getAttribute('data-end-ms')); }
+  function endOf(li) {
+    var showUntil = Number(li.getAttribute('data-show-until-ms'));
+    if (isFinite(showUntil)) return showUntil;
+    return Number(li.getAttribute('data-end-ms'));
+  }
   function sortKey(li) {
     return (li.getAttribute('data-date-key') || '') + 'T' + (li.getAttribute('data-madrid-time') || '');
   }
@@ -468,6 +472,7 @@ const emailTrackingEnabled = true;
     rows.sort(function (a, b) { var x = sortKey(a), y = sortKey(b); return x < y ? -1 : x > y ? 1 : 0; });
     var t = now.getTime();
     var nToday = 0, nWeek = 0;
+    var live = [];
     for (var i = 0; i < rows.length; i++) {
       var li = rows[i];
       var key = li.getAttribute('data-date-key');
@@ -476,8 +481,26 @@ const emailTrackingEnabled = true;
       var finished = !valid || t >= e;
       if (finished) { li.hidden = true; li.setAttribute('aria-hidden', 'true'); continue; }
       li.hidden = false; li.removeAttribute('aria-hidden');
+      live.push(li);
       if (key === todayYmd || (key < todayYmd && s <= t)) { todayList.appendChild(li); nToday++; }
       else { weekList.appendChild(li); nWeek++; }
+    }
+    if (nToday === 0 && live.length) {
+      var nextKey = null;
+      for (var n = 0; n < live.length; n++) {
+        var k2 = live[n].getAttribute('data-date-key');
+        if (!nextKey || k2 < nextKey) nextKey = k2;
+      }
+      nWeek = 0;
+      for (var n2 = 0; n2 < live.length; n2++) {
+        if (live[n2].getAttribute('data-date-key') === nextKey) {
+          todayList.appendChild(live[n2]);
+          nToday++;
+        } else {
+          weekList.appendChild(live[n2]);
+          nWeek++;
+        }
+      }
     }
     todayList.hidden = nToday === 0;
     weekList.hidden = nWeek === 0;
@@ -489,28 +512,57 @@ const emailTrackingEnabled = true;
     setEmpty(todayCol.querySelector('[data-fixture-empty]'), nToday);
     setEmpty(weekCol.querySelector('[data-fixture-empty]'), nWeek);
   }
+  function refreshHomeWeek(root, now, todayYmd) {
+    if (!root) return;
+    var t = now.getTime();
+    var word = root.getAttribute('data-today-word') || 'Today';
+    var rows = root.querySelectorAll('li[data-end-ms], li[data-show-until-ms]');
+    var any = false;
+    for (var i = 0; i < rows.length; i++) {
+      var e = endOf(rows[i]);
+      var live = isFinite(e) && t < e;
+      rows[i].hidden = !live;
+      if (!live) rows[i].setAttribute('aria-hidden', 'true');
+      else rows[i].removeAttribute('aria-hidden');
+      if (live) any = true;
+    }
+    var days = root.querySelectorAll('[data-date-key]');
+    var todayLive = false;
+    for (var d = 0; d < days.length; d++) {
+      var lis = days[d].querySelectorAll('li[data-end-ms], li[data-show-until-ms]');
+      var showDay = false;
+      for (var j = 0; j < lis.length; j++) if (!lis[j].hidden) { showDay = true; break; }
+      days[d].hidden = !showDay;
+      if (showDay && days[d].getAttribute('data-date-key') === todayYmd) todayLive = true;
+    }
+    var firstVisible = true;
+    for (var d2 = 0; d2 < days.length; d2++) {
+      var h3 = days[d2].querySelector('[data-date-label], .home-sports-week__daytitle');
+      var dateLabel = (h3 && (h3.getAttribute('data-date-label') || '').trim()) || '';
+      var key = days[d2].getAttribute('data-date-key');
+      var markToday = !days[d2].hidden && dateLabel && ((key === todayYmd) || (!todayLive && firstVisible));
+      if (h3 && dateLabel) h3.textContent = markToday ? (word + ' \u00b7 ' + dateLabel) : dateLabel;
+      if (!days[d2].hidden) firstVisible = false;
+    }
+    root.hidden = !any;
+    if (!any) root.setAttribute('aria-hidden', 'true');
+    else root.removeAttribute('aria-hidden');
+  }
+  function expireEl(el, hide) {
+    if (!el || !hide) return;
+    el.hidden = true;
+    el.setAttribute('aria-hidden', 'true');
+    if (el.parentNode) el.parentNode.removeChild(el);
+  }
   function run() {
     var now = new Date();
     var todayYmd = madridTodayYmd(now);
-    var boards = document.querySelectorAll('[data-fixture-board]');
-    for (var b = 0; b < boards.length; b++) refreshBoard(boards[b], now, todayYmd);
-    function expireEl(el, hide) {
-      if (!el) return;
-      if (!hide) {
-        el.hidden = false;
-        el.removeAttribute('aria-hidden');
-        return;
-      }
-      el.hidden = true;
-      el.setAttribute('aria-hidden', 'true');
-      if (el.parentNode) el.parentNode.removeChild(el);
-    }
+    var nowMs = now.getTime();
     var timed = document.querySelectorAll('[data-show-until]');
     for (var k = 0; k < timed.length; k++) {
       var until = timed[k].getAttribute('data-show-until');
       expireEl(timed[k], !todayYmd || (until != null && until !== '' && todayYmd > until));
     }
-    var nowMs = now.getTime();
     var untilMsEls = document.querySelectorAll('[data-show-until-ms]');
     for (var u = 0; u < untilMsEls.length; u++) {
       var um = Number(untilMsEls[u].getAttribute('data-show-until-ms'));
@@ -527,6 +579,10 @@ const emailTrackingEnabled = true;
       if (hideFrom) fromOnlyEls[f].setAttribute('aria-hidden', 'true');
       else fromOnlyEls[f].removeAttribute('aria-hidden');
     }
+    var boards = document.querySelectorAll('[data-fixture-board]');
+    for (var b = 0; b < boards.length; b++) refreshBoard(boards[b], now, todayYmd);
+    var weeks = document.querySelectorAll('[data-home-sports-week]');
+    for (var w = 0; w < weeks.length; w++) refreshHomeWeek(weeks[w], now, todayYmd);
   }
   window.__dublinersAgendaRefresh = run;
   run();

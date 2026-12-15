@@ -109,16 +109,40 @@ CTA añadido en hero de `/nfl-madrid/` y `/where-to-watch-nfl-madrid/` (y ES): *
 
 ## Commits / PR / deploy
 
-(se rellena tras merge)
+- PR: [#219](https://github.com/salachangolive-glitch/dubliners-madrid/pull/219)
+- merge SHA `main`: `069447e0467358b95a63fbada3f522b95e800938`
+- `gh-pages`: `1e719ef5` (`deploy: Pages from 069447e0`)
+- Build: `astro build` + `check-event-jsonld` + `check-event-end-dates` + `check-stale-event-scheduled` OK. Deploy: `./scripts/deploy-gh-pages.sh`.
 
-- PR:
-- merge SHA `main`:
-- `gh-pages`:
+## QA LIVE · 15 dic 2026 ~12:31 Europe/Madrid
 
-## QA LIVE
-
-Curl anti-caché (UA iPhone, `?nc=$RANDOM`, `Cache-Control: no-cache`). Ver tabla al final del pase.
+Curl anti-caché. UA: `Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1`. `?nc=1797334256`, `Cache-Control: no-cache`.
 
 Palabras prohibidas del set de QA: oficial, official, best, mejor, projector, proyector, aforo, reservas, booking, reserve, walk-in, walk in, first come, orden de llegada, to be confirmed, por confirmar, localo.site, tel:, NFL House, Falcons House, Irish Rover.
 
-Nota: la portada EN/ES incluye el flyer vigente de Nochebuena en O’Connell’s (contenido de negocio preexistente, 24 dic). Este pase no añade otros bares. El flyer queda fuera del set introducido aquí.
+Nota: la portada EN/ES incluye el flyer vigente de Nochebuena en O’Connell’s (contenido de negocio preexistente, 24 dic). Este pase no añade otros bares. El flyer queda fuera del set introducido aquí. El grep LIVE de ese set en las 20 URLs = 0.
+
+| URL | HTTP | robots | GA4 | localo.site | JSON-LD BarOrPub | servesCuisine | title nueva/intacta | prohibidas |
+|---|---|---|---|---|---|---|---|---|
+| https://dublinersmadrid.es/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | Irish Pub Madrid… (intacta) | 0 |
+| https://dublinersmadrid.es/es/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | Pub irlandés Madrid… (intacta) | 0 |
+| https://dublinersmadrid.es/nfl-madrid/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | NFL bar Madrid… (intacta) | 0 |
+| https://dublinersmadrid.es/es/nfl-madrid/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | Bar NFL Madrid… (intacta) | 0 |
+| https://dublinersmadrid.es/where-to-watch-nfl-madrid/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | Where to watch NFL… (intacta) | 0 |
+| https://dublinersmadrid.es/es/donde-ver-nfl-madrid/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | Dónde ver la NFL… (intacta) | 0 |
+| https://dublinersmadrid.es/nfl-sunday-madrid-guide/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | NFL Sunday in Madrid… (intacta) | 0 |
+| https://dublinersmadrid.es/es/guia-domingo-nfl-madrid/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | Domingo NFL en Madrid… (intacta) | 0 |
+| https://dublinersmadrid.es/international-students-pub-madrid/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | Erasmus pub Madrid \| Irish pub near Sol — Dubliners | 0 |
+| https://dublinersmadrid.es/es/estudiantes-internacionales/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | Pub Erasmus Madrid \| Pub irlandés junto a Sol — Dubliners | 0 |
+| https://dublinersmadrid.es/sports-bar-madrid/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | Sports bar Sol Madrid \| Watch football near Sol — Dubliners | 0 |
+| https://dublinersmadrid.es/es/bar-deportivo-madrid/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | Bar deportivo Sol Madrid \| Ver fútbol cerca de Sol — Dubliners | 0 |
+| https://dublinersmadrid.es/irish-pub-near-plaza-mayor/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | Irish pub Madrid near Plaza Mayor… (intacta) | 0 |
+| https://dublinersmadrid.es/es/pub-irlandes-plaza-mayor/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | Pub irlandés Madrid cerca de Plaza Mayor… (intacta) | 0 |
+| https://dublinersmadrid.es/whats-on/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | — | intacta | 0 |
+| https://dublinersmadrid.es/es/partidos/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | — | intacta | 0 |
+| https://dublinersmadrid.es/visit/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | intacta | 0 |
+| https://dublinersmadrid.es/es/visitar/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | sí | intacta | 0 |
+| https://dublinersmadrid.es/wednesday-1-euro-shots-madrid/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | — | intacta | 0 |
+| https://dublinersmadrid.es/es/miercoles-chupitos-1-euro/ | 200 | index,follow | G-FRDF0849P3 | 0 | sí | — | intacta | 0 |
+
+JSON-LD: `BarOrPub` parseable; `sameAs` Instagram + Maps CID; `servesCuisine` = Irish, Pub food en hubs. H1 Erasmus y portada intactos. LIVE y QA OK.

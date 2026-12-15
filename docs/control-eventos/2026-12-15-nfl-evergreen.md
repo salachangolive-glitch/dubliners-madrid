@@ -81,7 +81,28 @@ EventScheduled = 0
 
 ## 4) Evidencia curl DESPUÉS (live)
 
-Se rellena tras `./scripts/deploy-gh-pages.sh`. Criterio: HTTP 200, `index,follow`, GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 `8 Nov` / `8 nov`.
+`./scripts/deploy-gh-pages.sh` published `main` `b8da6ca95f007210904e3fa07373161447b32115` (merge of PR #211). Same iPhone UA, `?nc=1797318663`, 15 dic 2026 ~08:11 Europe/Madrid.
+
+| URL | HTTP | robots | GA4 | localo.site | 8 Nov / 8 nov |
+| --- | --- | --- | --- | --- | --- |
+| `/nfl-sunday-madrid-guide/` | 200 | index,follow | G-FRDF0849P3 | 0 | 0 / 0 |
+| `/es/guia-domingo-nfl-madrid/` | 200 | index,follow | G-FRDF0849P3 | 0 | 0 / 0 |
+
+Canonical and hreflang unchanged. Title EN: `NFL Sunday in Madrid | Hour-by-hour guide near Sol — Dubliners`. Title ES: `Domingo NFL en Madrid | Guía hora a hora junto a Sol — Dubliners`. H1 EN: `Sunday NFL in Madrid, near Sol`. H1 ES: `Domingo NFL en Madrid, junto a Sol`. `EventScheduled` = 0. `noindex` = 0.
+
+```
+HTTP/2 200  https://dublinersmadrid.es/nfl-sunday-madrid-guide/?nc=1797318663
+<title>NFL Sunday in Madrid | Hour-by-hour guide near Sol — Dubliners
+<meta name="robots" content="index,follow">
+<h1>Sunday NFL in Madrid, near Sol</h1>
+count 8 Nov=0  8 nov=0  G-FRDF0849P3=1  localo.site=0
+
+HTTP/2 200  https://dublinersmadrid.es/es/guia-domingo-nfl-madrid/?nc=1797318663
+<title>Domingo NFL en Madrid | Guía hora a hora junto a Sol — Dubliners
+<meta name="robots" content="index,follow">
+<h1>Domingo NFL en Madrid, junto a Sol</h1>
+count 8 Nov=0  8 nov=0  G-FRDF0849P3=1  localo.site=0
+```
 
 ---
 

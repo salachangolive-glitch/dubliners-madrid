@@ -77,6 +77,8 @@ const faqLd = {
   ogImage="/images/screens-sports.jpg"
   extraJsonLd={[articleLd, faqLd]}
   jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['NFL bar Madrid']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
 >
   <section class="hero hero-compact">
     <div class="container">
@@ -100,7 +102,7 @@ const faqLd = {
       <p>
         NFL Sundays in Madrid follow US Eastern Time plus six hours. This page is the shape of the day at Dubliners — not a recap of one weekend.
         Named kick-offs stay on <a href={withBase('/whats-on/')}>What’s On</a>. The permanent NFL bar page is
-        <a href={withBase('/nfl-madrid/')}>Watch NFL Madrid</a>.
+        <a href={withBase('/nfl-madrid/')}>NFL bar Madrid</a>.
       </p>
 
       <h2>12:00 — open</h2>
@@ -198,7 +200,7 @@ const faqLd = {
           {
             title: 'More NFL at Dubliners',
             items: [
-              { href: '/nfl-madrid/', label: 'Watch NFL Madrid', note: 'NFL bar near Sol' },
+              { href: '/nfl-madrid/', label: 'NFL bar Madrid', note: 'Sunday screens near Sol' },
               { href: '/whats-on/', label: 'What’s On', note: 'Named Sundays' },
               { href: '/visit/', label: 'Visit', note: SITE.address },
               { href: '/contact/#request-information', label: 'Request information', note: 'Groups and questions' },

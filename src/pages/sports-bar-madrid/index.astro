@@ -10,11 +10,11 @@ import { SITE, withBase } from '../../site';
 import { isFanWeekendLive } from '../../data/fourBars';
 
 const fanWeekend = isFanWeekendLive();
-const title = 'Sports bar Madrid | Irish bar near Puerta del Sol — Dubliners';
+const title = 'Sports bar Sol Madrid | Watch football near Sol — Dubliners';
 const description =
-  'Sports bar Madrid: Irish bar near Puerta del Sol. Football, NFL and rugby on the screens. Espoz y Mina 7.';
+  'Sports bar Sol Madrid: watch football near Sol at Dubliners, Espoz y Mina 7. Irish pub screens for Premier League, LaLiga and NFL when listed.';
 const barLdDescription =
-  'Irish bar in Madrid and sports bar just off Puerta del Sol, at Calle de Espoz y Mina 7. Football first; NFL and rugby when listed.';
+  'Sports bar Sol Madrid at Calle de Espoz y Mina 7: watch football near Sol, Irish pub screens for Premier League, LaLiga, NFL and rugby when listed.';
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -55,7 +55,8 @@ const faqLd = {
   ogImage="/images/screens-sports.jpg"
   extraJsonLd={[faqLd]}
   jsonLdDescription={barLdDescription}
-  jsonLdExtraAlternateNames={['Irish bar Madrid']}
+  jsonLdExtraAlternateNames={['Irish bar Madrid', 'Sports bar Sol Madrid']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
 >
   <section class="hero hero-compact">
     <div class="container hero-grid">
@@ -162,11 +163,13 @@ const faqLd = {
               { href: '/whats-on/', label: 'What’s On', note: 'Named fixtures only — Madrid time' },
               { href: '/premier-league-pub-madrid/', label: 'Premier League pub Madrid' },
               { href: '/champions-league-bar-madrid/', label: 'Champions League nights' },
-              { href: '/nfl-madrid/', label: 'Sunday NFL near Sol', note: 'Watch NFL Madrid' },
+              { href: '/nfl-madrid/', label: 'NFL bar Madrid', note: 'Sunday NFL near Sol' },
               { href: '/where-to-watch-nfl-madrid/', label: 'Where to watch NFL in Madrid', note: 'Near Puerta del Sol' },
+              { href: '/nfl-sunday-madrid-guide/', label: 'NFL Sunday guide near Sol', note: 'Hour-by-hour Madrid time' },
               { href: '/if-you-asked-for-soccer-near-sol/', label: 'If you asked for soccer', note: 'Visitor wording vs this hub' },
               { href: '/sunday-without-stadium-ticket-near-sol/', label: 'Sunday without stadium ticket', note: 'Screens when listed' },
-              { href: '/irish-pub-near-plaza-mayor/', label: 'Irish pub Madrid', note: 'Near Plaza Mayor & Sol' },
+              { href: '/irish-pub-near-plaza-mayor/', label: 'Irish bar Madrid', note: 'Near Plaza Mayor & Sol' },
+              { href: '/international-students-pub-madrid/', label: 'Erasmus pub Madrid', note: 'International students by Sol' },
               { href: '/visit/', label: 'Visit', note: 'Address, Metro Sol walk and GET DIRECTIONS' },
             ],
           },
@@ -185,6 +188,12 @@ const faqLd = {
         <li>Groups are welcome.</li>
         <li>After a Bernabéu day, Sol is still a short Metro hop for a centro watch or debrief pint.</li>
       </ul>
+      <p>
+        Looking to watch football Sol-side? This room is the sports bar Sol Madrid for weekend Premier League and Champions League nights,
+        with kick-offs in Madrid time on <a href={withBase('/whats-on/')}>What’s On</a>.
+        Sunday NFL lives on the <a href={withBase('/nfl-madrid/')}>NFL bar Madrid</a> page.
+        Erasmus groups: the <a href={withBase('/international-students-pub-madrid/')}>Erasmus pub Madrid</a> page.
+      </p>
 
       <div class="faq">
         <details>

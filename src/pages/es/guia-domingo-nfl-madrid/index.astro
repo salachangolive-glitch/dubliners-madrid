@@ -77,6 +77,8 @@ const faqLd = {
   ogImage="/images/screens-sports.jpg"
   extraJsonLd={[articleLd, faqLd]}
   jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['Bar NFL Madrid']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
 >
   <section class="hero hero-compact">
     <div class="container">
@@ -100,7 +102,7 @@ const faqLd = {
       <p>
         Los domingos NFL en Madrid siguen la hora del Este de EE. UU. más seis horas. Esta página es la forma del día en Dubliners — no la crónica de un fin de semana.
         Los saques con nombre están en <a href={withBase('/es/partidos/')}>Partidos</a>. La página permanente del bar NFL es
-        <a href={withBase('/es/nfl-madrid/')}>Ver NFL en Madrid</a>.
+        <a href={withBase('/es/nfl-madrid/')}>bar NFL Madrid</a>.
       </p>
 
       <h2>12:00 — abrimos</h2>
@@ -198,7 +200,7 @@ const faqLd = {
           {
             title: 'Más NFL en Dubliners',
             items: [
-              { href: '/es/nfl-madrid/', label: 'Ver NFL en Madrid', note: 'Bar NFL junto a Sol' },
+              { href: '/es/nfl-madrid/', label: 'Bar NFL Madrid', note: 'Pantallas del domingo junto a Sol' },
               { href: '/es/partidos/', label: 'Partidos', note: 'Domingos con nombre' },
               { href: '/es/visitar/', label: 'Visitar', note: SITE.address },
               { href: '/es/contacto/#request-information', label: 'Pedir información', note: 'Grupos y consultas' },

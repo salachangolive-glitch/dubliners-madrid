@@ -42,14 +42,34 @@ const faqLd = {
         text: 'Todos los miércoles hay noche de estudiantes con chupitos a 1 € (para mayores de edad). Mira la página del miércoles para los detalles.',
       },
     },
+    {
+      '@type': 'Question',
+      name: '¿Dubliners es un pub Erasmus en Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí. Dubliners es un pub Erasmus Madrid en el centro: inglés en barra, estudiantes internacionales en sala y fútbol en pantallas a un paseo de Puerta del Sol.',
+      },
+    },
   ],
 };
-const title = 'Bar Erasmus y pub irlandés en Madrid junto a Sol | Fútbol | Dubliners';
+const title = 'Pub Erasmus Madrid | Pub irlandés junto a Sol — Dubliners';
 const description =
-  'Pub irlandés con atención en inglés para Erasmus y estudiantes internacionales, junto a Sol. Noche de estudiantes los miércoles, chupitos a 1 €. Abierto desde las 12:00.';
+  'Pub Erasmus Madrid junto a Puerta del Sol: pub irlandés con atención en inglés para estudiantes internacionales. Noche de estudiantes los miércoles, chupitos a 1 €. Espoz y Mina 7.';
+const barLdDescription =
+  'Pub Erasmus Madrid junto a Puerta del Sol: pub irlandés con atención en inglés para estudiantes internacionales en Calle de Espoz y Mina 7. Noche de estudiantes los miércoles, chupitos a 1 €.';
 ---
 
-<BaseLayout title={title} description={description} path="/es/estudiantes-internacionales/" lang="es" ogImage="/images/mural-hero.jpg" extraJsonLd={faqLd}>
+<BaseLayout
+  title={title}
+  description={description}
+  path="/es/estudiantes-internacionales/"
+  lang="es"
+  ogImage="/images/mural-hero.jpg"
+  extraJsonLd={faqLd}
+  jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['Pub Erasmus Madrid']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
+>
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Estudiantes internacionales" lang="es" schema />
@@ -113,10 +133,10 @@ const description =
             items: [
               { href: '/es/visitar/', label: 'Mapa y cómo llegar' },
               { href: '/es/partidos/', label: 'Partidos', note: 'En hora de Madrid' },
-              { href: '/es/bar-deportivo-madrid/', label: 'Pantallas deportivas cerca de Sol' },
+              { href: '/es/bar-deportivo-madrid/', label: 'Bar deportivo Sol Madrid' },
               { href: '/es/miercoles-chupitos-1-euro/', label: 'Noche de estudiantes · chupitos a 1 €' },
               { href: '/es/noche-cerca-de-sol/', label: 'Salir de noche cerca de Sol' },
-              { href: '/es/pub-irlandes-plaza-mayor/', label: 'Si vienes desde Plaza Mayor' },
+              { href: '/es/pub-irlandes-plaza-mayor/', label: 'Bar irlandés en Madrid cerca de Plaza Mayor' },
             ],
           },
         ]}
@@ -132,6 +152,8 @@ const description =
         <dd>Sí. Dubliners es un pub irlandés con atención en inglés y deporte en pantallas. Consulta Partidos para ver los partidos confirmados y su hora (hora de Madrid).</dd>
         <dt><strong>¿Hay noche de estudiantes?</strong></dt>
         <dd>Todos los miércoles. Mira la página de <a href={withBase('/es/miercoles-chupitos-1-euro/')}>miércoles chupitos a 1 €</a> para los detalles.</dd>
+        <dt><strong>¿Dubliners es un pub Erasmus en Madrid?</strong></dt>
+        <dd>Sí — inglés en barra, estudiantes internacionales en sala y fútbol en pantallas, a un paseo de Puerta del Sol.</dd>
       </dl>
     </div>
   </section>
@@ -145,6 +167,14 @@ const description =
       </p>
       <p>
         <a class="btn btn-secondary" href={withBase('/es/miercoles-chupitos-1-euro/')}>Miércoles chupitos a 1 €</a>
+      </p>
+
+      <h2>Noches de semestre junto a Sol</h2>
+      <p>
+        Si buscabas un pub Erasmus Madrid, esta es la puerta del centro: Espoz y Mina 7, inglés en barra
+        y chupitos a 1 € los miércoles para mayores de edad. Los listados de fútbol con nombre están en
+        <a href={withBase('/es/partidos/')}>Partidos</a>.
+        La misma sala que el <a href={withBase('/es/bar-deportivo-madrid/')}>bar deportivo Sol Madrid</a> en noches de partido.
       </p>
 
       <h2>Un local con historia</h2>

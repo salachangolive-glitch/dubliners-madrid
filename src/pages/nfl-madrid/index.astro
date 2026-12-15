@@ -53,6 +53,7 @@ const faqLd = {
   extraJsonLd={[faqLd]}
   jsonLdDescription={barLdDescription}
   jsonLdExtraAlternateNames={['NFL bar Madrid']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
 >
   <section class="hero hero-compact">
     <div class="container">
@@ -65,7 +66,7 @@ const faqLd = {
       </p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
-        <a class="btn btn-primary" href={withBase('/visit/')}>FIND US</a>
+        <a class="btn btn-primary" data-track-event="request_info_click" href={withBase('/contact/#request-information')}>Request information</a>
         <a class="btn btn-secondary" href={withBase('/whats-on/')}>See what's on</a>
       </div>
     </div>
@@ -134,6 +135,11 @@ const faqLd = {
         Sunday NFL goes on the indoor screens when listed. Check <a href={withBase('/whats-on/')}>What’s On</a> and ask which game is on.
         Coming as a group? <a href={withBase('/contact/#request-information')}>Request information</a>.
       </p>
+      <p>
+        For the shape of the day in Madrid time — open at 12:00, early US window around 19:00, late window around 22:00 — see the
+        <a href={withBase('/nfl-sunday-madrid-guide/')}>NFL Sunday hour-by-hour guide near Sol</a>.
+        This page stays the NFL bar Madrid hub; named Sundays stay on What’s On.
+      </p>
       <img
         class="split-photo tall"
         src={withBase('/images/dubliners-screens-sol-1200.webp')}
@@ -172,7 +178,8 @@ const faqLd = {
             title: 'Related hubs',
             items: [
               { href: '/whats-on/', label: 'What’s On', note: 'Named NFL Sundays only' },
-              { href: '/sports-bar-madrid/', label: 'Sports bar Madrid', note: 'Football and live sport' },
+              { href: '/nfl-sunday-madrid-guide/', label: 'NFL Sunday guide near Sol', note: 'Hour-by-hour Madrid time' },
+              { href: '/sports-bar-madrid/', label: 'Sports bar Sol Madrid', note: 'Watch football near Sol' },
               { href: '/sunday-without-stadium-ticket-near-sol/', label: 'Sunday without stadium ticket', note: 'Visitor screens when listed' },
               { href: '/visit/', label: 'Visit', note: 'GET DIRECTIONS' },
             ],

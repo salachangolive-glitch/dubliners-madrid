@@ -175,6 +175,7 @@
  *   except Ireland–South Africa (landing pages). EFL Cup QF (Man City–Bradford,
  *   Liverpool–Bournemouth) hideFromAgenda (not on this week’s list). Existing
  *   Real Ávila–RM, RM–Bayern, RM–Valencia Basket, Rayo Majadahonda–Osasuna kept.
+ * - 15 Dec (Radar DG 09:10): Christmas NFL J16 (Packers–Bears / Bills–Broncos Fri 25; Titans–Raiders / 49ers–Chiefs Sun 27 late — DG times; Sun 27 19:00 slot omitted). Premier Boxing Day from fantasy.premierleague.com/api/fixtures (Villa–Leeds, Hull–Liverpool, Newcastle–City, Coventry–Chelsea, Man Utd–Forest, Palace–Arsenal; no invented 16:00 block). + EuroLeague RM–Dubai Basketball Tue 29 21:00 → /dubai-basketball-fans-madrid/ (EN). AGENDA_BOARD_THROUGH 2026-12-29. RM–Bayern Tue 15 20:45 verified on board only (no new Bayern daily).
  *   AGENDA_BOARD_THROUGH → 2026-12-20.
  * No invented fixtures / TV channels.
  */
@@ -1369,6 +1370,129 @@ export const FIXTURES: Fixture[] = [
     noteEn: 'Highlight. LIVE on our screens.',
     noteEs: 'Destacado. En directo en nuestras pantallas.',
   },
+
+  // Christmas / Boxing Day window — Radar DG 15 Dec 2026, 09:10 Madrid.
+  // Premier times cross-checked fantasy.premierleague.com/api/fixtures/ (kickoff UTC → +1h Madrid, 15 Dec 2026).
+  // NFL times from DG briefing (nfl.com/schedules/2026/REG/16 client-rendered; Packers–Bears / Bills–Broncos / late Sun slots only).
+  // Sunday 27 Dec 19:00 slot omitted (fixture not named in DG brief).
+{
+    dateKey: '2026-12-25',
+    whenLabel: 'Fri 25 Dec',
+    competition: 'NFL',
+    teams: 'Packers vs Bears',
+    madridTime: '19:00',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-25',
+    whenLabel: 'Fri 25 Dec',
+    competition: 'NFL',
+    teams: 'Bills vs Broncos',
+    madridTime: '22:30',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-26',
+    whenLabel: 'Sat 26 Dec',
+    competition: 'Premier League',
+    teams: 'Aston Villa vs Leeds',
+    madridTime: '13:30',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-26',
+    whenLabel: 'Sat 26 Dec',
+    competition: 'Premier League',
+    teams: 'Hull City vs Liverpool',
+    madridTime: '18:30',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-26',
+    whenLabel: 'Sat 26 Dec',
+    competition: 'Premier League',
+    teams: 'Newcastle vs Manchester City',
+    madridTime: '21:00',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-27',
+    whenLabel: 'Sun 27 Dec',
+    competition: 'Premier League',
+    teams: 'Coventry City vs Chelsea',
+    madridTime: '15:00',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-27',
+    whenLabel: 'Sun 27 Dec',
+    competition: 'Premier League',
+    teams: 'Manchester United vs Nottingham Forest',
+    madridTime: '17:30',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-27',
+    whenLabel: 'Sun 27 Dec',
+    competition: 'Premier League',
+    teams: 'Crystal Palace vs Arsenal',
+    madridTime: '20:00',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-27',
+    whenLabel: 'Sun 27 Dec',
+    competition: 'NFL',
+    teams: 'Titans vs Raiders',
+    madridTime: '22:05',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-27',
+    whenLabel: 'Sun 27 Dec',
+    competition: 'NFL',
+    teams: '49ers vs Chiefs',
+    madridTime: '22:25',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-29',
+    whenLabel: 'Tue 29 Dec',
+    competition: 'EuroLeague',
+    teams: 'Real Madrid vs Dubai Basketball',
+    madridTime: '21:00',
+    confirmedOnScreens: true,
+    noteEn: 'EuroLeague basketball, 21:00 Madrid, Movistar Arena. LIVE on our screens at Dubliners; meeting point near Puerta del Sol.',
+    noteEs: 'Baloncesto EuroLeague, 21:00 Madrid, Movistar Arena. En directo en nuestras pantallas en Dubliners; punto de encuentro junto a Sol.',
+    link: {
+      href: '/dubai-basketball-fans-madrid/',
+      hrefEs: '/dubai-basketball-fans-madrid/',
+      labelEn: 'Dubai Basketball fans in Madrid: meeting point (EN)',
+      labelEs: 'Afición Dubai Basketball en Madrid: punto de encuentro (EN)',
+      hreflang: 'en',
+    },
+  },
+
   // Men’s Six Nations 2027 — 15 rows. Times verified 2 Dec 2026 (brief / FIXTURES.md).
   // Kept off the December board: do not raise AGENDA_BOARD_THROUGH for these dates here.
   ...SIX_NATIONS_2027.map((m) => ({
@@ -1580,8 +1704,8 @@ export function fixtureKickoffBeforeClose(f: Fixture): boolean {
  * The client script (FixtureAntiStale) hides finished rows; the board HTML only includes this week.
  */
 
-/** Latest Madrid calendar day on the fixture board (extends through Sun 20 Dec 2026 Deportivo–Real Madrid). */
-const AGENDA_BOARD_THROUGH = '2026-12-20';
+/** Latest Madrid calendar day on the fixture board (extends through Tue 29 Dec 2026 EuroLeague RM–Dubai). */
+const AGENDA_BOARD_THROUGH = '2026-12-29';
 
 function agendaBoardEndKey(weekEnd: string): string {
   return weekEnd < AGENDA_BOARD_THROUGH ? AGENDA_BOARD_THROUGH : weekEnd;

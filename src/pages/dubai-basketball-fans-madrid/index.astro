@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import GettingHere from '../../components/GettingHere.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../site';
+import { OPENING_HOURS } from '../../data/hours';
+import { dublinersOrganizer } from '../../data/schema-event';
+import { isDubaiBasketballGuidePast } from '../../data/event-past-pages.mjs';
+
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+const past = isDubaiBasketballGuidePast();
+const robots = past ? 'noindex,follow' : undefined;
+const mapsCta = SITE.gbpUrl;
+
+// Real Madrid v Dubai Basketball, EuroLeague Regular Season Round 20, Movistar Arena,
+// Tue 29 Dec 2026, 21:00 Madrid (CET). Radar DG 15 Dec 2026; small visiting fan audience (EN guide only).
+// Sitemap + index until isDubaiBasketballGuidePast() (kick-off + 150 min); then noindex, out of sitemap (event-past-pages.mjs).
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: 'Real Madrid v Dubai Basketball — EuroLeague basketball',
+  description:
+    'Real Madrid v Dubai Basketball, EuroLeague round 20, Tuesday 29 December 2026, 21:00 Madrid time, at the Movistar Arena. Dubliners Irish Pub, Calle de Espoz y Mina 7, less than a minute from Puerta del Sol, is a meeting point for Dubai Basketball fans before and after the game.',
+  inLanguage: 'en',
+  startDate: '2026-12-29T21:00:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'StadiumOrArena',
+    name: 'Movistar Arena',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Avenida de Felipe II s/n',
+      addressLocality: 'Madrid',
+      postalCode: '28009',
+      addressCountry: 'ES',
+    },
+  },
+  homeTeam: { '@type': 'SportsTeam', name: 'Real Madrid' },
+  awayTeam: { '@type': 'SportsTeam', name: 'Dubai Basketball' },
+  url: absUrl('/dubai-basketball-fans-madrid/'),
+  organizer: dublinersOrganizer(),
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'When is Real Madrid v Dubai Basketball?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Tuesday 29 December 2026, 21:00 Madrid time, at the Movistar Arena (EuroLeague, round 20).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Where is the meeting point near Puerta del Sol?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Dubliners Irish Pub at Calle de Espoz y Mina 7, less than a minute from Puerta del Sol. Gather here before tip-off or regroup after the Movistar Arena.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I watch the game at Dubliners?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Real Madrid v Dubai Basketball is LIVE on our screens at Dubliners, on the big screen and the other screens in the room, from tip-off.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Dubai Basketball fans in Madrid: Real Madrid v Dubai, 29 Dec | Dubliners"
+  description="Real Madrid v Dubai Basketball (EuroLeague), Tuesday 29 December 2026, 21:00 Madrid. Meeting point at Dubliners by Puerta del Sol; LIVE on our screens. Open Tuesday 12:00–02:00."
+  path="/dubai-basketball-fans-madrid/"
+  lang="en"
+  hreflang={{ en: '/dubai-basketball-fans-madrid/' }}
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={past ? [] : [eventLd, faqLd]}
+  robots={robots}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Dubai Basketball fans in Madrid" schema />
+      <h1>Dubai Basketball fans in Madrid: Real Madrid v Dubai</h1>
+      <p class="lead">
+        {past
+          ? 'This EuroLeague night has passed. Ongoing basketball and sport are on What’s On.'
+          : 'Tuesday 29 December 2026, kick-off 21:00 Madrid time. EuroLeague round 20 at the Movistar Arena. Dubliners is a meeting point by Puerta del Sol before and after the game — and the match is LIVE on our screens if you stay in the centre.'}
+      </p>
+      {!past && (
+        <div class="cta-row">
+          <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">
+            Get directions
+          </a>
+          <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {!past && (
+    <>
+      <GettingHere lang="en" />
+      <MapEmbed />
+      <section class="section">
+        <div class="container prose">
+          <h2>Meeting point at Dubliners, less than a minute from Sol</h2>
+          <p>
+            Dubliners Irish Pub is at {SITE.address}, {SITE.postal}. From Puerta del Sol, walk toward Carrera de San Jerónimo
+            and turn into Calle de Espoz y Mina; the door is at number 7. Metro Sol (lines 1, 2 and 3), Metro Sevilla (line 2)
+            or Cercanías Sol. Use <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a> to share one
+            pin with your group.
+          </p>
+          <p>
+            On Tuesday we open at {tue.opens} and close at {tue.closes}. Meet here before you head to the Movistar Arena, or
+            come back when you leave the hall.
+          </p>
+
+          <h2>Public transport to the Movistar Arena</h2>
+          <p>
+            The arena is at Avenida de Felipe II, 28009 Madrid. The{' '}
+            <a href="https://www.realmadrid.com/es-ES/el-club/movistar-arena" rel="noopener noreferrer" target="_blank">
+              Real Madrid page for the Movistar Arena
+            </a>{' '}
+            lists Metro <strong>Goya (lines 2 and 4)</strong> and <strong>O’Donnell (line 6)</strong>, and Cercanías{' '}
+            <strong>Recoletos</strong>. Line 2 serves both Sol and Goya. Which connection runs on Tuesday 29 December is for
+            the Metro de Madrid app or <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> on
+            the day — we do not invent minutes or changes.
+          </p>
+          <p>After the game, reverse the same stops back toward Puerta del Sol and the pub at number 7.</p>
+
+          <h2>LIVE on our screens</h2>
+          <p>
+            Not going to the hall? Real Madrid v Dubai Basketball is <strong>LIVE on our screens</strong> at Dubliners, on the{' '}
+            <strong>big screen</strong> and the other screens in the room, from tip-off. Same address, same meeting point.
+          </p>
+
+          <p>
+            Full fixture list: <a href={withBase('/whats-on/')}>What’s On</a>. Agenda en español:{' '}
+            <a href={withBase('/es/partidos/')}>Partidos</a>.
+          </p>
+
+          <p class="small">
+            Dubliners is an independent pub, not affiliated with the EuroLeague, Real Madrid or Dubai Basketball.
+          </p>
+        </div>
+      </section>
+    </>
+  )}
+
+  {past && (
+    <section class="section">
+      <div class="container prose">
+        <p>
+          See <a href={withBase('/whats-on/')}>What’s On</a> for what is on the screens now.
+        </p>
+      </div>
+    </section>
+  )}
+</BaseLayout>

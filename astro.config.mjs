@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { NFL_PAST_PAGES } from './src/data/nfl-past-pages.mjs';
+import { eventPastPages } from './src/data/event-past-pages.mjs';
 
 // LASK landings (/lask-fans-madrid/ · /de/lask-fans-madrid/) go RedirectStub after 20 Jan 2027.
 const LASK_FAN_PAGES = new Set(['/lask-fans-madrid/', '/de/lask-fans-madrid/']);
@@ -65,7 +66,11 @@ export default defineConfig({
           // + Six Nations 2027 landings after 2027-03-14 (RedirectStub)
           if (LASK_PAGES_RETIRED && LASK_FAN_PAGES.has(path)) return false;
           if (SIX_NATIONS_PAGES_RETIRED && SIX_NATIONS_PAGES.has(path)) return false;
-          return !RETIRED_PATHS.includes(path) && !NFL_PAST_PAGES.includes(path);
+          return (
+            !RETIRED_PATHS.includes(path) &&
+            !NFL_PAST_PAGES.includes(path) &&
+            !eventPastPages().includes(path)
+          );
         } catch {
           return true;
         }

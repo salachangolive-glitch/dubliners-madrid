@@ -986,6 +986,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Espanyol vs Celta',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
     link: {
@@ -1003,6 +1004,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Hull City vs Tottenham',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1055,6 +1057,13 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'Copa del Rey round of 32. LIVE on our screens.',
     noteEs: 'Copa del Rey, dieciseisavos. En directo en nuestras pantallas.',
+    link: {
+      href: '/real-zaragoza-barcelona-tuesday-night-copa-sol-15-december/',
+      hrefEs: '/es/real-zaragoza-barcelona-martes-noche-copa-sol-15-diciembre/',
+      labelEn: 'Zaragoza v Barcelona: Tuesday night Copa near Sol',
+      labelEs: 'Zaragoza–Barcelona: martes noche Copa junto a Sol',
+      hreflang: 'en',
+    },
   },
 {
     dateKey: '2026-12-16',

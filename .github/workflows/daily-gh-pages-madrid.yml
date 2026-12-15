@@ -16,10 +16,14 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - name: Deploy gh-pages with Europe/Madrid AGENDA_NOW
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ./scripts/deploy-gh-pages.sh "deploy: daily cron Madrid AGENDA_NOW"

@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+
+const PATH = '/bayern-basketball-fans-madrid/arriving-on-matchday-airport-to-sol/';
+const PATH_ES = '/es/aficionados-bayern-baloncesto-madrid/llegas-el-dia-del-partido-del-aeropuerto-a-sol/';
+const PATH_DE = '/de/bayern-basketball-fans-madrid/ankunft-am-spieltag-vom-flughafen-zur-sol/';
+const HUB = '/bayern-basketball-fans-madrid/';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+
+// Tuesday 15 Dec 2026, 20:45 Madrid (CET = 19:45Z), EuroLeague RS round 17, Movistar Arena.
+// Rechecked 15 Dec 2026:
+// - api-live.euroleague.net v2/competitions/E/seasons/E2026/games/166
+//   identifier E2026_166: localDate=2026-12-15T20:45:00, utc=2026-12-15T19:45:00Z,
+//   confirmedDate true, confirmedHour true, Confirmed, Round 17, MAD vs MUN, MOVISTAR ARENA.
+// Airport public transport (15 Dec 2026; no invented minutes or fares):
+// - AENA metro: Line 8 Nuevos Ministerios–Aeropuerto T4; stops Aeropuerto T1, T2, T3
+//   https://www.aena.es/es/adolfo-suarez-madrid-barajas/como-llegar/metro.html
+// - AENA train: Cercanías C1 Príncipe Pío–Atocha–Chamartín–Aeropuerto T4
+//   https://www.aena.es/es/adolfo-suarez-madrid-barajas/como-llegar/tren.html
+// - AENA bus: línea 203 Exprés Aeropuerto Atocha Renfe–Aeropuerto (T1/T2/T3/T4 listed)
+//   https://www.aena.es/es/adolfo-suarez-madrid-barajas/como-llegar/autobus.html
+// - CRTM T4: Metro 8 Nuevos Ministerios–Aeropuerto T4; C-1 Chamartín–Aeropuerto T4; 203 Exprés Aeropuerto
+//   https://www.crtm.es/tu-transporte-publico/intermodalidad/aeropuerto/aeropuerto-t4/
+// - CRTM T1–T2–T3: Metro line 8 also links Aeropuerto T1-T2-T3 and Aeropuerto T4
+//   https://www.crtm.es/tu-transporte-publico/intermodalidad/aeropuerto/aeropuerto-t1-t2-t3/
+// C-10 not listed on AENA tren or CRTM T4 airport pages today → not cited.
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Arriving on match day: from Barajas airport to Sol before the 20:45 tip-off',
+  datePublished: '2026-12-15',
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Arriving on match day: from Barajas airport to Sol before 20:45 | Dubliners'}
+  description={'Bayern fans flying into Madrid on Tuesday 15 December 2026: Barajas to Sol before the 20:45 tip-off, drop bags, a short time near Sol, meeting point at Dubliners (less than a minute from Sol). Real Madrid v FC Bayern Munich LIVE on our screens.'}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES, de: PATH_DE }}
+  ogImage="/images/facade-queue.jpg"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Arriving on match day: airport to Sol'} schema />
+      <h1>Arriving on match day: from Barajas airport to Sol before the 20:45 tip-off</h1>
+      <p class="lead">
+        You land on Tuesday <strong>15 December 2026</strong> itself. Real Madrid v FC Bayern Munich, tip-off <strong>20:45 Madrid time</strong>, EuroLeague round 17 at the Movistar Arena.
+        This page is a realistic hop from Adolfo Suárez Madrid-Barajas to the centre: bags down, a short time near Puerta del Sol, the meeting point at Dubliners — <strong>less than a minute from Sol</strong> — then the hall, or the same game <strong>LIVE on our screens</strong>.
+      </p>
+      <p class="small">Guide · 15 December 2026 · Calle de Espoz y Mina 7 · Tuesday {tue.opens}–{tue.closes}</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        Fixture, map and hours sit on the <a href={withBase(HUB)}>Bayern basketball meeting-point hub</a>.
+        This page is only Tuesday arrivals through the airport, with the 20:45 clock in mind.
+        Landed Monday? Start with
+        <a href={withBase('/bayern-basketball-fans-madrid/arriving-monday-first-evening-near-sol/')}>Arriving Monday? Your first evening in Madrid near Sol</a>.
+        Tuesday hour by hour from Sol is
+        <a href={withBase('/bayern-basketball-fans-madrid/matchday-tomorrow-tuesday-from-sol/')}>Matchday tomorrow: Tuesday hour by hour from Sol</a>.
+      </p>
+
+      <h2>From Barajas to the centre</h2>
+      <p>
+        Adolfo Suárez Madrid-Barajas is on Metro, Cercanías and an airport express bus. What we can verify today, without minutes or fares:
+      </p>
+      <p>
+        Metro <strong>line 8</strong> runs <strong>Nuevos Ministerios–Aeropuerto T4</strong>, as listed on
+        <a href="https://www.aena.es/es/adolfo-suarez-madrid-barajas/como-llegar/metro.html" rel="noopener noreferrer" target="_blank">Aena (metro to the airport)</a>
+        and on
+        <a href="https://www.crtm.es/tu-transporte-publico/intermodalidad/aeropuerto/aeropuerto-t4/" rel="noopener noreferrer" target="_blank">crtm.es (Aeropuerto T4)</a>.
+        The same line also serves the <strong>Aeropuerto T1–T2–T3</strong> station, as listed on
+        <a href="https://www.crtm.es/tu-transporte-publico/intermodalidad/aeropuerto/aeropuerto-t1-t2-t3/" rel="noopener noreferrer" target="_blank">crtm.es (T1–T2–T3)</a>.
+      </p>
+      <p>
+        Cercanías <strong>C-1</strong> runs to <strong>Aeropuerto T4</strong>: Chamartín–Aeropuerto T4 on
+        <a href="https://www.crtm.es/tu-transporte-publico/cercanias-renfe/lineas/" rel="noopener noreferrer" target="_blank">crtm.es (Cercanías lines)</a>,
+        and Príncipe Pío–Atocha–Chamartín–Aeropuerto T4 on
+        <a href="https://www.aena.es/es/adolfo-suarez-madrid-barajas/como-llegar/tren.html" rel="noopener noreferrer" target="_blank">Aena (train to the airport)</a>.
+        Check the train that is running on
+        <a href="https://www.renfe.com/es/es/cercanias/cercanias-madrid" rel="noopener noreferrer" target="_blank">renfe.com (Cercanías Madrid)</a>
+        or the
+        <a href="https://www.renfe.com/es/es/cercanias/cercanias-madrid/horarios" rel="noopener noreferrer" target="_blank">Renfe Cercanías timetable</a>.
+      </p>
+      <p>
+        EMT line <strong>203 Exprés Aeropuerto</strong> is listed <strong>Atocha Renfe–Aeropuerto</strong> on
+        <a href="https://www.aena.es/es/adolfo-suarez-madrid-barajas/como-llegar/autobus.html" rel="noopener noreferrer" target="_blank">Aena (bus to the airport)</a>
+        and as 203 Exprés Aeropuerto on
+        <a href="https://www.crtm.es/tu-transporte-publico/intermodalidad/aeropuerto/aeropuerto-t4/" rel="noopener noreferrer" target="_blank">crtm.es (Aeropuerto T4)</a>.
+        From Atocha you continue toward Sol on Metro or Cercanías — we do not invent that hop.
+      </p>
+      <p>
+        Aim for <strong>Sol</strong>: Metro Sol (lines 1, 2 and 3), Metro Sevilla (line 2) or Cercanías Sol.
+        Line 8 does not start at Sol; C-1 to the airport is listed from Chamartín (and, on Aena, from Príncipe Pío and Atocha).
+        We do not invent the connection, last trains or “how long it takes”. Open
+        <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>,
+        the Metro de Madrid app or
+        <a href="https://www.metromadrid.es/en/travel-on-metro" rel="noopener noreferrer" target="_blank">metromadrid.es</a>
+        when you land, and read the service that is running then.
+      </p>
+
+      <h2>Bags down, then a short time near Sol</h2>
+      <p>
+        Once you are in the centre, drop bags at your hotel or leave them where you are staying, then come back to Puerta del Sol.
+        Keep the square as the orientation point. A few streets west is Plaza Mayor; that is enough if the clock is tight before 20:45.
+        We do not invent how long a walk takes.
+      </p>
+      <p>
+        From the square the door is one street: leave toward Carrera de San Jerónimo / Sevilla, into Calle de Espoz y Mina, green neon at number 7.
+        Dubliners Irish Pub is at {SITE.address}, {SITE.postal} — <strong>less than a minute from Sol</strong>.
+        Open the walking route with <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>.
+      </p>
+      <p>
+        Dubliners opens at {tue.opens} on Tuesday. If you land later in the afternoon, the same door is already there. English and German are welcome at the bar.
+      </p>
+
+      <h2>Meeting point at Dubliners, less than a minute from Sol</h2>
+      <p>
+        Dubliners is the meeting point / Treffpunkt, <strong>less than a minute from Sol</strong>.
+        We do not run organised fan groups or club meetups. If your people already know the green neon at number 7, that is the street.
+        Come here after the airport hop and the bags, then head to the Movistar Arena when you are ready — or stay.
+      </p>
+      <p>
+        The hall is at Avenida de Felipe II, 28009 Madrid. Public transport from Sol: Metro <strong>Goya (lines 2 and 4)</strong> and <strong>O’Donnell (line 6)</strong>.
+        Times in the Metro de Madrid app or on
+        <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>, not on this page. The hop is written up on
+        <a href={withBase('/bayern-basketball-fans-madrid/sol-to-movistar-arena-public-transport/')}>From Sol to the Movistar Arena on public transport</a>.
+        After the hall, the way back toward Sol is
+        <a href={withBase('/bayern-basketball-fans-madrid/after-the-game-back-to-sol/')}>After the game: back to Sol</a>.
+      </p>
+      <p>
+        Fixture rechecked 15 December 2026 on the EuroLeague live API (season E2026, game 166): 15 December 2026, 20:45 Madrid time; stadium MOVISTAR ARENA; Real Madrid v FC Bayern Munich; date and hour confirmed.
+        Madrid and Munich share the same clock in December.
+      </p>
+      <p>
+        No ticket for the hall, or a late landing that leaves no time for the arena? Stay at Sol.
+        Real Madrid v FC Bayern Munich is <strong>LIVE on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
+        Same meeting point, <strong>less than a minute from Sol</strong>. We stay open until {tue.closes} on Tuesday.
+      </p>
+      <ul>
+        <li><strong>Land at Barajas</strong> — Metro line 8 (Nuevos Ministerios–Aeropuerto T4), Cercanías C-1 (to Aeropuerto T4) or EMT 203 Exprés Aeropuerto (Atocha Renfe–Aeropuerto). Times on crtm.es, metromadrid.es, renfe.com and aena.es — not on this page.</li>
+        <li><strong>Centre</strong> — Bags down, then Puerta del Sol. Meeting point at Dubliners, <strong>less than a minute from Sol</strong>. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>.</li>
+        <li><strong>Before 20:45</strong> — Meeting point, then Metro Goya (lines 2 and 4) or O’Donnell (line 6); write-up:
+          <a href={withBase('/bayern-basketball-fans-madrid/sol-to-movistar-arena-public-transport/')}>From Sol to the Movistar Arena on public transport</a>.</li>
+        <li><strong>20:45</strong> — Tip-off at the Movistar Arena. At Dubliners, the same game <strong>LIVE on our screens</strong> / <strong>big screen</strong>.</li>
+        <li><strong>After the game</strong> — Back to Sol:
+          <a href={withBase('/bayern-basketball-fans-madrid/after-the-game-back-to-sol/')}>After the game: back to Sol</a>. Dubliners until {tue.closes}.</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">¿Llegas el día del partido? Del aeropuerto a Sol antes del salto a las 20:45</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Ankunft am Spieltag: vom Flughafen zur Sol vor dem 20:45-Spielbeginn</a>.</p>
+      <p class="small">Dubliners is an independent pub, not affiliated with the EuroLeague, Real Madrid or FC Bayern Munich.</p>
+    </div>
+  </section>
+</BaseLayout>

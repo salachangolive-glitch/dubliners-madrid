@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -36,7 +37,7 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Afición de Sale y Bristol en Madrid este fin de semana | Dubliners'}
+  title={'Afición de Sale y Bristol, sáb 12 dic — se emitió junto a Sol | Dubliners'}
   description={'Si estás en Madrid este fin de semana: Leinster–Sale 18:30 y Bristol Bears–Munster 21:00 hora de Madrid, en directo en nuestra pantalla grande en Dubliners, a menos de un minuto de Sol.'}
   path={PATH}
   lang="es"
@@ -47,19 +48,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Afición de Sale y Bristol en Madrid'} schema lang="es" />
-      <h1>Afición de Sale Sharks y Bristol Bears en Madrid este fin de semana: tu equipo en directo junto a Sol</h1>
+      <h1>Afición de Sale y Bristol en Madrid el sábado 12 de diciembre (se emitió)</h1>
       <p class="small">Guía · 11 de diciembre de 2026 · a 1 día del pitido</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Pedir información</a>
-        <a class="btn btn-secondary" href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Guía Champions Cup</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        Si estás en Madrid este fin de semana — de viaje desde Inglaterra, o ya en la ciudad — y sigues a <strong>Sale Sharks</strong> o a <strong>Bristol Bears</strong>, el <strong>sábado 12 de diciembre de 2026</strong> es tu noche de Champions Cup en el centro. Los dos partidos van <strong>en directo en nuestras pantallas</strong> y en la pantalla grande en Dubliners, {SITE.address}, <strong>punto de encuentro</strong> <strong>a menos de un minuto de Sol</strong>. Quien sigue a Leinster o a Munster, bienvenido en la misma sala.
+        Si estás en Madrid este fin de semana — de viaje desde Inglaterra, o ya en la ciudad — y sigues a <strong>Sale Sharks</strong> o a <strong>Bristol Bears</strong>, el <strong>sábado 12 de diciembre de 2026</strong> es tu noche de Champions Cup en el centro. Los dos partidos van <strong>se emitió en pantalla grande</strong> y en la pantalla grande en Dubliners, {SITE.address}, <strong>punto de encuentro</strong> <strong>a menos de un minuto de Sol</strong>. Quien sigue a Leinster o a Munster, bienvenido en la misma sala.
       </p>
 
       <h2>Tus dos pitidos (hora de Madrid)</h2>

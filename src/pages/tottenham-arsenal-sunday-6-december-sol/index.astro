@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../components/ChronicleCta.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../site';
@@ -16,7 +17,7 @@ const eventLd = {
   '@type': 'SportsEvent',
   name: 'Tottenham Hotspur vs Arsenal — Premier League (screening at Dubliners Madrid)',
   description:
-    'Tottenham Hotspur vs Arsenal (Premier League) shown LIVE on the screens at Dubliners Irish Pub, Espoz y Mina 7, near Puerta del Sol, Madrid.',
+    'Tottenham Hotspur vs Arsenal (Premier League) was shown on the big screen at Dubliners Irish Pub, Espoz y Mina 7, near Puerta del Sol, Madrid.',
   inLanguage: 'en',
   startDate: '2026-12-06T17:30:00+01:00',
   eventStatus: 'https://schema.org/EventScheduled',
@@ -43,10 +44,8 @@ const eventLd = {
 ---
 
 <BaseLayout
-  title={'Tottenham v Arsenal Sunday 6 Dec, 17:30 near Sol | Dubliners'}
-  description={
-    'North London derby on Sunday 6 December 2026, 17:30 Madrid time: Tottenham Hotspur vs Arsenal on our screens at Dubliners Irish Pub, less than a minute from Puerta del Sol. Open from 12:00.'
-  }
+  title={'Tottenham v Arsenal, Sun 6 Dec — shown at Dubliners near Sol | Dubliners'}
+  description={'Sunday 6 December 2026, 17:30 Madrid: Tottenham vs Arsenal was shown on the big screen at Dubliners by Puerta del Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -56,14 +55,11 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Tottenham v Arsenal, Sunday'} schema />
-      <h1>North London derby Sunday: Tottenham v Arsenal from Puerta del Sol</h1>
+      <h1>Tottenham v Arsenal was shown from Puerta del Sol</h1>
       <p class="lead">
-        <strong>Sunday 6 December 2026</strong>, kick-off <strong>17:30 Madrid time</strong>: <strong>Tottenham Hotspur vs Arsenal</strong> in the Premier League — <strong>LIVE on our screens</strong> at Dubliners, {SITE.address}, a short walk from <strong>Puerta del Sol</strong>.
+        <strong>Sunday 6 December 2026</strong>, kick-off <strong>17:30 Madrid time</strong>: <strong>Tottenham Hotspur vs Arsenal</strong> in the Premier League — <strong>was on the big screen</strong> at Dubliners, {SITE.address}, a short walk from <strong>Puerta del Sol</strong>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase('/whats-on/')}>What&apos;s On</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <section class="section">

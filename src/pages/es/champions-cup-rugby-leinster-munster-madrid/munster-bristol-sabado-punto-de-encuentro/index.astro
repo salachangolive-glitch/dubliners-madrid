@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -30,8 +31,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Bristol Bears–Munster sáb 12 dic junto a Sol | Dubliners'}
-  description={`Bristol Bears–Munster ${munster.timeMadrid} hora de Madrid el sábado 12 de diciembre, en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol — punto de encuentro de Munster, a 12 días del pitido.`}
+  title={'Bristol Bears–Munster sáb 12 dic — se emitió junto a Sol | Dubliners'}
+  description={`Bristol Bears–Munster ${munster.timeMadrid} hora de Madrid el sábado 12 de diciembre, se emitió en pantalla grande en Dubliners, a menos de un minuto de Sol — punto de encuentro de Munster, a 12 días del pitido.`}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -41,18 +42,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Munster sábado: punto de encuentro'} schema lang="es" />
-      <h1>Bristol Bears–Munster desde Madrid: dónde se encuentran los aficionados de Munster junto a Sol el sábado 12 de diciembre</h1>
+      <h1>Bristol Bears–Munster se emitió desde Madrid el sábado 12 de diciembre</h1>
       <p class="small">Guía · 30 de noviembre de 2026 · a 12 días del pitido inicial</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Guía Champions Cup</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        El <strong>sábado 12 de diciembre</strong> es la noche Champions Cup de Munster en Madrid: <strong>{munster.es}</strong> a las <strong>{munster.timeMadrid}</strong> hora de Madrid, <strong>en directo en nuestras pantallas</strong> en Dubliners, {SITE.address}, <strong>a menos de un minuto de Sol</strong>.
+        El <strong>sábado 12 de diciembre</strong> es la noche Champions Cup de Munster en Madrid: <strong>{munster.es}</strong> a las <strong>{munster.timeMadrid}</strong> hora de Madrid, <strong>se emitió en pantalla grande</strong> en Dubliners, {SITE.address}, <strong>a menos de un minuto de Sol</strong>.
       </p>
 
       <h2>Pitido en hora de Madrid</h2>
@@ -62,7 +60,7 @@ const articleLd = {
         </li>
       </ul>
       <p>
-        Más temprano esa misma tarde, <strong>{leinster.es}</strong> es a las <strong>{leinster.timeMadrid}</strong>, también <strong>en directo en nuestras pantallas</strong>. El <a href={withBase(DOUBLE_HEADER_ES)}>plan de provincias irlandesas del sábado 12 de diciembre</a> cubre los dos pitidos; esta página es el punto de encuentro de Munster. Guía: <a href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Champions Cup rugby junto a Sol</a>.
+        Más temprano esa misma tarde, <strong>{leinster.es}</strong> es a las <strong>{leinster.timeMadrid}</strong>, también <strong>se emitió en pantalla grande</strong>. El <a href={withBase(DOUBLE_HEADER_ES)}>plan de provincias irlandesas del sábado 12 de diciembre</a> cubre los dos pitidos; esta página es el punto de encuentro de Munster. Guía: <a href={withBase(CHAMPIONS_CUP_GUIDE_ES)}>Champions Cup rugby junto a Sol</a>.
       </p>
       <p class="small">
         Verificado el 30 de noviembre de 2026: Munster indica pitido a las 20:00 en Ashton Gate (munsterrugby.ie fixture/view/1440); Leinster indica 17:30 en Laya Arena (leinsterrugby.ie fixture/view/169). Hora de Madrid derivada del pitido local y el desfase invernal a CET. No nombramos emisora.

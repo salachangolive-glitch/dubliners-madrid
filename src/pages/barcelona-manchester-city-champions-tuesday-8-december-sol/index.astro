@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../components/ChronicleCta.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../site';
@@ -19,7 +20,7 @@ const eventLd = {
   '@type': 'SportsEvent',
   name: 'FC Barcelona vs Manchester City — UEFA Champions League (screening at Dubliners Madrid)',
   description:
-    'FC Barcelona vs Manchester City (UEFA Champions League) shown LIVE on the screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol, Madrid.',
+    'FC Barcelona vs Manchester City (UEFA Champions League) was shown on the big screen at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol, Madrid.',
   inLanguage: 'en',
   startDate: '2026-12-08T21:00:00+01:00',
   eventStatus: 'https://schema.org/EventScheduled',
@@ -46,10 +47,8 @@ const eventLd = {
 ---
 
 <BaseLayout
-  title={'Barcelona v Man City Tue 8 Dec, 21:00 Champions near Sol | Dubliners'}
-  description={
-    'Tuesday 8 December 2026, 21:00 Madrid: FC Barcelona vs Manchester City (Champions League) LIVE on our screens at Dubliners, Calle de Espoz y Mina 7, by Puerta del Sol. Meeting point before and after kick-off.'
-  }
+  title={'Barcelona v Man City, Tue 8 Dec — shown at Dubliners near Sol | Dubliners'}
+  description={'Tuesday 8 December 2026, 21:00 Madrid: Barcelona vs Manchester City (Champions League) was shown on the big screen at Dubliners by Puerta del Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -59,14 +58,11 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Barcelona v Man City, Tuesday'} schema />
-      <h1>Barcelona v Manchester City: Champions League Tuesday from Puerta del Sol</h1>
+      <h1>Barcelona v Manchester City was shown from Puerta del Sol</h1>
       <p class="lead">
-        <strong>Tuesday 8 December 2026</strong>, kick-off <strong>21:00 Madrid time</strong>: <strong>FC Barcelona vs Manchester City</strong> (UEFA Champions League, league phase matchday 6, Spotify Camp Nou) — <strong>LIVE on our screens</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
+        <strong>Tuesday 8 December 2026</strong>, kick-off <strong>21:00 Madrid time</strong>: <strong>FC Barcelona vs Manchester City</strong> (UEFA Champions League, league phase matchday 6, Spotify Camp Nou) — <strong>was on the big screen</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase('/whats-on/')}>What&apos;s On</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
 
@@ -80,7 +76,7 @@ const eventLd = {
 
       <h2>At the pub tonight</h2>
       <p>
-        Tuesday we open {tue.opens}–{tue.closes}. Kick-off at 21:00 sits inside those hours, so the full match runs <strong>LIVE on our screens</strong> in the room.
+        Tuesday we open {tue.opens}–{tue.closes}. Kick-off at 21:00 sits inside those hours, so the full match runs <strong>was on the big screen</strong> in the room.
       </p>
 
       <h2>Address and map</h2>

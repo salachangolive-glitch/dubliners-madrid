@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../components/ChronicleCta.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../site';
@@ -18,7 +19,7 @@ const eventLd = {
   '@type': 'SportsEvent',
   name: 'Elche vs Sevilla — LaLiga (screening at Dubliners Madrid)',
   description:
-    'Elche vs Sevilla (LaLiga) shown LIVE on the screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol, Madrid.',
+    'Elche vs Sevilla (LaLiga) was shown on the big screen at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol, Madrid.',
   inLanguage: 'en',
   startDate: '2026-12-11T21:00:00+01:00',
   eventStatus: 'https://schema.org/EventScheduled',
@@ -45,10 +46,8 @@ const eventLd = {
 ---
 
 <BaseLayout
-  title={'Elche v Sevilla Fri 11 Dec, 21:00 — Friday LaLiga near Sol | Dubliners'}
-  description={
-    'Friday 11 December 2026, 21:00 Madrid: Elche vs Sevilla on our screens at Dubliners, Calle de Espoz y Mina 7, by Puerta del Sol — LaLiga kicks off the weekend in the centre.'
-  }
+  title={'Elche v Sevilla, Fri 11 Dec — shown at Dubliners near Sol | Dubliners'}
+  description={'Friday 11 December 2026, 21:00 Madrid: Elche vs Sevilla (LaLiga) was shown on the big screen at Dubliners by Puerta del Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -58,14 +57,11 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Elche v Sevilla, Friday night'} schema />
-      <h1>Friday-night LaLiga: Elche v Sevilla from Puerta del Sol</h1>
+      <h1>Elche v Sevilla was shown from Puerta del Sol</h1>
       <p class="lead">
-        <strong>Friday 11 December 2026</strong>, kick-off <strong>21:00 Madrid time</strong>: <strong>Elche vs Sevilla</strong> in LaLiga — <strong>LIVE on our screens</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
+        <strong>Friday 11 December 2026</strong>, kick-off <strong>21:00 Madrid time</strong>: <strong>Elche vs Sevilla</strong> in LaLiga — <strong>was on the big screen</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase('/whats-on/')}>What&apos;s On</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
 
@@ -79,7 +75,7 @@ const eventLd = {
 
       <h2>At the pub</h2>
       <p>
-        Friday hours {fri.opens}–{fri.closes}. Kick-off at 21:00 sits inside those hours, so the full match runs <strong>LIVE on our screens</strong> in the room.
+        Friday hours {fri.opens}–{fri.closes}. Kick-off at 21:00 sits inside those hours, so the full match runs <strong>was on the big screen</strong> in the room.
       </p>
 
       <h2>Address and map</h2>

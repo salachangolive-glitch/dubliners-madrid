@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -25,8 +26,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Final Francia–Sudáfrica domingo junto a Sol | Dubliners'}
-  description={'Final Francia–Sudáfrica, domingo 29 de noviembre, 17:40 hora de Madrid, en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol. Escocia–Argentina a las 14:10.'}
+  title={'Francia–Sudáfrica domingo 29 nov — se emitió junto a Sol | Dubliners'}
+  description={'Final Francia–Sudáfrica, domingo 29 de noviembre, 17:40 hora de Madrid, se emitió en pantalla grande en Dubliners, a menos de un minuto de Sol. Escocia–Argentina a las 14:10.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -36,18 +37,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Final Francia–Sudáfrica: plan del domingo'} schema />
-      <h1>Final Francia–Sudáfrica el domingo junto a Sol: plan del fin de semana de rugby</h1>
+      <h1>Final Francia–Sudáfrica el domingo 29 de noviembre junto a Sol (se emitió)</h1>
       <p class="small">Guía · 26 de noviembre de 2026 · a tres días de la final</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase(RUGBY_FINALS_GUIDE_ES)}>Todo el fin de semana de rugby</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        El <strong>domingo 29 de noviembre</strong> cierra el fin de semana de finales del Nations Championship con la <strong>final Francia–Sudáfrica a las 17:40, hora de Madrid</strong>, en directo en nuestras pantallas. Dubliners, {SITE.address}, está <strong>a menos de un minuto de Sol</strong> — punto de encuentro para aficionados franceses, sudafricanos y el resto de visitantes que llevan en Madrid todo el fin de semana.
+        El <strong>domingo 29 de noviembre</strong> cierra el fin de semana de finales del Nations Championship con la <strong>final Francia–Sudáfrica a las 17:40, hora de Madrid</strong>, se emitió en pantalla grande. Dubliners, {SITE.address}, está <strong>a menos de un minuto de Sol</strong> — punto de encuentro para aficionados franceses, sudafricanos y el resto de visitantes que llevan en Madrid todo el fin de semana.
       </p>
 
       <h2>Domingo en hora de Madrid</h2>

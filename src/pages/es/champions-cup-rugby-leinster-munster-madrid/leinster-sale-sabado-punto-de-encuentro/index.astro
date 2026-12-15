@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -31,7 +32,7 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Leinster–Sale Sharks sáb 12 dic junto a Sol | Dubliners'}
+  title={'Leinster–Sale Sharks sáb 12 dic — se emitió junto a Sol | Dubliners'}
   description={`Leinster–Sale Sharks ${leinster.timeMadrid} hora de Madrid el sábado 12 de diciembre, en directo en la pantalla grande en Dubliners, a menos de un minuto de Sol — punto de encuentro de la afición irlandesa, a 9 días del pitido.`}
   path={PATH}
   lang="es"
@@ -42,12 +43,9 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Leinster sábado: punto de encuentro'} schema lang="es" />
-      <h1>Leinster–Sale Sharks desde Madrid: punto de encuentro el sábado junto a Sol para la afición irlandesa</h1>
+      <h1>Leinster–Sale Sharks se emitió desde Madrid el sábado 12 de diciembre</h1>
       <p class="small">Guía · 3 de diciembre de 2026 · a 9 días del pitido inicial</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Pedir información</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">

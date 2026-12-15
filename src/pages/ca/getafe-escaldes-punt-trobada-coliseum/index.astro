@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -47,10 +48,8 @@ const eventLd = {
 ---
 
 <BaseLayout
-  title={'Getafe–Inter Escaldes: punt de trobada Coliseum | Dubliners Madrid'}
-  description={
-    'Dijous 10 de desembre de 2026, 18:45 hora de Madrid, Getafe–Inter Club d’Escaldes (Conference League) al Coliseum. Punt de trobada abans i després a Dubliners, Puerta del Sol; en directe a les nostres pantalles.'
-  }
+  title={'Getafe–Inter Escaldes, 10 des — es va veure a Dubliners | Dubliners Madrid'}
+  description={'Dijous 10 de desembre de 2026, 18:45 hora de Madrid: Getafe–Inter Club d’Escaldes es va veure en pantalla gran a Dubliners, Puerta del Sol.'}
   path={PATH}
   lang="en"
   htmlLang="ca"
@@ -61,14 +60,11 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Getafe–Escaldes: punt de trobada'} />
-      <h1>Getafe–Inter Club d’Escaldes: punt de trobada abans i després del partit</h1>
+      <h1>Getafe–Inter Escaldes: el punt de trobada del 10 de desembre (ja jugat)</h1>
       <p class="lead">
         Dijous <strong>10 de desembre de 2026</strong>, xut inicial <strong>18:45 hora de Madrid</strong> (jornada 5 UEFA Conference League, llista de partits uefa.com). El partit es juga al <strong>Coliseum</strong> de Getafe.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Com arribar a Dubliners</a>
-        <a class="btn btn-secondary" href={withBase(PATH_ES)}>Resum en castellà</a>
-      </div>
+      <ChronicleCta lang="ca" />
     </div>
   </section>
 
@@ -76,7 +72,7 @@ const eventLd = {
     <div class="container prose">
       <h2>Punt de trobada a Puerta del Sol</h2>
       <p>
-        <strong>Dubliners Irish Pub</strong>, <strong>{SITE.address}</strong>, a menys d’un minut de <strong>Puerta del Sol</strong>, és el <strong>punt de trobada abans i després</strong> del partit per a aficionats que viuen el dia des del centre de Madrid. <strong>El partit es veu en directe a les nostres pantalles</strong>; no anomenem cap emissora de televisió.
+        <strong>Dubliners Irish Pub</strong>, <strong>{SITE.address}</strong>, a menys d’un minut de <strong>Puerta del Sol</strong>, és el <strong>punt de trobada abans i després</strong> del partit per a aficionats que viuen el dia des del centre de Madrid. <strong>El partit es veu es va veure en pantalla gran</strong>; no anomenem cap emissora de televisió.
       </p>
       <p>
         Vine amb el teu grup, primeres pints a la barra i anglès i castellà a la sala.
@@ -105,7 +101,7 @@ const eventLd = {
 
       <h2>En directe a les nostres pantalles</h2>
       <p>
-        Si et quedes al centre, <strong>Getafe–Inter Club d’Escaldes</strong> el dijous 10 de desembre a les <strong>18:45</strong> es reprodueix <strong>en directe a les nostres pantalles</strong> a Dubliners. Consulta la setmana completa a <a href={withBase('/whats-on/')}>l’agenda en anglès</a> o el resum <a href={withBase(PATH_ES)}>en castellà</a>.
+        Si et quedes al centre, <strong>Getafe–Inter Club d’Escaldes</strong> el dijous 10 de desembre a les <strong>18:45</strong> es reprodueix <strong>es va veure en pantalla gran</strong> a Dubliners. Consulta la setmana completa a <a href={withBase('/whats-on/')}>l’agenda en anglès</a> o el resum <a href={withBase(PATH_ES)}>en castellà</a>.
       </p>
 
       <p class="small">

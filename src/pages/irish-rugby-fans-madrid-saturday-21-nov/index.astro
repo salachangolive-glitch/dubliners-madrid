@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../components/ChronicleCta.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import LinkHub from '../../components/LinkHub.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
@@ -14,7 +15,7 @@ const PATH = '/irish-rugby-fans-madrid-saturday-21-nov/';
 const PATH_ES = '/es/rugby-irlanda-21-noviembre-puerta-del-sol/';
 const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
 
-/** Owner confirmed 17 Nov 13:54 — Madrid kick-offs; LIVE on our screens (no channel named). */
+/** Owner confirmed 17 Nov 13:54 — Madrid kick-offs; was on the big screen (no channel named). */
 const SLATE = [
   { time: '15:10', match: 'England vs New Zealand', priority: true },
   { time: '15:10', match: 'Scotland vs Japan', priority: false },
@@ -28,7 +29,7 @@ const sportsEventsLd = SLATE.map((row) => ({
   '@context': 'https://schema.org',
   '@type': 'SportsEvent',
   name: `${row.match} — Rugby Nations Championship (screening at Dubliners Madrid)`,
-  description: `${row.match} (Rugby Nations Championship) shown LIVE on the screens at Dubliners Irish Pub, Espoz y Mina 7, by Puerta del Sol, Madrid.`,
+  description: `${row.match} (Rugby Nations Championship) was shown on the big screen at Dubliners Irish Pub, Espoz y Mina 7, by Puerta del Sol, Madrid.`,
   startDate: `2026-11-21T${row.time}:00+01:00`,
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -67,7 +68,7 @@ const faqLd = {
       name: 'What time is Ireland v South Africa in Madrid?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '17:40 Madrid time on Saturday 21 November 2026. It is LIVE on our screens at Dubliners.',
+        text: '17:40 Madrid time on Saturday 21 November 2026. It is was on the big screen at Dubliners.',
       },
     },
     {
@@ -75,7 +76,7 @@ const faqLd = {
       name: 'Are all six Autumn Nations games on screen?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes — England v New Zealand, Scotland v Japan, Ireland v South Africa, Italy v Fiji, France v Argentina and Wales v Australia are LIVE on our screens when listed on What’s On. Clashes go on different TVs — ask at the bar.',
+        text: 'Yes — England v New Zealand, Scotland v Japan, Ireland v South Africa, Italy v Fiji, France v Argentina and Wales v Australia are was on the big screen when listed on What’s On. Clashes go on different TVs — ask at the bar.',
       },
     },
   ],
@@ -83,8 +84,8 @@ const faqLd = {
 ---
 
 <BaseLayout
-  title={'Irish rugby fans Madrid: Saturday 21 Nov Nations Championship | Dubliners'}
-  description={'Saturday 21 November rugby near Puerta del Sol: Ireland v South Africa 17:40 and five more Autumn Nations tests LIVE on our screens at Dubliners, Espoz y Mina 7. Meeting point.'}
+  title={'Irish rugby fans Madrid, Sat 21 Nov — shown at Dubliners | Dubliners'}
+  description={'Saturday 21 November rugby near Puerta del Sol: Ireland v South Africa 17:40 and the Autumn Nations tests were shown on the big screen at Dubliners, Espoz y Mina 7.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -94,16 +95,13 @@ const faqLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Irish rugby fans, Sat 21 Nov" schema />
-      <h1>Irish rugby fans in Madrid: Saturday 21 November at Puerta del Sol</h1>
+      <h1>Irish rugby fans in Madrid: Saturday 21 November (shown)</h1>
       <p class="lead">
         A full Saturday of Autumn Nations rugby — <strong>Irish and international fans</strong> use Dubliners as a
         <strong>meeting point</strong> two streets from <strong>Puerta del Sol</strong>. All six tests below are
         <strong>live on our screens</strong> (Madrid time).
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
-        <a class="btn btn-secondary" href={withBase('/whats-on/')}>What’s On</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
 
@@ -148,7 +146,7 @@ const faqLd = {
       <h2>FAQ</h2>
       <dl class="faq">
         <dt><strong>Do you show Ireland v South Africa?</strong></dt>
-        <dd>Yes — 17:40 Madrid time, LIVE on our screens at Dubliners.</dd>
+        <dd>Yes — 17:40 Madrid time, was on the big screen at Dubliners.</dd>
         <dt><strong>TV channels?</strong></dt>
         <dd>We do not list broadcast brands here. What’s On names what we are showing in the pub.</dd>
       </dl>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -25,8 +26,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Today: Scotland v Argentina & France v South Africa final near Sol | Dubliners'}
-  description={'Sunday 29 November 2026: Scotland v Argentina 14:10 and France v South Africa final 17:40 Madrid time, LIVE on our screens at Dubliners, less than a minute from Sol.'}
+  title={'Sun 29 Nov near Sol: Scotland v Argentina & France v South Africa — shown | Dubliners'}
+  description={'Sunday 29 November 2026: Scotland v Argentina 14:10 and France v South Africa final 17:40 Madrid time, was on the big screen at Dubliners, less than a minute from Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -36,18 +37,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Sunday finals today'} schema />
-      <h1>Today near Sol: Sunday finals — Scotland v Argentina and the France v South Africa title match</h1>
+      <h1>Sunday 29 November near Sol: Scotland v Argentina and France v South Africa (shown)</h1>
       <p class="small">Sunday 29 November 2026 · Madrid time · Nations Championship · last day in Twickenham</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase(RUGBY_FINALS_GUIDE_EN)}>Rugby finals weekend hub</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        <strong>Sunday 29 November</strong> ends the Nations Championship finals weekend at Twickenham. At Dubliners, {SITE.address} — <strong>less than a minute from Sol</strong> — both remaining Tests are <strong>LIVE on our screens</strong>: <strong>Scotland v Argentina at 14:10</strong>, then the <strong>France v South Africa final at 17:40</strong> (Madrid time). We do not name a TV channel.
+        <strong>Sunday 29 November</strong> ends the Nations Championship finals weekend at Twickenham. At Dubliners, {SITE.address} — <strong>less than a minute from Sol</strong> — both remaining Tests are <strong>was on the big screen</strong>: <strong>Scotland v Argentina at 14:10</strong>, then the <strong>France v South Africa final at 17:40</strong> (Madrid time). We do not name a TV channel.
       </p>
 
       <h2>Today’s kick-offs (Madrid time)</h2>

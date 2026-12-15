@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -28,8 +29,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Irlanda–Australia el viernes junto a Sol: plan del fin de semana de rugby | Dubliners'}
-  description={'Irlanda–Australia, viernes 27 de noviembre, 21:10 hora de Madrid, en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol. Las seis pruebas de las finales del Nations Championship, punto de encuentro.'}
+  title={'Irlanda–Australia viernes 27 nov — se emitió junto a Sol | Dubliners'}
+  description={'Irlanda–Australia, viernes 27 de noviembre, 21:10 hora de Madrid, se emitió en pantalla grande en Dubliners, a menos de un minuto de Sol. Las seis pruebas de las finales del Nations Championship, punto de encuentro.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -39,17 +40,14 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Irlanda–Australia: plan del viernes'} schema />
-      <h1>Irlanda–Australia el viernes junto a Sol: plan del fin de semana de rugby</h1>
+      <h1>Irlanda–Australia el viernes 27 de noviembre junto a Sol (se emitió)</h1>
       <p class="small">Guía · 25 de noviembre de 2026 · a dos días del primer partido</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase(RUGBY_FINALS_GUIDE_ES)}>Todo el fin de semana de rugby</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
-      <p>El fin de semana de finales del Nations Championship arranca el <strong>viernes 27 de noviembre</strong>, y el partido de la noche es el que la afición irlandesa y australiana en Madrid tiene marcado: <strong>Irlanda–Australia a las 21:10, hora de Madrid</strong>. Dubliners, en {SITE.address}, está <strong>a menos de un minuto de Sol</strong>, y las seis pruebas del fin de semana están <strong>confirmadas en directo en nuestras pantallas</strong>. Este es el plan, en hora de Madrid, del viernes por la tarde a la final del domingo.</p>
+      <p>El fin de semana de finales del Nations Championship arranca el <strong>viernes 27 de noviembre</strong>, y el partido de la noche es el que la afición irlandesa y australiana en Madrid tiene marcado: <strong>Irlanda–Australia a las 21:10, hora de Madrid</strong>. Dubliners, en {SITE.address}, está <strong>a menos de un minuto de Sol</strong>, y las seis pruebas del fin de semana están <strong>confirmadas se emitió en pantalla grande</strong>. Este es el plan, en hora de Madrid, del viernes por la tarde a la final del domingo.</p>
 
       <h2>Los seis partidos en hora de Madrid</h2>
       {RUGBY_FINALS_WEEKEND.map((day) => (

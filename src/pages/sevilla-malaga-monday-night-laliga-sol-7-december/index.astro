@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../components/ChronicleCta.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../site';
@@ -15,7 +16,7 @@ const eventLd = {
   '@type': 'SportsEvent',
   name: 'Sevilla vs Málaga — LaLiga (screening at Dubliners Madrid)',
   description:
-    'Sevilla vs Málaga (LaLiga) shown LIVE on the screens at Dubliners Irish Pub, Espoz y Mina 7, near Puerta del Sol, Madrid.',
+    'Sevilla vs Málaga (LaLiga) was shown on the big screen at Dubliners Irish Pub, Espoz y Mina 7, near Puerta del Sol, Madrid.',
   inLanguage: 'en',
   startDate: '2026-12-07T21:00:00+01:00',
   eventStatus: 'https://schema.org/EventScheduled',
@@ -42,10 +43,8 @@ const eventLd = {
 ---
 
 <BaseLayout
-  title={'Sevilla v Málaga Mon 7 Dec, 21:00 — Monday LaLiga near Sol | Dubliners'}
-  description={
-    'Monday 7 December 2026, 21:00 Madrid: Sevilla vs Málaga on our screens at Dubliners by Puerta del Sol — a LaLiga evening before Champions League midweek. Open from 12:00.'
-  }
+  title={'Sevilla v Málaga, Mon 7 Dec — shown at Dubliners near Sol | Dubliners'}
+  description={'Monday 7 December 2026, 21:00 Madrid: Sevilla vs Málaga (LaLiga) was shown on the big screen at Dubliners by Puerta del Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -55,14 +54,11 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Sevilla v Málaga, Monday'} schema />
-      <h1>Monday-night LaLiga: Sevilla v Málaga from Puerta del Sol</h1>
+      <h1>Sevilla v Málaga was shown from Puerta del Sol</h1>
       <p class="lead">
-        <strong>Monday 7 December 2026</strong>, kick-off <strong>21:00 Madrid time</strong>: <strong>Sevilla vs Málaga</strong> — <strong>LIVE on our screens</strong> at Dubliners, {SITE.address}, less than a minute from <strong>Puerta del Sol</strong>.
+        <strong>Monday 7 December 2026</strong>, kick-off <strong>21:00 Madrid time</strong>: <strong>Sevilla vs Málaga</strong> — <strong>was on the big screen</strong> at Dubliners, {SITE.address}, less than a minute from <strong>Puerta del Sol</strong>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase('/whats-on/')}>What&apos;s On</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
   <section class="section">

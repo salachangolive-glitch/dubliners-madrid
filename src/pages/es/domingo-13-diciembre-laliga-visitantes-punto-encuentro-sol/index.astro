@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../../site';
@@ -26,10 +27,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Domingo 13 dic: Atlético–Valencia y RM–Osasuna junto a Sol | Dubliners'}
-  description={
-    'Afición visitante española: domingo 13 de diciembre de 2026, Atlético–Valencia 14:00 en el Metropolitano y Real Madrid–Osasuna 21:00 en el Bernabéu. Punto de encuentro en Dubliners, Espoz y Mina 7; en directo en nuestras pantallas.'
-  }
+  title={'Domingo 13 dic: Atlético–Valencia y RM–Osasuna — se emitió junto a Sol | Dubliners'}
+  description={'Domingo 13 de diciembre de 2026: Atlético–Valencia 14:00 y Real Madrid–Osasuna 21:00 se emitieron en pantalla grande en Dubliners, Espoz y Mina 7.'}
   path={PATH}
   lang="es"
   ogImage="/images/screens-sports.jpg"
@@ -38,16 +37,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Domingo 13 dic: punto de encuentro'} schema lang="es" />
-      <h1>
-        Atlético de Madrid–Valencia (domingo 13 dic 2026, 14:00, Metropolitano) y Real Madrid–Osasuna (domingo 13 dic 2026, 21:00, Bernabéu): punto de encuentro junto a Sol
-      </h1>
+      <h1>Atlético–Valencia y Real Madrid–Osasuna del domingo 13 dic (ya se jugaron)</h1>
       <p class="lead">
         <strong>Dubliners</strong>, <strong>{SITE.address}</strong>, a menos de un minuto de <strong>Puerta del Sol</strong>, es <strong>punto de encuentro antes y después</strong> de los dos partidos de LaLiga de ese domingo para afición visitante que pasa el día en el centro de Madrid.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
 
@@ -62,7 +56,7 @@ const articleLd = {
           <strong>21:00</strong> — <strong>Real Madrid vs Osasuna</strong>, Santiago Bernabéu.
         </li>
       </ul>
-      <p>Jornada 16 de LaLiga. Los dos encuentros se retransmiten <strong>en directo en nuestras pantallas</strong> en Dubliners si prefieres seguirlos en el pub. No nombramos cadena de televisión.</p>
+      <p>Jornada 16 de LaLiga. Los dos encuentros se retransmiten <strong>se emitió en pantalla grande</strong> en Dubliners si prefieres seguirlos en el pub. No nombramos cadena de televisión.</p>
 
       <h2>En el pub</h2>
       <p>

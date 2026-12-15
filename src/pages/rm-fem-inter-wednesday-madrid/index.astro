@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../components/ChronicleCta.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import LinkHub from '../../components/LinkHub.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
@@ -16,7 +17,7 @@ const eventLd = {
   '@type': 'SportsEvent',
   name: 'Real Madrid Femenino vs Inter — UWCL (screening at Dubliners Madrid)',
   description:
-    'Real Madrid Femenino vs Inter Milano (UEFA Women’s Champions League) shown LIVE on the screens at Dubliners Irish Pub, Espoz y Mina 7, by Puerta del Sol, Madrid.',
+    'Real Madrid Femenino vs Inter Milano (UEFA Women’s Champions League) was shown on the big screen at Dubliners Irish Pub, Espoz y Mina 7, by Puerta del Sol, Madrid.',
   startDate: '2026-11-18T18:45:00+01:00',
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -49,7 +50,7 @@ const faqLd = {
       name: 'Where can I watch Real Madrid Femenino vs Inter in Madrid?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Dubliners Irish Pub, Calle de Espoz y Mina 7, a short walk from Puerta del Sol. Kick-off 18:45 Madrid time on Wednesday 18 November 2026. LIVE on our screens.',
+        text: 'Dubliners Irish Pub, Calle de Espoz y Mina 7, a short walk from Puerta del Sol. Kick-off 18:45 Madrid time on Wednesday 18 November 2026. was on the big screen.',
       },
     },
     {
@@ -65,8 +66,8 @@ const faqLd = {
 ---
 
 <BaseLayout
-  title={'Where to watch Real Madrid Femenino v Inter in Madrid | Dubliners'}
-  description={'Wednesday 18 November: Real Madrid Femenino v Inter, UWCL, 18:45 Madrid time. LIVE on our screens at Dubliners by Puerta del Sol — meeting point for visiting fans.'}
+  title={'Real Madrid Femenino v Inter, 18 Nov — shown at Dubliners | Dubliners'}
+  description={'Wednesday 18 November 2026: Real Madrid Femenino v Inter, UWCL, 18:45 Madrid, was shown on the big screen at Dubliners by Puerta del Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -76,17 +77,14 @@ const faqLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="RM Fem v Inter, Wed 18 Nov" schema />
-      <h1>Where to watch Real Madrid Femenino v Inter in Madrid</h1>
+      <h1>Real Madrid Femenino v Inter was shown at Dubliners</h1>
       <p class="lead">
         <strong>Wednesday 18 November 2026</strong> — UEFA Women’s Champions League:
         <strong>Real Madrid Femenino v Inter</strong>, kick-off <strong>18:45 Madrid time</strong>.
         Visiting fans and locals use <strong>Dubliners</strong> as a <strong>meeting point</strong> two streets from
-        <strong>Puerta del Sol</strong>. The match is <strong>LIVE on our screens</strong>. We do not name broadcast brands here.
+        <strong>Puerta del Sol</strong>. The match is <strong>was on the big screen</strong>. We do not name broadcast brands here.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
-        <a class="btn btn-secondary" href={withBase('/whats-on/')}>What’s On</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
 

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../components/ChronicleCta.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../site';
 import { hoursFor } from '../../data/hours';
@@ -10,9 +11,9 @@ import { dublinersOrganizer } from '../../data/schema-event';
 // and englandfootball.com fixtures («Riyadh Air Metropolitano, Sun 15 November 2026, Spain v England, 19:45» UK time = 20:45 Madrid).
 // Stadium access: Metro L7 Estadio Metropolitano (Radar ficha 5 bis, CRTM 24 Oct, CONFIRMED). Exact route from Sol not given (Metro app / crtm.es). Block published 3 Nov.
 const path = '/england-fans-madrid/';
-const title = 'England Fans in Madrid: Spain v England, 15 Nov | Dubliners';
+const title = 'England fans in Madrid: Spain v England, 15 Nov — shown at Dubliners | Dubliners';
 const description =
-  'Spain v England (Nations League), Sunday 15 November, 20:45 Madrid time. Watch it with other England fans at Dubliners, by Puerta del Sol, open from 12:00.';
+  'Spain v England (Nations League), Sunday 15 November 2026, 20:45 Madrid time, was shown on the big screen at Dubliners, by Puerta del Sol.';
 const sunday = hoursFor('Sunday');
 
 const eventLd = {
@@ -20,7 +21,7 @@ const eventLd = {
   '@type': 'SportsEvent',
   name: 'Spain v England — UEFA Nations League (screening at Dubliners Madrid)',
   description:
-    'Spain v England (UEFA Nations League, Riyadh Air Metropolitano) shown LIVE on the screens at Dubliners Irish Pub, Espoz y Mina 7, near Puerta del Sol, Madrid.',
+    'Spain v England (UEFA Nations League, Riyadh Air Metropolitano) was shown on the big screen at Dubliners Irish Pub, Espoz y Mina 7, near Puerta del Sol, Madrid.',
   startDate: '2026-11-15T20:45:00+01:00',
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -49,15 +50,12 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="England fans in Madrid" schema />
-      <h1>England fans in Madrid: Spain v England</h1>
+      <h1>England fans in Madrid: Spain v England was shown at Dubliners</h1>
       <p class="lead">
-        Sunday 15 November 2026, kick-off 20:45 Madrid time (19:45 UK time). UEFA Nations League at the Riyadh Air Metropolitano.
-        Dubliners is the place where England fans watch the match together in the centre, just off Puerta del Sol.
+        Sunday 15 November 2026, kick-off 20:45 Madrid time (19:45 UK time). UEFA Nations League at the Riyadh Air Metropolitano
+        was on the big screen at Dubliners, just off Puerta del Sol. What’s next: <a href={withBase('/whats-on/')}>What’s On</a>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={SITE.gbpUrl} rel="noopener noreferrer" target="_blank">Directions</a>
-        <a class="btn btn-primary" href={withBase('/whats-on/')}>What’s On</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
 
@@ -67,7 +65,7 @@ const eventLd = {
         <h2>The match</h2>
         <p>
           Spain host England on the last matchday of the Nations League group stage, at the Riyadh Air Metropolitano in Madrid.
-          Without a ticket, or meeting up before you head to the stadium? We show it LIVE on our screens.
+          Without a ticket, or meeting up before you head to the stadium? We show it was on the big screen.
           Madrid is one hour ahead of the UK.
         </p>
         <h2>Watch the match with other England fans</h2>
@@ -92,7 +90,7 @@ const eventLd = {
           Questions for a group? <a href={withBase('/contact/#request-information')}>Request information</a>.
         </p>
         <p>
-          Ten days later, on Wednesday 25 November at 21:00, Atlético de Madrid v Viking (Champions League) is also LIVE on our screens: <a href={withBase('/viking-fans-madrid/')}>Viking fans in Madrid</a>.
+          Ten days later, on Wednesday 25 November at 21:00, Atlético de Madrid v Viking (Champions League) is also was on the big screen: <a href={withBase('/viking-fans-madrid/')}>Viking fans in Madrid</a>.
         </p>
       </div>
       <picture>
@@ -109,7 +107,7 @@ const eventLd = {
           <dt><strong>What time is Spain v England in Madrid?</strong></dt>
           <dd>20:45 Madrid time on Sunday 15 November 2026 (19:45 UK time).</dd>
           <dt><strong>Are you showing it live?</strong></dt>
-          <dd>Yes, LIVE on our screens.</dd>
+          <dd>Yes, was on the big screen.</dd>
           <dt><strong>What time do you open on Sunday?</strong></dt>
           <dd>From 12:00 ({sunday}).</dd>
           <dt><strong>Where are you?</strong></dt>

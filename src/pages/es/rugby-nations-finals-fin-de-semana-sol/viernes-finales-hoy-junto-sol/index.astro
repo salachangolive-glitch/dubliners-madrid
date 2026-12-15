@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -24,8 +25,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Hoy: Italia–Fiyi e Irlanda–Australia junto a Sol | Dubliners'}
-  description={'Viernes 27 de noviembre de 2026: Italia–Fiyi 17:40 e Irlanda–Australia 21:10 hora de Madrid, en directo en nuestras pantallas en Dubliners, a menos de un minuto de Sol.'}
+  title={'Vie 27 nov junto a Sol: Italia–Fiyi e Irlanda–Australia — se emitió | Dubliners'}
+  description={'Viernes 27 de noviembre de 2026: Italia–Fiyi 17:40 e Irlanda–Australia 21:10 hora de Madrid, se emitió en pantalla grande en Dubliners, a menos de un minuto de Sol.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -35,18 +36,15 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Viernes finales hoy'} schema />
-      <h1>Hoy junto a Sol: finales del viernes — Italia–Fiyi e Irlanda–Australia</h1>
+      <h1>Viernes 27 de noviembre junto a Sol: Italia–Fiyi e Irlanda–Australia (se emitió)</h1>
       <p class="small">Viernes 27 de noviembre de 2026 · hora de Madrid · Nations Championship</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase(RUGBY_FINALS_GUIDE_ES)}>Guía del fin de semana de rugby</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        El <strong>viernes 27 de noviembre</strong> abre en Twickenham el fin de semana de finales en Dubliners, {SITE.address} — <strong>a menos de un minuto de Sol</strong>. Dos partidos hoy, los dos <strong>en directo en nuestras pantallas</strong>: <strong>Italia–Fiyi a las 17:40</strong> y el partido de la noche <strong>Irlanda–Australia a las 21:10</strong> (hora de Madrid). No nombramos emisora.
+        El <strong>viernes 27 de noviembre</strong> abre en Twickenham el fin de semana de finales en Dubliners, {SITE.address} — <strong>a menos de un minuto de Sol</strong>. Dos partidos hoy, los dos <strong>se emitió en pantalla grande</strong>: <strong>Italia–Fiyi a las 17:40</strong> y el partido de la noche <strong>Irlanda–Australia a las 21:10</strong> (hora de Madrid). No nombramos emisora.
       </p>
 
       <h2>Pitidos de hoy (hora de Madrid)</h2>

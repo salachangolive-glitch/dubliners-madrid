@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
@@ -8,15 +9,15 @@ import { SITE, withBase, absUrl } from '../../../site';
 import { dublinersOrganizer } from '../../../data/schema-event';
 const PATH = '/es/republica-checa-espana-nations-league-jueves-sol/';
 const PATH_EN = '/czechia-spain-nations-league-thursday-sol/';
-const title = 'República Checa–España jueves Nations League desde Sol | Dubliners';
+const title = 'República Checa–España, 12 nov — se emitió en Dubliners junto a Sol | Dubliners';
 const description =
-  'España juega en Praga el jueves 12 de noviembre, 20:45, Nations League en La 1 en el pub irlandés Dubliners, Espoz y Mina 7, junto a Puerta del Sol.';
+  'Jueves 12 de noviembre de 2026, 20:45 hora de Madrid: República Checa–España (Nations League, Praga) se emitió en pantalla grande en Dubliners, Espoz y Mina 7, junto a Sol.';
 const eventLd = {
   '@context': 'https://schema.org',
   '@type': 'SportsEvent',
   name: 'República Checa vs España — UEFA Nations League (emisión en Dubliners Madrid)',
   description:
-    'República Checa vs España (UEFA Nations League, Praga) en pantalla en Dubliners Irish Pub, Espoz y Mina 7, junto a Puerta del Sol, Madrid. Emisión: La 1.',
+    'República Checa vs España (UEFA Nations League, Praga) se emitió en pantalla grande en Dubliners Irish Pub, Espoz y Mina 7, junto a Puerta del Sol, Madrid.',
   startDate: '2026-11-12T20:45:00+01:00',
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -48,7 +49,7 @@ const faqLd = {
       name: '¿Cuándo es República Checa–España el jueves?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Jueves 12 de noviembre de 2026, saque 20:45 hora Madrid. El partido es en Praga; lo emitimos en La 1 cuando figura en Partidos.',
+        text: 'Jueves 12 de noviembre de 2026, saque 20:45 hora Madrid. El partido se jugó en Praga y se emitió en pantalla grande en Dubliners.',
       },
     },
     {
@@ -75,16 +76,11 @@ const faqLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="República Checa–España, jueves" lang="es" schema />
-      <h1>La Roja en Praga — jueves desde Sol</h1>
+      <h1>República Checa–España se emitió desde Sol (12 nov)</h1>
       <p class="lead">
-        Pausa de selecciones, pero el <strong>jueves 12 de noviembre</strong> hay partido de España:
-        <strong>República Checa–España</strong>, Nations League, <strong>20:45</strong> hora Madrid, en Praga,
-        <strong>La 1</strong> en nuestras pantallas cuando aparece en <a href={withBase('/es/partidos/')}>Partidos</a>.
+        El <strong>jueves 12 de noviembre de 2026</strong>: <strong>República Checa–España</strong>, Nations League, <strong>20:45</strong> hora Madrid, en Praga, <strong>se emitió en pantalla grande</strong> en Dubliners. Lo próximo: <a href={withBase('/es/partidos/')}>Partidos</a>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">CÓMO LLEGAR</a>
-        <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
 
@@ -101,12 +97,12 @@ const faqLd = {
       <p>
         <strong>República Checa–España</strong> (UEFA Nations League). Saque <strong>20:45</strong> Madrid. Se juega en
         <strong>Praga</strong> — síguelo dentro en Dubliners, Calle de Espoz y Mina 7, a dos calles de Puerta del Sol.
-        Inglés en barra; público mezclado. Canal en cartel · <strong>La 1</strong> (como en Partidos).
+        Inglés en barra; público mezclado. No nombramos cadena de televisión.
       </p>
 
       <h2>Mismo jueves, otro reloj</h2>
       <p>
-        Después, a las <strong>21:00</strong>, EuroLeague: Real Madrid–Crvena Zvezda (<strong>Movistar+ Baloncesto</strong>),
+        Después, a las <strong>21:00</strong>, EuroLeague: Real Madrid–Crvena Zvezda,
         Movistar Arena. Punto de encuentro en pantalla para visitantes de baloncesto:
         <a href={withBase('/red-star-fans-madrid/')}>aficionados del Estrella Roja en Madrid</a> (en inglés). Elige un saque o quédate a los dos — pregunta en barra qué pantalla es cada uno.
       </p>

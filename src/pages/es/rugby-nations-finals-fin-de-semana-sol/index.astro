@@ -1,6 +1,7 @@
 ---
 import GettingHere from '../../../components/GettingHere.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import LinkHub from '../../../components/LinkHub.astro';
@@ -50,7 +51,7 @@ const faqLd = {
       name: '¿Ponéis las seis pruebas del Nations Championship en pantalla?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sí — las seis pruebas del fin de semana están confirmadas EN DIRECTO en nuestras pantallas en Dubliners: Italia–Fiyi, Irlanda–Australia, Gales–Japón, Inglaterra–Nueva Zelanda, Escocia–Argentina y final Francia–Sudáfrica. Horarios en hora de Madrid. Si coinciden, pantallas distintas — pregunta en barra. No nombramos emisora.',
+        text: 'Sí — las seis pruebas del fin de semana están confirmadas se emitió en pantalla grande en Dubliners: Italia–Fiyi, Irlanda–Australia, Gales–Japón, Inglaterra–Nueva Zelanda, Escocia–Argentina y final Francia–Sudáfrica. Horarios en hora de Madrid. Si coinciden, pantallas distintas — pregunta en barra. No nombramos emisora.',
       },
     },
     {
@@ -66,8 +67,8 @@ const faqLd = {
 ---
 
 <BaseLayout
-  title={'Punto de encuentro en Madrid para los aficionados al rugby: Nations Championship 27–29 nov | Dubliners'}
-  description={'Punto de encuentro en Madrid para los aficionados al rugby junto a Puerta del Sol: seis pruebas del Nations Championship vie–dom 27–29 noviembre EN DIRECTO en nuestras pantallas en Dubliners, Espoz y Mina 7. Antes y después de cada partido; todas las selecciones.'}
+  title={'Nations Championship 27–29 nov — se emitió en Dubliners junto a Sol | Dubliners'}
+  description={'El fin de semana del Nations Championship 27–29 de noviembre de 2026 se emitió en pantalla grande en Dubliners, Espoz y Mina 7, junto a Sol.'}
   path={PATH}
   lang="es"
   hreflang={{ en: RUGBY_FINALS_GUIDE_EN, es: PATH }}
@@ -77,18 +78,15 @@ const faqLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Punto de encuentro rugby" lang="es" schema />
-      <h1>Punto de encuentro en Madrid para los aficionados al rugby — Nations Championship 27–29 de noviembre</h1>
+      <h1>Nations Championship 27–29 de noviembre — se emitió en Dubliners</h1>
       <p class="lead">
         <strong>Dubliners</strong> es <strong>punto de encuentro en Madrid para los aficionados al rugby</strong>, junto a{' '}
         <strong>Puerta del Sol</strong> — {SITE.address} — antes y después de <strong>cada</strong> una de las seis
         pruebas del Nations Championship (27–29 noviembre, hora de Madrid). Afición de todas las selecciones en la misma
-        puerta: las seis confirmadas <strong>en directo en nuestras pantallas</strong>. El domingo cierra con la{' '}
+        puerta: las seis confirmadas <strong>se emitió en pantalla grande</strong>. El domingo cierra con la{' '}
         <strong>final Francia–Sudáfrica</strong> a las 17:40. Inglés en barra. No nombramos emisora.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">CÓMO LLEGAR</a>
-        <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <GettingHere lang="es" />
@@ -109,7 +107,7 @@ const faqLd = {
         <>
           <h2>Actualización 23 de noviembre de 2026</h2>
           <p class="small">Cuatro días a Italia–Fiyi (viernes 17:40).</p>
-          <p><a href={withBase('/es/aficionados-psv-madrid/')}>Real Madrid–PSV martes 24 a las 21:00</a> marca el foco Champions en Sol esta semana; el rugby vuelve el viernes con la primera de seis pruebas <strong>en directo en nuestras pantallas</strong>.</p>
+          <p><a href={withBase('/es/aficionados-psv-madrid/')}>Real Madrid–PSV martes 24 a las 21:00</a> marca el foco Champions en Sol esta semana; el rugby vuelve el viernes con la primera de seis pruebas <strong>se emitió en pantalla grande</strong>.</p>
         </>
       )}
       {todayKey === '2026-11-24' && (
@@ -126,7 +124,7 @@ const faqLd = {
           <p>
             <strong>Cartel completo:</strong> vie 27 <strong>Italia–Fiyi</strong> 17:40, <strong>Irlanda–Australia</strong> 21:10; sáb 28{' '}
             <strong>Gales–Japón</strong> 14:10, <strong>Inglaterra–Nueva Zelanda</strong> 17:40; dom 29 <strong>Escocia–Argentina</strong>{' '}
-            14:10, <strong>final Francia–Sudáfrica</strong> 17:40 — todo <strong>en directo en nuestras pantallas</strong>.{' '}
+            14:10, <strong>final Francia–Sudáfrica</strong> 17:40 — todo <strong>se emitió en pantalla grande</strong>.{' '}
             <strong>Punto de encuentro</strong> en {SITE.address}, a menos de un minuto de Sol a pie.{' '}
             <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
           </p>
@@ -137,7 +135,7 @@ const faqLd = {
         <>
           <h2>Actualización 26 de noviembre de 2026</h2>
           <p class="small">Mañana: Italia–Fiyi 17:40 e Irlanda–Australia 21:10.</p>
-          <p>El jueves es Thanksgiving (NFL en directo en nuestras pantallas); el viernes abre la ventana rugby con dos pruebas seguidas.</p>
+          <p>El jueves es Thanksgiving (NFL se emitió en pantalla grande); el viernes abre la ventana rugby con dos pruebas seguidas.</p>
         </>
       )}
       {todayKey === '2026-11-27' && (
@@ -146,7 +144,7 @@ const faqLd = {
           <p class="small">Viernes por la noche — dos pruebas.</p>
           <p>
             <strong>Italia–Fiyi</strong> a las 17:40 y <strong>Irlanda–Australia</strong> a las 21:10 — ambas{' '}
-            <strong>en directo en nuestras pantallas</strong>. Cita en Dubliners.
+            <strong>se emitió en pantalla grande</strong>. Cita en Dubliners.
           </p>
         </>
       )}
@@ -163,7 +161,7 @@ const faqLd = {
           <p class="small">Domingo final — Escocia–Argentina 14:10 · Francia–Sudáfrica 17:40.</p>
           <p>
             Últimas dos pruebas del fin de semana, con la final <strong>Francia–Sudáfrica</strong> a las 17:40 —{' '}
-            <strong>en directo en nuestras pantallas</strong> junto al fútbol del domingo en Partidos.
+            <strong>se emitió en pantalla grande</strong> junto al fútbol del domingo en Partidos.
           </p>
         </>
       )}
@@ -174,7 +172,7 @@ const faqLd = {
     <div class="container prose">
       <h2>Cartel completo (hora de Madrid)</h2>
       <p>
-        <strong>Las seis pruebas están confirmadas en directo en nuestras pantallas</strong> en Dubliners — sin nombrar
+        <strong>Las seis pruebas están confirmadas se emitió en pantalla grande</strong> en Dubliners — sin nombrar
         emisora aquí.
       </p>
       {RUGBY_FINALS_WEEKEND.map((day) => (
@@ -217,7 +215,7 @@ const faqLd = {
       <h2>FAQ</h2>
       <dl class="faq">
         <dt><strong>¿Irlanda–Australia es el viernes?</strong></dt>
-        <dd>Sí — 21:10 hora de Madrid, EN DIRECTO en nuestras pantallas.</dd>
+        <dd>Sí — 21:10 hora de Madrid, se emitió en pantalla grande.</dd>
         <dt><strong>¿A qué hora es la final Francia–Sudáfrica?</strong></dt>
         <dd>17:40 del domingo 29 de noviembre.</dd>
       </dl>

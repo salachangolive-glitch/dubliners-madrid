@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -23,10 +24,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Getafe–Inter Escaldes: punto de encuentro Coliseum | Dubliners'}
-  description={
-    'Jueves 10 de diciembre de 2026, 18:45 hora de Madrid, Conference League en el Coliseum. Punto de encuentro en Dubliners junto a Sol; en directo en nuestras pantallas.'
-  }
+  title={'Getafe–Inter Escaldes, 10 dic — se emitió en Dubliners | Dubliners'}
+  description={'Jueves 10 de diciembre de 2026, 18:45 hora de Madrid: Conference League en el Coliseum. El punto de encuentro en Dubliners junto a Sol se emitió en pantalla grande.'}
   path={PATH}
   lang="es"
   hreflang={{ ca: PATH_CA, es: PATH }}
@@ -36,20 +35,17 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Getafe–Escaldes'} schema lang="es" />
-      <h1>Getafe–Inter Club d’Escaldes: punto de encuentro antes y después</h1>
+      <h1>Getafe–Inter Escaldes: el punto de encuentro del 10 de diciembre (ya se jugó)</h1>
       <p class="lead">
         Jueves <strong>10 de diciembre</strong>, <strong>18:45 Madrid</strong> (jornada 5 uefa.com), <strong>Coliseum</strong> de Getafe.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-secondary" href={withBase(PATH_CA)} lang="ca">Guia en català</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
   <section class="section">
     <div class="container prose">
       <p>
-        <strong>Dubliners</strong> ({SITE.address}), a menos de un minuto de <strong>Sol</strong>, es <strong>punto de encuentro antes y después</strong> del partido y lo emitimos <strong>en directo en nuestras pantallas</strong>. No nombramos cadena de TV.
+        <strong>Dubliners</strong> ({SITE.address}), a menos de un minuto de <strong>Sol</strong>, es <strong>punto de encuentro antes y después</strong> del partido y lo emitimos <strong>se emitió en pantalla grande</strong>. No nombramos cadena de TV.
       </p>
       <p>Jueves abrimos {thu.opens}–{thu.closes}. Ruta Sol–Coliseum: consulta <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> (Cercanías y Metro).</p>
       <p class="small">Hora 18:45 según uefa.com (2 dic 2026). Guía completa en <a href={withBase(PATH_CA)} lang="ca">catalán</a>.</p>

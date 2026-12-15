@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../components/ChronicleCta.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../site';
@@ -18,7 +19,7 @@ const eventLd = {
   '@type': 'SportsEvent',
   name: 'Crystal Palace vs Manchester United — Premier League (screening at Dubliners Madrid)',
   description:
-    'Crystal Palace vs Manchester United (Premier League) shown LIVE on the screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol, Madrid.',
+    'Crystal Palace vs Manchester United (Premier League) was shown on the big screen at Dubliners Irish Pub, Calle de Espoz y Mina 7, near Puerta del Sol, Madrid.',
   inLanguage: 'en',
   startDate: '2026-12-13T20:00:00+01:00',
   eventStatus: 'https://schema.org/EventScheduled',
@@ -45,10 +46,8 @@ const eventLd = {
 ---
 
 <BaseLayout
-  title={'Palace v Man United Sun 13 Dec, 20:00 — Sunday Premier near Sol | Dubliners'}
-  description={
-    'Sunday 13 December 2026, 20:00 Madrid: Crystal Palace vs Manchester United on our screens at Dubliners by Puerta del Sol — Sunday night Premier before the late LaLiga kick-offs on the board.'
-  }
+  title={'Palace v Man United, Sun 13 Dec — shown at Dubliners near Sol | Dubliners'}
+  description={'Sunday 13 December 2026, 20:00 Madrid: Crystal Palace vs Manchester United was shown on the big screen at Dubliners by Puerta del Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES }}
@@ -58,14 +57,11 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Palace v Man United, Sunday evening'} schema />
-      <h1>Sunday evening Premier: Crystal Palace v Manchester United from Puerta del Sol</h1>
+      <h1>Palace v Manchester United was shown from Puerta del Sol</h1>
       <p class="lead">
-        <strong>Sunday 13 December 2026</strong>, kick-off <strong>20:00 Madrid time</strong>: <strong>Crystal Palace vs Manchester United</strong> at Selhurst Park — <strong>LIVE on our screens</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
+        <strong>Sunday 13 December 2026</strong>, kick-off <strong>20:00 Madrid time</strong>: <strong>Crystal Palace vs Manchester United</strong> at Selhurst Park — <strong>was on the big screen</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
-        <a class="btn btn-primary" href={withBase('/whats-on/')}>What&apos;s On</a>
-      </div>
+      <ChronicleCta lang="en" />
     </div>
   </section>
 
@@ -81,7 +77,7 @@ const eventLd = {
 
       <h2>At the pub</h2>
       <p>
-        Sunday hours {sun.opens}–{sun.closes}. Kick-off at 20:00 is inside those hours, so the full match runs <strong>LIVE on our screens</strong> in the room.
+        Sunday hours {sun.opens}–{sun.closes}. Kick-off at 20:00 is inside those hours, so the full match runs <strong>was on the big screen</strong> in the room.
       </p>
 
       <h2>Address and map</h2>

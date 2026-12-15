@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
@@ -58,7 +59,7 @@ const faqLd = {
       name: '¿Dónde ver Irlanda–Sudáfrica en Madrid el sábado 21 de noviembre?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'En Dubliners Irish Pub, Calle de Espoz y Mina 7, junto a Puerta del Sol. Saque a las 17:40 hora Madrid, EN DIRECTO en pantalla. Punto de encuentro.',
+        text: 'En Dubliners Irish Pub, Calle de Espoz y Mina 7, junto a Puerta del Sol. Saque a las 17:40 hora Madrid, se emitió en pantalla grande. Punto de encuentro.',
       },
     },
     {
@@ -66,7 +67,7 @@ const faqLd = {
       name: '¿Cuántos partidos de rugby hay ese sábado?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Seis pruebas del Rugby Nations Championship con saque 15:10, 17:40 y 21:10 hora Madrid. Los seis EN DIRECTO en nuestras pantallas cuando constan en Partidos.',
+        text: 'Seis pruebas del Rugby Nations Championship con saque 15:10, 17:40 y 21:10 hora Madrid. Los seis se emitió en pantalla grande cuando constan en Partidos.',
       },
     },
   ],
@@ -74,8 +75,8 @@ const faqLd = {
 ---
 
 <BaseLayout
-  title={'Rugby 21 nov Puerta del Sol: Irlanda–Sudáfrica y Nations Championship | Dubliners'}
-  description={'Sábado 21 nov: dónde ver Irlanda–Sudáfrica en Madrid y seis pruebas del Rugby Nations Championship EN DIRECTO en Dubliners, Espoz y Mina 7 junto a Sol. Punto de encuentro.'}
+  title={'Rugby 21 nov Puerta del Sol: Irlanda–Sudáfrica — se emitió | Dubliners'}
+  description={'Sábado 21 de noviembre junto a Sol: Irlanda–Sudáfrica y el Nations Championship se emitieron en pantalla grande en Dubliners, Espoz y Mina 7.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -85,16 +86,13 @@ const faqLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Rugby sáb 21 nov, Sol" lang="es" schema />
-      <h1>Rugby junto a Puerta del Sol: sábado 21 de noviembre</h1>
+      <h1>Rugby el 21 de noviembre junto a Sol (ya se jugó)</h1>
       <p class="lead">
         Para aficionados irlandeses e internacionales en Madrid: <strong>Dubliners</strong> es
         <strong>punto de encuentro</strong> en la Calle de Espoz y Mina 7, a dos calles de
-        <strong>Puerta del Sol</strong>. Seis partidos del sábado, hora de Madrid, <strong>en directo en nuestras pantallas</strong>.
+        <strong>Puerta del Sol</strong>. Seis partidos del sábado, hora de Madrid, <strong>se emitió en pantalla grande</strong>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">CÓMO LLEGAR</a>
-        <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
 
@@ -138,7 +136,7 @@ const faqLd = {
       <h2>FAQ</h2>
       <dl class="faq">
         <dt><strong>¿Ponéis Irlanda–Sudáfrica?</strong></dt>
-        <dd>Sí — 17:40 hora Madrid, EN DIRECTO en Dubliners.</dd>
+        <dd>Sí — 17:40 hora Madrid, se emitió en Dubliners.</dd>
         <dt><strong>¿Canales de TV?</strong></dt>
         <dd>No nombramos marcas de emisión aquí. Partidos indica lo que ponemos en el local.</dd>
       </dl>

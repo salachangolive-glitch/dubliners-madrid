@@ -10,6 +10,13 @@ import FixtureAntiStale from '../components/FixtureAntiStale.astro';
 import { SITE, absUrl, withBase } from '../site';
 import { openingHoursJsonLd } from '../data/hours';
 import { type Lang, detectLang, hreflangFor, t, normalizePath } from '../i18n';
+import { buildNow } from '../data/fixtures';
+import {
+  displayTitleIfPast,
+  extraJsonLdHadPastEvent,
+  filterLiveExtraJsonLd,
+  shouldShowChronicleChrome,
+} from '../../scripts/lib/past-event-jsonld.mjs';
 
 interface Props {
   title: string;
@@ -53,19 +60,29 @@ const {
   hidePhone = false,
 } = Astro.props;
 
-const extraJsonLdList = extraJsonLd
+const extraJsonLdIncoming = extraJsonLd
   ? Array.isArray(extraJsonLd)
     ? extraJsonLd
     : [extraJsonLd]
   : [];
 
 const pathNorm = normalizePath(path);
+const agendaNow = buildNow();
+const hadPastEvent = extraJsonLdHadPastEvent(extraJsonLdIncoming, agendaNow);
+const extraJsonLdList = filterLiveExtraJsonLd(extraJsonLdIncoming, agendaNow, pathNorm);
+const showChronicleChrome = shouldShowChronicleChrome(pathNorm, hadPastEvent);
 const lang: Lang = langProp || detectLang(pathNorm);
 const hreflang = canonicalPath ? {} : htmlLang && !hreflangProp ? {} : hreflangProp || hreflangFor(pathNorm);
 const copy = t(lang);
 
 const canonical = absUrl(canonicalPath ? normalizePath(canonicalPath) : pathNorm);
 const ogImageAbs = absUrl(ogImage);
+const pageTitle = displayTitleIfPast(title, htmlLang || lang, hadPastEvent, pathNorm);
+const chronicleWhatsOn = lang === 'es' || htmlLang === 'ca' ? '/es/partidos/' : '/whats-on/';
+const chronicleNotice =
+  lang === 'es' || htmlLang === 'ca'
+    ? { before: 'Esta emisión ya terminó. Lo próximo en el pub: ', link: 'Partidos', after: '.' }
+    : { before: 'This screening has ended. What’s next at the pub: ', link: 'What’s On', after: '.' };
 
 // GO LIVE on dublinersmadrid.es — indexable. 404 passes noindex.
 const robots = robotsProp ?? 'index,follow';
@@ -122,7 +139,7 @@ const websiteJsonLd = {
     <meta charset="utf-8" />
     <meta name="google-site-verification" content="giOZ-9tx7mDwt4RTFhmhWiqykIMNLBlm4Ye-AUKxdJU" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={robots} />
@@ -140,7 +157,7 @@ const websiteJsonLd = {
     {htmlLang && !hreflangProp && <link rel="alternate" hreflang={htmlLang} href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.fullName} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageAbs} />
@@ -151,7 +168,7 @@ const websiteJsonLd = {
       <meta property="og:locale:alternate" content="es_ES" />
     )}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageAbs} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
@@ -167,7 +184,14 @@ const websiteJsonLd = {
   <body>
     <a class="skip-link" href="#main-content">{copy.skip}</a>
     <Header lang={lang} path={pathNorm} hidePhone={hidePhone} />
-    <main id="main-content">
+    <main id="main-content" data-event-past={showChronicleChrome ? '1' : undefined}>
+      {showChronicleChrome && (
+        <p class="chronicle-notice">
+          {chronicleNotice.before}
+          <a href={withBase(chronicleWhatsOn)}>{chronicleNotice.link}</a>
+          {chronicleNotice.after}
+        </p>
+      )}
       <slot />
     </main>
     <Footer lang={lang} />

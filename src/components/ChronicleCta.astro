@@ -1,0 +1,27 @@
+---
+import { SITE, withBase } from '../site';
+
+interface Props {
+  lang?: 'en' | 'es' | 'ca';
+}
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es' || lang === 'ca';
+const contact = es ? '/es/contacto/#request-information' : '/contact/#request-information';
+const whats = es ? '/es/partidos/' : '/whats-on/';
+const mapsLabel = es ? 'Cómo llegar' : 'Get directions';
+const info = es ? 'Pedir información' : 'Request information';
+---
+
+<div class="cta-row">
+  <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">{mapsLabel}</a>
+  <a class="btn btn-primary" data-track-event="request_info_click" href={withBase(contact)}>{info}</a>
+</div>
+<p class="small chronicle-next">
+  {
+    es ? (
+      <>Lo próximo en el pub: <a href={withBase(whats)}>Partidos</a>.</>
+    ) : (
+      <>What’s next at the pub: <a href={withBase(whats)}>What’s On</a>.</>
+    )
+  }
+</p>

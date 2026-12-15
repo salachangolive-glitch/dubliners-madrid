@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase, absUrl } from '../../../site';
@@ -45,10 +46,8 @@ const eventLd = {
 ---
 
 <BaseLayout
-  title={'Palace–Man United dom 13 dic, 20:00 — Premier de domingo junto a Sol | Dubliners'}
-  description={
-    'Domingo 13 de diciembre de 2026, 20:00 Madrid: Crystal Palace–Manchester United en nuestras pantallas en Dubliners junto a Sol — Premier de domingo noche antes de los saques tardíos del cartel.'
-  }
+  title={'Palace–Man United, dom 13 dic — se emitió en Dubliners junto a Sol | Dubliners'}
+  description={'Domingo 13 de diciembre de 2026, 20:00 hora de Madrid: Crystal Palace–Manchester United se emitió en pantalla grande en Dubliners junto a Sol.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -58,14 +57,11 @@ const eventLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Palace–Man United, domingo noche'} schema lang="es" />
-      <h1>Domingo por la noche: Crystal Palace–Manchester United desde Puerta del Sol</h1>
+      <h1>Palace–Manchester United se emitió desde Puerta del Sol</h1>
       <p class="lead">
-        <strong>Domingo 13 de diciembre de 2026</strong>, saque <strong>20:00 hora de Madrid</strong>: <strong>Crystal Palace vs Manchester United</strong> en Selhurst Park — <strong>en directo en nuestras pantallas</strong> en Dubliners, <strong>{SITE.address}</strong>, a menos de un minuto de <strong>Puerta del Sol</strong>.
+        <strong>Domingo 13 de diciembre de 2026</strong>, saque <strong>20:00 hora de Madrid</strong>: <strong>Crystal Palace vs Manchester United</strong> en Selhurst Park — <strong>se emitió en pantalla grande</strong> en Dubliners, <strong>{SITE.address}</strong>, a menos de un minuto de <strong>Puerta del Sol</strong>.
       </p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
-      </div>
+      <ChronicleCta lang="es" />
     </div>
   </section>
 
@@ -81,7 +77,7 @@ const eventLd = {
 
       <h2>En el pub</h2>
       <p>
-        Horario del domingo {dom.opens}–{dom.closes}. El saque a las 20:00 entra en ese horario, así que el partido completo queda <strong>en directo en nuestras pantallas</strong> en la sala.
+        Horario del domingo {dom.opens}–{dom.closes}. El saque a las 20:00 entra en ese horario, así que el partido completo queda <strong>se emitió en pantalla grande</strong> en la sala.
       </p>
 
       <h2>Dirección y mapa</h2>

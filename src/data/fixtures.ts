@@ -177,6 +177,10 @@
  *   Real Ávila–RM, RM–Bayern, RM–Valencia Basket, Rayo Majadahonda–Osasuna kept.
  * - 15 Dec (Radar DG 09:10): Christmas NFL J16 (Packers–Bears / Bills–Broncos Fri 25; Titans–Raiders / 49ers–Chiefs Sun 27 late — DG times; Sun 27 19:00 slot omitted). Premier Boxing Day from fantasy.premierleague.com/api/fixtures (Villa–Leeds, Hull–Liverpool, Newcastle–City, Coventry–Chelsea, Man Utd–Forest, Palace–Arsenal; no invented 16:00 block). + EuroLeague RM–Dubai Basketball Tue 29 21:00 → /dubai-basketball-fans-madrid/ (EN). AGENDA_BOARD_THROUGH 2026-12-29. RM–Bayern Tue 15 20:45 verified on board only (no new Bayern daily).
  *   AGENDA_BOARD_THROUGH → 2026-12-20.
+ * - 15 Dec (DG board omission): NFL Week 15 LIVE on screens — Sat 19 Seahawks–Eagles 23:00;
+ *   Sun 20 Jets–Cardinals 22:05, Cowboys–Rams + Broncos–Raiders 22:25 (Europe/Madrid, UTC+1).
+ *   Same nickname vs format as Week 14 / Christmas NFL rows. NO channel. Omitted from the
+ *   13 Dec weekly board («week 15 unverified»). NFL duration 210 min (~3h30) → fixtureEndMs.
  * No invented fixtures / TV channels.
  */
 
@@ -1267,6 +1271,16 @@ export const FIXTURES: Fixture[] = [
     noteEs: 'Destacado. En directo en nuestras pantallas.',
   },
 {
+    dateKey: '2026-12-19',
+    whenLabel: 'Sat 19 Dec',
+    competition: 'NFL',
+    teams: 'Seahawks vs Eagles',
+    madridTime: '23:00',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
     dateKey: '2026-12-20',
     whenLabel: 'Sun 20 Dec',
     competition: 'LaLiga',
@@ -1369,6 +1383,36 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'Highlight. LIVE on our screens.',
     noteEs: 'Destacado. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-20',
+    whenLabel: 'Sun 20 Dec',
+    competition: 'NFL',
+    teams: 'Jets vs Cardinals',
+    madridTime: '22:05',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-20',
+    whenLabel: 'Sun 20 Dec',
+    competition: 'NFL',
+    teams: 'Cowboys vs Rams',
+    madridTime: '22:25',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-20',
+    whenLabel: 'Sun 20 Dec',
+    competition: 'NFL',
+    teams: 'Broncos vs Raiders',
+    madridTime: '22:25',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
   },
 
   // Christmas / Boxing Day window — Radar DG 15 Dec 2026, 09:10 Madrid.

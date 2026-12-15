@@ -44,10 +44,28 @@ Verified locally with `AGENDA_NOW=2026-12-17T02:00:00+01:00`: count=0 `shots-nig
 
 ## PR / SHA
 
-_Filled after merge._
+| | |
+| --- | --- |
+| PR | [#226](https://github.com/salachangolive-glitch/dubliners-madrid/pull/226) (merged) |
+| Merge SHA | `c4c635900c9f7fa6d1cd6598aec2ad0747098045` |
+| `data-show-until-ms` | **1797469200000** (`2026-12-17T02:00:00+01:00`) |
+| Deploy | `./scripts/deploy-gh-pages.sh` from that SHA (`AGENDA_NOW=2026-12-15T13:36:39+01:00`) |
 
 ---
 
 ## LIVE curl QA
 
-_Filled after `./scripts/deploy-gh-pages.sh`._
+UA: iPhone Safari 17. `?nc=1797338248`. 15 Dec 2026 ~13:37 Europe/Madrid.
+
+| URL | HTTP | robots | GA4 | localo.site | featured `data-show-until-ms=1797469200000` | notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` | 200 | index,follow | G-FRDF0849P3 | 0 | yes (after H1) | EN copy; 18+ |
+| `/es/` | 200 | index,follow | G-FRDF0849P3 | 0 | yes (after H1) | ES copy; +18 |
+| `/whats-on/` | 200 | index,follow | G-FRDF0849P3 | 0 | yes (after H1) | EN copy |
+| `/es/partidos/` | 200 | index,follow | G-FRDF0849P3 | 0 | yes (after H1) | ES copy |
+| `/wednesday-1-euro-shots-madrid/` | 200 | index,follow | G-FRDF0849P3 | 0 | date line yes | title/OG Erasmus & international night; badge `Every Wednesday · 18+`; `student night` = 0 |
+| `/es/miercoles-chupitos-1-euro/` | 200 | index,follow | G-FRDF0849P3 | 0 | date line yes | title/OG Noche Erasmus e internacional; badge `Todos los miércoles · +18`; `noche de estudiantes` = 0 |
+
+H1 is still above the featured card on all four promo pages (block_index > h1_index). New featured copy has 0 `students` / `estudiantes`, 0 prices, 0 localo.site. CTA Request information / Pedir información unchanged.
+
+Shots landings: 0 `student night` / `noche de estudiantes` in title, meta, OG, H1, H2, body. Remaining `student` / `estudiantes` strings are **only** existing hub hrefs to `/international-students-pub-madrid/` (EN, ×2) and `/es/estudiantes-internacionales/` (ES, ×2) — Ads landing URLs themselves unchanged; those slugs were left as existing links (not student-night wording).

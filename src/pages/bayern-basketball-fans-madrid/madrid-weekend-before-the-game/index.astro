@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -25,7 +26,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Arriving early? Your Madrid weekend before Real Madrid v Bayern',
+  headline: 'Played: the Madrid weekend before Real Madrid v Bayern',
   datePublished: '2026-12-11',
   inLanguage: 'en',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -35,8 +36,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Arriving early? Your Madrid weekend before Real Madrid v Bayern | Dubliners'}
-  description={'Bayern fans in Madrid before Tuesday 15 December 2026: a walking weekend from Sol — Plaza Mayor, Christmas market and lights, Gran Vía, Retiro — then the Dubliners meeting point, less than a minute from Sol; the game live on our screens.'}
+  title={'Played: The Madrid weekend before Real Madrid v Bayern, near Sol | Dubliners'}
+  description={'Played: Bayern fans in Madrid before Tuesday 15 December 2026: a walking weekend from Sol — Plaza Mayor, Christmas market and lights, Gran Vía, Retiro — then the Dubliners meeting point, less than a minute from Sol; the game was shown on our screens.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES, de: PATH_DE }}
@@ -46,11 +47,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Madrid weekend before the game'} schema />
-      <h1>Arriving early? Your Madrid weekend before Real Madrid v Bayern</h1>
-      <p class="lead">
-        The EuroLeague game is Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>, at the Movistar Arena.
-        If you land on the weekend or on Monday, this page is the centre on foot from Sol — Plaza Mayor, the Christmas market and lights, Gran Vía, the Retiro — and then the Tuesday meeting point at Dubliners, <strong>less than a minute from Sol</strong>.
+      <h1>Played: the Madrid weekend before Real Madrid v Bayern</h1>
+      <p class="lead">Played: The EuroLeague game was on Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>, at the Movistar Arena.
+        For those landing on the weekend or on Monday, the plan was the centre on foot from Sol — Plaza Mayor, the Christmas market and lights, Gran Vía, the Retiro — and then the Tuesday meeting point at Dubliners, <strong>less than a minute from Sol</strong>.
       </p>
+      <ChronicleCta lang="en" />
       <p class="small">Guide · 11 December 2026 · Calle de Espoz y Mina 7 · Tuesday {tue.opens}–{tue.closes}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
@@ -96,16 +97,16 @@ const articleLd = {
 
       <h2>Tuesday: meeting point at Dubliners before the Movistar Arena</h2>
       <p>
-        On Tuesday 15 December Dubliners is the meeting point / Treffpunkt, <strong>less than a minute from Sol</strong>, from {tue.opens}.
+        On Tuesday 15 December Dubliners was the meeting point / Treffpunkt, <strong>less than a minute from Sol</strong>, from {tue.opens}.
         Tell your group the green neon at number 7 so the meeting point is one street. From here you head to the Movistar Arena on public transport when you are ready — times in the Metro de Madrid app or on <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>, not on this page. The hop is on <a href={withBase('/bayern-basketball-fans-madrid/sol-to-movistar-arena-public-transport/')}>From Sol to the Movistar Arena on public transport</a>.
       </p>
       <p>
         Fixture as published on the <a href="https://www.realmadrid.com/es-ES/baloncesto/partidos/euroliga/real-madrid-fc-bayern-munich/15-12-2026" rel="noopener noreferrer" target="_blank">Real Madrid match page</a> and on the EuroLeague feed (game E2026_166, 20:45 in Madrid). Rechecked 11 December 2026 on api-live.euroleague.net: tip-off is still 20:45 Madrid time. Madrid and Munich share the same clock in December.
       </p>
 
-      <h2>No ticket? The game LIVE on our screens</h2>
+      <h2>No ticket? The game shown on our screens</h2>
       <p>
-        No ticket for the hall? Real Madrid v FC Bayern Munich is <strong>LIVE</strong> at Dubliners — <strong>live on our screens</strong>, on the <strong>big screen</strong> and the other screens in the room, from tip-off at 20:45.
+        Without a ticket for the hall: Real Madrid v FC Bayern Munich was <strong>shown</strong> at Dubliners — <strong>shown on our screens</strong>, on the <strong>big screen</strong> and the other screens in the room, from tip-off at 20:45.
         Same meeting point, <strong>less than a minute from Sol</strong>: the weekend walks, then Tuesday night at Sol instead of at the Movistar Arena. We stay open until {tue.closes} on Tuesday.
       </p>
 
@@ -114,7 +115,7 @@ const articleLd = {
         <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
       </div>
 
-      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">¿Llegas antes? Tu fin de semana en Madrid antes del Real Madrid–Bayern</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Kommt ihr früher? Euer Wochenende in Madrid vor Real Madrid gegen Bayern</a>.</p>
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Ya se jugó: el fin de semana en Madrid antes del Real Madrid–Bayern</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Gespielt: das Wochenende in Madrid vor Real Madrid gegen Bayern</a>.</p>
       <p class="small">Dubliners is an independent pub, not affiliated with the EuroLeague, Real Madrid or FC Bayern Munich.</p>
     </div>
   </section>

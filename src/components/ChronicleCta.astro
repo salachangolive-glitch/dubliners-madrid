@@ -2,14 +2,15 @@
 import { SITE, withBase } from '../site';
 
 interface Props {
-  lang?: 'en' | 'es' | 'ca';
+  lang?: 'en' | 'es' | 'ca' | 'de';
 }
 const { lang = 'en' } = Astro.props;
 const es = lang === 'es' || lang === 'ca';
+const de = lang === 'de';
 const contact = es ? '/es/contacto/#request-information' : '/contact/#request-information';
 const whats = es ? '/es/partidos/' : '/whats-on/';
-const mapsLabel = es ? 'Cómo llegar' : 'Get directions';
-const info = es ? 'Pedir información' : 'Request information';
+const mapsLabel = es ? 'Cómo llegar' : de ? 'Route zu uns' : 'Get directions';
+const info = es ? 'Pedir información' : de ? 'Informationen anfordern' : 'Request information';
 ---
 
 <div class="cta-row">
@@ -20,6 +21,8 @@ const info = es ? 'Pedir información' : 'Request information';
   {
     es ? (
       <>Lo próximo en el pub: <a href={withBase(whats)}>Partidos</a>.</>
+    ) : de ? (
+      <>Was als Nächstes im Pub läuft: <a href={withBase(whats)}>What’s On</a> (auf Englisch).</>
     ) : (
       <>What’s next at the pub: <a href={withBase(whats)}>What’s On</a>.</>
     )

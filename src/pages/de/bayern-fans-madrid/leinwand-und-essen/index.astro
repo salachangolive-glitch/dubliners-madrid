@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import LinkHub from '../../../../components/LinkHub.astro';
 import { SITE, withBase } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -12,17 +13,18 @@ const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'Zeigt ihr Atlético gegen Bayern LIVE?', acceptedAnswer: { '@type': 'Answer', text: 'Ja. Dienstag, 3. November 2026, Anstoß 21:00 Uhr Madrider Zeit (wie in München), LIVE auf unseren Bildschirmen. In Spanien überträgt Movistar Plus+.' } },
+    { '@type': 'Question', name: 'Habt ihr Atlético gegen Bayern gezeigt?', acceptedAnswer: { '@type': 'Answer', text: 'Ja. Dienstag, 3. November 2026, Anstoß 21:00 Uhr Madrider Zeit (wie in München), auf unseren Bildschirmen gezeigt. In Spanien überträgt Movistar Plus+.' } },
     { '@type': 'Question', name: 'Kann man am Spieltag bei Dubliners essen?', acceptedAnswer: { '@type': 'Answer', text: 'Ja. Auf unserer Karte stehen unter anderem Irish Breakfast, Black-Angus-Burger, Chicken Wings, Nachos mit Guacamole, Patatas bravas, hausgemachte Croquetas, Tortilla, Pizzen und Desserts. Die ganze Speisekarte steht auf unserer Website.' } },
     { '@type': 'Question', name: 'Wann habt ihr am Dienstag geöffnet?', acceptedAnswer: { '@type': 'Answer', text: 'Von 12:00 bis 02:00 Uhr. Wir öffnen jeden Tag um 12:00 Uhr; freitags und samstags bis 02:30 Uhr.' } },
     { '@type': 'Question', name: 'Welche Metro-Station liegt am Stadion?', acceptedAnswer: { '@type': 'Answer', text: 'Estadio Metropolitano (Linie 7). Eure Route ab Sol findet ihr in der App von Metro de Madrid oder auf crtm.es.' } },
   ],
 };
 ---
-<BaseLayout title="Atlético–Bayern auf unseren Bildschirmen + Essen an der Sol | Dubliners" description="Atlético–Bayern, Di., 3. Nov., 21:00 Uhr: LIVE auf unseren Bildschirmen, dazu Burger, Wings, Nachos, Tapas und Irish Breakfast. Dubliners, Espoz y Mina 7, ab 12:00 Uhr." path="/de/bayern-fans-madrid/leinwand-und-essen/" htmlLang="de" hreflang={{ en: '/bayern-fans-madrid/screens-and-food/', de: '/de/bayern-fans-madrid/leinwand-und-essen/' }} ogImage="/images/dubliners-main-room-madrid-v2-1200.webp" extraJsonLd={[faqLd]}>
+<BaseLayout title="Gespielt: Atlético–Bayern auf unseren Bildschirmen + Essen an der Sol | Dubliners" description="Gespielt: Atlético–Bayern, Di., 3. Nov., 21:00 Uhr, lief auf unseren Bildschirmen, dazu Burger, Wings, Nachos, Tapas und Irish Breakfast. Dubliners, Espoz y Mina 7, ab 12:00 Uhr." path="/de/bayern-fans-madrid/leinwand-und-essen/" htmlLang="de" hreflang={{ en: '/bayern-fans-madrid/screens-and-food/', de: '/de/bayern-fans-madrid/leinwand-und-essen/' }} ogImage="/images/dubliners-main-room-madrid-v2-1200.webp" extraJsonLd={[faqLd]}>
   <section class="hero hero-compact"><div class="container">
-    <h1>Atlético gegen Bayern auf unseren Bildschirmen, Essen ab 12:00 Uhr</h1>
-    <p class="lead">Keine Karte fürs Metropolitano oder vorher noch treffen? Schaut Atlético gegen Bayern LIVE auf unseren Bildschirmen und esst vor oder während des Spiels bei uns.</p>
+    <h1>Gespielt: Atlético gegen Bayern auf unseren Bildschirmen, Essen ab 12:00 Uhr</h1>
+    <p class="lead">Gespielt: Ohne Karte fürs Metropolitano oder zum Treffen vorher: Atlético gegen Bayern lief auf unseren Bildschirmen, mit Essen bei uns vor oder während des Spiels.</p>
+      <ChronicleCta lang="de" />
     <p class="small">Atlético – Bayern · Dienstag, 3. November 2026 · Anstoß 21:00 Uhr Madrider Zeit · Stand: 26. Oktober 2026</p>
     <div class="cta-row">
       <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Route zu uns</a>
@@ -48,7 +50,7 @@ const faqLd = {
     <ul>
       <li><strong>12:00 Uhr</strong>: Wir öffnen. Mittagessen, ein Bier und andere Fans mitten in Madrid.</li>
       <li><strong>Ins Stadion?</strong> Das Riyadh Air Metropolitano liegt an der Metro-<strong>Linie 7 (Estadio Metropolitano)</strong>. Eure Route ab Sol findet ihr in der App von Metro de Madrid oder auf <a href="https://www.crtm.es/" target="_blank" rel="noopener">crtm.es</a>.</li>
-      <li><strong>21:00 Uhr</strong>: Anstoß, LIVE auf unseren Bildschirmen.</li>
+      <li><strong>21:00 Uhr</strong>: Anstoß, auf unseren Bildschirmen gezeigt.</li>
       <li><strong>Nach dem Spiel</strong>: Dienstags haben wir bis 02:00 Uhr geöffnet.</li>
     </ul>
     <h2>Öffnungszeiten</h2>
@@ -58,7 +60,7 @@ const faqLd = {
     </div>
     <h2>Häufige Fragen</h2>
     <dl class="faq">
-      <dt><strong>Zeigt ihr Atlético gegen Bayern LIVE?</strong></dt><dd>Ja. Dienstag, 3. November 2026, Anstoß 21:00 Uhr Madrider Zeit (wie in München), LIVE auf unseren Bildschirmen. In Spanien überträgt Movistar Plus+.</dd>
+      <dt><strong>Habt ihr Atlético gegen Bayern gezeigt?</strong></dt><dd>Ja. Dienstag, 3. November 2026, Anstoß 21:00 Uhr Madrider Zeit (wie in München), auf unseren Bildschirmen gezeigt. In Spanien überträgt Movistar Plus+.</dd>
       <dt><strong>Kann man am Spieltag bei Dubliners essen?</strong></dt><dd>Ja. Auf unserer Karte stehen unter anderem Irish Breakfast, Black-Angus-Burger, Chicken Wings, Nachos mit Guacamole, Patatas bravas, hausgemachte Croquetas, Tortilla, Pizzen und Desserts. Die ganze Speisekarte steht auf unserer Website.</dd>
       <dt><strong>Wann habt ihr am Dienstag geöffnet?</strong></dt><dd>Von 12:00 bis 02:00 Uhr. Wir öffnen jeden Tag um 12:00 Uhr; freitags und samstags bis 02:30 Uhr.</dd>
       <dt><strong>Welche Metro-Station liegt am Stadion?</strong></dt><dd>Estadio Metropolitano (Linie 7). Eure Route ab Sol findet ihr in der App von Metro de Madrid oder auf crtm.es.</dd>
@@ -71,7 +73,7 @@ const faqLd = {
         {
           title: 'Mehr für Bayern-Fans',
           items: [
-            { href: '/de/bayern-fans-madrid/', label: 'Bayern-Fans in Madrid', note: 'Das Spiel LIVE mit anderen Fans' },
+            { href: '/de/bayern-fans-madrid/', label: 'Bayern-Fans in Madrid', note: 'Das Spiel mit anderen Fans' },
             { href: '/de/bayern-fans-madrid/ankunft-in-madrid/', label: 'Ankunft in Madrid', note: 'Startpunkt an der Sol' },
             { href: '/menu/', label: 'Food menu', note: 'Speisekarte (Englisch)', hreflang: 'en', lang: 'en' },
             { href: '/whats-on/', label: "What's On", note: 'Alle Übertragungen (Englisch)', hreflang: 'en', lang: 'en' },

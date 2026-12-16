@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -26,7 +27,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Kommt ihr früher? Euer Wochenende in Madrid vor Real Madrid gegen Bayern',
+  headline: 'Gespielt: das Wochenende in Madrid vor Real Madrid gegen Bayern',
   datePublished: '2026-12-11',
   inLanguage: 'de',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -36,8 +37,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Kommt ihr früher? Wochenende in Madrid vor Real Madrid gegen Bayern | Dubliners'}
-  description={'Bayern-Fans in Madrid vor Dienstag, 15. Dezember 2026: Wochenende zu Fuß von der Sol — Plaza Mayor, Weihnachtsmarkt und Lichter, Gran Vía, Retiro — dann Treffpunkt bei Dubliners, weniger als eine Minute von der Sol; das Spiel live auf unseren Bildschirmen.'}
+  title={'Gespielt: Das Wochenende in Madrid vor Real Madrid gegen Bayern | Dubliners'}
+  description={'Gespielt: Bayern-Fans in Madrid vor Dienstag, 15. Dezember 2026: Wochenende zu Fuß von der Sol — Plaza Mayor, Weihnachtsmarkt und Lichter, Gran Vía, Retiro — dann Treffpunkt bei Dubliners, weniger als eine Minute von der Sol; das Spiel lief auf unseren Bildschirmen.'}
   path={PATH}
   htmlLang="de"
   hreflang={{ en: PATH_EN, es: PATH_ES, de: PATH }}
@@ -47,11 +48,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Wochenende in Madrid vor dem Spiel'} schema />
-      <h1>Kommt ihr früher? Euer Wochenende in Madrid vor Real Madrid gegen Bayern</h1>
-      <p class="lead">
-        Das EuroLeague-Spiel ist am Dienstag, <strong>15. Dezember 2026</strong>, Spielbeginn <strong>20:45 Uhr Madrider Zeit</strong>, in der Movistar Arena.
-        Wenn ihr am Wochenende oder am Montag landet, ist diese Seite das Zentrum zu Fuß von der Sol — Plaza Mayor, Weihnachtsmarkt und Lichter, Gran Vía, der Retiro — und am Dienstag der Treffpunkt bei Dubliners, <strong>weniger als eine Minute von der Sol</strong>.
+      <h1>Gespielt: das Wochenende in Madrid vor Real Madrid gegen Bayern</h1>
+      <p class="lead">Gespielt: Das EuroLeague-Spiel war am Dienstag, <strong>15. Dezember 2026</strong>, Spielbeginn <strong>20:45 Uhr Madrider Zeit</strong>, in der Movistar Arena.
+        Wer am Wochenende oder am Montag landete, erkundete das Zentrum zu Fuß von der Sol — Plaza Mayor, Weihnachtsmarkt und Lichter, Gran Vía, der Retiro — und am Dienstag der Treffpunkt bei Dubliners, <strong>weniger als eine Minute von der Sol</strong>.
       </p>
+      <ChronicleCta lang="de" />
       <p class="small">Leitfaden · 11. Dezember 2026 · Calle de Espoz y Mina 7 · Dienstag {tue.opens}–{tue.closes} Uhr</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Route</a>
@@ -104,9 +105,9 @@ const articleLd = {
         Angaben zum Spiel: <a href="https://www.realmadrid.com/es-ES/baloncesto/partidos/euroliga/real-madrid-fc-bayern-munich/15-12-2026" rel="noopener noreferrer" target="_blank">Spielseite von Real Madrid</a> und EuroLeague-Feed (Spiel E2026_166, 20:45 Uhr in Madrid). Erneut geprüft am 11. Dezember 2026 auf api-live.euroleague.net: die Uhrzeit ist weiter 20:45 Uhr Madrider Zeit. Madrid und München liegen im Dezember in derselben Zeitzone.
       </p>
 
-      <h2>Keine Karte? Das Spiel LIVE auf unseren Bildschirmen</h2>
+      <h2>Keine Karte? Das Spiel auf unseren Bildschirmen</h2>
       <p>
-        Keine Eintrittskarte für die Halle? Real Madrid gegen FC Bayern München läuft <strong>LIVE</strong> bei Dubliners — <strong>live auf unseren Bildschirmen</strong>, auf dem <strong>großen Bildschirm</strong> und den weiteren Bildschirmen im Raum, ab Spielbeginn um 20:45 Uhr.
+        Keine Eintrittskarte für die Halle? Real Madrid gegen FC Bayern München lief <strong>bei Dubliners</strong> — <strong>auf unseren Bildschirmen</strong>, auf dem <strong>großen Bildschirm</strong> und den weiteren Bildschirmen im Raum, ab Spielbeginn um 20:45 Uhr.
         Derselbe Treffpunkt, <strong>weniger als eine Minute von der Sol</strong>: die Rundgänge am Wochenende, dann der Dienstagabend an der Sol statt in der Movistar Arena. Am Dienstag haben wir bis {tue.closes} Uhr geöffnet.
       </p>
 
@@ -115,7 +116,7 @@ const articleLd = {
         <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Informationen anfordern</a>
       </div>
 
-      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Arriving early? Your Madrid weekend before Real Madrid v Bayern</a>. En español: <a href={withBase(PATH_ES)} hreflang="es">¿Llegas antes? Tu fin de semana en Madrid antes del Real Madrid–Bayern</a>.</p>
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Played: the Madrid weekend before Real Madrid v Bayern</a>. En español: <a href={withBase(PATH_ES)} hreflang="es">Ya se jugó: el fin de semana en Madrid antes del Real Madrid–Bayern</a>.</p>
       <p class="small">Dubliners ist ein unabhängiger Pub, ohne Verbindung zur EuroLeague, zu Real Madrid oder zum FC Bayern München.</p>
     </div>
   </section>

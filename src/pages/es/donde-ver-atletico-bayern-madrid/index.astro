@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -12,7 +13,7 @@ const PATH = '/es/donde-ver-atletico-bayern-madrid/';
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Dónde ver el Atlético–Bayern en Madrid: punto de encuentro junto a Sol',
+  headline: 'Ya se jugó: dónde se vio el Atlético–Bayern en Madrid — punto de encuentro junto a Sol',
   inLanguage: 'es',
   datePublished: '2026-11-02',
   dateModified: '2026-11-02',
@@ -34,18 +35,19 @@ const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: '¿Dónde ver el Atlético–Bayern en el centro de Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'En Dubliners, Calle de Espoz y Mina 7, a 2 minutos a pie de la Puerta del Sol. El partido va EN DIRECTO en nuestras pantallas y en pantalla grande.' } },
+    { '@type': 'Question', name: '¿Dónde ver el Atlético–Bayern en el centro de Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'En Dubliners, Calle de Espoz y Mina 7, a 2 minutos a pie de la Puerta del Sol. El partido se jugó en directo en nuestras pantallas y en pantalla grande.' } },
     { '@type': 'Question', name: '¿A qué hora empieza?', acceptedAnswer: { '@type': 'Answer', text: 'El martes 3 de noviembre de 2026 a las 21:00, hora de Madrid, en el Riyadh Air Metropolitano. Lo emite Movistar Plus+.' } },
     { '@type': 'Question', name: '¿Cómo llego en metro de Sol al estadio?', acceptedAnswer: { '@type': 'Answer', text: 'Línea 2 desde Sol dirección Cuatro Caminos hasta Canal y allí línea 7 dirección Hospital del Henares hasta Estadio Metropolitano. O línea 2 desde Sol hasta la cabecera, Las Rosas, y desde allí a pie (unos 15 minutos, según el Atlético de Madrid).' } },
     { '@type': 'Question', name: '¿Hasta qué hora funciona el metro después del partido?', acceptedAnswer: { '@type': 'Answer', text: 'Según el Consorcio de Transportes (crtm.es), el horario general del Metro es de 6:00 a 1:30. Consulta la información del día en la app de Metro de Madrid o en crtm.es.' } },
   ],
 };
 ---
-<BaseLayout title="Dónde ver el Atlético–Bayern en Madrid: junto a Sol | Dubliners" description="Atlético–Bayern, mar 3 nov, 21:00: EN DIRECTO en pantalla grande en Dubliners, punto de encuentro junto a la Puerta del Sol. Cerveza, comida y metro al estadio y de vuelta." path={PATH} lang="es" hreflang={{ en: '/bayern-fans-madrid/where-to-watch-atletico-bayern/', de: '/de/bayern-fans-madrid/atletico-bayern-wo-schauen/', es: PATH }} ogImage="/images/facade-queue.jpg" extraJsonLd={[articleLd, crumbLd, faqLd]}>
+<BaseLayout title="Ya se jugó: Dónde se vio el Atlético–Bayern en Madrid, junto a Sol | Dubliners" description="Ya se jugó: Atlético–Bayern, mar 3 nov, 21:00, se jugó en directo en pantalla grande en Dubliners, punto de encuentro junto a la Puerta del Sol. Cerveza, comida y metro al estadio y de vuelta." path={PATH} lang="es" hreflang={{ en: '/bayern-fans-madrid/where-to-watch-atletico-bayern/', de: '/de/bayern-fans-madrid/atletico-bayern-wo-schauen/', es: PATH }} ogImage="/images/facade-queue.jpg" extraJsonLd={[articleLd, crumbLd, faqLd]}>
   <section class="hero hero-compact"><div class="container">
     <nav class="breadcrumb" aria-label="Migas de pan"><a href={withBase('/es/')}>Inicio</a> · <span>Dónde ver el Atlético–Bayern</span></nav>
-    <h1>Dónde ver el Atlético–Bayern en Madrid: punto de encuentro junto a Sol</h1>
-    <p class="lead">El Atlético recibe al Bayern el martes por la noche. Con entrada o sin ella, Dubliners, a 2 minutos a pie de la Puerta del Sol, es el punto de encuentro en el centro de Madrid: el partido EN DIRECTO en pantalla grande, cerveza fría, comida de pub y ambiente de partido.</p>
+    <h1>Ya se jugó: dónde se vio el Atlético–Bayern en Madrid — punto de encuentro junto a Sol</h1>
+    <p class="lead">Ya se jugó: el Atlético recibió al Bayern el martes 3 de noviembre por la noche. Con entrada o sin ella, Dubliners, a 2 minutos a pie de la Puerta del Sol, fue el punto de encuentro en el centro de Madrid: el partido se jugó en directo en pantalla grande, con cerveza fría, comida de pub y ambiente de partido.</p>
+      <ChronicleCta lang="es" />
     <p class="small">Atlético de Madrid – FC Bayern München · martes 3 de noviembre de 2026 · 21:00, hora de Madrid · Riyadh Air Metropolitano · Movistar Plus+ · Actualizado el 2 de noviembre de 2026</p>
     <div class="cta-row">
       <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
@@ -54,13 +56,13 @@ const faqLd = {
   </div></section>
   <section class="section"><div class="container prose">
     <h2>El partido</h2>
-    <p>UEFA Champions League, fase liga: <strong>Atlético de Madrid – FC Bayern München, martes 3 de noviembre de 2026, a las 21:00</strong>, hora de Madrid. Se juega en el Riyadh Air Metropolitano y lo emite Movistar Plus+.</p>
+    <p>UEFA Champions League, fase liga: <strong>Atlético de Madrid – FC Bayern München, martes 3 de noviembre de 2026, a las 21:00</strong>, hora de Madrid. Se jugó en el Riyadh Air Metropolitano y lo emite Movistar Plus+.</p>
 
-    <h2>Dónde verlo en el centro: Dubliners, junto a Sol</h2>
-    <p>¿Sin entrada o prefieres quedarte en el centro? En Dubliners el Atlético–Bayern va EN DIRECTO en nuestras pantallas y en pantalla grande. Somos un pub irlandés en la Calle de Espoz y Mina 7, 28012 Madrid, a 2 minutos a pie de la Puerta del Sol (Metro Sol, líneas 1, 2 y 3). El martes abrimos de 12:00 a 02:00.</p>
+    <h2>Dónde se vio en el centro: Dubliners, junto a Sol</h2>
+    <p>¿Sin entrada o prefieres quedarte en el centro? En Dubliners el Atlético–Bayern se jugó en directo en nuestras pantallas y en pantalla grande. Somos un pub irlandés en la Calle de Espoz y Mina 7, 28012 Madrid, a 2 minutos a pie de la Puerta del Sol (Metro Sol, líneas 1, 2 y 3). El martes abrimos de 12:00 a 02:00.</p>
 
     <h2>Cerveza, comida y ambiente</h2>
-    <p>Cerveza fría en la barra, comida de pub de nuestra <a href={withBase('/es/carta/')}>carta</a> y una sala llena de aficionados esperando el pitido inicial: así empieza una noche de Champions en Madrid. En los partidos grandes conviene llegar pronto.</p>
+    <p>Cerveza fría en la barra, comida de pub de nuestra <a href={withBase('/es/carta/')}>carta</a> y una sala llena de aficionados esperando el pitido inicial: así empezó aquella noche de Champions en Madrid. En los partidos grandes conviene llegar pronto.</p>
 
     <h2>Punto de encuentro antes del partido</h2>
     <p>¿Vas al estadio? Queda antes con los tuyos en Sol, come algo y brindad juntos, y deja tiempo de sobra para el trayecto al Metropolitano.</p>
@@ -85,13 +87,13 @@ const faqLd = {
 
     <h2>Preguntas frecuentes</h2>
     <dl class="faq">
-      <dt><strong>¿Dónde ver el Atlético–Bayern en el centro de Madrid?</strong></dt><dd>En Dubliners, Calle de Espoz y Mina 7, a 2 minutos a pie de la Puerta del Sol. El partido va EN DIRECTO en nuestras pantallas y en pantalla grande.</dd>
+      <dt><strong>¿Dónde ver el Atlético–Bayern en el centro de Madrid?</strong></dt><dd>En Dubliners, Calle de Espoz y Mina 7, a 2 minutos a pie de la Puerta del Sol. El partido se jugó en directo en nuestras pantallas y en pantalla grande.</dd>
       <dt><strong>¿A qué hora empieza?</strong></dt><dd>El martes 3 de noviembre de 2026 a las 21:00, hora de Madrid, en el Riyadh Air Metropolitano. Lo emite Movistar Plus+.</dd>
       <dt><strong>¿Cómo llego en metro de Sol al estadio?</strong></dt><dd>Línea 2 desde Sol dirección Cuatro Caminos hasta Canal y allí línea 7 dirección Hospital del Henares hasta Estadio Metropolitano. O línea 2 desde Sol hasta la cabecera, Las Rosas, y desde allí a pie (unos 15 minutos, según el Atlético de Madrid).</dd>
       <dt><strong>¿Hasta qué hora funciona el metro después del partido?</strong></dt><dd>Según el Consorcio de Transportes (crtm.es), el horario general del Metro es de 6:00 a 1:30. Consulta la información del día en la app de Metro de Madrid o en crtm.es.</dd>
     </dl>
     <p class="small">Dubliners Irish Pub · Calle de Espoz y Mina 7, 28012 Madrid · Dubliners es un pub independiente, sin relación con la UEFA ni con los clubes.</p>
-    <p>Auf Deutsch: <a href={withBase('/de/bayern-fans-madrid/atletico-bayern-wo-schauen/')} hreflang="de" lang="de">Atlético–Bayern: Wo schauen in Madrid?</a> · In English: <a href={withBase('/bayern-fans-madrid/where-to-watch-atletico-bayern/')} hreflang="en" lang="en">Where to watch Atlético v Bayern in Madrid</a></p>
+    <p>Auf Deutsch: <a href={withBase('/de/bayern-fans-madrid/atletico-bayern-wo-schauen/')} hreflang="de" lang="de">Gespielt: Atlético–Bayern — wo es in Madrid lief</a> · In English: <a href={withBase('/bayern-fans-madrid/where-to-watch-atletico-bayern/')} hreflang="en" lang="en">Played: where Atlético v Bayern was shown in Madrid</a></p>
     <LinkHub
       heading="h2"
       groups={[

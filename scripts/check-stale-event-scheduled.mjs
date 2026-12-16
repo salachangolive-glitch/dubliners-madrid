@@ -2,7 +2,7 @@
 /**
  * Post-build: fail if dist HTML still emits Event/SportsEvent + EventScheduled
  * whose screening window (endDate, or startDate + 3h) is already past.
- * Allowlist: PSV, Viking, Žalgiris (DG), Bayern until phase 2 (from 16 Dec 2026).
+ * Allowlist: PSV, Viking, Žalgiris (DG). Bayern removed in phase 2 (16 Dec 2026).
  * Clock: AGENDA_NOW if set, else now (same as the daily Madrid rebuild).
  */
 import fs from 'node:fs';

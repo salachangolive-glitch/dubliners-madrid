@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import LinkHub from '../../../../components/LinkHub.astro';
 import { SITE, withBase } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -13,17 +14,18 @@ const faqLd = {
   '@type': 'FAQPage',
   inLanguage: 'de',
   mainEntity: [
-    { '@type': 'Question', name: 'Wann ist heute Anpfiff bei Atlético–Bayern?', acceptedAnswer: { '@type': 'Answer', text: 'Atlético de Madrid gegen FC Bayern München beginnt am Dienstag, 3. November 2026, um 21:00 Uhr Madrider Zeit im Riyadh Air Metropolitano. Das Spiel läuft LIVE im Dubliners an der Puerta del Sol, in Spanien übertragen von Movistar Plus+.' } },
-    { '@type': 'Question', name: 'Wie lange hat das Dubliners heute geöffnet?', acceptedAnswer: { '@type': 'Answer', text: `Am Dienstag hat das Dubliners von ${tue.opens} bis ${tue.closes} Uhr geöffnet – ihr könnt also nach dem Abpfiff bleiben.` } },
+    { '@type': 'Question', name: 'Wann war Anpfiff bei Atlético–Bayern?', acceptedAnswer: { '@type': 'Answer', text: 'Atlético de Madrid gegen FC Bayern München beginnt am Dienstag, 3. November 2026, um 21:00 Uhr Madrider Zeit im Riyadh Air Metropolitano. Das Spiel lief im Dubliners an der Puerta del Sol, in Spanien übertragen von Movistar Plus+.' } },
+    { '@type': 'Question', name: 'Wie lange hatte das Dubliners an diesem Tag geöffnet?', acceptedAnswer: { '@type': 'Answer', text: `Am Dienstag hat das Dubliners von ${tue.opens} bis ${tue.closes} Uhr geöffnet – ihr könnt also nach dem Abpfiff bleiben.` } },
   ],
 };
 ---
 
-<BaseLayout title="Spieltag: Atlético–Bayern heute, 21:00 Uhr LIVE an der Sol | Dubliners" description="Heute ist Spieltag! Atlético–Bayern um 21:00 Uhr LIVE im Dubliners an der Puerta del Sol, vorher Galatasaray–Stuttgart um 18:45 Uhr. Geöffnet 12:00–02:00 Uhr. Kommt früh." path="/de/bayern-fans-madrid/spieltag-live/" htmlLang="de" hreflang={{ en: '/bayern-fans-madrid/match-day-live/', de: '/de/bayern-fans-madrid/spieltag-live/' }} ogImage="/images/dubliners-main-room-madrid-v2-1200.webp" extraJsonLd={[faqLd]}>
+<BaseLayout title="Gespielt: Spieltag — Atlético–Bayern, 3. Nov., 21:00 Uhr an der Sol | Dubliners" description="Gespielt: Spieltag, Dienstag, 3. November 2026. Atlético–Bayern um 21:00 Uhr lief im Dubliners an der Puerta del Sol, vorher Galatasaray–Stuttgart um 18:45 Uhr. Geöffnet 12:00–02:00 Uhr." path="/de/bayern-fans-madrid/spieltag-live/" htmlLang="de" hreflang={{ en: '/bayern-fans-madrid/match-day-live/', de: '/de/bayern-fans-madrid/spieltag-live/' }} ogImage="/images/dubliners-main-room-madrid-v2-1200.webp" extraJsonLd={[faqLd]}>
   <section class="hero hero-compact">
     <div class="container">
-      <h1>Heute: Atlético–Bayern, 21:00 Uhr LIVE</h1>
-      <p class="lead">Endlich Spieltag! Ob mit Ticket oder ohne – hier ist euer Dienstag Stunde für Stunde, mit einem Treffpunkt für Fans ein paar Schritte von der Puerta del Sol.</p>
+      <h1>Gespielt: Spieltag — Atlético–Bayern, 3. November, 21:00 Uhr</h1>
+      <p class="lead">Gespielt: Es war Spieltag, Dienstag, 3. November. Ob mit Ticket oder ohne – das war der Dienstag Stunde für Stunde, mit einem Treffpunkt für Fans ein paar Schritte von der Puerta del Sol.</p>
+      <ChronicleCta lang="de" />
       <p class="small">Dienstag, 3. November 2026 · Madrider Zeit · Aktualisiert am 3. November 2026</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Kommt früh: Route planen</a>
@@ -39,12 +41,12 @@ const faqLd = {
         <li><strong>{tue.opens} Uhr</strong> · Das Dubliners öffnet. Mittagessen, ein kühles Bier und die ersten roten Trikots an der Bar. Hier ist <a href={withBase('/menu/')}>unsere Speisekarte</a> (Englisch).</li>
         <li><strong>18:45 Uhr</strong> · Galatasaray–Stuttgart und Schachtar Donezk–Sporting (Champions League): das Aufwärmprogramm auf unseren Bildschirmen.</li>
         <li><strong>Ab etwa 19:00 Uhr</strong> · Ihr habt ein Ticket? Dann ab ins Stadion. Laut Verein fährt die EMT an Spieltagen ab zwei Stunden vor Anpfiff einen Sonderbus zwischen Canillejas und Plaza de Grecia, und die Metro-Linie 7 hält an der Station Estadio Metropolitano. Eure Verbindung ab Sol findet ihr in der App von Metro de Madrid oder auf <a href="https://www.crtm.es/" target="_blank" rel="noopener">crtm.es</a>.</li>
-        <li><strong>21:00 Uhr</strong> · <strong>Atlético de Madrid – FC Bayern München</strong>, Champions League (Ligaphase), LIVE auf der großen Leinwand und auf unseren Bildschirmen (in Spanien auf Movistar Plus+). Barça–Aston Villa und die anderen 21-Uhr-Spiele laufen auch, bei Überschneidungen auf verschiedenen Bildschirmen.</li>
+        <li><strong>21:00 Uhr</strong> · <strong>Atlético de Madrid – FC Bayern München</strong>, Champions League (Ligaphase), auf der großen Leinwand gezeigt und auf unseren Bildschirmen (in Spanien auf Movistar Plus+). Barça–Aston Villa und die anderen 21-Uhr-Spiele laufen auch, bei Überschneidungen auf verschiedenen Bildschirmen.</li>
         <li><strong>Nach dem Abpfiff</strong> · Dienstags haben wir bis {tue.closes} Uhr offen. Feiert (oder verarbeitet) das Ergebnis mit anderen Fans, bevor es zurück ins Hotel geht.</li>
       </ul>
-      <h2>Kein Ticket? Schaut bei uns</h2>
+      <h2>Kein Ticket? Das Spiel lief bei uns</h2>
       <p>Das Dubliners liegt in der Calle de Espoz y Mina 7, zwischen Puerta del Sol, Plaza Mayor und dem Barrio de las Letras. Metro: Sol (Linien 1, 2, 3) oder Sevilla (Linie 2). Vor großen Spielen wird es voll – also kommt früh.</p>
-      <h2>Deutsche Klubs diese Woche LIVE</h2>
+      <h2>Deutsche Klubs in jener Woche</h2>
       <ul>
         <li>Dienstag, 3. November · 18:45 Uhr · Galatasaray–Stuttgart · 21:00 Uhr · Atlético–Bayern.</li>
         <li>Mittwoch, 4. November · 21:00 Uhr · Borussia Dortmund–Betis und RB Leipzig–Manchester City.</li>
@@ -64,18 +66,18 @@ const faqLd = {
       </div>
       <h2>FAQ</h2>
       <dl class="faq">
-        <dt><strong>Wann ist heute Anpfiff bei Atlético–Bayern?</strong></dt><dd>Atlético de Madrid gegen FC Bayern München beginnt am Dienstag, 3. November 2026, um 21:00 Uhr Madrider Zeit im Riyadh Air Metropolitano. Das Spiel läuft LIVE im Dubliners an der Puerta del Sol, in Spanien übertragen von Movistar Plus+.</dd>
-        <dt><strong>Wie lange hat das Dubliners heute geöffnet?</strong></dt><dd>Am Dienstag hat das Dubliners von {tue.opens} bis {tue.closes} Uhr geöffnet – ihr könnt also nach dem Abpfiff bleiben.</dd>
+        <dt><strong>Wann war Anpfiff bei Atlético–Bayern?</strong></dt><dd>Atlético de Madrid gegen FC Bayern München beginnt am Dienstag, 3. November 2026, um 21:00 Uhr Madrider Zeit im Riyadh Air Metropolitano. Das Spiel lief im Dubliners an der Puerta del Sol, in Spanien übertragen von Movistar Plus+.</dd>
+        <dt><strong>Wie lange hatte das Dubliners an diesem Tag geöffnet?</strong></dt><dd>Am Dienstag hat das Dubliners von {tue.opens} bis {tue.closes} Uhr geöffnet – ihr könnt also nach dem Abpfiff bleiben.</dd>
       </dl>
       <p class="small">Dubliners Irish Pub · Calle de Espoz y Mina 7, 28012 Madrid · Das Dubliners ist ein unabhängiger Pub und nicht mit der UEFA oder den Vereinen verbunden.</p>
-      <p>In English: <a href={withBase('/bayern-fans-madrid/match-day-live/')} hreflang="en" lang="en">Today: Atlético v Bayern, 21:00 LIVE</a></p>
+      <p>In English: <a href={withBase('/bayern-fans-madrid/match-day-live/')} hreflang="en" lang="en">Played: match day — Atlético v Bayern, 3 November, 21:00</a></p>
       <LinkHub
         heading="h2"
         groups={[
           {
             title: 'Mehr für Bayern-Fans',
             items: [
-              { href: '/de/bayern-fans-madrid/', label: 'Bayern-Fans in Madrid', note: 'Das Spiel LIVE an der Sol' },
+              { href: '/de/bayern-fans-madrid/', label: 'Bayern-Fans in Madrid', note: 'Das Spiel an der Sol' },
               { href: '/de/bayern-fans-madrid/atletico-bayern-wo-schauen/', label: 'Atlético–Bayern: Wo schauen in Madrid?', note: 'Dienstag, 3. November, 21:00 Uhr' },
               { href: '/de/bayern-fans-madrid/spieltag-plan/', label: 'Euer Spieltag-Plan', note: 'Zeiten und Anreise zum Metropolitano' },
               { href: '/de/bayern-fans-madrid/praktische-tipps/', label: '5 Tipps für euren Madrid-Trip', note: 'Zeitzone, Anreise, Öffnungszeiten, Stadionordnung' },

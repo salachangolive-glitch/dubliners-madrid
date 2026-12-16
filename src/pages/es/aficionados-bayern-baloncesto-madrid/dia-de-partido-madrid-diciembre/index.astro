@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -22,7 +23,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Día de partido en Madrid en diciembre: un plan de martes alrededor de Sol',
+  headline: 'Ya se jugó: día de partido en Madrid en diciembre — un plan de martes alrededor de Sol',
   datePublished: '2026-12-09',
   inLanguage: 'es',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -32,8 +33,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Día de partido en Madrid en diciembre: plan de martes alrededor de Sol | Dubliners'}
-  description={'Martes 15 de diciembre de 2026, 20:45 hora de Madrid: Real Madrid–FC Bayern Munich. Paseo por Puerta del Sol y Plaza Mayor, punto de encuentro en Dubliners, a menos de un minuto de Sol; el partido en directo en nuestras pantallas.'}
+  title={'Ya se jugó: Día de partido en Madrid en diciembre — plan de martes alrededor de Sol | Dubliners'}
+  description={'Ya se jugó: martes 15 de diciembre de 2026, 20:45 hora de Madrid: Real Madrid–FC Bayern Munich. Paseo por Puerta del Sol y Plaza Mayor, punto de encuentro en Dubliners, a menos de un minuto de Sol; el partido se jugó en directo en nuestras pantallas.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH, de: PATH_DE }}
@@ -43,11 +44,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Día de partido en Madrid en diciembre'} schema lang="es" />
-      <h1>Día de partido en Madrid en diciembre: un plan de martes alrededor de Sol</h1>
-      <p class="lead">
-        Martes <strong>15 de diciembre de 2026</strong>, salto inicial a las <strong>20:45 hora de Madrid</strong>. EuroLeague, jornada 17, en el Movistar Arena.
-        El día de partido en el centro: un paseo por Puerta del Sol y la Plaza Mayor en temporada de Navidad, luego el punto de encuentro en Dubliners — <strong>a menos de un minuto de Sol</strong> — y vuelta al centro después del partido. ¿Sin entrada para el pabellón? El partido se ve <strong>en directo en nuestras pantallas</strong>.
+      <h1>Ya se jugó: día de partido en Madrid en diciembre — un plan de martes alrededor de Sol</h1>
+      <p class="lead">Ya se jugó: Martes <strong>15 de diciembre de 2026</strong>, salto inicial a las <strong>20:45 hora de Madrid</strong>. EuroLeague, jornada 17, en el Movistar Arena.
+        El día de partido en el centro: un paseo por Puerta del Sol y la Plaza Mayor en temporada de Navidad, luego el punto de encuentro en Dubliners — <strong>a menos de un minuto de Sol</strong> — y vuelta al centro después del partido. Sin entrada para el pabellón: el partido se vio <strong>en directo en nuestras pantallas</strong>.
       </p>
+      <ChronicleCta lang="es" />
       <p class="small">Guía · 9 de diciembre de 2026 · Calle de Espoz y Mina 7 · martes {tue.opens}–{tue.closes}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
@@ -100,9 +101,9 @@ const articleLd = {
         El alumbrado del centro ese martes llega hasta las 00:00; el pub sigue abierto después.
       </p>
 
-      <h2>En directo en nuestras pantallas si os quedáis en Sol</h2>
+      <h2>En directo en nuestras pantallas para quien se quedó en Sol</h2>
       <p>
-        ¿Sin entrada para el pabellón? El Real Madrid–FC Bayern Munich se ve <strong>en directo en nuestras pantallas</strong> en Dubliners — en la <strong>pantalla grande</strong> y en el resto de pantallas de la sala, desde el salto inicial.
+        Sin entrada para el pabellón: el Real Madrid–FC Bayern Munich se vio <strong>en directo en nuestras pantallas</strong> en Dubliners — en la <strong>pantalla grande</strong> y en el resto de pantallas de la sala, desde el salto inicial.
         El mismo punto de encuentro, <strong>a menos de un minuto de Sol</strong>: el paseo de la tarde y el martes por la noche en Sol, no en el Movistar Arena.
       </p>
 

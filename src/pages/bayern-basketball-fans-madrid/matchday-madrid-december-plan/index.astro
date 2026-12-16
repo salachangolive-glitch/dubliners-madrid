@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -21,7 +22,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Matchday in Madrid in December: a Tuesday plan around Sol',
+  headline: 'Played: matchday in Madrid in December — a Tuesday plan around Sol',
   datePublished: '2026-12-09',
   inLanguage: 'en',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -31,8 +32,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Matchday in Madrid in December: a Tuesday plan around Sol | Dubliners'}
-  description={'Tuesday 15 December 2026, 20:45 Madrid time: Real Madrid v FC Bayern Munich. Walk Puerta del Sol and Plaza Mayor, then the Dubliners meeting point, less than a minute from Sol; the game live on our screens.'}
+  title={'Played: Matchday in Madrid in December — a Tuesday plan around Sol | Dubliners'}
+  description={'Played: Tuesday 15 December 2026, 20:45 Madrid time: Real Madrid v FC Bayern Munich. Walk Puerta del Sol and Plaza Mayor, then the Dubliners meeting point, less than a minute from Sol; the game was shown on our screens.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES, de: PATH_DE }}
@@ -42,11 +43,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Matchday in Madrid in December'} schema />
-      <h1>Matchday in Madrid in December: a Tuesday plan around Sol</h1>
-      <p class="lead">
-        Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>. EuroLeague basketball, round 17, at the Movistar Arena.
-        Spend matchday in the centre: a walk around Puerta del Sol and the Plaza Mayor area in the Christmas season, then the meeting point at Dubliners — <strong>less than a minute from Sol</strong> — and back to the centre after the game. No ticket for the hall? The game is <strong>live on our screens</strong>.
+      <h1>Played: matchday in Madrid in December — a Tuesday plan around Sol</h1>
+      <p class="lead">Played: Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>. EuroLeague basketball, round 17, at the Movistar Arena.
+        Matchday in the centre: a walk around Puerta del Sol and the Plaza Mayor area in the Christmas season, then the meeting point at Dubliners — <strong>less than a minute from Sol</strong> — and back to the centre after the game. Without a ticket for the hall: the game was <strong>shown on our screens</strong>.
       </p>
+      <ChronicleCta lang="en" />
       <p class="small">Guide · 9 December 2026 · Calle de Espoz y Mina 7 · Tuesday {tue.opens}–{tue.closes}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
@@ -96,12 +97,12 @@ const articleLd = {
       <p>
         When you leave the Movistar Arena, the same Sol is an easy place to find your group again.
         Dubliners is still the meeting point, <strong>less than a minute from Sol</strong>, until {tue.closes} on Tuesday.
-        Christmas lights in the centre run until 00:00 on this Tuesday; the pub stays open after that.
+        Christmas lights in the centre run until 00:00 that Tuesday; the pub stays open after that.
       </p>
 
-      <h2>Live on our screens if you stay at Sol</h2>
+      <h2>Shown on our screens for those who stayed at Sol</h2>
       <p>
-        No ticket for the hall? Real Madrid v FC Bayern Munich is <strong>live on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
+        Without a ticket for the hall: Real Madrid v FC Bayern Munich was <strong>shown on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
         Same meeting point, <strong>less than a minute from Sol</strong>: the afternoon walk, then Tuesday night at Sol instead of at the Movistar Arena.
       </p>
 

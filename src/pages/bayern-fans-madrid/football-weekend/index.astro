@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import { SITE, withBase } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -11,17 +12,18 @@ const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'Can I watch Bayern v Dortmund in Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Bayern Munich v Borussia Dortmund (Bundesliga) is LIVE at Dubliners on Saturday 31 October at 18:30 Madrid time.' } },
+    { '@type': 'Question', name: 'Can I watch Bayern v Dortmund in Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Bayern Munich v Borussia Dortmund (Bundesliga) was shown at Dubliners on Saturday 31 October at 18:30 Madrid time.' } },
     { '@type': 'Question', name: 'Is Monday 2 November a holiday in Madrid?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, Monday 2 November is a bank holiday in the Madrid region, so many fans arrive for a long weekend before Atlético v Bayern on Tuesday 3 November.' } },
   ],
 };
 ---
 
-<BaseLayout title={'Arrived Early? Bayern v Dortmund & the Weekend LIVE near Sol | Dubliners'} description={'In Madrid before Atlético v Bayern? Watch Bayern v Dortmund (Sat 31 Oct, 18:30) and the whole long weekend LIVE at Dubliners, a few steps from Puerta del Sol.'} path="/bayern-fans-madrid/football-weekend/" lang="en" hreflang={{ en: '/bayern-fans-madrid/football-weekend/', de: '/de/bayern-fans-madrid/fussball-wochenende/' }} ogImage="/images/dubliners-main-room-madrid-v2-1200.webp" extraJsonLd={[faqLd]}>
+<BaseLayout title={'Played: The Weekend before Atlético v Bayern — Bayern v Dortmund shown near Sol | Dubliners'} description={'Played: in Madrid before Atlético v Bayern, Bayern v Dortmund (Sat 31 Oct, 18:30) and the long weekend were shown at Dubliners, a few steps from Puerta del Sol.'} path="/bayern-fans-madrid/football-weekend/" lang="en" hreflang={{ en: '/bayern-fans-madrid/football-weekend/', de: '/de/bayern-fans-madrid/fussball-wochenende/' }} ogImage="/images/dubliners-main-room-madrid-v2-1200.webp" extraJsonLd={[faqLd]}>
   <section class="hero hero-compact">
     <div class="container">
-      <h1>Arrived early? The weekend LIVE, starting with Der Klassiker</h1>
-      <p class="lead">Landed in Madrid days before Atlético v Bayern? Watch Bayern v Dortmund on Saturday and the rest of the long weekend with other fans, a few steps from Puerta del Sol.</p>
+      <h1>Played: the weekend before Atlético v Bayern, starting with Der Klassiker</h1>
+      <p class="lead">Played: fans who landed in Madrid days before Atlético v Bayern could watch Bayern v Dortmund on Saturday and the rest of the long weekend with other fans, a few steps from Puerta del Sol.</p>
+      <ChronicleCta lang="en" />
       <p class="small">Saturday 31 October – Monday 2 November 2026 · Madrid time · Updated 30 October 2026</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Directions</a>
@@ -51,7 +53,7 @@ const faqLd = {
       </ul>
       <p>The full list, including rugby and NHL, is on <a href={withBase('/whats-on/')}>What's On</a>.</p>
       <h2>Then Tuesday: Atlético v Bayern</h2>
-      <p>Atlético de Madrid v FC Bayern München, UEFA Champions League (league phase), <strong>Tuesday 3 November 2026, 21:00 Madrid time</strong>, at the Riyadh Air Metropolitano. No ticket? It's LIVE at Dubliners on our screens, broadcast in Spain on Movistar Plus+. Come early.</p>
+      <p>Atlético de Madrid v FC Bayern München, UEFA Champions League (league phase), <strong>Tuesday 3 November 2026, 21:00 Madrid time</strong>, at the Riyadh Air Metropolitano. No ticket? It was shown at Dubliners on our screens, broadcast in Spain on Movistar Plus+. Come early.</p>
       <h2>Three pubs near Sol</h2>
       <ul>
         <li><strong>Dubliners</strong>: Calle de Espoz y Mina 7, a few steps from Puerta del Sol.</li>
@@ -66,18 +68,18 @@ const faqLd = {
       </div>
       <h2>FAQ</h2>
       <dl class="faq">
-        <dt><strong>Can I watch Bayern v Dortmund in Madrid?</strong></dt><dd>Yes. Bayern Munich v Borussia Dortmund (Bundesliga) is LIVE at Dubliners on Saturday 31 October at 18:30 Madrid time.</dd>
+        <dt><strong>Can I watch Bayern v Dortmund in Madrid?</strong></dt><dd>Yes. Bayern Munich v Borussia Dortmund (Bundesliga) was shown at Dubliners on Saturday 31 October at 18:30 Madrid time.</dd>
         <dt><strong>Is Monday 2 November a holiday in Madrid?</strong></dt><dd>Yes, Monday 2 November is a bank holiday in the Madrid region, so many fans arrive for a long weekend before Atlético v Bayern on Tuesday 3 November.</dd>
       </dl>
       <p class="small">Dubliners Irish Pub · Calle de Espoz y Mina 7, 28012 Madrid · Dubliners is an independent pub, not affiliated with UEFA, the Bundesliga or the clubs.</p>
-      <p>Auf Deutsch: <a href={withBase('/de/bayern-fans-madrid/fussball-wochenende/')} hreflang="de" lang="de">Früh angereist? Das Wochenende LIVE</a></p>
+      <p>Auf Deutsch: <a href={withBase('/de/bayern-fans-madrid/fussball-wochenende/')} hreflang="de" lang="de">Gespielt: das Wochenende vor Atlético–Bayern</a></p>
       <LinkHub
         heading="h2"
         groups={[
           {
             title: 'More for Bayern fans',
             items: [
-              { href: '/bayern-fans-madrid/', label: 'Bayern fans in Madrid', note: 'The match LIVE near Sol' },
+              { href: '/bayern-fans-madrid/', label: 'Bayern fans in Madrid', note: 'The match shown near Sol' },
               { href: '/bayern-fans-madrid/practical-tips/', label: '5 tips for your Madrid trip', note: 'Time zone, travel, hours, stadium rules' },
               { href: '/bayern-fans-madrid/match-day-plan/', label: 'Your match-day plan', note: 'Times and how to reach the Metropolitano' },
               { href: '/bayern-fans-madrid/rivalry-history/', label: 'The story of Atlético v Bayern', note: '1974, 2016 and now 3 November' },

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -18,7 +19,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'From Sol to the Movistar Arena on public transport',
+  headline: 'Played: from Sol to the Movistar Arena on public transport',
   datePublished: '2026-12-08',
   inLanguage: 'en',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -28,8 +29,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'From Sol to the Movistar Arena on public transport | Dubliners'}
-  description={'Tuesday 15 December 2026, 20:45 Madrid time: Real Madrid v FC Bayern Munich at the Movistar Arena. Meeting point at Dubliners, less than a minute from Sol, then Metro Goya, O’Donnell or Cercanías Recoletos — and the game LIVE on our screens.'}
+  title={'Played: From Sol to the Movistar Arena on public transport | Dubliners'}
+  description={'Played: Tuesday 15 December 2026, 20:45 Madrid time: Real Madrid v FC Bayern Munich at the Movistar Arena. Meeting point at Dubliners, less than a minute from Sol, then Metro Goya, O’Donnell or Cercanías Recoletos — and the game was shown on our screens.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES, de: PATH_DE }}
@@ -39,11 +40,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Sol to the Movistar Arena'} schema />
-      <h1>From Sol to the Movistar Arena on public transport</h1>
-      <p class="lead">
-        Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>. EuroLeague basketball, round 17, at the Movistar Arena, Avenida de Felipe II.
-        Use Dubliners as the meeting point — <strong>less than a minute from Sol</strong> — then take public transport to the hall. No journey times are given here: check the Metro de Madrid app or <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> on the day.
+      <h1>Played: from Sol to the Movistar Arena on public transport</h1>
+      <p class="lead">Played: Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>. EuroLeague basketball, round 17, at the Movistar Arena, Avenida de Felipe II.
+        Dubliners was the meeting point — <strong>less than a minute from Sol</strong> — then the public transport to the hall. No journey times are given here: the reference was the Metro de Madrid app or <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> on the day.
       </p>
+      <ChronicleCta lang="en" />
       <p class="small">Guide · 8 December 2026 · Calle de Espoz y Mina 7 · Tuesday {tue.opens}–{tue.closes}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
@@ -99,9 +100,9 @@ const articleLd = {
         Use the same Metro and Cercanías stops in reverse; again, times belong on crtm.es or the Metro app, not here.
       </p>
 
-      <h2>LIVE on our screens if you stay at Sol</h2>
+      <h2>shown on our screens if you stay at Sol</h2>
       <p>
-        Not going to the hall? Real Madrid v FC Bayern Munich is <strong>LIVE on our screens</strong> at Dubliners, on the <strong>big screen</strong> and the other screens in the room, from tip-off.
+        Not going to the hall? Real Madrid v FC Bayern Munich was <strong>shown on our screens</strong> at Dubliners, on the <strong>big screen</strong> and the other screens in the room, from tip-off.
         Same meeting point, <strong>less than a minute from Sol</strong>, for anyone without a seat at the Movistar Arena.
       </p>
 

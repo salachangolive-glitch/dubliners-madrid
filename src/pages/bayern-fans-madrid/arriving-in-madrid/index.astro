@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import { SITE, withBase } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -20,11 +21,12 @@ const faqLd = {
 };
 ---
 
-<BaseLayout title={'Arriving in Madrid: Bayern Fans, Start at Sol | Dubliners'} description={'Just landed for Atlético v Bayern (Tue 3 Nov, 21:00)? Make Sol your base: how to plan your trip, our hours from 12:00 and a match-day plan. Dubliners, Espoz y Mina 7.'} path="/bayern-fans-madrid/arriving-in-madrid/" lang="en" hreflang={{ en: '/bayern-fans-madrid/arriving-in-madrid/', de: '/de/bayern-fans-madrid/ankunft-in-madrid/' }} ogImage="/images/facade.jpg" extraJsonLd={[faqLd]}>
+<BaseLayout title={'Played: Arriving in Madrid — Bayern Fans, Start at Sol | Dubliners'} description={'Played: landing in Madrid for Atlético v Bayern (Tue 3 Nov, 21:00): Sol as the base, how to plan the trip, our hours from 12:00 and a match-day plan. Dubliners, Espoz y Mina 7.'} path="/bayern-fans-madrid/arriving-in-madrid/" lang="en" hreflang={{ en: '/bayern-fans-madrid/arriving-in-madrid/', de: '/de/bayern-fans-madrid/ankunft-in-madrid/' }} ogImage="/images/facade.jpg" extraJsonLd={[faqLd]}>
   <section class="hero hero-compact">
     <div class="container">
-      <h1>Arriving in Madrid for Atlético v Bayern? Start at Sol</h1>
-      <p class="lead">Just landed or stepped off the train? Head for Puerta del Sol first. It is the centre of Madrid, and Dubliners is a few steps away: drop in, get your bearings and plan the days until kick-off.</p>
+      <h1>Played: arriving in Madrid for Atlético v Bayern — start at Sol</h1>
+      <p class="lead">Played: for those landing or stepping off the train for Atlético v Bayern, Puerta del Sol was the first stop. It is the centre of Madrid, and Dubliners is a few steps away: a place to drop in, get your bearings and plan the days before kick-off.</p>
+      <ChronicleCta lang="en" />
       <p class="small">Atlético v Bayern · Tuesday 3 November 2026 · kick-off 21:00 Madrid time · Updated 25 October 2026</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Directions</a>
@@ -48,7 +50,7 @@ const faqLd = {
         <li><strong>12:00</strong>: Dubliners opens. Come early and meet other fans in the centre.</li>
         <li><strong>Before you leave for the stadium</strong>: the match is at the Riyadh Air Metropolitano. Its Metro station is <strong>Estadio Metropolitano (line 7)</strong>; EMT buses 28, 38, 48, 140, 153, 167, E2 and SE721 also serve the area, and the nearest Cercanías station is Coslada. Plan your route from Sol in the Metro de Madrid app or on crtm.es.</li>
         <li><strong>Pack light</strong>: stadium rules forbid bringing in alcohol, flares or pyrotechnics, and objects over 500 g, among other items. Check the latest rules before you go.</li>
-        <li><strong>21:00</strong>: kick-off. No ticket? Watch Atlético v Bayern LIVE with us. In Spain the match is broadcast on Movistar Plus+.</li>
+        <li><strong>21:00</strong>: kick-off. No ticket? Atlético v Bayern was shown with us. In Spain the match is broadcast on Movistar Plus+.</li>
         <li><strong>After the match</strong>: night buses N5 and N6 also serve the stadium area. On Tuesday we are open until 02:00.</li>
       </ul>
       <h2>Where we are</h2>

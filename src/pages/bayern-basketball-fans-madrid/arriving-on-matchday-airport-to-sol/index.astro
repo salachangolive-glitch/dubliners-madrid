@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -32,7 +33,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Arriving on match day: from Barajas airport to Sol before the 20:45 tip-off',
+  headline: 'Played: arriving on match day — from Barajas airport to Sol',
   datePublished: '2026-12-15',
   inLanguage: 'en',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -42,8 +43,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Arriving on match day: from Barajas airport to Sol before 20:45 | Dubliners'}
-  description={'Bayern fans flying into Madrid on Tuesday 15 December 2026: Barajas to Sol before the 20:45 tip-off, drop bags, a short time near Sol, meeting point at Dubliners (less than a minute from Sol). Real Madrid v FC Bayern Munich LIVE on our screens.'}
+  title={'Played: Arriving on match day — from Barajas airport to Sol | Dubliners'}
+  description={'Played: Bayern fans who flew into Madrid on Tuesday 15 December 2026: Barajas to Sol before the 20:45 tip-off, drop bags, a short time near Sol, meeting point at Dubliners (less than a minute from Sol). Real Madrid v FC Bayern Munich was shown on our screens.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES, de: PATH_DE }}
@@ -53,11 +54,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Arriving on match day: airport to Sol'} schema />
-      <h1>Arriving on match day: from Barajas airport to Sol before the 20:45 tip-off</h1>
-      <p class="lead">
-        You land on Tuesday <strong>15 December 2026</strong> itself. Real Madrid v FC Bayern Munich, tip-off <strong>20:45 Madrid time</strong>, EuroLeague round 17 at the Movistar Arena.
-        This page is a realistic hop from Adolfo Suárez Madrid-Barajas to the centre: bags down, a short time near Puerta del Sol, the meeting point at Dubliners — <strong>less than a minute from Sol</strong> — then the hall, or the same game <strong>LIVE on our screens</strong>.
+      <h1>Played: arriving on match day — from Barajas airport to Sol</h1>
+      <p class="lead">Played: Some fans landed on Tuesday <strong>15 December 2026</strong> itself. Real Madrid v FC Bayern Munich, tip-off <strong>20:45 Madrid time</strong>, EuroLeague round 17 at the Movistar Arena.
+        The route was a realistic hop from Adolfo Suárez Madrid-Barajas to the centre: bags down, a short time near Puerta del Sol, the meeting point at Dubliners — <strong>less than a minute from Sol</strong> — then the hall, or the same game <strong>shown on our screens</strong>.
       </p>
+      <ChronicleCta lang="en" />
       <p class="small">Guide · 15 December 2026 · Calle de Espoz y Mina 7 · Tuesday {tue.opens}–{tue.closes}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
@@ -71,14 +72,14 @@ const articleLd = {
         Fixture, map and hours sit on the <a href={withBase(HUB)}>Bayern basketball meeting-point hub</a>.
         This page is only Tuesday arrivals through the airport, with the 20:45 clock in mind.
         Landed Monday? Start with
-        <a href={withBase('/bayern-basketball-fans-madrid/arriving-monday-first-evening-near-sol/')}>Arriving Monday? Your first evening in Madrid near Sol</a>.
+        <a href={withBase('/bayern-basketball-fans-madrid/arriving-monday-first-evening-near-sol/')}>Played: arriving on Monday — first evening in Madrid near Sol</a>.
         Tuesday hour by hour from Sol is
-        <a href={withBase('/bayern-basketball-fans-madrid/matchday-tomorrow-tuesday-from-sol/')}>Matchday tomorrow: Tuesday hour by hour from Sol</a>.
+        <a href={withBase('/bayern-basketball-fans-madrid/matchday-tomorrow-tuesday-from-sol/')}>Played: matchday, Tuesday 15 December — hour by hour from Sol</a>.
       </p>
 
       <h2>From Barajas to the centre</h2>
       <p>
-        Adolfo Suárez Madrid-Barajas is on Metro, Cercanías and an airport express bus. What we can verify today, without minutes or fares:
+        Adolfo Suárez Madrid-Barajas is on Metro, Cercanías and an airport express bus. What we could verify then, without minutes or fares:
       </p>
       <p>
         Metro <strong>line 8</strong> runs <strong>Nuevos Ministerios–Aeropuerto T4</strong>, as listed on
@@ -132,7 +133,7 @@ const articleLd = {
 
       <h2>Meeting point at Dubliners, less than a minute from Sol</h2>
       <p>
-        Dubliners is the meeting point / Treffpunkt, <strong>less than a minute from Sol</strong>.
+        Dubliners was the meeting point / Treffpunkt, <strong>less than a minute from Sol</strong>.
         We do not run organised fan groups or club meetups. If your people already know the green neon at number 7, that is the street.
         Come here after the airport hop and the bags, then head to the Movistar Arena when you are ready — or stay.
       </p>
@@ -150,7 +151,7 @@ const articleLd = {
       </p>
       <p>
         No ticket for the hall, or a late landing that leaves no time for the arena? Stay at Sol.
-        Real Madrid v FC Bayern Munich is <strong>LIVE on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
+        Real Madrid v FC Bayern Munich was <strong>shown on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
         Same meeting point, <strong>less than a minute from Sol</strong>. We stay open until {tue.closes} on Tuesday.
       </p>
       <ul>
@@ -158,7 +159,7 @@ const articleLd = {
         <li><strong>Centre</strong> — Bags down, then Puerta del Sol. Meeting point at Dubliners, <strong>less than a minute from Sol</strong>. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>.</li>
         <li><strong>Before 20:45</strong> — Meeting point, then Metro Goya (lines 2 and 4) or O’Donnell (line 6); write-up:
           <a href={withBase('/bayern-basketball-fans-madrid/sol-to-movistar-arena-public-transport/')}>From Sol to the Movistar Arena on public transport</a>.</li>
-        <li><strong>20:45</strong> — Tip-off at the Movistar Arena. At Dubliners, the same game <strong>LIVE on our screens</strong> / <strong>big screen</strong>.</li>
+        <li><strong>20:45</strong> — Tip-off at the Movistar Arena. At Dubliners, the same game <strong>shown on our screens</strong> / <strong>big screen</strong>.</li>
         <li><strong>After the game</strong> — Back to Sol:
           <a href={withBase('/bayern-basketball-fans-madrid/after-the-game-back-to-sol/')}>After the game: back to Sol</a>. Dubliners until {tue.closes}.</li>
       </ul>
@@ -168,7 +169,7 @@ const articleLd = {
         <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
       </div>
 
-      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">¿Llegas el día del partido? Del aeropuerto a Sol antes del salto a las 20:45</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Ankunft am Spieltag: vom Flughafen zur Sol vor dem 20:45-Spielbeginn</a>.</p>
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Ya se jugó: llegar el día del partido — del aeropuerto a Sol</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Gespielt: Ankunft am Spieltag — vom Flughafen zur Sol</a>.</p>
       <p class="small">Dubliners is an independent pub, not affiliated with the EuroLeague, Real Madrid or FC Bayern Munich.</p>
     </div>
   </section>

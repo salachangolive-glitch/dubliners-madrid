@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -16,7 +17,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Punto de encuentro Bayern baloncesto en Sol: la tarde de partido hasta el Movistar Arena',
+  headline: 'Ya se jugó: punto de encuentro Bayern baloncesto en Sol — la tarde de partido hasta el Movistar Arena',
   datePublished: '2026-12-01',
   inLanguage: 'es',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -26,8 +27,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Punto de encuentro Bayern baloncesto en Sol | Dubliners'}
-  description={'Martes 15 de diciembre de 2026, 20:45 hora de Madrid: Real Madrid–FC Bayern Munich en el Movistar Arena. Plan de la tarde desde Sol — Dubliners es el punto de encuentro, a menos de un minuto de Sol, con el partido en directo en la pantalla grande.'}
+  title={'Ya se jugó: Punto de encuentro Bayern baloncesto en Sol, 15 dic | Dubliners'}
+  description={'Ya se jugó: martes 15 de diciembre de 2026, 20:45 hora de Madrid: Real Madrid–FC Bayern Munich en el Movistar Arena. Plan de la tarde desde Sol — Dubliners fue el punto de encuentro, a menos de un minuto de Sol, y el partido se jugó en directo en la pantalla grande.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH }}
@@ -37,11 +38,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Punto de encuentro en Sol'} schema lang="es" />
-      <h1>Punto de encuentro Bayern baloncesto en Sol: la tarde de partido hasta el Movistar Arena</h1>
-      <p class="lead">
-        Martes <strong>15 de diciembre de 2026</strong>, salto inicial a las <strong>20:45 hora de Madrid</strong>. EuroLeague, jornada 17, en el Movistar Arena.
-        Este es el plan de la tarde desde Puerta del Sol: quedar en Dubliners — punto de encuentro / meeting point / Treffpunkt, <strong>a menos de un minuto de Sol</strong> — y salir hacia el pabellón, o quedarte a ver el Real Madrid–FC Bayern Munich <strong>en directo en la pantalla grande</strong>.
+      <h1>Ya se jugó: punto de encuentro Bayern baloncesto en Sol — la tarde de partido hasta el Movistar Arena</h1>
+      <p class="lead">Ya se jugó: Martes <strong>15 de diciembre de 2026</strong>, salto inicial a las <strong>20:45 hora de Madrid</strong>. EuroLeague, jornada 17, en el Movistar Arena.
+        Este fue el plan de la tarde desde Puerta del Sol: quedar en Dubliners — punto de encuentro / meeting point / Treffpunkt, <strong>a menos de un minuto de Sol</strong> — y salir hacia el pabellón, o quedarse a ver el Real Madrid–FC Bayern Munich, <strong>en directo en la pantalla grande</strong>.
       </p>
+      <ChronicleCta lang="es" />
       <p class="small">Guía · 1 de diciembre de 2026 · Calle de Espoz y Mina 7 · martes {tue.opens}–{tue.closes}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
@@ -59,7 +60,7 @@ const articleLd = {
       <h2>La tarde del martes 15 de diciembre</h2>
       <ul>
         <li><strong>12:00</strong> — Abre Dubliners. En barra se habla inglés, alemán y español.</li>
-        <li><strong>Tarde</strong> — Dubliners es el punto de encuentro / Treffpunkt. Quedad en el neón verde del número 7, <strong>a menos de un minuto de Sol</strong>.</li>
+        <li><strong>Tarde</strong> — Dubliners fue el punto de encuentro / Treffpunkt. Quedad en el neón verde del número 7, <strong>a menos de un minuto de Sol</strong>.</li>
         <li><strong>Antes de las 20:45</strong> — ¿Vais al Movistar Arena? Salid con margen y consultad la app de Metro de Madrid o <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> el mismo día. Aquí no damos tiempos de trayecto.</li>
         <li><strong>20:45</strong> — Salto inicial. En el pabellón, o <strong>en directo en la pantalla grande</strong> y en nuestras pantallas en Dubliners.</li>
         <li><strong>Después del partido</strong> — La misma parada de Sol sirve para reagruparse. El martes cerramos a las {tue.closes}.</li>
@@ -83,7 +84,7 @@ const articleLd = {
       <h2>Después del partido, de vuelta en Sol</h2>
       <p>
         Al salir del Movistar Arena, las mismas calles junto a Puerta del Sol sirven para encontrar otra vez al grupo. Dubliners sigue siendo el punto de encuentro / Treffpunkt, <strong>a menos de un minuto de Sol</strong>, hasta las {tue.closes} el martes.
-        Si no vais al pabellón, el Real Madrid–FC Bayern Munich se ve <strong>en directo en la pantalla grande</strong> aquí, del salto inicial al último cuarto.
+        Si no vais al pabellón, el Real Madrid–FC Bayern Munich se vio <strong>en directo en la pantalla grande</strong> aquí, del salto inicial al último cuarto.
       </p>
 
       <div class="cta-row">

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -23,7 +24,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Arriving Monday? Your first evening in Madrid near Sol',
+  headline: 'Played: arriving on Monday — first evening in Madrid near Sol',
   datePublished: '2026-12-13',
   inLanguage: 'en',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -33,8 +34,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Arriving Monday? Your first evening in Madrid near Sol | Dubliners'}
-  description={'Bayern fans landing Monday 14 December or Tuesday morning: airport and stations to Sol, a short first evening around Sol and Plaza Mayor, and Dubliners as meeting point — less than a minute from Sol. Real Madrid v FC Bayern Munich LIVE on our screens, Tuesday 15 December 2026, 20:45 Madrid time.'}
+  title={'Played: Arriving on Monday — first evening in Madrid near Sol | Dubliners'}
+  description={'Played: Bayern fans landing Monday 14 December or Tuesday morning: airport and stations to Sol, a short first evening around Sol and Plaza Mayor, and Dubliners as meeting point — less than a minute from Sol. Real Madrid v FC Bayern Munich was shown on our screens, Tuesday 15 December 2026, 20:45.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES, de: PATH_DE }}
@@ -44,11 +45,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Arriving Monday: first evening near Sol'} schema />
-      <h1>Arriving Monday? Your first evening in Madrid near Sol</h1>
-      <p class="lead">
-        Real Madrid v FC Bayern Munich is Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>, EuroLeague round 17 at the Movistar Arena.
-        If you land on <strong>Monday 14 December</strong> or on Tuesday morning, this page is the hop to Puerta del Sol, a short first evening in the centre, and Dubliners as the meeting point, <strong>less than a minute from Sol</strong>.
+      <h1>Played: arriving on Monday — first evening in Madrid near Sol</h1>
+      <p class="lead">Played: Real Madrid v FC Bayern Munich was played on Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>, EuroLeague round 17 at the Movistar Arena.
+        For those landing on <strong>Monday 14 December</strong> or on Tuesday morning, the hop to Puerta del Sol, a short first evening in the centre, and Dubliners as the meeting point, <strong>less than a minute from Sol</strong>.
       </p>
+      <ChronicleCta lang="en" />
       <p class="small">Guide · 13 December 2026 · Calle de Espoz y Mina 7 · Monday {mon.opens}–{mon.closes} · Tuesday {tue.opens}–{tue.closes}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
@@ -62,7 +63,7 @@ const articleLd = {
         Fixture, map and hours sit on the <a href={withBase(HUB)}>Bayern basketball meeting-point hub</a>.
         This page is only arrival: airport or station to Sol, the first evening around the square, then the door for matchday.
         A longer Saturday–Monday walk (Gran Vía, Retiro, Christmas market) is on
-        <a href={withBase('/bayern-basketball-fans-madrid/madrid-weekend-before-the-game/')}>Arriving early? Your Madrid weekend before Real Madrid v Bayern</a>.
+        <a href={withBase('/bayern-basketball-fans-madrid/madrid-weekend-before-the-game/')}>Played: the Madrid weekend before Real Madrid v Bayern</a>.
       </p>
 
       <h2>Airport and stations to Sol</h2>
@@ -94,7 +95,7 @@ const articleLd = {
 
       <h2>Meeting point at Dubliners, less than a minute from Sol</h2>
       <p>
-        On matchday Dubliners is the meeting point / Treffpunkt, <strong>less than a minute from Sol</strong>, from {tue.opens}.
+        On matchday Dubliners was the meeting point / Treffpunkt, <strong>less than a minute from Sol</strong>, from {tue.opens}.
         English and German are welcome at the bar. From here you head to the Movistar Arena on public transport when you are ready — times in the Metro de Madrid app or on
         <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>, not on this page. The hop is on
         <a href={withBase('/bayern-basketball-fans-madrid/sol-to-movistar-arena-public-transport/')}>From Sol to the Movistar Arena on public transport</a>.
@@ -106,13 +107,13 @@ const articleLd = {
         Madrid and Munich share the same clock in December.
       </p>
       <p>
-        No ticket for the hall? You can stay at Sol. Real Madrid v FC Bayern Munich is <strong>LIVE on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
+        Without a ticket for the hall: You can stay at Sol. Real Madrid v FC Bayern Munich was <strong>shown on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
         Same meeting point, <strong>less than a minute from Sol</strong>. We stay open until {tue.closes} on Tuesday.
       </p>
       <ul>
         <li><strong>Monday 14 December</strong> — Airport or station to Sol (crtm.es / Metro app). Short evening: Sol, Plaza Mayor, Christmas lights until 00:00. Dubliners {mon.opens}–{mon.closes}, <strong>less than a minute from Sol</strong>.</li>
         <li><strong>Tuesday morning</strong> — Same hop to Sol. Meeting point from {tue.opens}.</li>
-        <li><strong>20:45</strong> — Tip-off at the Movistar Arena. At Dubliners, the same game <strong>LIVE on our screens</strong>.</li>
+        <li><strong>20:45</strong> — Tip-off at the Movistar Arena. At Dubliners, the same game <strong>shown on our screens</strong>.</li>
       </ul>
 
       <div class="cta-row">
@@ -120,7 +121,7 @@ const articleLd = {
         <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
       </div>
 
-      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">¿Llegas el lunes? Tu primera tarde junto a Sol</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Ankunft am Montag? Euer erster Abend an der Sol</a>.</p>
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Ya se jugó: llegar el lunes — primera tarde junto a Sol</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Gespielt: Ankunft am Montag — erster Abend an der Sol</a>.</p>
       <p class="small">Dubliners is an independent pub, not affiliated with the EuroLeague, Real Madrid or FC Bayern Munich.</p>
     </div>
   </section>

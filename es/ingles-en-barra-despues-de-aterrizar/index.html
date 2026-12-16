@@ -652,6 +652,38 @@ const emailTrackingEnabled = true;
     for (var b = 0; b < boards.length; b++) refreshBoard(boards[b], now, todayYmd);
     var weeks = document.querySelectorAll('[data-home-sports-week]');
     for (var w = 0; w < weeks.length; w++) refreshHomeWeek(weeks[w], now, todayYmd);
+    refreshWeekSummaries(nowMs);
+  }
+  // Weekly summary / Highlights / Destacados (fase 2, 16 Dec 2026): each cited match is a
+  // [data-week-summary-item data-show-until-ms] removed above once the match ends.
+  // Then: drop items whose end has passed (defensive), rebuild separators between the
+  // remaining matches (no loose «·» / «and» / «y») and remove the whole block when none remain.
+  function refreshWeekSummaries(nowMs) {
+    var blocks = document.querySelectorAll('[data-week-summary]');
+    for (var b = 0; b < blocks.length; b++) {
+      var block = blocks[b];
+      var items = Array.prototype.slice.call(block.querySelectorAll('[data-week-summary-item]'));
+      var live = [];
+      for (var i = 0; i < items.length; i++) {
+        var e = Number(items[i].getAttribute('data-show-until-ms'));
+        if (!isFinite(e) || nowMs >= e) {
+          if (items[i].parentNode) items[i].parentNode.removeChild(items[i]);
+        } else {
+          live.push(items[i]);
+        }
+      }
+      if (!live.length) { expireEl(block, true); continue; }
+      var seps = Array.prototype.slice.call(block.querySelectorAll('[data-week-summary-sep]'));
+      for (var s = 0; s < seps.length; s++) if (seps[s].parentNode) seps[s].parentNode.removeChild(seps[s]);
+      var join = block.getAttribute('data-week-summary-join') || 'dot';
+      var andWord = block.getAttribute('data-week-summary-and') || 'and';
+      for (var k = 1; k < live.length; k++) {
+        var sep = document.createElement('span');
+        sep.setAttribute('data-week-summary-sep', '');
+        sep.textContent = (join === 'and' && k === live.length - 1) ? (' ' + andWord + ' ') : ' \u00b7 ';
+        live[k].parentNode.insertBefore(sep, live[k]);
+      }
+    }
   }
   window.__dublinersAgendaRefresh = run;
   run();

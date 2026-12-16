@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -31,7 +32,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Staying Wednesday? Last morning near Sol before you head home',
+  headline: 'Played: staying on Wednesday — last morning near Sol before heading home',
   datePublished: '2026-12-14',
   inLanguage: 'en',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -41,8 +42,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Staying Wednesday? Last morning near Sol before you head home | Dubliners'}
-  description={'Bayern fans still in Madrid on Wednesday 16 December: a short walk from Sol (Puerta del Sol, Plaza Mayor, Gran Vía) and public transport to the airport. Dubliners is the meeting point, less than a minute from Sol. Tuesday’s EuroLeague game is LIVE on our screens.'}
+  title={'Played: Staying Wednesday — last morning near Sol before heading home | Dubliners'}
+  description={'Played: Bayern fans still in Madrid on Wednesday 16 December: a short walk from Sol (Puerta del Sol, Plaza Mayor, Gran Vía) and public transport to the airport. Dubliners was the meeting point, less than a minute from Sol; Tuesday’s EuroLeague game was shown on our screens.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES, de: PATH_DE }}
@@ -52,12 +53,12 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Staying Wednesday: last morning near Sol'} schema />
-      <h1>Staying Wednesday? Last morning near Sol before you head home</h1>
-      <p class="lead">
-        The game is Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>, EuroLeague round 17, Real Madrid v FC Bayern Munich at the Movistar Arena.
-        If you are still in Madrid on <strong>Wednesday 16 December</strong>, this page is a short last morning from Puerta del Sol — then public transport to the airport, with no invented minutes or fares.
-        Dubliners remains the meeting point, <strong>less than a minute from Sol</strong>.
+      <h1>Played: staying on Wednesday — last morning near Sol before heading home</h1>
+      <p class="lead">Played: The game was on Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>, EuroLeague round 17, Real Madrid v FC Bayern Munich at the Movistar Arena.
+        For those still in Madrid on <strong>Wednesday 16 December</strong>, this was a short last morning from Puerta del Sol — then public transport to the airport, with no invented minutes or fares.
+        Dubliners was still the meeting point, <strong>less than a minute from Sol</strong>.
       </p>
+      <ChronicleCta lang="en" />
       <p class="small">Guide · 14 December 2026 · Calle de Espoz y Mina 7 · Wednesday {wed.opens}–{wed.closes}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
@@ -70,7 +71,7 @@ const articleLd = {
       <p>
         Fixture, map and hours sit on the <a href={withBase(HUB)}>Bayern basketball meeting-point hub</a>.
         This page is only Wednesday morning: a short walk in the centre, then the airport. Tuesday hour by hour is
-        <a href={withBase('/bayern-basketball-fans-madrid/matchday-tomorrow-tuesday-from-sol/')}>Matchday tomorrow: Tuesday hour by hour from Sol</a>.
+        <a href={withBase('/bayern-basketball-fans-madrid/matchday-tomorrow-tuesday-from-sol/')}>Played: matchday, Tuesday 15 December — hour by hour from Sol</a>.
         After the hall:
         <a href={withBase('/bayern-basketball-fans-madrid/after-the-game-back-to-sol/')}>After the game: back to Sol</a>.
       </p>
@@ -93,7 +94,7 @@ const articleLd = {
 
       <h2>To the airport on public transport</h2>
       <p>
-        Adolfo Suárez Madrid-Barajas is on Metro and Cercanías. What we can verify today, without minutes or fares:
+        Adolfo Suárez Madrid-Barajas is on Metro and Cercanías. What we could verify then, without minutes or fares:
       </p>
       <p>
         Metro <strong>line 8</strong> runs <strong>Nuevos Ministerios–Aeropuerto T4</strong>, as listed on
@@ -125,7 +126,7 @@ const articleLd = {
 
       <h2>Meeting point at Dubliners, less than a minute from Sol</h2>
       <p>
-        Dubliners is the meeting point / Treffpunkt, <strong>less than a minute from Sol</strong>.
+        Dubliners was the meeting point / Treffpunkt, <strong>less than a minute from Sol</strong>.
         We do not run organised fan groups or club meetups. If your people already know the green neon at number 7, that is the street.
         Tuesday we stay open until {tue.closes}. Wednesday {wed.opens}–{wed.closes}.
       </p>
@@ -134,11 +135,11 @@ const articleLd = {
         Madrid and Munich share the same clock in December.
       </p>
       <p>
-        On Tuesday the same game is <strong>LIVE on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
+        On Tuesday the same game was <strong>shown on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
         Same meeting point, <strong>less than a minute from Sol</strong>, before you head home on Wednesday.
       </p>
       <ul>
-        <li><strong>Tuesday 15 December, 20:45</strong> — Tip-off at the Movistar Arena. At Dubliners, the same game <strong>LIVE on our screens</strong> / <strong>big screen</strong>.</li>
+        <li><strong>Tuesday 15 December, 20:45</strong> — Tip-off at the Movistar Arena. At Dubliners, the same game <strong>shown on our screens</strong> / <strong>big screen</strong>.</li>
         <li><strong>Wednesday morning</strong> — Short walk: Puerta del Sol, Plaza Mayor, Gran Vía. Meeting point, <strong>less than a minute from Sol</strong>. Dubliners from {wed.opens}.</li>
         <li><strong>Airport</strong> — Metro line 8 (Nuevos Ministerios–Aeropuerto T4) and Cercanías C-1 (to Aeropuerto T4). Times on crtm.es, metromadrid.es and renfe.com — not on this page.</li>
       </ul>
@@ -148,7 +149,7 @@ const articleLd = {
         <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
       </div>
 
-      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">¿Te quedas el miércoles? Última mañana junto a Sol antes de volver a casa</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Bleibt ihr am Mittwoch? Letzter Vormittag an der Sol, bevor es nach Hause geht</a>.</p>
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Ya se jugó: quedarse el miércoles — última mañana junto a Sol antes de volver a casa</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Gespielt: am Mittwoch geblieben — letzter Vormittag an der Sol vor der Heimreise</a>.</p>
       <p class="small">Dubliners is an independent pub, not affiliated with the EuroLeague, Real Madrid or FC Bayern Munich.</p>
     </div>
   </section>

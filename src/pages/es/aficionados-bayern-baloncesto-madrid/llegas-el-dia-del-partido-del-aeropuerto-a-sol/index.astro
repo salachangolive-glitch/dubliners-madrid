@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -26,7 +27,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: '¿Llegas el día del partido? Del aeropuerto a Sol antes del salto a las 20:45',
+  headline: 'Ya se jugó: llegar el día del partido — del aeropuerto a Sol',
   datePublished: '2026-12-15',
   inLanguage: 'es',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -36,8 +37,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'¿Llegas el día del partido? Del aeropuerto a Sol antes de las 20:45 | Dubliners'}
-  description={'Afición del Bayern que vuela a Madrid el martes 15 de diciembre de 2026: de Barajas a Sol antes del salto a las 20:45, dejar el equipaje, un rato corto junto a Sol, punto de encuentro en Dubliners (a menos de un minuto de Sol). Real Madrid–FC Bayern Munich en directo en nuestras pantallas.'}
+  title={'Ya se jugó: Llegar el día del partido — del aeropuerto a Sol | Dubliners'}
+  description={'Ya se jugó: afición del Bayern que voló a Madrid el martes 15 de diciembre de 2026: de Barajas a Sol antes del salto a las 20:45, dejar el equipaje, un rato corto junto a Sol, punto de encuentro en Dubliners (a menos de un minuto de Sol). Real Madrid–FC Bayern Munich se jugó en directo en nuestras pantallas.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH, de: PATH_DE }}
@@ -47,11 +48,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Llegas el día del partido: aeropuerto a Sol'} schema lang="es" />
-      <h1>¿Llegas el día del partido? Del aeropuerto a Sol antes del salto a las 20:45</h1>
-      <p class="lead">
-        Aterrizáis el martes <strong>15 de diciembre de 2026</strong> mismo. Real Madrid–FC Bayern Munich, salto inicial a las <strong>20:45 hora de Madrid</strong>, EuroLeague jornada 17 en el Movistar Arena.
-        Esta página es el salto realista del aeropuerto Adolfo Suárez Madrid-Barajas al centro: dejar el equipaje, un rato corto en Puerta del Sol, el punto de encuentro en Dubliners — <strong>a menos de un minuto de Sol</strong> — luego el pabellón, o el mismo partido <strong>en directo en nuestras pantallas</strong>.
+      <h1>Ya se jugó: llegar el día del partido — del aeropuerto a Sol</h1>
+      <p class="lead">Ya se jugó: Algunos aficionados aterrizaron el martes <strong>15 de diciembre de 2026</strong> mismo. Real Madrid–FC Bayern Munich, salto inicial a las <strong>20:45 hora de Madrid</strong>, EuroLeague jornada 17 en el Movistar Arena.
+        El salto realista del aeropuerto Adolfo Suárez Madrid-Barajas al centro: dejar el equipaje, un rato corto en Puerta del Sol, el punto de encuentro en Dubliners — <strong>a menos de un minuto de Sol</strong> — luego el pabellón, o el mismo partido <strong>en directo en nuestras pantallas</strong>.
       </p>
+      <ChronicleCta lang="es" />
       <p class="small">Guía · 15 de diciembre de 2026 · Calle de Espoz y Mina 7 · martes {tue.opens}–{tue.closes}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
@@ -65,14 +66,14 @@ const articleLd = {
         La ficha, el mapa y el horario están en la <a href={withBase(HUB)}>guía de aficionados del Bayern de baloncesto</a>.
         Esta página es solo la llegada del martes por el aeropuerto, con el reloj en las 20:45.
         ¿Aterrizasteis el lunes? Empezad por
-        <a href={withBase('/es/aficionados-bayern-baloncesto-madrid/llegas-el-lunes-primera-tarde-junto-a-sol/')}>¿Llegas el lunes? Tu primera tarde junto a Sol</a>.
+        <a href={withBase('/es/aficionados-bayern-baloncesto-madrid/llegas-el-lunes-primera-tarde-junto-a-sol/')}>Ya se jugó: llegar el lunes — primera tarde junto a Sol</a>.
         El martes hora a hora desde Sol está en
-        <a href={withBase('/es/aficionados-bayern-baloncesto-madrid/manana-dia-de-partido-martes-desde-sol/')}>Mañana, día de partido: el martes hora a hora desde Sol</a>.
+        <a href={withBase('/es/aficionados-bayern-baloncesto-madrid/manana-dia-de-partido-martes-desde-sol/')}>Ya se jugó: día de partido, martes 15 de diciembre — hora a hora desde Sol</a>.
       </p>
 
       <h2>De Barajas al centro</h2>
       <p>
-        Adolfo Suárez Madrid-Barajas se alcanza en Metro, Cercanías y un autobús exprés al aeropuerto. Lo que podemos verificar hoy, sin minutos ni tarifas:
+        Adolfo Suárez Madrid-Barajas se alcanza en Metro, Cercanías y un autobús exprés al aeropuerto. Lo que pudimos verificar entonces, sin minutos ni tarifas:
       </p>
       <p>
         El Metro <strong>línea 8</strong> recorre <strong>Nuevos Ministerios–Aeropuerto T4</strong>, según
@@ -126,7 +127,7 @@ const articleLd = {
 
       <h2>Punto de encuentro en Dubliners, a menos de un minuto de Sol</h2>
       <p>
-        Dubliners es el punto de encuentro / Treffpunkt, <strong>a menos de un minuto de Sol</strong>.
+        Dubliners fue el punto de encuentro / Treffpunkt, <strong>a menos de un minuto de Sol</strong>.
         No organizamos grupos de aficionados ni quedadas de peñas. Si los vuestros ya conocen el neón verde del número 7, esa es la calle.
         Venid aquí después del aeropuerto y del equipaje, y salid al Movistar Arena cuando estéis listos — o quedaos.
       </p>
@@ -144,7 +145,7 @@ const articleLd = {
       </p>
       <p>
         ¿Sin entrada para el pabellón, o un aterrizaje tarde sin tiempo para la arena? Quedaos en Sol.
-        El Real Madrid–FC Bayern Munich va <strong>en directo en nuestras pantallas</strong> en Dubliners: en la <strong>pantalla grande</strong> y en el resto de pantallas de la sala, desde el salto inicial.
+        El Real Madrid–FC Bayern Munich se jugó <strong>en directo en nuestras pantallas</strong> en Dubliners: en la <strong>pantalla grande</strong> y en el resto de pantallas de la sala, desde el salto inicial.
         El mismo punto de encuentro, <strong>a menos de un minuto de Sol</strong>. El martes cerramos a las {tue.closes}.
       </p>
       <ul>
@@ -162,7 +163,7 @@ const articleLd = {
         <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
       </div>
 
-      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Arriving on match day: from Barajas airport to Sol before the 20:45 tip-off</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Ankunft am Spieltag: vom Flughafen zur Sol vor dem 20:45-Spielbeginn</a>.</p>
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Played: arriving on match day — from Barajas airport to Sol</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Gespielt: Ankunft am Spieltag — vom Flughafen zur Sol</a>.</p>
       <p class="small">Dubliners es un pub independiente, sin vinculación con la EuroLeague, el Real Madrid ni el FC Bayern Munich.</p>
     </div>
   </section>

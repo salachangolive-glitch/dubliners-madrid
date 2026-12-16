@@ -1,15 +1,17 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import { SITE, withBase } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
 const DE: Record<string, string> = { Monday: 'Montag', Tuesday: 'Dienstag', Wednesday: 'Mittwoch', Thursday: 'Donnerstag', Friday: 'Freitag', Saturday: 'Samstag', Sunday: 'Sonntag' };
-const faqLd = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wann ist Atlético gegen Bayern?", "acceptedAnswer": {"@type": "Answer", "text": "Am Dienstag, 3. November 2026, um 21:00 Uhr Madrider Zeit (Champions League, 4. Spieltag, im Metropolitano)."}}, {"@type": "Question", "name": "Zeigt ihr das Spiel live?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, LIVE auf unseren Bildschirmen."}}, {"@type": "Question", "name": "Wann habt ihr geöffnet?", "acceptedAnswer": {"@type": "Answer", "text": "Montag bis Donnerstag und Sonntag 12:00–02:00 Uhr, Freitag und Samstag 12:00–02:30 Uhr."}}]};
+const faqLd = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wann ist Atlético gegen Bayern?", "acceptedAnswer": {"@type": "Answer", "text": "Am Dienstag, 3. November 2026, um 21:00 Uhr Madrider Zeit (Champions League, 4. Spieltag, im Metropolitano)."}}, {"@type": "Question", "name": "Habt ihr das Spiel gezeigt?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, es lief auf unseren Bildschirmen."}}, {"@type": "Question", "name": "Wann habt ihr geöffnet?", "acceptedAnswer": {"@type": "Answer", "text": "Montag bis Donnerstag und Sonntag 12:00–02:00 Uhr, Freitag und Samstag 12:00–02:30 Uhr."}}]};
 ---
-<BaseLayout title="Bayern-Fans in Madrid: Atlético–Bayern LIVE an der Puerta del Sol | Dubliners" description="Bayern-Fans in Madrid: das Spiel mit anderen Bayern-Fans an der Puerta del Sol schauen – Atlético–Bayern (Di., 3. Nov., 21:00 Uhr). Irish Pub Dubliners, Spiel LIVE. Kommt früh!" path="/de/bayern-fans-madrid/" htmlLang="de" hreflang={{ en: '/bayern-fans-madrid/', de: '/de/bayern-fans-madrid/' }} ogImage="/images/facade.jpg">
+<BaseLayout title="Gespielt: Bayern-Fans in Madrid — Atlético–Bayern, 3. Nov., an der Puerta del Sol | Dubliners" description="Gespielt: Bayern-Fans in Madrid bei Atlético–Bayern (Di., 3. Nov., 21:00 Uhr). Das Spiel lief bei Dubliners, einem Irish Pub an der Puerta del Sol, mit anderen Bayern-Fans." path="/de/bayern-fans-madrid/" htmlLang="de" hreflang={{ en: '/bayern-fans-madrid/', de: '/de/bayern-fans-madrid/' }} ogImage="/images/facade.jpg">
   <section class="hero hero-compact"><div class="container">
-    <h1>Bayern-Fans in Madrid: Atlético–Bayern LIVE an der Puerta del Sol</h1>
-    <p class="lead">Ihr seid für Atlético gegen Bayern in Madrid? Dann kommt zu uns: Dubliners liegt mitten im Zentrum, nur ein paar Schritte von der Puerta del Sol. Hier schaut ihr das Spiel mit anderen Bayern-Fans, stoßt gemeinsam auf den Abend an und seid trotzdem mitten in der Stadt.</p>
+    <h1>Gespielt: Bayern-Fans in Madrid — Atlético–Bayern an der Puerta del Sol</h1>
+    <p class="lead">Gespielt: Atlético gegen Bayern, Dienstag, 3. November 2026. Bei Dubliners, mitten im Zentrum, nur ein paar Schritte von der Puerta del Sol, lief das Spiel, und Bayern-Fans haben es hier gemeinsam geschaut.</p>
+      <ChronicleCta lang="de" />
     <p class="small">Dienstag, 3. November 2026 · Anstoß 21:00 Uhr Madrider Zeit · Champions League im Metropolitano · Stand: 24. Oktober 2026</p>
     <div class="cta-row">
       <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Route zu uns</a>
@@ -17,15 +19,15 @@ const faqLd = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity
     </div>
   </div></section>
   <section class="section"><div class="container prose">
-    <p><strong>Dienstag, 3. November: Atlético–Bayern, Anstoß 21:00 Uhr, LIVE auf der Großbildleinwand bei Dubliners</strong> – euer Treffpunkt an der Puerta del Sol (Calle de Espoz y Mina 7, geöffnet 12:00–02:00 Uhr). Wie ihr zum Stadion und zurück kommt: <a href={withBase('/de/bayern-fans-madrid/atletico-bayern-wo-schauen/')}>Atlético–Bayern: Wo schauen in Madrid?</a></p>
-    <p>Am Dienstag, 3. November 2026, spielt Atlético de Madrid in der Champions League (4. Spieltag) gegen den FC Bayern München – Anstoß 21:00 Uhr Madrider Zeit, im Metropolitano. Ohne Karte oder schon tagsüber in der Stadt? Dubliners ist ein Irish Pub mitten im Zentrum, direkt an der Puerta del Sol, und zeigt das Spiel LIVE.</p>
+    <p><strong>Dienstag, 3. November: Atlético–Bayern, Anstoß 21:00 Uhr, auf der Großbildleinwand bei Dubliners gezeigt</strong> – euer Treffpunkt an der Puerta del Sol (Calle de Espoz y Mina 7, geöffnet 12:00–02:00 Uhr). Wie ihr zum Stadion und zurück kommt: <a href={withBase('/de/bayern-fans-madrid/atletico-bayern-wo-schauen/')}>Atlético–Bayern: Wo schauen in Madrid?</a></p>
+    <p>Am Dienstag, 3. November 2026, spielte Atlético de Madrid in der Champions League (4. Spieltag) gegen den FC Bayern München – Anstoß 21:00 Uhr Madrider Zeit, im Metropolitano. Ohne Karte oder schon tagsüber in der Stadt? Dubliners ist ein Irish Pub mitten im Zentrum, direkt an der Puerta del Sol, und zeigte das Spiel.</p>
     <h2>Mitten im Herzen von Madrid</h2>
     <p>Bildschirme, ein kühles Bier an der Bar, Pub-Essen und jede Menge Vorfreude mit anderen Fans: So fängt ein Champions-League-Abend in Madrid richtig an. Ob ihr euch vor der Fahrt ins Stadion trefft oder ohne Karte den ganzen Abend bei uns bleibt – bei Dubliners seid ihr herzlich willkommen.</p>
     <picture><source type="image/webp" srcset={`${withBase('/images/facade-queue-sm.webp')} 640w, ${withBase('/images/facade-queue.webp')} 1320w`} sizes="(max-width: 800px) 100vw, 720px" /><img class="split-photo landscape" src={withBase('/images/facade-queue.jpg')} width="1320" height="986" loading="lazy" decoding="async" alt="Gäste vor dem Eingang von Dubliners am Abend, Calle de Espoz y Mina 7, nahe der Puerta del Sol" /></picture>
     <h2>Kommt früh</h2>
     <p>Bei großen Spielen lohnt es sich, früher da zu sein. Am Dienstag haben wir ab 12:00 Uhr geöffnet – genug Zeit, um sich in Ruhe zu treffen.</p>
     <h2>Das Spiel</h2>
-    <p>Atlético gegen Bayern LIVE auf unseren Bildschirmen. In Spanien überträgt Movistar Plus+.</p>
+    <p>Atlético gegen Bayern lief auf unseren Bildschirmen. In Spanien überträgt Movistar Plus+.</p>
     <h2>Drei Pubs an der Puerta del Sol</h2>
     <ul>
       <li><strong>Dubliners</strong> – Calle de Espoz y Mina 7, an der Puerta del Sol.</li>
@@ -35,15 +37,15 @@ const faqLd = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity
     <h2>Wo wir sind</h2>
     <p>Calle de Espoz y Mina 7, 28012 Madrid – zwischen Puerta del Sol, Plaza Mayor und dem Barrio de las Letras. Metro: Sol (Linien 1, 2, 3) oder Sevilla (Linie 2).</p>
     <h2>Vom Zentrum zum Metropolitano</h2>
-    <p>Heute ist Spieltag: hier ist <a href={withBase('/de/bayern-fans-madrid/spieltag-live/')}>euer Dienstag Stunde für Stunde, Atlético–Bayern 21:00 Uhr LIVE</a>. Gerade angekommen? Lest <a href={withBase('/de/bayern-fans-madrid/ankunft-in-madrid/')}>Ankunft in Madrid: euer Startpunkt an der Sol</a>. Ihr schaut bei uns? Hier gibt’s <a href={withBase('/de/bayern-fans-madrid/leinwand-und-essen/')}>Bildschirme und Essen am Spieltag</a>. Noch eine Woche: hier ist <a href={withBase('/de/bayern-fans-madrid/spieltag-plan/')}>euer Spieltag-Plan</a>. Erinnerungen an 1974 und 2016? Lest <a href={withBase('/de/bayern-fans-madrid/duell-geschichte/')}>die Geschichte von Atlético–Bayern</a>. Koffer packen? Hier sind <a href={withBase('/de/bayern-fans-madrid/praktische-tipps/')}>5 Tipps für euren Madrid-Trip</a>. Gespielt wird im Riyadh Air Metropolitano. Das Stadion hat eine eigene Metro-Station: <strong>Estadio Metropolitano (Linie 7)</strong>. Außerdem fahren die EMT-Busse 28, 38, 48, 140, 153, 167, E2 und SE721 in die Gegend, nachts die Linien N5 und N6; der nächste Cercanías-Bahnhof ist Coslada. Eure Verbindung ab Sol am Spieltag findet ihr in der App von Metro de Madrid oder auf <a href="https://www.crtm.es/" target="_blank" rel="noopener">crtm.es</a>.</p>
+    <p>Spieltag, Dienstag, 3. November: hier ist <a href={withBase('/de/bayern-fans-madrid/spieltag-live/')}>euer Dienstag Stunde für Stunde, Atlético–Bayern 21:00 Uhr, wie es lief</a>. Gerade angekommen? Lest <a href={withBase('/de/bayern-fans-madrid/ankunft-in-madrid/')}>Ankunft in Madrid: euer Startpunkt an der Sol</a>. Ihr schaut bei uns? Hier gibt’s <a href={withBase('/de/bayern-fans-madrid/leinwand-und-essen/')}>Bildschirme und Essen am Spieltag</a>. Der Spieltag-Plan: hier ist <a href={withBase('/de/bayern-fans-madrid/spieltag-plan/')}>euer Spieltag-Plan</a>. Erinnerungen an 1974 und 2016? Lest <a href={withBase('/de/bayern-fans-madrid/duell-geschichte/')}>die Geschichte von Atlético–Bayern</a>. Koffer packen? Hier sind <a href={withBase('/de/bayern-fans-madrid/praktische-tipps/')}>5 Tipps für euren Madrid-Trip</a>. Gespielt wird im Riyadh Air Metropolitano. Das Stadion hat eine eigene Metro-Station: <strong>Estadio Metropolitano (Linie 7)</strong>. Außerdem fahren die EMT-Busse 28, 38, 48, 140, 153, 167, E2 und SE721 in die Gegend, nachts die Linien N5 und N6; der nächste Cercanías-Bahnhof ist Coslada. Eure Verbindung ab Sol am Spieltag findet ihr in der App von Metro de Madrid oder auf <a href="https://www.crtm.es/" target="_blank" rel="noopener">crtm.es</a>.</p>
     <p>Ihr geht ins Stadion? Laut Stadionordnung sind unter anderem Alkohol, Bengalos bzw. Pyrotechnik und Gegenstände über 500 g verboten. Prüft vor dem Spiel die aktuellen Regeln.</p>
     <h2>Öffnungszeiten</h2>
     <ul>{OPENING_HOURS.map((d) => <li>{DE[d.day]}: {d.opens}–{d.closes} Uhr</li>)}</ul>
     <h2>Madrid vor dem Spiel</h2>
     <p>Von hier aus sind Plaza Mayor, der Mercado de San Miguel, die Gran Vía und der Prado gut zu Fuß erreichbar. Danach einfach zurück an die Sol und in Ruhe das Spiel schauen.</p>
-    <h2>Häufige Fragen</h2><dl class="faq"><dt><strong>Wann ist Atlético gegen Bayern?</strong></dt><dd>Am Dienstag, 3. November 2026, um 21:00 Uhr Madrider Zeit (Champions League, 4. Spieltag, im Metropolitano).</dd><dt><strong>Zeigt ihr das Spiel live?</strong></dt><dd>Ja, LIVE auf unseren Bildschirmen.</dd><dt><strong>Wann habt ihr geöffnet?</strong></dt><dd>Montag bis Donnerstag und Sonntag 12:00–02:00 Uhr, Freitag und Samstag 12:00–02:30 Uhr.</dd></dl>
+    <h2>Häufige Fragen</h2><dl class="faq"><dt><strong>Wann ist Atlético gegen Bayern?</strong></dt><dd>Am Dienstag, 3. November 2026, um 21:00 Uhr Madrider Zeit (Champions League, 4. Spieltag, im Metropolitano).</dd><dt><strong>Habt ihr das Spiel gezeigt?</strong></dt><dd>Ja, es lief auf unseren Bildschirmen.</dd><dt><strong>Wann habt ihr geöffnet?</strong></dt><dd>Montag bis Donnerstag und Sonntag 12:00–02:00 Uhr, Freitag und Samstag 12:00–02:30 Uhr.</dd></dl>
     <p class="small">Dubliners Irish Pub · Calle de Espoz y Mina 7, 28012 Madrid · Dubliners ist ein unabhängiger Pub, ohne Verbindung zur UEFA oder zu den Vereinen.</p>
-    <p>Im Dezember: <a href={withBase('/de/bayern-basketball-fans-madrid/')}>Real Madrid gegen FC Bayern München im Basketball</a> (EuroLeague, Dienstag, 15. Dezember 2026, 20:45 Uhr, Movistar Arena) — Treffpunkt für Bayern-Basketball-Fans, weniger als eine Minute von der Sol. Das ist ein anderer Leitfaden als diese Fußball-Seite.</p>
+    <p>Im Dezember gespielt: <a href={withBase('/de/bayern-basketball-fans-madrid/')}>Real Madrid gegen FC Bayern München im Basketball</a> (EuroLeague, Dienstag, 15. Dezember 2026, 20:45 Uhr, Movistar Arena) — Treffpunkt für Bayern-Basketball-Fans, weniger als eine Minute von der Sol. Das ist ein anderer Leitfaden als diese Fußball-Seite.</p>
     <p>Auf Englisch: <a href={withBase('/bayern-fans-madrid/')} hreflang="en" lang="en">Bayern fans in Madrid</a></p>
     <LinkHub
       heading="h2"
@@ -57,7 +59,7 @@ const faqLd = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity
             { href: '/de/bayern-fans-madrid/spieltag-plan/', label: 'Euer Spieltag-Plan', note: 'Zeiten und Anreise zum Metropolitano' },
             { href: '/de/bayern-fans-madrid/duell-geschichte/', label: 'Die Geschichte von Atlético–Bayern', note: '1974, 2016 und jetzt der 3. November' },
             { href: '/de/bayern-fans-madrid/praktische-tipps/', label: '5 Tipps für euren Madrid-Trip', note: 'Zeitzone, Anreise, Öffnungszeiten, Stadionordnung' },
-            { href: '/de/bayern-fans-madrid/spieltag-live/', label: 'Heute: Atlético–Bayern, 21:00 Uhr LIVE', note: 'Euer Spieltag Stunde für Stunde' },
+            { href: '/de/bayern-fans-madrid/spieltag-live/', label: 'Gespielt: Spieltag — Atlético–Bayern, 3. November', note: 'Euer Spieltag Stunde für Stunde' },
             { href: '/champions-league-bar-madrid/', label: 'Champions League near Sol', note: 'Auf Englisch', hreflang: 'en', lang: 'en' },
             { href: '/es/champions-league-bar-madrid/', label: 'Champions League cerca de Sol', note: 'Auf Spanisch', hreflang: 'es', lang: 'es' },
             { href: '/de/bayern-basketball-fans-madrid/', label: 'Bayern-Basketball-Fans in Madrid', note: 'EuroLeague · Di. 15. Dez., 20:45 Uhr · Movistar Arena · Treffpunkt' },

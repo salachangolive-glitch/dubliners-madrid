@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -22,7 +23,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Después del partido: de vuelta a Sol',
+  headline: 'Ya se jugó: después del partido — de vuelta a Sol',
   datePublished: '2026-12-13',
   inLanguage: 'es',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -32,8 +33,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Después del partido: de vuelta a Sol | Dubliners'}
-  description={'Después del Real Madrid–FC Bayern Munich en el Movistar Arena, martes 15 de diciembre de 2026, 20:45 hora de Madrid: transporte público de vuelta hacia Sol, el centro en Navidad por la noche, y Dubliners como punto de encuentro, a menos de un minuto de Sol. En directo en nuestras pantallas si no tienes entrada.'}
+  title={'Ya se jugó: Después del partido — de vuelta a Sol, Real Madrid–Bayern 15 dic | Dubliners'}
+  description={'Ya se jugó: después del Real Madrid–FC Bayern Munich en el Movistar Arena, martes 15 de diciembre de 2026, 20:45 hora de Madrid: transporte público de vuelta hacia Sol, el centro en Navidad por la noche, y Dubliners como punto de encuentro, a menos de un minuto de Sol.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH, de: PATH_DE }}
@@ -43,11 +44,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Después del partido: de vuelta a Sol'} schema lang="es" />
-      <h1>Después del partido: de vuelta a Sol</h1>
-      <p class="lead">
-        Martes <strong>15 de diciembre de 2026</strong>, salto inicial a las <strong>20:45 hora de Madrid</strong>. Baloncesto EuroLeague, jornada 17, Real Madrid–FC Bayern Munich en el Movistar Arena.
-        Cuando acaba el partido, esta página es el camino de vuelta hacia Puerta del Sol: transporte público en general, el centro en Navidad por la noche, y Dubliners como punto de encuentro, <strong>a menos de un minuto de Sol</strong>.
+      <h1>Ya se jugó: después del partido — de vuelta a Sol</h1>
+      <p class="lead">Ya se jugó: Martes <strong>15 de diciembre de 2026</strong>, salto inicial a las <strong>20:45 hora de Madrid</strong>. Baloncesto EuroLeague, jornada 17, Real Madrid–FC Bayern Munich en el Movistar Arena.
+        Al acabar el partido, el camino de vuelta hacia Puerta del Sol: transporte público en general, el centro en Navidad por la noche, y Dubliners como punto de encuentro, <strong>a menos de un minuto de Sol</strong>.
       </p>
+      <ChronicleCta lang="es" />
       <p class="small">Guía · 13 de diciembre de 2026 · Calle de Espoz y Mina 7 · martes {tue.opens}–{tue.closes}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
@@ -103,12 +104,12 @@ const articleLd = {
         La ruta a pie: <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>.
       </p>
       <p>
-        ¿Sin entrada para el pabellón? No hacía falta salir de Sol. El Real Madrid–FC Bayern Munich se ve <strong>en directo en nuestras pantallas</strong> en Dubliners: en la <strong>pantalla grande</strong> y en el resto de pantallas de la sala, desde el salto inicial.
+        Sin entrada para el pabellón: no hacía falta salir de Sol. El Real Madrid–FC Bayern Munich se vio <strong>en directo en nuestras pantallas</strong> en Dubliners: en la <strong>pantalla grande</strong> y en el resto de pantallas de la sala, desde el salto inicial.
         El mismo punto de encuentro, <strong>a menos de un minuto de Sol</strong>, para quien se quedó en el centro y para quien vuelve del pabellón.
       </p>
       <ul>
         <li><strong>20:45</strong> — Salto inicial en el Movistar Arena. En Dubliners, el mismo partido <strong>en directo en nuestras pantallas</strong>.</li>
-        <li><strong>Después del final</strong> — Transporte público de vuelta hacia Sol (horarios en crtm.es / la app de Metro). Luces de Navidad en el centro hasta las 00:00 este martes.</li>
+        <li><strong>Después del final</strong> — Transporte público de vuelta hacia Sol (horarios en crtm.es / la app de Metro). Luces de Navidad en el centro hasta las 00:00 aquel martes.</li>
         <li><strong>Hasta las {tue.closes}</strong> — Dubliners sigue abierto. Punto de encuentro, <strong>a menos de un minuto de Sol</strong>.</li>
       </ul>
 

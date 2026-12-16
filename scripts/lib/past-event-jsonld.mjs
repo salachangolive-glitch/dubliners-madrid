@@ -6,7 +6,7 @@ export const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
 
 const EVENT_TYPES = new Set(['Event', 'SportsEvent']);
 
-/** DG: keep published + EventScheduled. Bayern until phase 2 (from 16 Dec 2026). */
+/** DG: keep published + EventScheduled. PSV, Viking, Žalgiris only. Bayern left the allowlist in phase 2 (16 Dec 2026). */
 export const PAST_EVENT_JSONLD_ALLOWLIST = [
   '/psv-fans-madrid/',
   '/es/aficionados-psv-madrid/',
@@ -32,7 +32,7 @@ export function normalizePathname(p) {
   return s;
 }
 
-/** Bayern football + basketball (EN/DE/ES) until phase 2. */
+/** Bayern football + basketball (EN/DE/ES). No longer allowlisted since phase 2 (16 Dec 2026); kept for reference only. */
 export function isBayernPath(pathname) {
   const p = normalizePathname(pathname);
   return (
@@ -44,8 +44,7 @@ export function isBayernPath(pathname) {
 
 export function isPastEventJsonLdAllowlisted(pathname) {
   const p = normalizePathname(pathname);
-  if (PAST_EVENT_JSONLD_ALLOWLIST.includes(p)) return true;
-  return isBayernPath(p);
+  return PAST_EVENT_JSONLD_ALLOWLIST.includes(p);
 }
 
 export function isAgendaHubPath(pathname) {

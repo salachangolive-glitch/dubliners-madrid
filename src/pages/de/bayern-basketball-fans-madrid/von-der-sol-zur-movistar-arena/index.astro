@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -18,7 +19,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Von der Sol zur Movistar Arena mit öffentlichen Verkehrsmitteln',
+  headline: 'Gespielt: von der Sol zur Movistar Arena mit öffentlichen Verkehrsmitteln',
   datePublished: '2026-12-08',
   inLanguage: 'de',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -28,8 +29,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Von der Sol zur Movistar Arena mit öffentlichen Verkehrsmitteln | Dubliners'}
-  description={'Dienstag, 15. Dezember 2026, 20:45 Uhr Madrider Zeit: Real Madrid gegen FC Bayern München in der Movistar Arena. Treffpunkt bei Dubliners, weniger als eine Minute von der Puerta del Sol; Metro Goya, O’Donnell oder Cercanías Recoletos; Spiel LIVE auf unseren Bildschirmen.'}
+  title={'Gespielt: Von der Sol zur Movistar Arena mit öffentlichen Verkehrsmitteln | Dubliners'}
+  description={'Gespielt: Dienstag, 15. Dezember 2026, 20:45 Uhr Madrider Zeit: Real Madrid gegen FC Bayern München in der Movistar Arena. Treffpunkt bei Dubliners, weniger als eine Minute von der Puerta del Sol; Metro Goya, O’Donnell oder Cercanías Recoletos; das Spiel lief auf unseren Bildschirmen.'}
   path={PATH}
   htmlLang="de"
   hreflang={{ en: PATH_EN, es: PATH_ES, de: PATH }}
@@ -39,11 +40,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Von der Sol zur Movistar Arena'} schema />
-      <h1>Von der Sol zur Movistar Arena mit öffentlichen Verkehrsmitteln</h1>
-      <p class="lead">
-        Dienstag, <strong>15. Dezember 2026</strong>, Spielbeginn <strong>20:45 Uhr Madrider Zeit</strong>. EuroLeague-Basketball, 17. Spieltag, in der Movistar Arena, Avenida de Felipe II.
-        Dubliners ist der Treffpunkt — <strong>weniger als eine Minute von der Puerta del Sol</strong> — und von dort fahrt ihr mit öffentlichen Verkehrsmitteln zur Halle. Hier stehen keine Fahrzeiten: prüft am Spieltag die App von Metro de Madrid oder <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>.
+      <h1>Gespielt: von der Sol zur Movistar Arena mit öffentlichen Verkehrsmitteln</h1>
+      <p class="lead">Gespielt: Dienstag, <strong>15. Dezember 2026</strong>, Spielbeginn <strong>20:45 Uhr Madrider Zeit</strong>. EuroLeague-Basketball, 17. Spieltag, in der Movistar Arena, Avenida de Felipe II.
+        Dubliners war der Treffpunkt — <strong>weniger als eine Minute von der Puerta del Sol</strong> — und von dort ging es mit öffentlichen Verkehrsmitteln zur Halle. Hier stehen keine Fahrzeiten: am Spieltag galt die App von Metro de Madrid oder <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>.
       </p>
+      <ChronicleCta lang="de" />
       <p class="small">Leitfaden · 8. Dezember 2026 · Calle de Espoz y Mina 7 · Dienstag {tue.opens}–{tue.closes} Uhr</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Route planen</a>
@@ -99,9 +100,9 @@ const articleLd = {
         Dieselben Metro- und Cercanías-Stationen auf dem Rückweg; Fahrzeiten wieder auf crtm.es oder in der Metro-App, nicht hier.
       </p>
 
-      <h2>LIVE auf unseren Bildschirmen, wenn ihr an der Sol bleibt</h2>
+      <h2>auf unseren Bildschirmen, wenn ihr an der Sol bleibt</h2>
       <p>
-        Keine Eintrittskarte für die Halle? Real Madrid gegen FC Bayern München läuft <strong>LIVE auf unseren Bildschirmen</strong> bei Dubliners — auf dem großen Bildschirm und den weiteren Bildschirmen im Raum, ab Spielbeginn.
+        Keine Eintrittskarte für die Halle? Real Madrid gegen FC Bayern München lief <strong>auf unseren Bildschirmen</strong> bei Dubliners — auf dem großen Bildschirm und den weiteren Bildschirmen im Raum, ab Spielbeginn.
         Derselbe Treffpunkt, <strong>weniger als eine Minute von der Puerta del Sol</strong>, für alle, die nicht in die Movistar Arena fahren.
       </p>
 

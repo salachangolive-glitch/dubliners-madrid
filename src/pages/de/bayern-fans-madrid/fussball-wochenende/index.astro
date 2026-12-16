@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import LinkHub from '../../../../components/LinkHub.astro';
 import { SITE, withBase } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -11,17 +12,18 @@ const faqLd = {
   '@type': 'FAQPage',
   inLanguage: 'de',
   mainEntity: [
-    { '@type': 'Question', name: 'Kann ich Bayern gegen Dortmund in Madrid schauen?', acceptedAnswer: { '@type': 'Answer', text: 'Ja. FC Bayern München gegen Borussia Dortmund (Bundesliga) läuft am Samstag, 31. Oktober, um 18:30 Uhr LIVE im Dubliners.' } },
+    { '@type': 'Question', name: 'Kann ich Bayern gegen Dortmund in Madrid schauen?', acceptedAnswer: { '@type': 'Answer', text: 'Ja. FC Bayern München gegen Borussia Dortmund (Bundesliga) läuft am Samstag, 31. Oktober, um 18:30 Uhr im Dubliners.' } },
     { '@type': 'Question', name: 'Ist der 2. November in Madrid ein Feiertag?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, Montag, der 2. November, ist in der Region Madrid Feiertag. Viele Fans machen daraus ein langes Wochenende vor Atlético–Bayern am Dienstag, 3. November.' } },
   ],
 };
 ---
 
-<BaseLayout title="Früh angereist? Bayern–Dortmund & das Wochenende LIVE an der Sol | Dubliners" description="Schon vor Atlético–Bayern in Madrid? Schaut Bayern–Dortmund (Sa., 31. Okt., 18:30 Uhr) und das ganze lange Wochenende LIVE im Dubliners, ein paar Schritte von der Puerta del Sol." path="/de/bayern-fans-madrid/fussball-wochenende/" htmlLang="de" hreflang={{ en: '/bayern-fans-madrid/football-weekend/', de: '/de/bayern-fans-madrid/fussball-wochenende/' }} ogImage="/images/dubliners-main-room-madrid-v2-1200.webp" extraJsonLd={[faqLd]}>
+<BaseLayout title="Gespielt: Das Wochenende vor Atlético–Bayern — Bayern–Dortmund an der Sol | Dubliners" description="Gespielt: schon vor Atlético–Bayern in Madrid — Bayern–Dortmund (Sa., 31. Okt., 18:30 Uhr) und das lange Wochenende liefen im Dubliners, ein paar Schritte von der Puerta del Sol." path="/de/bayern-fans-madrid/fussball-wochenende/" htmlLang="de" hreflang={{ en: '/bayern-fans-madrid/football-weekend/', de: '/de/bayern-fans-madrid/fussball-wochenende/' }} ogImage="/images/dubliners-main-room-madrid-v2-1200.webp" extraJsonLd={[faqLd]}>
   <section class="hero hero-compact">
     <div class="container">
-      <h1>Früh angereist? Das Wochenende LIVE, los geht’s mit dem Klassiker</h1>
-      <p class="lead">Ihr seid schon Tage vor Atlético–Bayern in Madrid? Schaut Bayern gegen Dortmund am Samstag und den Rest des langen Wochenendes mit anderen Fans, ein paar Schritte von der Puerta del Sol.</p>
+      <h1>Gespielt: das Wochenende vor Atlético–Bayern, los ging es mit dem Klassiker</h1>
+      <p class="lead">Gespielt: wer schon Tage vor Atlético–Bayern in Madrid war, konnte Bayern gegen Dortmund am Samstag und den Rest des langen Wochenendes mit anderen Fans schauen, ein paar Schritte von der Puerta del Sol.</p>
+      <ChronicleCta lang="de" />
       <p class="small">Samstag, 31. Oktober – Montag, 2. November 2026 · Madrider Zeit · Aktualisiert am 30. Oktober 2026</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Route planen</a>
@@ -51,7 +53,7 @@ const faqLd = {
       </ul>
       <p>Das komplette Programm, auch Rugby und NHL, findet ihr unter <a href={withBase('/whats-on/')} hreflang="en" lang="en">What's On</a> (auf Englisch).</p>
       <h2>Und dann Dienstag: Atlético–Bayern</h2>
-      <p>Atlético de Madrid – FC Bayern München, UEFA Champions League (Ligaphase), <strong>Dienstag, 3. November 2026, 21:00 Uhr</strong>, im Riyadh Air Metropolitano. Kein Ticket? Das Spiel läuft LIVE im Dubliners auf unseren Bildschirmen, in Spanien übertragen von Movistar Plus+. Kommt früh.</p>
+      <p>Atlético de Madrid – FC Bayern München, UEFA Champions League (Ligaphase), <strong>Dienstag, 3. November 2026, 21:00 Uhr</strong>, im Riyadh Air Metropolitano. Kein Ticket? Das Spiel lief im Dubliners auf unseren Bildschirmen, in Spanien übertragen von Movistar Plus+. Kommt früh.</p>
       <h2>Drei Pubs an der Sol</h2>
       <ul>
         <li><strong>Dubliners</strong>: Calle de Espoz y Mina 7, ein paar Schritte von der Puerta del Sol.</li>
@@ -66,18 +68,18 @@ const faqLd = {
       </div>
       <h2>FAQ</h2>
       <dl class="faq">
-        <dt><strong>Kann ich Bayern gegen Dortmund in Madrid schauen?</strong></dt><dd>Ja. FC Bayern München gegen Borussia Dortmund (Bundesliga) läuft am Samstag, 31. Oktober, um 18:30 Uhr LIVE im Dubliners.</dd>
+        <dt><strong>Kann ich Bayern gegen Dortmund in Madrid schauen?</strong></dt><dd>Ja. FC Bayern München gegen Borussia Dortmund (Bundesliga) läuft am Samstag, 31. Oktober, um 18:30 Uhr im Dubliners.</dd>
         <dt><strong>Ist der 2. November in Madrid ein Feiertag?</strong></dt><dd>Ja, Montag, der 2. November, ist in der Region Madrid Feiertag. Viele Fans machen daraus ein langes Wochenende vor Atlético–Bayern am Dienstag, 3. November.</dd>
       </dl>
       <p class="small">Dubliners Irish Pub · Calle de Espoz y Mina 7, 28012 Madrid · Das Dubliners ist ein unabhängiger Pub und nicht mit der UEFA, der Bundesliga oder den Vereinen verbunden.</p>
-      <p>In English: <a href={withBase('/bayern-fans-madrid/football-weekend/')} hreflang="en" lang="en">Arrived early? The weekend LIVE</a></p>
+      <p>In English: <a href={withBase('/bayern-fans-madrid/football-weekend/')} hreflang="en" lang="en">Played: the weekend before Atlético v Bayern</a></p>
       <LinkHub
         heading="h2"
         groups={[
           {
             title: 'Mehr für Bayern-Fans',
             items: [
-              { href: '/de/bayern-fans-madrid/', label: 'Bayern-Fans in Madrid', note: 'Das Spiel LIVE an der Sol' },
+              { href: '/de/bayern-fans-madrid/', label: 'Bayern-Fans in Madrid', note: 'Das Spiel an der Sol' },
               { href: '/de/bayern-fans-madrid/praktische-tipps/', label: '5 Tipps für euren Madrid-Trip', note: 'Zeitzone, Anreise, Öffnungszeiten, Stadionordnung' },
               { href: '/de/bayern-fans-madrid/spieltag-plan/', label: 'Euer Spieltag-Plan', note: 'Zeiten und Anreise zum Metropolitano' },
               { href: '/de/bayern-fans-madrid/duell-geschichte/', label: 'Die Geschichte von Atlético–Bayern', note: '1974, 2016 und jetzt der 3. November' },

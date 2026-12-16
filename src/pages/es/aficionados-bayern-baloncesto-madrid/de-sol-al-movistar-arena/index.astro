@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -18,7 +19,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'De Sol al Movistar Arena en transporte público',
+  headline: 'Ya se jugó: de Sol al Movistar Arena en transporte público',
   datePublished: '2026-12-08',
   inLanguage: 'es',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -28,8 +29,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'De Sol al Movistar Arena en transporte público | Dubliners'}
-  description={'Martes 15 de diciembre de 2026, 20:45 hora de Madrid: Real Madrid–FC Bayern Munich en el Movistar Arena. Punto de encuentro en Dubliners, a menos de un minuto de Sol; Metro Goya, O’Donnell o Cercanías Recoletos; partido en directo en nuestras pantallas.'}
+  title={'Ya se jugó: De Sol al Movistar Arena en transporte público | Dubliners'}
+  description={'Ya se jugó: martes 15 de diciembre de 2026, 20:45 hora de Madrid: Real Madrid–FC Bayern Munich en el Movistar Arena. Punto de encuentro en Dubliners, a menos de un minuto de Sol; Metro Goya, O’Donnell o Cercanías Recoletos; el partido se jugó en directo en nuestras pantallas.'}
   path={PATH}
   lang="es"
   hreflang={{ en: PATH_EN, es: PATH, de: PATH_DE }}
@@ -39,11 +40,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'De Sol al Movistar Arena'} schema lang="es" />
-      <h1>De Sol al Movistar Arena en transporte público</h1>
-      <p class="lead">
-        Martes <strong>15 de diciembre de 2026</strong>, salto inicial a las <strong>20:45 hora de Madrid</strong>. EuroLeague, jornada 17, en el Movistar Arena, Avenida de Felipe II.
-        Dubliners es el punto de encuentro — <strong>a menos de un minuto de Sol</strong> — y desde ahí salís en transporte público al pabellón. Aquí no damos tiempos de trayecto: consultad la app de Metro de Madrid o <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> el mismo día.
+      <h1>Ya se jugó: de Sol al Movistar Arena en transporte público</h1>
+      <p class="lead">Ya se jugó: Martes <strong>15 de diciembre de 2026</strong>, salto inicial a las <strong>20:45 hora de Madrid</strong>. EuroLeague, jornada 17, en el Movistar Arena, Avenida de Felipe II.
+        Dubliners fue el punto de encuentro — <strong>a menos de un minuto de Sol</strong> — y desde ahí se salía en transporte público al pabellón. Aquí no damos tiempos de trayecto: la referencia era la app de Metro de Madrid o <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> el mismo día.
       </p>
+      <ChronicleCta lang="es" />
       <p class="small">Guía · 8 de diciembre de 2026 · Calle de Espoz y Mina 7 · martes {tue.opens}–{tue.closes}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
@@ -99,9 +100,9 @@ const articleLd = {
         Usad las mismas paradas de Metro y Cercanías a la inversa; otra vez, los horarios están en crtm.es o en la app de Metro, no aquí.
       </p>
 
-      <h2>En directo en nuestras pantallas si os quedáis en Sol</h2>
+      <h2>En directo en nuestras pantallas para quien se quedó en Sol</h2>
       <p>
-        ¿Sin entrada para el pabellón? El Real Madrid–FC Bayern Munich se ve <strong>en directo en nuestras pantallas</strong> en Dubliners, en la <strong>pantalla grande</strong> y en el resto de pantallas de la sala, desde el salto inicial.
+        Sin entrada para el pabellón: el Real Madrid–FC Bayern Munich se vio <strong>en directo en nuestras pantallas</strong> en Dubliners, en la <strong>pantalla grande</strong> y en el resto de pantallas de la sala, desde el salto inicial.
         El mismo punto de encuentro, <strong>a menos de un minuto de Sol</strong>, para quien no vaya al Movistar Arena.
       </p>
 

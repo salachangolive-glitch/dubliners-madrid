@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../../site';
 import { OPENING_HOURS } from '../../../../data/hours';
@@ -22,7 +23,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Nach dem Spiel: zurück zur Sol',
+  headline: 'Gespielt: nach dem Spiel — zurück zur Sol',
   datePublished: '2026-12-13',
   inLanguage: 'de',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -32,8 +33,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Nach dem Spiel: zurück zur Sol | Dubliners'}
-  description={'Nach Real Madrid gegen FC Bayern München in der Movistar Arena, Dienstag, 15. Dezember 2026, 20:45 Uhr Madrider Zeit: mit öffentlichen Verkehrsmitteln zurück zur Sol, Weihnachtsnacht im Zentrum, Treffpunkt bei Dubliners — weniger als eine Minute von der Sol. LIVE auf unseren Bildschirmen, wenn ihr keine Karte habt.'}
+  title={'Gespielt: Nach dem Spiel — zurück zur Sol, Real Madrid gegen Bayern 15. Dez. | Dubliners'}
+  description={'Gespielt: nach Real Madrid gegen FC Bayern München in der Movistar Arena, Dienstag, 15. Dezember 2026, 20:45 Uhr Madrider Zeit: mit öffentlichen Verkehrsmitteln zurück zur Sol, Weihnachtsnacht im Zentrum, Treffpunkt bei Dubliners — weniger als eine Minute von der Sol.'}
   path={PATH}
   htmlLang="de"
   hreflang={{ en: PATH_EN, es: PATH_ES, de: PATH }}
@@ -43,11 +44,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'Nach dem Spiel: zurück zur Sol'} schema />
-      <h1>Nach dem Spiel: zurück zur Sol</h1>
-      <p class="lead">
-        Dienstag, <strong>15. Dezember 2026</strong>, Spielbeginn <strong>20:45 Uhr Madrider Zeit</strong>. EuroLeague-Basketball, 17. Spieltag, Real Madrid gegen FC Bayern München in der Movistar Arena.
-        Wenn das Spiel vorbei ist, geht es hier zurück zur Puerta del Sol — öffentliche Verkehrsmittel allgemein, Weihnachtsnacht im Zentrum, und Dubliners als Treffpunkt, <strong>weniger als eine Minute von der Sol</strong>.
+      <h1>Gespielt: nach dem Spiel — zurück zur Sol</h1>
+      <p class="lead">Gespielt: Dienstag, <strong>15. Dezember 2026</strong>, Spielbeginn <strong>20:45 Uhr Madrider Zeit</strong>. EuroLeague-Basketball, 17. Spieltag, Real Madrid gegen FC Bayern München in der Movistar Arena.
+        Nach dem Spiel ging es zurück zur Puerta del Sol — öffentliche Verkehrsmittel allgemein, Weihnachtsnacht im Zentrum, und Dubliners als Treffpunkt, <strong>weniger als eine Minute von der Sol</strong>.
       </p>
+      <ChronicleCta lang="de" />
       <p class="small">Leitfaden · 13. Dezember 2026 · Calle de Espoz y Mina 7 · Dienstag {tue.opens}–{tue.closes} Uhr</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Route</a>
@@ -103,12 +104,12 @@ const articleLd = {
         Fußweg öffnen: <a href={mapsCta} rel="noopener noreferrer" target="_blank">Route</a>.
       </p>
       <p>
-        Keine Eintrittskarte für die Halle? Dann musstet ihr die Sol gar nicht verlassen. Real Madrid gegen FC Bayern München läuft <strong>LIVE auf unseren Bildschirmen</strong> bei Dubliners — auf der <strong>Großbildleinwand</strong> und den weiteren Bildschirmen im Raum, ab Spielbeginn.
+        Keine Eintrittskarte für die Halle? Dann musstet ihr die Sol gar nicht verlassen. Real Madrid gegen FC Bayern München lief <strong>auf unseren Bildschirmen</strong> bei Dubliners — auf der <strong>Großbildleinwand</strong> und den weiteren Bildschirmen im Raum, ab Spielbeginn.
         Derselbe Treffpunkt, <strong>weniger als eine Minute von der Sol</strong>, für alle, die im Zentrum geblieben sind, und für alle, die aus der Halle zurückkommen.
       </p>
       <ul>
-        <li><strong>20:45 Uhr</strong> — Spielbeginn in der Movistar Arena. Bei Dubliners dasselbe Spiel <strong>LIVE auf unseren Bildschirmen</strong>.</li>
-        <li><strong>Nach dem Ende</strong> — Öffentliche Verkehrsmittel zurück zur Sol (Fahrzeiten auf crtm.es / in der Metro-App). Weihnachtsbeleuchtung im Zentrum bis 00:00 Uhr an diesem Dienstag.</li>
+        <li><strong>20:45 Uhr</strong> — Spielbeginn in der Movistar Arena. Bei Dubliners dasselbe Spiel <strong>auf unseren Bildschirmen</strong>.</li>
+        <li><strong>Nach dem Ende</strong> — Öffentliche Verkehrsmittel zurück zur Sol (Fahrzeiten auf crtm.es / in der Metro-App). Weihnachtsbeleuchtung im Zentrum bis 00:00 Uhr an jenem Dienstag.</li>
         <li><strong>Bis {tue.closes} Uhr</strong> — Dubliners bleibt offen. Treffpunkt, <strong>weniger als eine Minute von der Sol</strong>.</li>
       </ul>
 

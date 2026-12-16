@@ -58,20 +58,49 @@ describe('filterLiveExtraJsonLd', () => {
     const out = filterLiveExtraJsonLd([kick], new Date('2026-12-15T12:00:00+01:00'), '/psv-fans-madrid/');
     assert.equal(out.length, 1);
   });
-  it('keeps Bayern basketball until phase 2', () => {
+  it('drops past Bayern basketball SportsEvent since phase 2', () => {
     const out = filterLiveExtraJsonLd(
       [kick],
-      new Date('2026-12-15T12:00:00+01:00'),
+      new Date('2026-12-16T12:00:00+01:00'),
       '/de/bayern-basketball-fans-madrid/',
     );
-    assert.equal(out.length, 1);
+    assert.equal(out.length, 0);
+  });
+  it('drops past Bayern football SportsEvent since phase 2', () => {
+    for (const p of ['/bayern-fans-madrid/', '/de/bayern-fans-madrid/', '/es/donde-ver-atletico-bayern-madrid/']) {
+      const out = filterLiveExtraJsonLd([kick], new Date('2026-12-16T12:00:00+01:00'), p);
+      assert.equal(out.length, 0, p);
+    }
   });
 });
 
 describe('allowlist + titles', () => {
-  it('allowlists Žalgiris LT and Bayern ES', () => {
-    assert.equal(isPastEventJsonLdAllowlisted('/lt/zalgiris-fans-madrid/'), true);
-    assert.equal(isPastEventJsonLdAllowlisted('/es/donde-ver-atletico-bayern-madrid/'), true);
+  it('allowlists PSV, Viking and Žalgiris, but no longer Bayern (phase 2)', () => {
+    for (const p of [
+      '/psv-fans-madrid/',
+      '/es/aficionados-psv-madrid/',
+      '/nl/psv-fans-madrid/',
+      '/viking-fans-madrid/',
+      '/es/aficionados-viking-madrid/',
+      '/no/viking-fans-madrid/',
+      '/zalgiris-fans-madrid/',
+      '/es/aficionados-zalgiris-madrid/',
+      '/lt/zalgiris-fans-madrid/',
+    ]) {
+      assert.equal(isPastEventJsonLdAllowlisted(p), true, p);
+    }
+    for (const p of [
+      '/bayern-fans-madrid/',
+      '/bayern-fans-madrid/match-day-live/',
+      '/de/bayern-fans-madrid/',
+      '/es/donde-ver-atletico-bayern-madrid/',
+      '/bayern-basketball-fans-madrid/',
+      '/de/bayern-basketball-fans-madrid/',
+      '/es/aficionados-bayern-baloncesto-madrid/',
+      '/es/aficionados-bayern-baloncesto-madrid/previa-euroleague-real-madrid-bayern/',
+    ]) {
+      assert.equal(isPastEventJsonLdAllowlisted(p), false, p);
+    }
     assert.equal(isPastEventJsonLdAllowlisted('/chelsea-liverpool-saturday-lunchtime-sol-5-december/'), false);
   });
   it('prefixes title unless already chronicle', () => {

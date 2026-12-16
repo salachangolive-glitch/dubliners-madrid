@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -20,7 +21,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Matchday tomorrow: Tuesday hour by hour from Sol',
+  headline: 'Played: matchday, Tuesday 15 December — hour by hour from Sol',
   datePublished: '2026-12-14',
   inLanguage: 'en',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -30,8 +31,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'Matchday tomorrow: Tuesday hour by hour from Sol | Dubliners'}
-  description={'Tomorrow is Tuesday 15 December 2026: Real Madrid v FC Bayern Munich, 20:45 Madrid time. Hour by hour from Sol — afternoon in the centre, meeting point at Dubliners (less than a minute from Sol), then the Movistar Arena, or LIVE on our screens.'}
+  title={'Played: Matchday, Tuesday 15 Dec — hour by hour from Sol | Dubliners'}
+  description={'Played: Tuesday 15 December 2026, Real Madrid v FC Bayern Munich, 20:45 Madrid time. Hour by hour from Sol — afternoon in the centre, meeting point at Dubliners (less than a minute from Sol), then the Movistar Arena, or the game shown on our screens.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES, de: PATH_DE }}
@@ -40,12 +41,12 @@ const articleLd = {
 >
   <section class="hero hero-compact">
     <div class="container">
-      <Breadcrumb current={'Matchday tomorrow: Tuesday from Sol'} schema />
-      <h1>Matchday tomorrow: Tuesday hour by hour from Sol</h1>
-      <p class="lead">
-        Tomorrow is Tuesday <strong>15 December 2026</strong>. Real Madrid v FC Bayern Munich, tip-off <strong>20:45 Madrid time</strong>, EuroLeague round 17 at the Movistar Arena.
-        This page is the Tuesday clock from Puerta del Sol: afternoon in the centre, the meeting point at Dubliners — <strong>less than a minute from Sol</strong> — then the hall, or the same game <strong>LIVE on our screens</strong> if you have no ticket.
+      <Breadcrumb current={'Played: matchday, Tuesday 15 December, from Sol'} schema />
+      <h1>Played: matchday, Tuesday 15 December — hour by hour from Sol</h1>
+      <p class="lead">Played: The matchday was Tuesday <strong>15 December 2026</strong>. Real Madrid v FC Bayern Munich, tip-off <strong>20:45 Madrid time</strong>, EuroLeague round 17 at the Movistar Arena.
+        This was the Tuesday clock from Puerta del Sol: afternoon in the centre, the meeting point at Dubliners — <strong>less than a minute from Sol</strong> — then the hall, or the same game <strong>shown on our screens</strong> for those with no ticket.
       </p>
+      <ChronicleCta lang="en" />
       <p class="small">Guide · 14 December 2026 · Calle de Espoz y Mina 7 · Tuesday {tue.opens}–{tue.closes}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
@@ -57,11 +58,11 @@ const articleLd = {
     <div class="container prose">
       <p>
         Fixture, map and hours sit on the <a href={withBase(HUB)}>Bayern basketball meeting-point hub</a>.
-        This page is only Tuesday, in order: afternoon around Sol, the door before tip-off, public transport to the Movistar Arena, and LIVE at Dubliners if you stay.
+        This page is only Tuesday, in order: afternoon around Sol, the door before tip-off, public transport to the Movistar Arena, and the game shown at Dubliners for those who stayed.
         A wider December walk (Plaza Mayor, Christmas lights) is on
         <a href={withBase('/bayern-basketball-fans-madrid/matchday-madrid-december-plan/')}>Matchday in Madrid in December: a Tuesday plan around Sol</a>.
-        Landing Monday? Start with
-        <a href={withBase('/bayern-basketball-fans-madrid/arriving-monday-first-evening-near-sol/')}>Arriving Monday? Your first evening in Madrid near Sol</a>.
+        Landed on Monday? Start with
+        <a href={withBase('/bayern-basketball-fans-madrid/arriving-monday-first-evening-near-sol/')}>Played: arriving on Monday — first evening in Madrid near Sol</a>.
       </p>
 
       <h2>From {tue.opens} — afternoon around Sol</h2>
@@ -77,7 +78,7 @@ const articleLd = {
 
       <h2>Meeting point at Dubliners before the game</h2>
       <p>
-        Before 20:45, Dubliners is the meeting point / Treffpunkt, <strong>less than a minute from Sol</strong>.
+        Before 20:45, Dubliners was the meeting point / Treffpunkt, <strong>less than a minute from Sol</strong>.
         Come here after the afternoon in the centre, use the door at number 7, then head to the Movistar Arena when you are ready — or stay.
         Same door the whole Tuesday, from {tue.opens}.
       </p>
@@ -95,13 +96,13 @@ const articleLd = {
         Madrid and Munich share the same clock in December.
       </p>
 
-      <h2>20:45 — tip-off, or LIVE on our screens</h2>
+      <h2>20:45 — tip-off, or shown on our screens</h2>
       <p>
-        At 20:45 the game starts at the Movistar Arena. No ticket for the hall? Stay at Sol.
-        Real Madrid v FC Bayern Munich is <strong>LIVE on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
+        At 20:45 the game started at the Movistar Arena. Without a ticket for the hall: Stay at Sol.
+        Real Madrid v FC Bayern Munich was <strong>shown on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
         Same meeting point, <strong>less than a minute from Sol</strong>. We stay open until {tue.closes} on Tuesday.
         The stay-at-Sol write-up is
-        <a href={withBase('/bayern-basketball-fans-madrid/no-ticket-watch-live-near-sol/')}>No ticket? Watch Real Madrid–Bayern LIVE near Sol</a>.
+        <a href={withBase('/bayern-basketball-fans-madrid/no-ticket-watch-live-near-sol/')}>Played: no ticket? Real Madrid–Bayern was shown near Sol</a>.
       </p>
       <p>
         After the hall, the way back toward Sol is
@@ -111,7 +112,7 @@ const articleLd = {
         <li><strong>{tue.opens}</strong> — Dubliners opens. Meeting point, <strong>less than a minute from Sol</strong>. Afternoon on foot around Puerta del Sol.</li>
         <li><strong>Afternoon</strong> — Centre / Sol, then the green neon at Espoz y Mina 7. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>.</li>
         <li><strong>Before 20:45</strong> — Meeting point at Dubliners, then Metro Goya (lines 2 and 4) or O’Donnell (line 6); times on <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>.</li>
-        <li><strong>20:45</strong> — Tip-off at the Movistar Arena. At Dubliners, the same game <strong>LIVE on our screens</strong> / <strong>big screen</strong>.</li>
+        <li><strong>20:45</strong> — Tip-off at the Movistar Arena. At Dubliners, the same game <strong>shown on our screens</strong> / <strong>big screen</strong>.</li>
         <li><strong>After the game</strong> — Back to Sol. Dubliners until {tue.closes}.</li>
       </ul>
 
@@ -120,7 +121,7 @@ const articleLd = {
         <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
       </div>
 
-      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Mañana, día de partido: el martes hora a hora desde Sol</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Morgen ist Spieltag: Dienstag Stunde für Stunde von der Sol</a>.</p>
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Ya se jugó: día de partido, martes 15 de diciembre — hora a hora desde Sol</a>. Auf Deutsch: <a href={withBase(PATH_DE)} hreflang="de">Gespielt: Spieltag, Dienstag 15. Dezember — Stunde für Stunde von der Sol</a>.</p>
       <p class="small">Dubliners is an independent pub, not affiliated with the EuroLeague, Real Madrid or FC Bayern Munich.</p>
     </div>
   </section>

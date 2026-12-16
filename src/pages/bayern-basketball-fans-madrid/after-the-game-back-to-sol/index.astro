@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { OPENING_HOURS } from '../../../data/hours';
@@ -22,7 +23,7 @@ const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'After the game: back to Sol',
+  headline: 'Played: after the game — back to Sol',
   datePublished: '2026-12-13',
   inLanguage: 'en',
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
@@ -32,8 +33,8 @@ const articleLd = {
 ---
 
 <BaseLayout
-  title={'After the game: back to Sol | Dubliners'}
-  description={'After Real Madrid v FC Bayern Munich at the Movistar Arena, Tuesday 15 December 2026, 20:45 Madrid time: public transport back toward Sol, Christmas night in the centre, and Dubliners as meeting point — less than a minute from Sol. LIVE on our screens if you have no ticket.'}
+  title={'Played: After the game — back to Sol, Real Madrid v Bayern 15 Dec | Dubliners'}
+  description={'Played: after Real Madrid v FC Bayern Munich at the Movistar Arena, Tuesday 15 December 2026, 20:45 Madrid time: public transport back toward Sol, Christmas night in the centre, and Dubliners as meeting point — less than a minute from Sol.'}
   path={PATH}
   lang="en"
   hreflang={{ en: PATH, es: PATH_ES, de: PATH_DE }}
@@ -43,11 +44,11 @@ const articleLd = {
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current={'After the game: back to Sol'} schema />
-      <h1>After the game: back to Sol</h1>
-      <p class="lead">
-        Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>. EuroLeague basketball, round 17, Real Madrid v FC Bayern Munich at the Movistar Arena.
-        When the game ends, this page is the way back toward Puerta del Sol — public transport in general, Christmas night in the centre, and Dubliners as the meeting point, <strong>less than a minute from Sol</strong>.
+      <h1>Played: after the game — back to Sol</h1>
+      <p class="lead">Played: Tuesday <strong>15 December 2026</strong>, tip-off <strong>20:45 Madrid time</strong>. EuroLeague basketball, round 17, Real Madrid v FC Bayern Munich at the Movistar Arena.
+        When the game ended, the way back toward Puerta del Sol — public transport in general, Christmas night in the centre, and Dubliners as the meeting point, <strong>less than a minute from Sol</strong>.
       </p>
+      <ChronicleCta lang="en" />
       <p class="small">Guide · 13 December 2026 · Calle de Espoz y Mina 7 · Tuesday {tue.opens}–{tue.closes}</p>
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Directions</a>
@@ -92,7 +93,7 @@ const articleLd = {
         Walk the square if you want the lights. Then one street is enough for the meeting point: leave toward Carrera de San Jerónimo / Sevilla, into Calle de Espoz y Mina, green neon at number 7.
         A longer Tuesday walk around Sol and Plaza Mayor is on
         <a href={withBase('/bayern-basketball-fans-madrid/matchday-madrid-december-plan/')}>Matchday in Madrid in December: a Tuesday plan around Sol</a>.
-        This page stays with the night after tip-off.
+        This page stays with the night after tip-off of 15 December.
       </p>
 
       <h2>Meeting point at Dubliners, less than a minute from Sol</h2>
@@ -103,12 +104,12 @@ const articleLd = {
         Open the walking route with <a href={mapsCta} rel="noopener noreferrer" target="_blank">Directions</a>.
       </p>
       <p>
-        No ticket for the hall? You never had to leave Sol. Real Madrid v FC Bayern Munich is <strong>LIVE on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
+        Without a ticket for the hall: You never had to leave Sol. Real Madrid v FC Bayern Munich was <strong>shown on our screens</strong> at Dubliners — on the <strong>big screen</strong> and the other screens in the room, from tip-off.
         Same meeting point, <strong>less than a minute from Sol</strong>, for anyone who stayed in the centre and for anyone coming back from the arena.
       </p>
       <ul>
-        <li><strong>20:45</strong> — Tip-off at the Movistar Arena. At Dubliners, the same game <strong>LIVE on our screens</strong>.</li>
-        <li><strong>After the final</strong> — Public transport back toward Sol (times on crtm.es / the Metro app). Christmas lights in the centre until 00:00 on this Tuesday.</li>
+        <li><strong>20:45</strong> — Tip-off at the Movistar Arena. At Dubliners, the same game <strong>shown on our screens</strong>.</li>
+        <li><strong>After the final</strong> — Public transport back toward Sol (times on crtm.es / the Metro app). Christmas lights in the centre until 00:00 that Tuesday.</li>
         <li><strong>Until {tue.closes}</strong> — Dubliners stays open. Meeting point, <strong>less than a minute from Sol</strong>.</li>
       </ul>
 

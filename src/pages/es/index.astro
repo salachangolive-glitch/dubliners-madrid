@@ -17,6 +17,9 @@ import { SITE, withBase } from '../../site';
 import { hoursSummary } from '../../data/hours';
 
 import { madridToday } from '../../data/fixtures';
+import { liveWeekSummaryMatches } from '../../lib/weekSummary';
+import WeekSummaryMatches from '../../components/WeekSummaryMatches.astro';
+
 const todayKey = madridToday();
 const title = 'Pub irlandés Madrid, a menos de un minuto de Sol — Dubliners';
 const description =
@@ -140,9 +143,10 @@ const description =
             Deporte en directo (mar 24–dom 29 nov, hora de Madrid), en directo en nuestras pantallas: <strong>Real Madrid–PSV</strong> martes 24 a las 21:00 (Champions, punto de encuentro) · <strong>Atlético–Viking</strong> miércoles 25 a las 21:00 (Champions, punto de encuentro) · <strong>Arsenal–Man City</strong> domingo 29 a las 17:30 (Premier). También rugby: <a href={withBase('/es/rugby-nations-finals-fin-de-semana-sol/')}>seis pruebas Nations Championship 27–29</a> en el cuadro. Confirmados en pantallas; si coinciden, pantallas distintas.
           </p>
         )}
-        {todayKey >= '2026-12-13' && todayKey <= '2026-12-20' && (
-          <p data-show-until="2026-12-20">
-            Deporte en directo esta semana (lun 14–dom 20 dic, hora de Madrid), en directo en nuestras pantallas: EuroLeague <strong>Real Madrid–FC Bayern Munich</strong> martes 15 a las 20:45 (punto de encuentro / Treffpunkt) · LaLiga <strong>Barcelona–Real Sociedad</strong> sábado 19 a las 21:00 y <strong>Deportivo–Real Madrid</strong> domingo 20 a las 21:00. Lista completa en <a href={withBase('/es/partidos/')}>Partidos</a>.
+        {todayKey >= '2026-12-13' && todayKey <= '2026-12-20' &&
+          liveWeekSummaryMatches().length > 0 && (
+          <p data-show-until="2026-12-20" data-week-summary="summary" data-week-summary-join="and" data-week-summary-and="y">
+            Deporte en directo esta semana (lun 14–dom 20 dic, hora de Madrid), en directo en nuestras pantallas: <WeekSummaryMatches id="summary" lang="es" />. Lista completa en <a href={withBase('/es/partidos/')}>Partidos</a>.
           </p>
         )}
         <div class="cta-row">

@@ -17,6 +17,9 @@ import { SITE, withBase } from '../site';
 import { hoursSummary } from '../data/hours';
 
 import { madridToday } from '../data/fixtures';
+import { liveWeekSummaryMatches } from '../lib/weekSummary';
+import WeekSummaryMatches from '../components/WeekSummaryMatches.astro';
+
 const todayKey = madridToday();
 const title = 'Irish Pub Madrid, less than a minute from Sol — Dubliners';
 const description =
@@ -136,9 +139,10 @@ const description =
             Live sports (Tue 24–Sun 29 Nov, Madrid time), live on our screens: <strong>Real Madrid–PSV</strong> Tuesday 24 at 21:00 (Champions, meeting point) · <strong>Atlético–Viking</strong> Wednesday 25 at 21:00 (Champions, meeting point) · <strong>Arsenal–Man City</strong> Sunday 29 at 17:30 (Premier). Also rugby: <a href={withBase('/rugby-nations-finals-weekend-madrid/')}>six Nations Championship Tests Fri–Sun 27–29</a> on the fixture board. Confirmed on our screens; clashes go on different screens.
           </p>
         )}
-        {todayKey >= '2026-12-13' && todayKey <= '2026-12-20' && (
-          <p data-show-until="2026-12-20">
-            This week’s live sports (Mon 14–Sun 20 Dec, Madrid time), LIVE on our screens: EuroLeague <strong>Real Madrid–FC Bayern Munich</strong> Tuesday 15 at 20:45 (meeting point / Treffpunkt) · LaLiga <strong>Barcelona–Real Sociedad</strong> Saturday 19 at 21:00 and <strong>Deportivo–Real Madrid</strong> Sunday 20 at 21:00. Full list on <a href={withBase('/whats-on/')}>What’s On</a>.
+        {todayKey >= '2026-12-13' && todayKey <= '2026-12-20' &&
+          liveWeekSummaryMatches().length > 0 && (
+          <p data-show-until="2026-12-20" data-week-summary="summary" data-week-summary-join="and" data-week-summary-and="and">
+            This week’s live sports (Mon 14–Sun 20 Dec, Madrid time), LIVE on our screens: <WeekSummaryMatches id="summary" lang="en" />. Full list on <a href={withBase('/whats-on/')}>What’s On</a>.
           </p>
         )}
         <div class="cta-row">

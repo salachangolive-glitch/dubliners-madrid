@@ -1,0 +1,22 @@
+---
+/**
+ * Match list inside the weekly summary / Highlights / Destacados.
+ * One <span data-week-summary-item data-show-until-ms> per match + separator spans.
+ */
+import {
+  liveWeekSummaryMatches,
+  weekSummarySeparator,
+  type WeekSummaryId,
+  type WeekSummaryLang,
+} from '../lib/weekSummary';
+
+interface Props {
+  id: WeekSummaryId;
+  lang: WeekSummaryLang;
+}
+const { id, lang } = Astro.props;
+const items = liveWeekSummaryMatches();
+---
+{items.map((m, i) => (
+  <Fragment>{i > 0 && <span data-week-summary-sep>{weekSummarySeparator(id, lang, i, items.length)}</span>}<span data-week-summary-item data-week-summary-key={m.key} data-show-until-ms={String(m.endMs)} set:html={m.html[id][lang]} /></Fragment>
+))}

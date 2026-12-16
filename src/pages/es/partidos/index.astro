@@ -9,7 +9,10 @@ import HomeShotsNight16Dec from '../../../components/HomeShotsNight16Dec.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import { SITE, withBase, absUrl } from '../../../site';
 import { agendaAt, sportsEventsJsonLd } from '../../../data/fixtures';
+import { liveWeekSummaryMatches } from '../../../lib/weekSummary';
 import { NYE_LINK } from '../../../data/nye-sol-2026';
+import WeekSummaryMatches from '../../../components/WeekSummaryMatches.astro';
+
 const title =
   'Partidos: deporte en directo en un pub irlandés y bar deportivo cerca de Sol';
 const description =
@@ -47,17 +50,16 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
 
   <section class="section">
     <div class="container">
-      {todayKey >= '2026-12-13' && todayKey <= '2026-12-20' && (
-        <>
+      {todayKey >= '2026-12-13' && todayKey <= '2026-12-20' &&
+        liveWeekSummaryMatches().length > 0 && (
+        <div data-show-until="2026-12-20" data-week-summary="highlights" data-week-summary-join="dot">
           <h2>Deporte en directo esta semana — lun 14–dom 20 dic</h2>
           <p>
             Todos los partidos listados están en directo en nuestras pantallas (hora de Madrid). Destacados:
-            {' '}<strong>Real Madrid vs FC Bayern Munich</strong> mar 15, 20:45 (baloncesto EuroLeague — punto de encuentro / Treffpunkt para afición alemana e inglesa) ·
-            {' '}<strong>Barcelona vs Real Sociedad</strong> sáb 19, 21:00 ·
-            {' '}<strong>Deportivo vs Real Madrid</strong> dom 20, 21:00.
+            {' '}<WeekSummaryMatches id="highlights" lang="es" />.
             Lista completa en la tabla de abajo.
           </p>
-        </>
+        </div>
       )}
       <FixtureBoard lang="es" today={today} upcoming={upcoming} />
       <p class="fx-note">
@@ -114,9 +116,10 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
           Deporte en directo (mar 24–dom 29 nov, hora de Madrid), en directo en nuestras pantallas: <strong>Real Madrid–PSV</strong> martes 24 a las 21:00 (Champions, punto de encuentro) · <strong>Atlético–Viking</strong> miércoles 25 a las 21:00 (Champions, punto de encuentro) · <strong>Arsenal–Man City</strong> domingo 29 a las 17:30 (Premier). Rugby en el cuadro: <a href={withBase('/es/rugby-nations-finals-fin-de-semana-sol/')}>seis pruebas Nations Championship 27–29 nov</a>. Confirmados en pantallas; si coinciden, pantallas distintas.
         </p>
       )}
-      {todayKey >= '2026-12-13' && todayKey <= '2026-12-20' && (
-        <p data-show-until="2026-12-20">
-          Deporte en directo esta semana (lun 14–dom 20 dic, hora de Madrid), en directo en nuestras pantallas: EuroLeague <strong>Real Madrid–FC Bayern Munich</strong> martes 15 a las 20:45 (punto de encuentro / Treffpunkt) · LaLiga <strong>Barcelona–Real Sociedad</strong> sábado 19 a las 21:00 y <strong>Deportivo–Real Madrid</strong> domingo 20 a las 21:00. Lista completa en la tabla de arriba.
+      {todayKey >= '2026-12-13' && todayKey <= '2026-12-20' &&
+        liveWeekSummaryMatches().length > 0 && (
+        <p data-show-until="2026-12-20" data-week-summary="summary" data-week-summary-join="and" data-week-summary-and="y">
+          Deporte en directo esta semana (lun 14–dom 20 dic, hora de Madrid), en directo en nuestras pantallas: <WeekSummaryMatches id="summary" lang="es" />. Lista completa en la tabla de arriba.
         </p>
       )}
       {todayKey <= '2026-11-01' && (

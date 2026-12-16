@@ -13,7 +13,7 @@ El resumen semanal «This week’s live sports (Mon 14–Sun 20 Dec)…» / «De
 | --- | --- | --- |
 | 16 dic 2026, 08:05 | DG | Detecta el fallo en el navegador renderizado en las cuatro páginas. Lo llama issues #42 a #49 (no existen con esos números en este repo; solo hay el #125). |
 | 16 dic 2026, 08:08 | DG | Ordena corregirlo hoy y autoriza hacerlo con la CLI de `gh`, porque los agentes cloud de Cursor no están en el plan. |
-| 16 dic 2026, 08:10–… | Dubliners | Corrige con la CLI de `gh`, compila, prueba, abre PR, fusiona y verifica en vivo con curl. |
+| 16 dic 2026, 08:10–08:20 | Dubliners | Corrige con la CLI de `gh`, compila, prueba, abre PR, fusiona y verifica en vivo con curl. |
 
 ## Evidencia
 
@@ -26,9 +26,17 @@ HTML guardado en `/workspace/dubliners-fase2-2026-12-16/antes/`. Las cuatro pág
 - `/whats-on/`: «… Highlights: **Real Madrid vs FC Bayern Munich** Tue 15, 20:45 (EuroLeague basketball — meeting point / Treffpunkt for German and English fans) · Barcelona vs Real Sociedad Sat 19, 21:00 · Deportivo vs Real Madrid Sun 20, 21:00. …», en un `<p>` sin fecha de fin propia (solo la condición de compilación 13–20 dic), más el resumen semanal con `data-show-until="2026-12-20"`.
 - `/es/partidos/`: «… Destacados: **Real Madrid vs FC Bayern Munich** mar 15, 20:45 …» (igual, sin fecha propia) y el resumen semanal con `data-show-until="2026-12-20"`.
 
-### Después
+### Después (en vivo, 16 dic 2026 08:18 Madrid, curl con UA de iPhone y `?nc=$RANDOM`)
 
-Se completa abajo, en «Verificación LIVE», tras el despliegue.
+HTML guardado en `/workspace/dubliners-fase2-2026-12-16/despues/`. Las cuatro páginas dan 200. Despliegue: `gh-pages` `c410206e` (16 dic 08:18 Madrid).
+
+- `/`: «This week’s live sports (Mon 14–Sun 20 Dec, Madrid time), LIVE on our screens: LaLiga Barcelona–Real Sociedad Saturday 19 at 21:00 and Deportivo–Real Madrid Sunday 20 at 21:00. Full list on What’s On.»
+- `/es/`: «Deporte en directo esta semana (lun 14–dom 20 dic, hora de Madrid), en directo en nuestras pantallas: LaLiga Barcelona–Real Sociedad sábado 19 a las 21:00 y Deportivo–Real Madrid domingo 20 a las 21:00. Lista completa en Partidos.»
+- `/whats-on/`: «Highlights: Barcelona vs Real Sociedad Sat 19, 21:00 · Deportivo vs Real Madrid Sun 20, 21:00.» y el resumen semanal igual que en `/`.
+- `/es/partidos/`: «Destacados: Barcelona vs Real Sociedad sáb 19, 21:00 · Deportivo vs Real Madrid dom 20, 21:00.» y el resumen semanal igual que en `/es/`.
+- Los seis bloques llevan `data-week-summary`; cada partido va en `<span data-week-summary-item … data-show-until-ms="1797717600000">` (Barça–Real Sociedad) y `data-show-until-ms="1797804000000"` (Dépor–RM). `refreshWeekSummaries` está presente en las cuatro páginas.
+- «Bayern» aparece **0 veces** en las cuatro páginas, también fuera del resumen: el rebuild del 16 dic ya no genera el banner del Bayern (`HomeBayernBasketball15Dec`, solo hasta el 15 dic), ni la fila del partido en la agenda, ni los enlaces a la guía del Bayern (tenían `data-show-until="2026-12-15"`).
+- Palabras prohibidas: ninguna en los resúmenes ni en los destacados. En el texto visible de las cuatro páginas solo aparece «€», igual que antes (4/4/2/2 veces, bloque de la Noche de Chupitos ya existente); no se ha añadido nada.
 
 ## Causa
 
@@ -70,8 +78,23 @@ Se completa abajo, en «Verificación LIVE», tras el despliegue.
 
 ## PR / SHA
 
-Se completa tras la fusión.
+| | |
+| --- | --- |
+| PR | #228 (fusionada en `main`) |
+| Commit de la rama | `e5067057` |
+| SHA de fusión | `6d41f3088e6c776d09c2d03aad9ee608540bbc16` |
+| Despliegue | workflow «Daily gh-pages rebuild (Madrid)» por push a `main`, run 49742424349, success |
+| SHA `gh-pages` | `c410206e6bfde1affac3d995c1ea78ffdd9fe507` (16 dic 2026 08:18 Madrid) |
 
 ## Verificación LIVE
 
-Se completa tras el despliegue.
+16 dic 2026, 08:18 Madrid. `curl -A "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) … Safari/604.1" "URL?nc=$RANDOM"`. La primera lectura, a las 08:18:29, todavía servía el HTML anterior porque Pages terminó de publicar a las 08:18:30; la segunda, a las 08:18:47, ya sirve el nuevo.
+
+| URL | HTTP | Bloques de resumen | Bayern en resumen/destacados | Spans con `data-show-until-ms` | Bayern en toda la página |
+| --- | --- | --- | --- | --- | --- |
+| `/` | 200 | 1 | 0 | 2 | 0 |
+| `/es/` | 200 | 1 | 0 | 2 | 0 |
+| `/whats-on/` | 200 | 2 | 0 | 4 | 0 |
+| `/es/partidos/` | 200 | 2 | 0 | 4 | 0 |
+
+Resultado: **PASS** (pendiente de la verificación del DG antes de cerrar los issues). Nota: la comprobación es del HTML de origen con curl; el DG pidió verificarlo en el navegador renderizado, cosa que hará él. La prueba local del JS renderizado está en «Pruebas del mecanismo».

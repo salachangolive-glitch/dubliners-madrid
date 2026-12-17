@@ -183,6 +183,11 @@
  *   Sun 20 Jets–Cardinals 22:05, Cowboys–Rams + Broncos–Raiders 22:25 (Europe/Madrid, UTC+1).
  *   Same nickname vs format as Week 14 / Christmas NFL rows. NO channel. Omitted from the
  *   13 Dec weekly board («week 15 unverified»). NFL duration 210 min (~3h30) → fixtureEndMs.
+ * - 17 Dec (T−21): + EuroLeague RM–Olympiacos Piraeus Thu 7 Jan 2027 20:45 →
+ *   /olympiacos-basketball-fans-madrid/ (EN only). Rechecked api-live.euroleague.net
+ *   v2/competitions/E/seasons/E2026/games/210: localDate 2027-01-07T20:45:00, utc 19:45Z,
+ *   confirmedDate+confirmedHour true, Confirmed, Round 21, MAD vs OLY, MOVISTAR ARENA.
+ *   AGENDA_BOARD_THROUGH → 2027-01-07 (fixtureEndMs hides the row after tip-off + 120 min).
  * No invented fixtures / TV channels.
  */
 
@@ -1547,6 +1552,23 @@ export const FIXTURES: Fixture[] = [
       hreflang: 'en',
     },
   },
+{
+    dateKey: '2027-01-07',
+    whenLabel: 'Thu 7 Jan',
+    competition: 'EuroLeague',
+    teams: 'Real Madrid vs Olympiacos Piraeus',
+    madridTime: '20:45',
+    confirmedOnScreens: true,
+    noteEn: 'EuroLeague basketball, Regular Season Round 21, 20:45 Madrid, Movistar Arena. LIVE on our screens at Dubliners; meeting point near Puerta del Sol, less than a minute from Sol.',
+    noteEs: 'Baloncesto EuroLeague, temporada regular jornada 21, 20:45 Madrid, Movistar Arena. En directo en nuestras pantallas en Dubliners; punto de encuentro junto a Sol.',
+    link: {
+      href: '/olympiacos-basketball-fans-madrid/',
+      hrefEs: '/olympiacos-basketball-fans-madrid/',
+      labelEn: 'Olympiacos basketball fans in Madrid: meeting point (EN)',
+      labelEs: 'Afición Olympiacos en Madrid: punto de encuentro (EN)',
+      hreflang: 'en',
+    },
+  },
 
   // Men’s Six Nations 2027 — 15 rows. Times verified 2 Dec 2026 (brief / FIXTURES.md).
   // Kept off the December board: do not raise AGENDA_BOARD_THROUGH for these dates here.
@@ -1759,8 +1781,8 @@ export function fixtureKickoffBeforeClose(f: Fixture): boolean {
  * The client script (FixtureAntiStale) hides finished rows; the board HTML only includes this week.
  */
 
-/** Latest Madrid calendar day on the fixture board (extends through Tue 29 Dec 2026 EuroLeague RM–Dubai). */
-const AGENDA_BOARD_THROUGH = '2026-12-29';
+/** Latest Madrid calendar day on the fixture board (extends through Thu 7 Jan 2027 EuroLeague RM–Olympiacos). */
+const AGENDA_BOARD_THROUGH = '2027-01-07';
 
 function agendaBoardEndKey(weekEnd: string): string {
   return weekEnd < AGENDA_BOARD_THROUGH ? AGENDA_BOARD_THROUGH : weekEnd;

@@ -108,6 +108,12 @@ const L = es
       else rows[i].removeAttribute('aria-hidden');
       if (live) any = true;
     }
+    // Past Madrid days are removed from the DOM (incident 17 Dec 2026).
+    var oldDays = root.querySelectorAll('[data-date-key]');
+    for (var od = 0; od < oldDays.length; od++) {
+      var odKey = oldDays[od].getAttribute('data-date-key');
+      if (todayYmd && odKey && odKey < todayYmd && oldDays[od].parentNode) oldDays[od].parentNode.removeChild(oldDays[od]);
+    }
     var days = root.querySelectorAll('[data-date-key]');
     var todayLive = false;
     for (var d = 0; d < days.length; d++) {

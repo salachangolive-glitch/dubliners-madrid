@@ -1,10 +1,15 @@
 ---
 /**
  * Secondary next-Wednesday line for the evergreen shots pages.
- * Build-time date + data-show-until-ms (Thursday 02:00 Madrid) so a stale snapshot hides.
+ * Build time: nextWednesdayShotsNight(buildNow()) on Europe/Madrid (this Wednesday until
+ * Thursday 02:00 Madrid, otherwise the coming Wednesday).
+ * Client side (incident 17 Dec 2026): the inline script below recomputes the same rule with
+ * Intl.DateTimeFormat('Europe/Madrid') on load, every minute and on tab focus, and rewrites the
+ * label + data-show-until-ms, so a stale static build can never show a past Wednesday as «Next».
  */
 import { buildNow } from '../data/fixtures';
 import { nextWednesdayShotsNight } from '../data/shots-night';
+import ShotsNightNextDateScript from './ShotsNightNextDateScript.astro';
 
 interface Props {
   lang?: 'en' | 'es';
@@ -14,13 +19,14 @@ const es = lang === 'es';
 const next = nextWednesdayShotsNight(buildNow());
 ---
 
-<p class="shots-next-date" data-show-until-ms={String(next.untilMs)} data-ends-at={next.endsAt}>
+<p class="shots-next-date" data-shots-next-wed={lang} data-next-date-key={next.dateKey} data-show-until-ms={String(next.untilMs)} data-ends-at={next.endsAt}>
   {
     es
       ? `Próxima: ${next.labelEs}. Erasmus, americanos y viajeros en Madrid. +18.`
       : `Next: ${next.labelEn}. Erasmus, Americans and travellers in Madrid. 18+.`
   }
 </p>
+<ShotsNightNextDateScript />
 
 <style>
   .shots-next-date {

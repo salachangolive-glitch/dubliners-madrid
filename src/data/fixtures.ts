@@ -175,6 +175,8 @@
  *   except Ireland–South Africa (landing pages). EFL Cup QF (Man City–Bradford,
  *   Liverpool–Bournemouth) hideFromAgenda (not on this week’s list). Existing
  *   Real Ávila–RM, RM–Bayern, RM–Valencia Basket, Rayo Majadahonda–Osasuna kept.
+ * - 17 Dec (daily 08:00): EN+ES LIVE pair Real Ávila–Real Madrid Thu 21:00 Copa (realmadrid.com 20:00Z);
+ *   hideFromAgenda played Tue 15 Bayern + Zaragoza; drop Bayern home PIN.
  * - 15 Dec (Radar DG 09:10): Christmas NFL J16 (Packers–Bears / Bills–Broncos Fri 25; Titans–Raiders / 49ers–Chiefs Sun 27 late — DG times; Sun 27 19:00 slot omitted). Premier Boxing Day from fantasy.premierleague.com/api/fixtures (Villa–Leeds, Hull–Liverpool, Newcastle–City, Coventry–Chelsea, Man Utd–Forest, Palace–Arsenal; no invented 16:00 block). + EuroLeague RM–Dubai Basketball Tue 29 21:00 → /dubai-basketball-fans-madrid/ (EN). AGENDA_BOARD_THROUGH 2026-12-29. RM–Bayern Tue 15 20:45 verified on board only (no new Bayern daily).
  *   AGENDA_BOARD_THROUGH → 2026-12-20.
  * - 15 Dec (DG board omission): NFL Week 15 LIVE on screens — Sat 19 Seahawks–Eagles 23:00;
@@ -922,6 +924,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Real Madrid vs FC Bayern Munich',
     madridTime: '20:45',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Highlight. EuroLeague basketball, 20:45 Madrid. LIVE on our screens at Dubliners; meeting point / Treffpunkt for German and English fans by Puerta del Sol.',
     noteEs: 'Destacado. Baloncesto EuroLeague, 20:45 Madrid. En directo en nuestras pantallas en Dubliners; punto de encuentro / Treffpunkt para afición alemana e inglesa junto a Puerta del Sol.',
     link: {
@@ -981,6 +984,13 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
  noteEn: 'Copa del Rey round of 32, Estadio Adolfo Suárez, Ávila, 21:00 Madrid. LIVE on our screens.',
  noteEs: 'Copa del Rey, dieciseisavos, Estadio Adolfo Suárez (Ávila), 21:00 Madrid. En directo en nuestras pantallas.',
+    link: {
+      href: '/real-avila-real-madrid-thursday-night-copa-sol-17-december/',
+      hrefEs: '/es/real-avila-real-madrid-jueves-noche-copa-sol-17-diciembre/',
+      labelEn: 'Real Ávila v Real Madrid: Thursday Copa night near Sol',
+      labelEs: 'Real Ávila–Real Madrid: jueves noche Copa junto a Sol',
+      hreflang: 'en',
+    },
   },
 
   // Mon 14–Sun 20 Dec 2026 — THIS WEEK’S LIVE SPORTS (verified list only).
@@ -1060,6 +1070,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Real Zaragoza vs FC Barcelona',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Copa del Rey round of 32. LIVE on our screens.',
     noteEs: 'Copa del Rey, dieciseisavos. En directo en nuestras pantallas.',
     link: {

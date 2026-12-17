@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-event-jsonld.mjs && node scripts/check-event-end-dates.mjs && node scripts/check-stale-event-scheduled.mjs && node scripts/check-week-summary-stale.mjs",
+    "build": "astro build && node scripts/check-event-jsonld.mjs && node scripts/check-event-end-dates.mjs && node scripts/check-stale-event-scheduled.mjs && node scripts/check-week-summary-stale.mjs && node scripts/check-stale-shots-next.mjs",
     "test": "node --experimental-strip-types --test scripts/*.test.mjs",
     "preview": "astro preview",
     "astro": "astro"

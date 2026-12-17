@@ -1,0 +1,63 @@
+---
+/**
+ * Client roll-over for [data-shots-next-wed] (incident 17 Dec 2026): next valid Wednesday on
+ * Europe/Madrid (Wednesday, or Thursday before 02:00 = that Wednesday; else the coming one).
+ */
+---
+<script is:inline>
+(function () {
+  var EN_WD = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var ES_WD = ['domingo','lunes','martes','mi\u00e9rcoles','jueves','viernes','s\u00e1bado'];
+  var EN_MO = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var ES_MO = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  function parts(ms) {
+    var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hourCycle: 'h23',
+      year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      .formatToParts(new Date(ms));
+    var o = {};
+    for (var i = 0; i < p.length; i++) o[p[i].type] = Number(p[i].value);
+    return o;
+  }
+  function offsetMs(ms) {
+    var o = parts(ms);
+    return Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute, o.second) - Math.floor(ms / 1000) * 1000;
+  }
+  function wallToEpoch(y, m, d, hh) {
+    var naive = Date.UTC(y, m - 1, d, hh, 0);
+    var t = naive - offsetMs(naive);
+    return naive - offsetMs(t);
+  }
+  function refresh() {
+    var els = document.querySelectorAll('[data-shots-next-wed]');
+    if (!els.length) return;
+    var now = Date.now();
+    var o;
+    try { o = parts(now); } catch (e) { return; }
+    var base = Date.UTC(o.year, o.month - 1, o.day);
+    var dow = new Date(base).getUTCDay();
+    var add;
+    if (dow === 3) add = 0;
+    else if (dow === 4 && o.hour < 2) add = -1;
+    else { add = (3 - dow + 7) % 7; if (add === 0) add = 7; }
+    var wed = new Date(base + add * 86400000);
+    var y = wed.getUTCFullYear(), m = wed.getUTCMonth() + 1, d = wed.getUTCDate();
+    var key = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    var thu = new Date(base + (add + 1) * 86400000);
+    var until = wallToEpoch(thu.getUTCFullYear(), thu.getUTCMonth() + 1, thu.getUTCDate(), 2);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var es = el.getAttribute('data-shots-next-wed') === 'es';
+      el.textContent = es
+        ? 'Pr\u00f3xima: ' + ES_WD[3] + ' ' + d + ' de ' + ES_MO[m - 1] + '. Erasmus, americanos y viajeros en Madrid. +18.'
+        : 'Next: ' + EN_WD[3] + ' ' + d + ' ' + EN_MO[m - 1] + '. Erasmus, Americans and travellers in Madrid. 18+.';
+      el.setAttribute('data-next-date-key', key);
+      el.setAttribute('data-show-until-ms', String(until));
+      el.hidden = false;
+      el.removeAttribute('aria-hidden');
+    }
+  }
+  refresh();
+  setInterval(refresh, 30 * 1000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refresh(); });
+})();
+</script>

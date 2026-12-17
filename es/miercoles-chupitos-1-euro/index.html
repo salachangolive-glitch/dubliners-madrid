@@ -84,9 +84,66 @@
 
         <span class="badge">Todos los miércoles · +18</span>
         <h1>MIÉRCOLES · CHUPITOS A 1 €</h1>
-        <p class="shots-next-date" data-show-until-ms="1798074000000" data-ends-at="2026-12-24T02:00:00+01:00" data-astro-cid-4ygmik2g>
+        <p class="shots-next-date" data-shots-next-wed="es" data-next-date-key="2026-12-23" data-show-until-ms="1798074000000" data-ends-at="2026-12-24T02:00:00+01:00" data-astro-cid-4ygmik2g>
   Próxima: miércoles 23 de diciembre. Erasmus, americanos y viajeros en Madrid. +18.
 </p>
+<script>
+(function () {
+  var EN_WD = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var ES_WD = ['domingo','lunes','martes','mi\u00e9rcoles','jueves','viernes','s\u00e1bado'];
+  var EN_MO = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var ES_MO = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  function parts(ms) {
+    var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hourCycle: 'h23',
+      year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      .formatToParts(new Date(ms));
+    var o = {};
+    for (var i = 0; i < p.length; i++) o[p[i].type] = Number(p[i].value);
+    return o;
+  }
+  function offsetMs(ms) {
+    var o = parts(ms);
+    return Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute, o.second) - Math.floor(ms / 1000) * 1000;
+  }
+  function wallToEpoch(y, m, d, hh) {
+    var naive = Date.UTC(y, m - 1, d, hh, 0);
+    var t = naive - offsetMs(naive);
+    return naive - offsetMs(t);
+  }
+  function refresh() {
+    var els = document.querySelectorAll('[data-shots-next-wed]');
+    if (!els.length) return;
+    var now = Date.now();
+    var o;
+    try { o = parts(now); } catch (e) { return; }
+    var base = Date.UTC(o.year, o.month - 1, o.day);
+    var dow = new Date(base).getUTCDay();
+    var add;
+    if (dow === 3) add = 0;
+    else if (dow === 4 && o.hour < 2) add = -1;
+    else { add = (3 - dow + 7) % 7; if (add === 0) add = 7; }
+    var wed = new Date(base + add * 86400000);
+    var y = wed.getUTCFullYear(), m = wed.getUTCMonth() + 1, d = wed.getUTCDate();
+    var key = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    var thu = new Date(base + (add + 1) * 86400000);
+    var until = wallToEpoch(thu.getUTCFullYear(), thu.getUTCMonth() + 1, thu.getUTCDate(), 2);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var es = el.getAttribute('data-shots-next-wed') === 'es';
+      el.textContent = es
+        ? 'Pr\u00f3xima: ' + ES_WD[3] + ' ' + d + ' de ' + ES_MO[m - 1] + '. Erasmus, americanos y viajeros en Madrid. +18.'
+        : 'Next: ' + EN_WD[3] + ' ' + d + ' ' + EN_MO[m - 1] + '. Erasmus, Americans and travellers in Madrid. 18+.';
+      el.setAttribute('data-next-date-key', key);
+      el.setAttribute('data-show-until-ms', String(until));
+      el.hidden = false;
+      el.removeAttribute('aria-hidden');
+    }
+  }
+  refresh();
+  setInterval(refresh, 30 * 1000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refresh(); });
+})();
+</script>
         <p class="lead">
           Chupitos a 1 € en un pub irlandés a un paseo de Sol.
           Pregunta en barra al llegar.
@@ -605,6 +662,13 @@ const emailTrackingEnabled = true;
       else rows[i].removeAttribute('aria-hidden');
       if (live) any = true;
     }
+    // Days before today's Madrid date are removed from the DOM (not just hidden), so a stale
+    // static build never keeps a past day heading in the rendered page (incident 17 Dec 2026).
+    var oldDays = root.querySelectorAll('[data-date-key]');
+    for (var od = 0; od < oldDays.length; od++) {
+      var odKey = oldDays[od].getAttribute('data-date-key');
+      if (todayYmd && odKey && odKey < todayYmd && oldDays[od].parentNode) oldDays[od].parentNode.removeChild(oldDays[od]);
+    }
     var days = root.querySelectorAll('[data-date-key]');
     var todayLive = false;
     for (var d = 0; d < days.length; d++) {
@@ -642,7 +706,8 @@ const emailTrackingEnabled = true;
       var until = timed[k].getAttribute('data-show-until');
       expireEl(timed[k], !todayYmd || (until != null && until !== '' && todayYmd > until));
     }
-    var untilMsEls = document.querySelectorAll('[data-show-until-ms]');
+    // [data-shots-next-wed] is evergreen: ShotsNightNextDate rolls it to the next Wednesday itself.
+    var untilMsEls = document.querySelectorAll('[data-show-until-ms]:not([data-shots-next-wed])');
     for (var u = 0; u < untilMsEls.length; u++) {
       var um = Number(untilMsEls[u].getAttribute('data-show-until-ms'));
       var fromAttr = untilMsEls[u].getAttribute('data-show-from-ms');

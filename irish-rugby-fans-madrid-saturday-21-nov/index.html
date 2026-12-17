@@ -602,6 +602,13 @@ const emailTrackingEnabled = true;
       else rows[i].removeAttribute('aria-hidden');
       if (live) any = true;
     }
+    // Days before today's Madrid date are removed from the DOM (not just hidden), so a stale
+    // static build never keeps a past day heading in the rendered page (incident 17 Dec 2026).
+    var oldDays = root.querySelectorAll('[data-date-key]');
+    for (var od = 0; od < oldDays.length; od++) {
+      var odKey = oldDays[od].getAttribute('data-date-key');
+      if (todayYmd && odKey && odKey < todayYmd && oldDays[od].parentNode) oldDays[od].parentNode.removeChild(oldDays[od]);
+    }
     var days = root.querySelectorAll('[data-date-key]');
     var todayLive = false;
     for (var d = 0; d < days.length; d++) {
@@ -639,7 +646,8 @@ const emailTrackingEnabled = true;
       var until = timed[k].getAttribute('data-show-until');
       expireEl(timed[k], !todayYmd || (until != null && until !== '' && todayYmd > until));
     }
-    var untilMsEls = document.querySelectorAll('[data-show-until-ms]');
+    // [data-shots-next-wed] is evergreen: ShotsNightNextDate rolls it to the next Wednesday itself.
+    var untilMsEls = document.querySelectorAll('[data-show-until-ms]:not([data-shots-next-wed])');
     for (var u = 0; u < untilMsEls.length; u++) {
       var um = Number(untilMsEls[u].getAttribute('data-show-until-ms'));
       var fromAttr = untilMsEls[u].getAttribute('data-show-from-ms');

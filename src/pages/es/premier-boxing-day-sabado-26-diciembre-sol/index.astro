@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import LinkHub from '../../../components/LinkHub.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import { SITE, withBase } from '../../../site';
+
+const PATH = '/es/premier-boxing-day-sabado-26-diciembre-sol/';
+const PATH_EN = '/premier-league-boxing-day-saturday-26-december-sol/';
+const EVENT_END = '2026-12-26';
+const EVENT_ENDS_AT = '2026-12-27T01:00:00+01:00';
+const title = 'Premier League Boxing Day sábado 26 diciembre junto a Sol | Dubliners';
+const description =
+  'Boxing Day Premier sábado 26 de diciembre de 2026 en Dubliners — Villa–Leeds 13:30, Hull–Liverpool 18:30, Newcastle–City 21:00 hora Madrid. Hasta el 26 de diciembre.';
+---
+
+<BaseLayout title={title} description={description} path={PATH} lang="es" hreflang={{ en: PATH_EN, es: PATH }} ogImage="/images/screens-sports.jpg">
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Premier Boxing Day" lang="es" schema />
+      <h1>Premier League Boxing Day — sábado 26 de diciembre</h1>
+      <p class="lead">
+        <strong>Sábado 26 de diciembre de 2026</strong> — partidos de Boxing Day EN DIRECTO en pantalla en Dubliners (Espoz y Mina 7), hora Madrid.
+        Solo filas del sábado en la agenda compartida — vigente hasta el <strong>{EVENT_END}</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Sábados de Boxing Day (hora Madrid)</h2>
+      <ul data-show-until={EVENT_END}>
+        <li><strong>13:30</strong> — Aston Villa–Leeds</li>
+        <li><strong>18:30</strong> — Hull City–Liverpool</li>
+        <li><strong>21:00</strong> — Newcastle–Manchester City</li>
+      </ul>
+      <p>
+        El domingo 27, cuando esté en la agenda, queda en <a href={withBase('/es/partidos/')}>Partidos</a> — sin duplicar aquí.
+        <a href={withBase('/es/premier-league-pub-madrid/')}>Premier League pub Madrid</a> para contexto anual.
+      </p>
+
+      <h2>Semana navideña en Sol</h2>
+      <p>
+        <a href={withBase('/es/nfl-navidad-viernes-25-diciembre-sol/')}>NFL Navidad viernes 25</a> ·
+        <a href={withBase('/es/tardeo-copas-navidad-junto-sol/')}>tardeo y copas</a> ·
+        <a href={withBase('/es/planes-despues-luces-navidad-sol-diciembre/')}>tras las luces de Sol</a>.
+      </p>
+
+      <div class="map-frame">
+        <MapEmbed lang="es" title="Mapa a Dubliners — Premier Boxing Day Sol" />
+      </div>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'Fútbol junto a Sol',
+            items: [
+              { href: '/es/partidos/', label: 'Partidos — agenda' },
+              { href: '/es/premier-league-pub-madrid/', label: 'Premier League pub Madrid' },
+              { href: '/es/nfl-navidad-viernes-25-diciembre-sol/', label: 'NFL Navidad 25 dic', until: '2026-12-25', endsAt: '2026-12-26T02:30:00+01:00' },
+              { href: '/es/visitar/', label: 'Visitar' },
+            ],
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>

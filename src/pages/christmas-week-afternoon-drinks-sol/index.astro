@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import LinkHub from '../../components/LinkHub.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { SITE, withBase } from '../../site';
+import { hoursSummary } from '../../data/hours';
+
+const PATH = '/christmas-week-afternoon-drinks-sol/';
+const PATH_ES = '/es/tardeo-copas-navidad-junto-sol/';
+const EVENT_END = '2026-12-27';
+const EVENT_ENDS_AT = '2026-12-28T00:00:00+01:00';
+const title = 'Christmas week afternoon drinks near Puerta del Sol | Dubliners';
+const description =
+  'Tardeo and evening drinks near Sol during Christmas week — indoor Irish pub from 12:00, English at the bar. Through Sunday 27 December 2026.';
+const hoursEn = hoursSummary('en');
+---
+
+<BaseLayout title={title} description={description} path={PATH} lang="en" hreflang={{ en: PATH, es: PATH_ES }} ogImage="/images/bar-interior.jpg">
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Afternoon drinks near Sol" schema />
+      <h1>Christmas week drinks near Sol</h1>
+      <p class="lead">
+        Visiting Madrid between the Sol lights and New Year? Dubliners opens from <strong>12:00</strong> — indoor Irish pub at Espoz y Mina 7, a short walk from Puerta del Sol.
+        Relevant through <strong>{EVENT_END}</strong> (Madrid).
+      </p>
+      <p class="fx-note" data-show-until={EVENT_END}>Pub hours: {hoursEn}. Named sport on <a href={withBase('/whats-on/')}>What’s On</a> only.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
+        <a class="btn btn-secondary" href={withBase('/visit/')}>FIND US</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Afternoon near the lights</h2>
+      <p>
+        Pair a daytime loop — Sol, Calle Mayor or the
+        <a href={withBase('/plaza-mayor-december-christmas-market-pint-near-sol/')}>Plaza Mayor market</a> — with an indoor pint before evening screens.
+        Different angle from the <a href={withBase('/sol-christmas-lights-evening-walk/')}>Sol lights evening walk</a> (dusk route).
+      </p>
+
+      <h2>Evening without inventing fixtures</h2>
+      <p>
+        This week’s live listings are on the shared board:
+        <a href={withBase('/live-sport-weekend-18-21-december-sol/')}>weekend 18–21 December</a>,
+        then <a href={withBase('/nfl-christmas-day-friday-25-december-sol/')}>NFL Christmas Day</a> and
+        <a href={withBase('/premier-league-boxing-day-saturday-26-december-sol/')}>Premier Boxing Day</a>.
+        Late night after the pub: <a href={withBase('/night-out-near-sol-madrid/')}>night out near Sol</a> (geography only).
+      </p>
+
+      <h2>Erasmus & tourists</h2>
+      <p>
+        English at the bar and mixed tables — see <a href={withBase('/international-students-pub-madrid/')}>Erasmus pub Madrid</a> and
+        <a href={withBase('/after-sol-christmas-lights-plans-december/')}>plans after the Sol lights</a>.
+      </p>
+
+      <div class="map-frame">
+        <MapEmbed lang="en" title="Map to Dubliners — Christmas week near Sol" />
+      </div>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'This week',
+            items: [
+              { href: '/after-sol-christmas-lights-plans-december/', label: 'After Sol lights plans', until: '2027-01-06', endsAt: '2027-01-07T00:00:00+01:00' },
+              { href: '/live-sport-weekend-18-21-december-sol/', label: 'Live sport 18–21 Dec', until: '2026-12-21', endsAt: '2026-12-22T00:00:00+01:00' },
+              { href: '/wednesday-1-euro-shots-madrid/', label: 'Wednesday €1 shots', note: 'Every Wednesday' },
+              { href: '/visit/', label: 'FIND US' },
+            ],
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>

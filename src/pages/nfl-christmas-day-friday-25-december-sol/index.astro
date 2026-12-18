@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import LinkHub from '../../components/LinkHub.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { SITE, withBase } from '../../site';
+
+const PATH = '/nfl-christmas-day-friday-25-december-sol/';
+const PATH_ES = '/es/nfl-navidad-viernes-25-diciembre-sol/';
+const EVENT_END = '2026-12-25';
+const EVENT_ENDS_AT = '2026-12-26T02:30:00+01:00';
+const title = 'NFL Christmas Day Friday 25 December near Sol | Dubliners';
+const description =
+  'NFL on Christmas Day Friday 25 December 2026 at Dubliners near Puerta del Sol — Packers v Bears 19:00, Bills v Broncos 22:30 Madrid time. Listed on What’s On through 25 December.';
+---
+
+<BaseLayout title={title} description={description} path={PATH} lang="en" hreflang={{ en: PATH, es: PATH_ES }} ogImage="/images/screens-sports.jpg">
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="NFL Christmas Day" schema />
+      <h1>NFL Christmas Day — Friday 25 December near Sol</h1>
+      <p class="lead">
+        <strong>Friday 25 December 2026</strong> — two NFL games on our indoor screens at Dubliners (Espoz y Mina 7), Madrid time.
+        One week out on <strong>Thursday 18 December</strong> this hub lists only kick-offs confirmed on the shared fixture board — valid through <strong>{EVENT_END}</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
+        <a class="btn btn-secondary" href={withBase('/whats-on/')}>WHAT’S ON</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Christmas Day NFL (Madrid time)</h2>
+      <ul data-show-until={EVENT_END}>
+        <li><strong>19:00</strong> — Packers v Bears</li>
+        <li><strong>22:30</strong> — Bills v Broncos</li>
+      </ul>
+      <p>
+        Both start before our Friday night close. We do not list later Christmas slots that are not on the board.
+        Sunday 27 December games, when named on the board, appear on <a href={withBase('/whats-on/')}>What’s On</a> only.
+      </p>
+
+      <h2>Context near Sol</h2>
+      <p>
+        Indoor Irish pub and NFL screens: <a href={withBase('/where-to-watch-nfl-madrid/')}>where to watch NFL in Madrid</a>,
+        <a href={withBase('/nfl-madrid/')}>NFL bar Madrid</a>.
+        Christmas week in the centre: <a href={withBase('/after-sol-christmas-lights-plans-december/')}>after the Sol lights</a>.
+        Premier the next day: <a href={withBase('/premier-league-boxing-day-saturday-26-december-sol/')}>Boxing Day Saturday 26 December</a>.
+      </p>
+
+      <div class="map-frame">
+        <MapEmbed lang="en" title="Map to Dubliners — NFL Christmas Day Sol" />
+      </div>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'NFL & Christmas week',
+            items: [
+              { href: '/whats-on/', label: 'What’s On — fixture board' },
+              { href: '/nfl-sunday-madrid-guide/', label: 'NFL Sunday guide' },
+              { href: '/premier-league-boxing-day-saturday-26-december-sol/', label: 'Premier Boxing Day 26 Dec', until: '2026-12-26', endsAt: '2026-12-27T01:00:00+01:00' },
+              { href: '/visit/', label: 'FIND US' },
+            ],
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>

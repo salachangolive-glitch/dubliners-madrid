@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import LinkHub from '../../components/LinkHub.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { SITE, withBase } from '../../site';
+
+const PATH = '/after-sol-christmas-lights-plans-december/';
+const PATH_ES = '/es/planes-despues-luces-navidad-sol-diciembre/';
+const EVENT_END = '2027-01-06';
+const EVENT_ENDS_AT = '2027-01-07T00:00:00+01:00';
+const title = 'After the Sol Christmas lights — plans this December week | Dubliners';
+const description =
+  'Already at Puerta del Sol for Christmas lights? Indoor Irish pint, afternoon drinks and live sport listings nearby — Espoz y Mina 7, English at the bar. Through 6 January 2027.';
+---
+
+<BaseLayout title={title} description={description} path={PATH} lang="en" hreflang={{ en: PATH, es: PATH_ES }} ogImage="/images/facade.jpg">
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="After Sol lights" schema />
+      <h1>After the Sol Christmas lights — what next nearby</h1>
+      <p class="lead">
+        If you are already in <strong>Puerta del Sol</strong> for the Christmas tree and street lighting (through <strong>{EVENT_END}</strong>),
+        this is a short list of indoor stops and screen evenings two streets away at Dubliners — Calle de Espoz y Mina 7.
+      </p>
+      <p class="fx-note" data-show-until={EVENT_END}>Relevant through <strong>{EVENT_END}</strong> (Madrid).</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
+        <a class="btn btn-secondary" href={withBase('/visit/')}>FIND US</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Do the lights first (different page)</h2>
+      <p>
+        The evening walk from Sol’s lights to our door stays on
+        <a href={withBase('/sol-christmas-lights-evening-walk/')}>Sol Christmas lights evening walk</a>.
+        This page is for <strong>second stops</strong> once you have seen the lights — or a wet/cold night when you want indoors straight away.
+      </p>
+
+      <h2>Indoor Irish room</h2>
+      <p>
+        Dubliners is an indoor Irish pub off Sol — useful after a plaza loop or the
+        <a href={withBase('/plaza-mayor-december-christmas-market-pint-near-sol/')}>Plaza Mayor December market route</a>.
+        Named sport stays on <a href={withBase('/whats-on/')}>What’s On</a> only.
+      </p>
+
+      <h2>This week near Sol (18–21 December)</h2>
+      <ul>
+        <li><a href={withBase('/christmas-week-afternoon-drinks-sol/')}>Afternoon drinks near Sol</a> — open from 12:00 in the Christmas week.</li>
+        <li><a href={withBase('/live-sport-weekend-18-21-december-sol/')}>Live sport weekend 18–21 December</a> — highlights from the single fixture board (Sat–Sun).</li>
+      </ul>
+
+      <h2>Later in the week (Christmas Day & Boxing Day)</h2>
+      <ul>
+        <li><a href={withBase('/nfl-christmas-day-friday-25-december-sol/')}>NFL Christmas Day Friday 25 December</a> — listed kick-offs only.</li>
+        <li><a href={withBase('/premier-league-boxing-day-saturday-26-december-sol/')}>Premier League Boxing Day Saturday 26 December</a> — listed kick-offs only.</li>
+      </ul>
+
+      <div class="map-frame">
+        <MapEmbed lang="en" title="Map to Dubliners — after Sol Christmas lights" />
+      </div>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'Related',
+            items: [
+              { href: '/sol-christmas-lights-evening-walk/', label: 'Sol lights evening walk', until: '2027-01-06', endsAt: EVENT_ENDS_AT },
+              { href: '/christmas-week-afternoon-drinks-sol/', label: 'Afternoon drinks', until: '2026-12-27', endsAt: '2026-12-28T00:00:00+01:00' },
+              { href: '/whats-on/', label: 'What’s On — fixture board' },
+              { href: '/visit/', label: 'FIND US' },
+            ],
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>

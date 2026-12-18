@@ -54,7 +54,8 @@ export function homeSportsWeekGroups(now: Date = buildNow()): {
   const t = now.getTime();
   const horizon = t + HOME_SPORTS_HORIZON_MS;
   const live = sortFixturesSoonestFirst(FIXTURES).filter((f) => {
-    if (f.hideFromAgenda || f.kind === 'event' || !f.confirmedOnScreens) return false;
+    if (f.hideFromAgenda || f.kind === 'event') return false;
+    if (!f.confirmedOnScreens && !f.meetingPointOnly) return false;
     if (!fixtureKickoffBeforeClose(f)) return false;
     const start = fixtureStartMs(f);
     const end = fixtureEndMs(f);

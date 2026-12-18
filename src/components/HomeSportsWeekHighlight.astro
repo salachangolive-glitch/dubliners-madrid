@@ -20,18 +20,21 @@ const dayLabel = (f: Fixture) => (es ? whenLabelEs(f.dateKey) : f.whenLabel);
 const L = es
   ? {
       title: weekendTitle ? 'Deportes este fin de semana' : 'Deportes esta semana',
-      intro: 'Partidos confirmados en nuestras pantallas. Hora de Madrid.',
+      intro: 'Listados en la agenda. Hora de Madrid.',
       today: 'Hoy',
       live: 'En pantallas',
+      meeting: 'Punto de encuentro',
       more: 'Agenda completa',
     }
   : {
       title: weekendTitle ? 'Sports this weekend' : 'Sports this week',
-      intro: 'Confirmed on our screens. Madrid time.',
+      intro: 'Listed on the fixture board. Madrid time.',
       today: 'Today',
       live: 'On our screens',
+      meeting: 'Meeting point',
       more: 'Full schedule',
     };
+const rowLiveLabel = (f: Fixture) => (f.meetingPointOnly ? L.meeting : L.live);
 ---
 
 <section
@@ -66,7 +69,7 @@ const L = es
                 <span class="home-sports-week__teams">{es && f.teamsEs ? f.teamsEs : f.teams}</span>
                 <span class="home-sports-week__meta">{homeSportsRowLabel(f, es)}</span>
               </span>
-              <span class="home-sports-week__live">{L.live}</span>
+              <span class="home-sports-week__live">{rowLiveLabel(f)}</span>
             </li>
           ))}
         </ul>

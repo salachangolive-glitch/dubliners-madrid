@@ -179,6 +179,8 @@
  *   hideFromAgenda played Tue 15 Bayern + Zaragoza; drop Bayern home PIN.
  * - 18 Dec (daily 08:00): hideFromAgenda played Thu 17 Real Ávila–RM; EN+ES daily stays indexable.
  *   No new daily: Fri 18 has no board row; Sat–Sun highlights already on /live-sport-weekend-18-21-december-sol/.
+ * - 18 Dec (owner 19:34 Madrid): NCAA Sat 19 Tennessee–Iowa 18:00 + Texas–Boise State 21:30 — meeting point only
+ *   (meetingPointOnly, no confirmedOnScreens) → EN/ES hub pages; visible on home from Fri 18 evening.
  * - 15 Dec (Radar DG 09:10): Christmas NFL J16 (Packers–Bears / Bills–Broncos Fri 25; Titans–Raiders / 49ers–Chiefs Sun 27 late — DG times; Sun 27 19:00 slot omitted). Premier Boxing Day from fantasy.premierleague.com/api/fixtures (Villa–Leeds, Hull–Liverpool, Newcastle–City, Coventry–Chelsea, Man Utd–Forest, Palace–Arsenal; no invented 16:00 block). + EuroLeague RM–Dubai Basketball Tue 29 21:00 → /dubai-basketball-fans-madrid/ (EN). AGENDA_BOARD_THROUGH 2026-12-29. RM–Bayern Tue 15 20:45 verified on board only (no new Bayern daily).
  *   AGENDA_BOARD_THROUGH → 2026-12-20.
  * - 15 Dec (DG board omission): NFL Week 15 LIVE on screens — Sat 19 Seahawks–Eagles 23:00;
@@ -224,6 +226,8 @@ export type Fixture = {
   link?: { href: string; labelEn: string; labelEs: string; hreflang?: string; hrefEs?: string };
   /** Row kept in FIXTURES but omitted from What’s On / Partidos (e.g. kick-off after close). */
   hideFromAgenda?: boolean;
+  /** Fan meeting point at Dubliners — on agenda and home without LIVE / screen claim. */
+  meetingPointOnly?: boolean;
 };
 
 /** Agenda hide instant is fixtureEndMs (kick-off + duration). One-off cards use timedEvents.endsAt. */
@@ -1198,6 +1202,38 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'UEFA Conference League matchday 6. LIVE on our screens.',
     noteEs: 'Conference League, jornada 6. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-19',
+    whenLabel: 'Sat 19 Dec',
+    competition: 'NCAA College Football',
+    teams: 'Tennessee vs Iowa',
+    madridTime: '18:00',
+    meetingPointOnly: true,
+    noteEn: 'Saturday 19 December 2026, 18:00 Madrid. Fan meeting point before and after at Dubliners by Puerta del Sol. We do not name a TV channel.',
+    noteEs: 'Sábado 19 de diciembre de 2026, 18:00 Madrid. Punto de encuentro de aficionados antes y después en Dubliners junto a Sol. No nombramos cadena de televisión.',
+    link: {
+      href: '/college-football-saturday-19-december-meeting-point-sol/',
+      hrefEs: '/es/futbol-americano-universitario-sabado-19-diciembre-punto-encuentro-sol/',
+      labelEn: 'College football Saturday 19 December: meeting point',
+      labelEs: 'Fútbol americano universitario sábado 19 dic: punto de encuentro',
+    },
+  },
+{
+    dateKey: '2026-12-19',
+    whenLabel: 'Sat 19 Dec',
+    competition: 'NCAA College Football',
+    teams: 'Texas vs Boise State',
+    madridTime: '21:30',
+    meetingPointOnly: true,
+    noteEn: 'Saturday 19 December 2026, 21:30 Madrid. Fan meeting point before and after at Dubliners by Puerta del Sol. We do not name a TV channel.',
+    noteEs: 'Sábado 19 de diciembre de 2026, 21:30 Madrid. Punto de encuentro de aficionados antes y después en Dubliners junto a Sol. No nombramos cadena de televisión.',
+    link: {
+      href: '/college-football-saturday-19-december-meeting-point-sol/',
+      hrefEs: '/es/futbol-americano-universitario-sabado-19-diciembre-punto-encuentro-sol/',
+      labelEn: 'College football Saturday 19 December: meeting point',
+      labelEs: 'Fútbol americano universitario sábado 19 dic: punto de encuentro',
+    },
   },
 {
     dateKey: '2026-12-19',

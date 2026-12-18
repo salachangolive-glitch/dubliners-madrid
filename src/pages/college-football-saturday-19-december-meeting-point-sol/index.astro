@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { SITE, withBase } from '../../site';
+
+const PATH = '/college-football-saturday-19-december-meeting-point-sol/';
+const PATH_ES = '/es/futbol-americano-universitario-sabado-19-diciembre-punto-encuentro-sol/';
+const title = 'College football Saturday 19 December — meeting point near Sol | Dubliners';
+const description =
+  'Saturday 19 December 2026, Madrid time: Tennessee vs Iowa 18:00 and Texas vs Boise State 21:30. Fan meeting point before and after at Dubliners by Puerta del Sol — broadcast not confirmed on our screens.';
+---
+
+<BaseLayout title={title} description={description} path={PATH} lang="en" hreflang={{ en: PATH, es: PATH_ES }} ogImage="/images/screens-sports.jpg">
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="College football meeting point" schema />
+      <h1>College football — Saturday 19 December near Puerta del Sol</h1>
+      <p class="lead">
+        <strong>Saturday 19 December 2026</strong> (Madrid time): use Dubliners at <strong>{SITE.address}</strong> as a <strong>fan meeting point before and after</strong> the games below. We do not confirm these games on our screens and we do not name a TV channel.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-secondary" href={withBase('/whats-on/')}>What&apos;s On</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Saturday 19 December 2026 — kick-offs (Madrid time)</h2>
+      <ul>
+        <li><strong>18:00</strong> — Tennessee vs Iowa</li>
+        <li><strong>21:30</strong> — Texas vs Boise State</li>
+      </ul>
+      <p>
+        Listed on the shared <a href={withBase('/whats-on/')}>What&apos;s On</a> board with the same times. Indoor Irish pub, English at the bar, less than a minute from <strong>Puerta del Sol</strong>.
+      </p>
+      <div class="map-frame">
+        <MapEmbed lang="en" title="Map to Dubliners — college football meeting point Sol" />
+      </div>
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">fútbol americano universitario sábado 19 de diciembre</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

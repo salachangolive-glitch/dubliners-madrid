@@ -113,6 +113,7 @@ export const PATH_PAIRS: Record<string, string> = {
   '/live-sport-weekend-18-21-december-sol/': '/es/deporte-vivo-fin-de-semana-18-21-diciembre-sol/',
   '/nfl-christmas-day-friday-25-december-sol/': '/es/nfl-navidad-viernes-25-diciembre-sol/',
   '/premier-league-boxing-day-saturday-26-december-sol/': '/es/premier-boxing-day-sabado-26-diciembre-sol/',
+  '/college-football-saturday-19-december-meeting-point-sol/': '/es/futbol-americano-universitario-sabado-19-diciembre-punto-encuentro-sol/',
   '/irish-rugby-fans-madrid-saturday-21-nov/': '/es/rugby-irlanda-21-noviembre-puerta-del-sol/',
   '/rm-fem-inter-wednesday-madrid/': '/es/rm-fem-inter-miercoles-madrid/',
   '/tottenham-arsenal-sunday-6-december-sol/': '/es/tottenham-arsenal-domingo-6-diciembre-sol/',

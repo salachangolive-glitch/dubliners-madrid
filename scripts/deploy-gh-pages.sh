@@ -155,6 +155,7 @@ PY
 test -f dist/_headers || { echo "MISSING dist/_headers — abort"; exit 1; }
 
 touch dist/.nojekyll
+rm -rf node_modules/.cache/gh-pages
 MSG="${1:-deploy: Pages from $(git rev-parse --short HEAD)}"
 npx gh-pages -d dist -b gh-pages -m "$MSG"
 echo "Published gh-pages from main $(git rev-parse HEAD)"

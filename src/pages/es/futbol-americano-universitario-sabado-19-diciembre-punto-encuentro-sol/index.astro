@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import { SITE, withBase } from '../../../site';
+
+const PATH = '/es/futbol-americano-universitario-sabado-19-diciembre-punto-encuentro-sol/';
+const PATH_EN = '/college-football-saturday-19-december-meeting-point-sol/';
+const title = 'Fútbol americano universitario sábado 19 diciembre — punto de encuentro | Dubliners';
+const description =
+  'Sábado 19 de diciembre de 2026, hora Madrid: Tennessee–Iowa 18:00 y Texas–Boise State 21:30. Punto de encuentro de aficionados antes y después en Dubliners junto a Sol — emisión no confirmada en nuestras pantallas.';
+---
+
+<BaseLayout title={title} description={description} path={PATH} lang="es" hreflang={{ en: PATH_EN, es: PATH }} ogImage="/images/screens-sports.jpg">
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Fútbol americano universitario" lang="es" schema />
+      <h1>Fútbol americano universitario — sábado 19 de diciembre junto a Sol</h1>
+      <p class="lead">
+        <strong>Sábado 19 de diciembre de 2026</strong> (hora Madrid): <strong>{SITE.address}</strong> como <strong>punto de encuentro de aficionados antes y después</strong> de los partidos siguientes. No confirmamos emisión en nuestras pantallas ni nombramos cadena de televisión.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Sábado 19 de diciembre de 2026 — saques (hora Madrid)</h2>
+      <ul>
+        <li><strong>18:00</strong> — Tennessee–Iowa</li>
+        <li><strong>21:30</strong> — Texas–Boise State</li>
+      </ul>
+      <p>
+        Misma hora en la agenda <a href={withBase('/es/partidos/')}>Partidos</a>. Pub irlandés interior, inglés en barra, a menos de un minuto de <strong>Puerta del Sol</strong>.
+      </p>
+      <div class="map-frame">
+        <MapEmbed lang="es" title="Mapa a Dubliners — punto de encuentro NCAA Sol" />
+      </div>
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">College football Saturday 19 December meeting point</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

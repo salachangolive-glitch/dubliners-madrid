@@ -177,6 +177,8 @@
  *   Real Ávila–RM, RM–Bayern, RM–Valencia Basket, Rayo Majadahonda–Osasuna kept.
  * - 17 Dec (daily 08:00): EN+ES LIVE pair Real Ávila–Real Madrid Thu 21:00 Copa (realmadrid.com 20:00Z);
  *   hideFromAgenda played Tue 15 Bayern + Zaragoza; drop Bayern home PIN.
+ * - 18 Dec (daily 08:00): hideFromAgenda played Thu 17 Real Ávila–RM; EN+ES daily stays indexable.
+ *   No new daily: Fri 18 has no board row; Sat–Sun highlights already on /live-sport-weekend-18-21-december-sol/.
  * - 15 Dec (Radar DG 09:10): Christmas NFL J16 (Packers–Bears / Bills–Broncos Fri 25; Titans–Raiders / 49ers–Chiefs Sun 27 late — DG times; Sun 27 19:00 slot omitted). Premier Boxing Day from fantasy.premierleague.com/api/fixtures (Villa–Leeds, Hull–Liverpool, Newcastle–City, Coventry–Chelsea, Man Utd–Forest, Palace–Arsenal; no invented 16:00 block). + EuroLeague RM–Dubai Basketball Tue 29 21:00 → /dubai-basketball-fans-madrid/ (EN). AGENDA_BOARD_THROUGH 2026-12-29. RM–Bayern Tue 15 20:45 verified on board only (no new Bayern daily).
  *   AGENDA_BOARD_THROUGH → 2026-12-20.
  * - 15 Dec (DG board omission): NFL Week 15 LIVE on screens — Sat 19 Seahawks–Eagles 23:00;
@@ -987,6 +989,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Real Ávila vs Real Madrid',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
  noteEn: 'Copa del Rey round of 32, Estadio Adolfo Suárez, Ávila, 21:00 Madrid. LIVE on our screens.',
  noteEs: 'Copa del Rey, dieciseisavos, Estadio Adolfo Suárez (Ávila), 21:00 Madrid. En directo en nuestras pantallas.',
     link: {

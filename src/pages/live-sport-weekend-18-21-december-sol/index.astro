@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import LinkHub from '../../components/LinkHub.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { SITE, withBase } from '../../site';
+
+const PATH = '/live-sport-weekend-18-21-december-sol/';
+const PATH_ES = '/es/deporte-vivo-fin-de-semana-18-21-diciembre-sol/';
+const EVENT_END = '2026-12-21';
+const EVENT_ENDS_AT = '2026-12-22T00:00:00+01:00';
+const title = 'Live sport weekend 18–21 December near Sol | Dubliners';
+const description =
+  'Saturday–Sunday live sport near Puerta del Sol at Dubliners — highlights from the fixture board (Madrid time), through Monday 21 December 2026. Full list on What’s On.';
+---
+
+<BaseLayout title={title} description={description} path={PATH} lang="en" hreflang={{ en: PATH, es: PATH_ES }} ogImage="/images/screens-sports.jpg">
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Live sport 18–21 Dec" schema />
+      <h1>Live sport this weekend near Sol (18–21 December)</h1>
+      <p class="lead">
+        Heading to Madrid between <strong>Thursday 18</strong> and <strong>Monday 21 December 2026</strong>?
+        Named kick-offs below are copied from our single <a href={withBase('/whats-on/')}>What’s On</a> board (Madrid time, LIVE on our screens when listed).
+        Relevant through <strong>{EVENT_END}</strong>.
+      </p>
+      <p class="fx-note" data-show-until={EVENT_END}>Friday 18: check the board for the day. No separate match article is duplicated here.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
+        <a class="btn btn-secondary" href={withBase('/whats-on/')}>WHAT’S ON</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Saturday 19 December</h2>
+      <p>Highlights (full slate on What’s On):</p>
+      <ul>
+        <li><strong>13:30</strong> — Brentford v Newcastle United (Premier League)</li>
+        <li><strong>18:30</strong> — Liverpool v Tottenham (Premier League)</li>
+        <li><strong>21:00</strong> — Barcelona v Real Sociedad (LaLiga)</li>
+        <li><strong>23:00</strong> — Seahawks v Eagles (NFL)</li>
+      </ul>
+
+      <h2>Sunday 20 December</h2>
+      <ul>
+        <li><strong>14:00</strong> — Rayo v Málaga (LaLiga) — visiting fans: <a href={withBase('/es/rayo-malaga-aficion-malaguena-vallecas-20-diciembre/')}>Malaga meeting point (ES)</a></li>
+        <li><strong>17:30</strong> — Arsenal v Manchester United (Premier League)</li>
+        <li><strong>18:30</strong> — Getafe v Levante (LaLiga) — <a href={withBase('/es/getafe-levante-aficion-levantinista-coliseum-20-diciembre/')}>Levante fans (ES)</a></li>
+        <li><strong>21:00</strong> — Deportivo v Real Madrid (LaLiga)</li>
+        <li><strong>22:05–22:25</strong> — NFL late window (Jets v Cardinals; Cowboys v Rams; Broncos v Raiders) — all start before our night close.</li>
+      </ul>
+
+      <h2>Monday 21 December</h2>
+      <p>
+        When Monday has no named rows on the board, use the live table on <a href={withBase('/whats-on/')}>What’s On</a>.
+        Christmas week drinks: <a href={withBase('/christmas-week-afternoon-drinks-sol/')}>afternoon drinks near Sol</a>.
+      </p>
+
+      <h2>Next on the board</h2>
+      <p>
+        <a href={withBase('/nfl-christmas-day-friday-25-december-sol/')}>NFL Christmas Day Friday 25 December</a> ·
+        <a href={withBase('/premier-league-boxing-day-saturday-26-december-sol/')}>Premier Boxing Day Saturday 26 December</a>.
+      </p>
+
+      <div class="map-frame">
+        <MapEmbed lang="en" title="Map to Dubliners — live sport weekend Sol" />
+      </div>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'Sport hubs',
+            items: [
+              { href: '/whats-on/', label: 'What’s On — full board' },
+              { href: '/sports-bar-madrid/', label: 'Sports bar near Sol' },
+              { href: '/premier-league-pub-madrid/', label: 'Premier League pub Madrid' },
+              { href: '/nfl-madrid/', label: 'NFL bar Madrid' },
+              { href: '/visit/', label: 'FIND US' },
+            ],
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>

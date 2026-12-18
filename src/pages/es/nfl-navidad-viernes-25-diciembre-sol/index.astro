@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import LinkHub from '../../../components/LinkHub.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import { SITE, withBase } from '../../../site';
+
+const PATH = '/es/nfl-navidad-viernes-25-diciembre-sol/';
+const PATH_EN = '/nfl-christmas-day-friday-25-december-sol/';
+const EVENT_END = '2026-12-25';
+const EVENT_ENDS_AT = '2026-12-26T02:30:00+01:00';
+const title = 'NFL Navidad viernes 25 diciembre junto a Sol | Dubliners';
+const description =
+  'NFL en Navidad viernes 25 de diciembre de 2026 en Dubliners junto a Sol — Packers–Bears 19:00, Bills–Broncos 22:30 hora Madrid. Hasta el 25 de diciembre.';
+---
+
+<BaseLayout title={title} description={description} path={PATH} lang="es" hreflang={{ en: PATH_EN, es: PATH }} ogImage="/images/screens-sports.jpg">
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="NFL Navidad" lang="es" schema />
+      <h1>NFL en Navidad — viernes 25 de diciembre junto a Sol</h1>
+      <p class="lead">
+        <strong>Viernes 25 de diciembre de 2026</strong> — dos partidos NFL en pantalla en Dubliners (Espoz y Mina 7), hora Madrid.
+        A una semana vista (<strong>jueves 18 de diciembre</strong>) esta guía solo incluye horarios confirmados en la agenda — vigente hasta el <strong>{EVENT_END}</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>NFL Navidad (hora Madrid)</h2>
+      <ul data-show-until={EVENT_END}>
+        <li><strong>19:00</strong> — Packers–Bears</li>
+        <li><strong>22:30</strong> — Bills–Broncos</li>
+      </ul>
+      <p>
+        Ambos empiezan antes del cierre del viernes. No listamos huecos de Navidad que no estén en la agenda.
+        Partidos del domingo 27, cuando figuren, solo en <a href={withBase('/es/partidos/')}>Partidos</a>.
+      </p>
+
+      <h2>Contexto junto a Sol</h2>
+      <p>
+        <a href={withBase('/es/donde-ver-nfl-madrid/')}>Dónde ver NFL en Madrid</a>,
+        <a href={withBase('/es/nfl-madrid/')}>bar NFL Madrid</a>.
+        Semana navideña: <a href={withBase('/es/planes-despues-luces-navidad-sol-diciembre/')}>tras las luces de Sol</a>.
+        Al día siguiente: <a href={withBase('/es/premier-boxing-day-sabado-26-diciembre-sol/')}>Premier Boxing Day sábado 26</a>.
+      </p>
+
+      <div class="map-frame">
+        <MapEmbed lang="es" title="Mapa a Dubliners — NFL Navidad Sol" />
+      </div>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'NFL y Navidad',
+            items: [
+              { href: '/es/partidos/', label: 'Partidos — agenda' },
+              { href: '/es/guia-domingo-nfl-madrid/', label: 'Guía domingo NFL' },
+              { href: '/es/premier-boxing-day-sabado-26-diciembre-sol/', label: 'Premier Boxing Day 26 dic', until: '2026-12-26', endsAt: '2026-12-27T01:00:00+01:00' },
+              { href: '/es/visitar/', label: 'Visitar' },
+            ],
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>

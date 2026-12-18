@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import LinkHub from '../../../components/LinkHub.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import { SITE, withBase } from '../../../site';
+
+const PATH = '/es/planes-despues-luces-navidad-sol-diciembre/';
+const PATH_EN = '/after-sol-christmas-lights-plans-december/';
+const EVENT_END = '2027-01-06';
+const EVENT_ENDS_AT = '2027-01-07T00:00:00+01:00';
+const title = 'Tras las luces de Navidad en Sol — planes en diciembre | Dubliners';
+const description =
+  '¿Ya estás en Puerta del Sol por las luces? Pinta irlandesa interior, tardeo y deporte en pantalla junto a Sol — Espoz y Mina 7. Hasta el 6 de enero de 2027.';
+---
+
+<BaseLayout title={title} description={description} path={PATH} lang="es" hreflang={{ en: PATH_EN, es: PATH }} ogImage="/images/facade.jpg">
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Tras luces Sol" lang="es" schema />
+      <h1>Tras las luces de Navidad en Sol — qué hacer cerca</h1>
+      <p class="lead">
+        Si ya estás en <strong>Puerta del Sol</strong> por el árbol y el alumbrado (hasta el <strong>{EVENT_END}</strong>),
+        aquí van paradas interiores y noches con pantalla a dos calles — Dubliners, Calle de Espoz y Mina 7.
+      </p>
+      <p class="fx-note" data-show-until={EVENT_END}>Vigente hasta el <strong>{EVENT_END}</strong> (Madrid).</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-secondary" href={withBase('/es/visitar/')}>Visitar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Primero las luces (otra página)</h2>
+      <p>
+        El paseo nocturno desde las luces de Sol sigue en
+        <a href={withBase('/es/paseo-luces-navidad-sol-desde-21-nov/')}>paseo luces Navidad Sol</a>.
+        Esta página es para <strong>segundas paradas</strong> cuando ya has visto el alumbrado — o si buscas interior de entrada.
+      </p>
+
+      <h2>Pub irlandés interior</h2>
+      <p>
+        Dubliners es pub irlandés interior junto a Sol — tras la
+        <a href={withBase('/es/diciembre-mercadillo-navidad-plaza-mayor-pinta-junto-sol/')}>ruta del mercadillo en Plaza Mayor</a>.
+        El deporte con nombre solo en <a href={withBase('/es/partidos/')}>Partidos</a>.
+      </p>
+
+      <h2>Esta semana (18–21 diciembre)</h2>
+      <ul>
+        <li><a href={withBase('/es/tardeo-copas-navidad-junto-sol/')}>Tardeo y copas junto a Sol</a> — desde las 12:00 en semana navideña.</li>
+        <li><a href={withBase('/es/deporte-vivo-fin-de-semana-18-21-diciembre-sol/')}>Deporte en vivo fin de semana 18–21 diciembre</a> — destacados de la agenda única.</li>
+      </ul>
+
+      <h2>Navidad y Boxing Day</h2>
+      <ul>
+        <li><a href={withBase('/es/nfl-navidad-viernes-25-diciembre-sol/')}>NFL Navidad viernes 25 diciembre</a> — solo horarios listados.</li>
+        <li><a href={withBase('/es/premier-boxing-day-sabado-26-diciembre-sol/')}>Premier Boxing Day sábado 26 diciembre</a> — solo horarios listados.</li>
+      </ul>
+
+      <div class="map-frame">
+        <MapEmbed lang="es" title="Mapa a Dubliners — tras luces Navidad Sol" />
+      </div>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'Relacionado',
+            items: [
+              { href: '/es/paseo-luces-navidad-sol-desde-21-nov/', label: 'Paseo luces Sol', until: '2027-01-06', endsAt: EVENT_ENDS_AT },
+              { href: '/es/tardeo-copas-navidad-junto-sol/', label: 'Tardeo y copas', until: '2026-12-27', endsAt: '2026-12-28T00:00:00+01:00' },
+              { href: '/es/partidos/', label: 'Partidos — agenda' },
+              { href: '/es/visitar/', label: 'Visitar' },
+            ],
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>

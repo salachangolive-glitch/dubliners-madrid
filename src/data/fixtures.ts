@@ -1444,6 +1444,12 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
+    link: {
+      href: '/nfl-christmas-day-friday-25-december-sol/',
+      hrefEs: '/es/nfl-navidad-viernes-25-diciembre-sol/',
+      labelEn: 'NFL Christmas Day near Sol',
+      labelEs: 'NFL Navidad junto a Sol',
+    },
   },
 {
     dateKey: '2026-12-25',
@@ -1464,6 +1470,12 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
+    link: {
+      href: '/premier-league-boxing-day-saturday-26-december-sol/',
+      hrefEs: '/es/premier-boxing-day-sabado-26-diciembre-sol/',
+      labelEn: 'Premier Boxing Day near Sol',
+      labelEs: 'Premier Boxing Day junto a Sol',
+    },
   },
 {
     dateKey: '2026-12-26',

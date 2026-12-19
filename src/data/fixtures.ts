@@ -179,6 +179,8 @@
  *   hideFromAgenda played Tue 15 Bayern + Zaragoza; drop Bayern home PIN.
  * - 18 Dec (daily 08:00): hideFromAgenda played Thu 17 Real Ávila–RM; EN+ES daily stays indexable.
  *   No new daily: Fri 18 has no board row; Sat–Sun highlights already on /live-sport-weekend-18-21-december-sol/.
+ * - 19 Dec (daily 08:00): hideFromAgenda played Wed 16 Copa + Thu 17 Copa/Conference/EuroLeague RM–Valencia;
+ *   no new EN+ES article (lookalike of weekend hub, college Sat 19, Christmas guides). Redeploy AGENDA_NOW Sat 19 08:00.
  * - 18 Dec (owner 19:34 Madrid): NCAA Sat 19 Tennessee–Iowa 18:00 + Texas–Boise State 21:30 — meeting point only
  *   (meetingPointOnly, no confirmedOnScreens) → EN/ES hub pages; visible on home from Fri 18 evening.
  * - 15 Dec (Radar DG 09:10): Christmas NFL J16 (Packers–Bears / Bills–Broncos Fri 25; Titans–Raiders / 49ers–Chiefs Sun 27 late — DG times; Sun 27 19:00 slot omitted). Premier Boxing Day from fantasy.premierleague.com/api/fixtures (Villa–Leeds, Hull–Liverpool, Newcastle–City, Coventry–Chelsea, Man Utd–Forest, Palace–Arsenal; no invented 16:00 block). + EuroLeague RM–Dubai Basketball Tue 29 21:00 → /dubai-basketball-fans-madrid/ (EN). AGENDA_BOARD_THROUGH 2026-12-29. RM–Bayern Tue 15 20:45 verified on board only (no new Bayern daily).
@@ -918,6 +920,7 @@ export const FIXTURES: Fixture[] = [
     teamsEs: 'CF Rayo Majadahonda vs CA Osasuna',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
  noteEn: 'Copa del Rey round of 32, Miniestadio Cerro del Espino, Majadahonda, 21:00 Madrid. LIVE on our screens.',
  noteEs: 'Copa del Rey, dieciseisavos, Cerro del Espino (Majadahonda), 21:00 Madrid. En directo en nuestras pantallas.',
     link: {
@@ -954,6 +957,7 @@ export const FIXTURES: Fixture[] = [
     teamsEs: 'Real Madrid vs Valencia Basket',
     madridTime: '20:45',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
  noteEn: 'EuroLeague basketball, 20:45 Madrid. LIVE on our screens at Dubliners; meeting point before and after near Puerta del Sol.',
  noteEs: 'Baloncesto EuroLeague, 20:45 hora de Madrid. En directo en nuestras pantallas en Dubliners; punto de encuentro antes y después junto a Sol.',
     link: {
@@ -1100,6 +1104,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Girona vs Alavés',
     madridTime: '19:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Copa del Rey round of 32. LIVE on our screens.',
     noteEs: 'Copa del Rey, dieciseisavos. En directo en nuestras pantallas.',
   },
@@ -1110,6 +1115,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Castellón vs Albacete',
     madridTime: '19:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Copa del Rey round of 32. LIVE on our screens.',
     noteEs: 'Copa del Rey, dieciseisavos. En directo en nuestras pantallas.',
   },
@@ -1120,6 +1126,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Reus vs Real Sociedad',
     madridTime: '19:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Copa del Rey round of 32. LIVE on our screens.',
     noteEs: 'Copa del Rey, dieciseisavos. En directo en nuestras pantallas.',
   },
@@ -1130,6 +1137,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Arosa vs Atlético de Madrid',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Copa del Rey round of 32. LIVE on our screens.',
     noteEs: 'Copa del Rey, dieciseisavos. En directo en nuestras pantallas.',
   },
@@ -1140,6 +1148,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Mirandés vs Deportivo',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Copa del Rey round of 32. LIVE on our screens.',
     noteEs: 'Copa del Rey, dieciseisavos. En directo en nuestras pantallas.',
   },
@@ -1150,6 +1159,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Sant Andreu vs Valencia',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Copa del Rey round of 32. LIVE on our screens.',
     noteEs: 'Copa del Rey, dieciseisavos. En directo en nuestras pantallas.',
   },
@@ -1160,6 +1170,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Cádiz vs Sporting',
     madridTime: '19:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Copa del Rey round of 32. LIVE on our screens.',
     noteEs: 'Copa del Rey, dieciseisavos. En directo en nuestras pantallas.',
   },
@@ -1170,6 +1181,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Andorra vs Tenerife',
     madridTime: '19:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Copa del Rey round of 32. LIVE on our screens.',
     noteEs: 'Copa del Rey, dieciseisavos. En directo en nuestras pantallas.',
   },
@@ -1180,6 +1192,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Granada vs Athletic Club',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Copa del Rey round of 32. LIVE on our screens.',
     noteEs: 'Copa del Rey, dieciseisavos. En directo en nuestras pantallas.',
   },
@@ -1190,6 +1203,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Ajax vs Getafe',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'UEFA Conference League matchday 6. LIVE on our screens.',
     noteEs: 'Conference League, jornada 6. En directo en nuestras pantallas.',
   },
@@ -1200,6 +1214,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Panathinaikos vs Brighton',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'UEFA Conference League matchday 6. LIVE on our screens.',
     noteEs: 'Conference League, jornada 6. En directo en nuestras pantallas.',
   },

@@ -181,6 +181,9 @@
  *   No new daily: Fri 18 has no board row; Sat–Sun highlights already on /live-sport-weekend-18-21-december-sol/.
  * - 19 Dec (daily 08:00): hideFromAgenda played Wed 16 Copa + Thu 17 Copa/Conference/EuroLeague RM–Valencia;
  *   no new EN+ES article (lookalike of weekend hub, college Sat 19, Christmas guides). Redeploy AGENDA_NOW Sat 19 08:00.
+ * - 20 Dec (daily 08:00): hideFromAgenda all played Sat 19 (incl. NCAA meeting point + Liverpool–Tottenham);
+ *   college EN+ES hubs stay indexable. Redeploy AGENDA_NOW Sun 20 08:00 — static HTML must not keep Sat names (curl).
+ *   No new article; Rayo–Málaga / Getafe–Levante guides already live.
  * - 18 Dec (owner 19:34 Madrid): NCAA Sat 19 Tennessee–Iowa 18:00 + Texas–Boise State 21:30 — meeting point only
  *   (meetingPointOnly, no confirmedOnScreens) → EN/ES hub pages; visible on home from Fri 18 evening.
  * - 15 Dec (Radar DG 09:10): Christmas NFL J16 (Packers–Bears / Bills–Broncos Fri 25; Titans–Raiders / 49ers–Chiefs Sun 27 late — DG times; Sun 27 19:00 slot omitted). Premier Boxing Day from fantasy.premierleague.com/api/fixtures (Villa–Leeds, Hull–Liverpool, Newcastle–City, Coventry–Chelsea, Man Utd–Forest, Palace–Arsenal; no invented 16:00 block). + EuroLeague RM–Dubai Basketball Tue 29 21:00 → /dubai-basketball-fans-madrid/ (EN). AGENDA_BOARD_THROUGH 2026-12-29. RM–Bayern Tue 15 20:45 verified on board only (no new Bayern daily).
@@ -1225,6 +1228,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Tennessee vs Iowa',
     madridTime: '18:00',
     meetingPointOnly: true,
+    hideFromAgenda: true,
     noteEn: 'Saturday 19 December 2026, 18:00 Madrid. Fan meeting point before and after at Dubliners by Puerta del Sol. We do not name a TV channel.',
     noteEs: 'Sábado 19 de diciembre de 2026, 18:00 Madrid. Punto de encuentro de aficionados antes y después en Dubliners junto a Sol. No nombramos cadena de televisión.',
     link: {
@@ -1241,6 +1245,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Texas vs Boise State',
     madridTime: '21:30',
     meetingPointOnly: true,
+    hideFromAgenda: true,
     noteEn: 'Saturday 19 December 2026, 21:30 Madrid. Fan meeting point before and after at Dubliners by Puerta del Sol. We do not name a TV channel.',
     noteEs: 'Sábado 19 de diciembre de 2026, 21:30 Madrid. Punto de encuentro de aficionados antes y después en Dubliners junto a Sol. No nombramos cadena de televisión.',
     link: {
@@ -1257,6 +1262,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Brentford vs Newcastle United',
     madridTime: '13:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1267,6 +1273,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Sevilla vs Racing',
     madridTime: '14:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1277,6 +1284,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Bournemouth vs Coventry',
     madridTime: '16:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1287,6 +1295,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Leeds vs Fulham',
     madridTime: '16:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1297,6 +1306,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Manchester City vs Hull City',
     madridTime: '16:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1307,6 +1317,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Valencia vs Espanyol',
     madridTime: '16:15',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1317,6 +1328,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Liverpool vs Tottenham',
     madridTime: '18:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1327,6 +1339,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Osasuna vs Villarreal',
     madridTime: '18:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1337,6 +1350,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Barcelona vs Real Sociedad',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Highlight. LIVE on our screens.',
     noteEs: 'Destacado. En directo en nuestras pantallas.',
   },
@@ -1347,6 +1361,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Seahawks vs Eagles',
     madridTime: '23:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },

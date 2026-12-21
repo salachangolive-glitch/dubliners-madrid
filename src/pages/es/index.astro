@@ -149,6 +149,12 @@ const description =
             Deporte en directo esta semana (lun 14–dom 20 dic, hora de Madrid), en directo en nuestras pantallas: <WeekSummaryMatches id="summary" lang="es" />. Lista completa en <a href={withBase('/es/partidos/')}>Partidos</a>.
           </p>
         )}
+        {todayKey >= '2026-12-21' && todayKey <= '2026-12-27' &&
+          liveWeekSummaryMatches().length > 0 && (
+          <p data-show-until="2026-12-27" data-week-summary="summary" data-week-summary-join="and" data-week-summary-and="y">
+            Deporte en directo esta semana (lun 21–dom 27 dic, hora de Madrid), en directo en nuestras pantallas: <WeekSummaryMatches id="summary" lang="es" />. Lista completa en <a href={withBase('/es/partidos/')}>Partidos</a>.
+          </p>
+        )}
         <div class="cta-row">
           <a class="btn btn-gold" data-track-event="whats_on_cta_click" href={withBase('/es/partidos/')}>Partidos de esta semana</a>
           <a class="btn btn-secondary" href={withBase('/es/bar-deportivo-madrid/')}>Bar deportivo Madrid</a>

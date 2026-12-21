@@ -5,6 +5,13 @@ import LinkHub from '../../../components/LinkHub.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase } from '../../../site';
 import { hoursSummary } from '../../../data/hours';
+import { buildNow } from '../../../data/fixtures';
+import { isTimedEventLive } from '../../../data/timedEvents';
+
+const weekend18Live = isTimedEventLive(
+  { until: '2026-12-21', endsAt: '2026-12-22T00:00:00+01:00' },
+  buildNow(),
+);
 
 const PATH = '/es/tardeo-copas-navidad-junto-sol/';
 const PATH_EN = '/christmas-week-afternoon-drinks-sol/';
@@ -44,9 +51,13 @@ const hoursEs = hoursSummary('es');
 
       <h2>Noche sin inventar partidos</h2>
       <p>
-        Listados en la agenda compartida:
-        <a href={withBase('/es/deporte-vivo-fin-de-semana-18-21-diciembre-sol/')}>fin de semana 18–21 diciembre</a>,
-        <a href={withBase('/es/nfl-navidad-viernes-25-diciembre-sol/')}>NFL Navidad</a> y
+        Horarios con nombre en <a href={withBase('/es/partidos/')}>Partidos</a>
+        {weekend18Live && (
+          <span data-show-until="2026-12-21">
+            , incluido el <a href={withBase('/es/deporte-vivo-fin-de-semana-18-21-diciembre-sol/')}>fin de semana 18–21 diciembre</a>
+          </span>
+        )}
+        — luego <a href={withBase('/es/nfl-navidad-viernes-25-diciembre-sol/')}>NFL Navidad</a> y
         <a href={withBase('/es/premier-boxing-day-sabado-26-diciembre-sol/')}>Premier Boxing Day</a>.
         Madrugada: <a href={withBase('/es/noche-cerca-de-sol/')}>noche cerca de Sol</a> (solo geografía).
       </p>

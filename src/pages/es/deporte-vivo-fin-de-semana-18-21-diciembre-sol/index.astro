@@ -1,41 +1,61 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
+import ChronicleCta from '../../../components/ChronicleCta.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase } from '../../../site';
+import { buildNow } from '../../../data/fixtures';
+import { isTimedEventLive } from '../../../data/timedEvents';
 
 const PATH = '/es/deporte-vivo-fin-de-semana-18-21-diciembre-sol/';
 const PATH_EN = '/live-sport-weekend-18-21-december-sol/';
 const EVENT_END = '2026-12-21';
 const EVENT_ENDS_AT = '2026-12-22T00:00:00+01:00';
-const title = 'Deporte en vivo fin de semana 18–21 diciembre junto a Sol | Dubliners';
-const description =
-  'Fútbol y NFL sábado–domingo junto a Sol en Dubliners — destacados de la agenda (hora Madrid), hasta el lunes 21 de diciembre de 2026. Lista completa en Partidos.';
+const live = isTimedEventLive({ until: EVENT_END, endsAt: EVENT_ENDS_AT }, buildNow());
+const title = live
+  ? 'Deporte en vivo fin de semana 18–21 diciembre junto a Sol | Dubliners'
+  : 'Deporte en vivo 18–21 diciembre 2026 (archivo) | Dubliners';
+const description = live
+  ? 'Fútbol y NFL sábado–domingo junto a Sol en Dubliners — destacados de la agenda (hora Madrid), hasta el lunes 21 de diciembre de 2026. Lista completa en Partidos.'
+  : 'Archivo. Deporte en vivo 18–21 de diciembre de 2026 en Dubliners junto a Sol — destacados sábado–domingo de la agenda. Esa ventana ya pasó. Listados de esta semana: Partidos.';
 ---
 
 <BaseLayout title={title} description={description} path={PATH} lang="es" hreflang={{ en: PATH_EN, es: PATH }} ogImage="/images/screens-sports.jpg">
   <section class="hero hero-compact">
     <div class="container">
-      <Breadcrumb current="Deporte 18–21 dic" lang="es" schema />
-      <h1>Deporte en vivo este fin de semana junto a Sol (18–21 diciembre)</h1>
-      <p class="lead">
-        En Madrid entre el <strong>jueves 18</strong> y el <strong>lunes 21 de diciembre de 2026</strong>:
-        horarios abajo copiados de la agenda única <a href={withBase('/es/partidos/')}>Partidos</a> (hora Madrid, EN DIRECTO cuando figura).
-        Vigente hasta el <strong>{EVENT_END}</strong>.
-      </p>
-      <p class="fx-note" data-show-until={EVENT_END}>Viernes 18: consulta la tabla del día. No duplicamos artículos de partido aquí.</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
-        <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
-      </div>
+      <Breadcrumb current={live ? 'Deporte 18–21 dic' : 'Deporte 18–21 dic (archivo)'} lang="es" schema />
+      <h1>{live ? 'Deporte en vivo este fin de semana junto a Sol (18–21 diciembre)' : 'Deporte en vivo 18–21 diciembre 2026 junto a Sol (archivo)'}</h1>
+      {live ? (
+        <p class="lead">
+          En Madrid entre el <strong>viernes 18</strong> y el <strong>lunes 21 de diciembre de 2026</strong>:
+          horarios abajo copiados de la agenda única <a href={withBase('/es/partidos/')}>Partidos</a> (hora Madrid, EN DIRECTO cuando figura).
+          Vigente hasta el <strong>{EVENT_END}</strong>.
+        </p>
+      ) : (
+        <p class="lead">
+          Esta página cubría el deporte en Dubliners, Espoz y Mina 7, del <strong>viernes 18</strong> al <strong>lunes 21 de diciembre de 2026</strong>.
+          Esa ventana ya pasó. Los horarios de abajo son los destacados de aquella agenda — no un listado de esta semana.
+        </p>
+      )}
+      {live && (
+        <p class="fx-note" data-show-until={EVENT_END}>Viernes 18: consulta la tabla del día. No duplicamos artículos de partido aquí.</p>
+      )}
+      {live ? (
+        <div class="cta-row">
+          <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+          <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
+        </div>
+      ) : (
+        <ChronicleCta lang="es" />
+      )}
     </div>
   </section>
 
   <section class="section">
     <div class="container prose">
       <h2>Sábado 19 de diciembre</h2>
-      <p>Destacados (lista completa en Partidos):</p>
+      <p>{live ? 'Destacados (lista completa en Partidos):' : 'Lo que figuraba en la agenda aquel sábado:'}</p>
       <ul>
         <li><strong>13:30</strong> — Brentford–Newcastle United (Premier League)</li>
         <li><strong>18:30</strong> — Liverpool–Tottenham (Premier League)</li>
@@ -54,11 +74,18 @@ const description =
 
       <h2>Lunes 21 de diciembre</h2>
       <p>
-        Si el lunes no hay filas con nombre en la agenda, usa la tabla en <a href={withBase('/es/partidos/')}>Partidos</a>.
-        Tardeo: <a href={withBase('/es/tardeo-copas-navidad-junto-sol/')}>copas en semana navideña</a>.
+        {live
+          ? 'Si el lunes no hay filas con nombre en la agenda, usa la tabla en '
+          : 'El lunes 21 de diciembre no tuvo filas extra con nombre fuera de la agenda compartida. Lo vigente está en '}
+        <a href={withBase('/es/partidos/')}>Partidos</a>.
+        {live && (
+          <>
+            {' '}Tardeo: <a href={withBase('/es/tardeo-copas-navidad-junto-sol/')}>copas en semana navideña</a>.
+          </>
+        )}
       </p>
 
-      <h2>Después en la agenda</h2>
+      <h2>{live ? 'Después en la agenda' : 'Más adelante aquella semana'}</h2>
       <p>
         <a href={withBase('/es/nfl-navidad-viernes-25-diciembre-sol/')}>NFL Navidad viernes 25 diciembre</a> ·
         <a href={withBase('/es/premier-boxing-day-sabado-26-diciembre-sol/')}>Premier Boxing Day sábado 26 diciembre</a>.

@@ -187,6 +187,10 @@
  * - 21 Dec (daily 08:00): hideFromAgenda all played Sun 20 (Rayo–Málaga, Getafe–Levante, Deportivo–RM, NFL slate);
  *   week summary Mon 21–Sun 27 (NFL Christmas + Boxing Day fixtures from board). Redeploy AGENDA_NOW Mon 21 08:00.
  *   No new article — Christmas / Boxing Day guides already live.
+ * - 21 Dec (verified Boxing Day add): Sat 26 16:00 Premier LIVE — Everton–Sunderland, Fulham–Brighton,
+ *   Ipswich–Brentford, Tottenham–Bournemouth; Sat 26 22:30 NFL Bengals–Colts LIVE. NO channel.
+ *   Duration gates: football 120 min, NFL 210 min (fixtureEndMs). Weekend 18–21 Dec hubs expire
+ *   2026-12-22T00:00:00+01:00 (data-show-until=2026-12-21); archive copy after that instant.
  * - 18 Dec (owner 19:34 Madrid): NCAA Sat 19 Tennessee–Iowa 18:00 + Texas–Boise State 21:30 — meeting point only
  *   (meetingPointOnly, no confirmedOnScreens) → EN/ES hub pages; visible on home from Fri 18 evening.
  * - 15 Dec (Radar DG 09:10): Christmas NFL J16 (Packers–Bears / Bills–Broncos Fri 25; Titans–Raiders / 49ers–Chiefs Sun 27 late — DG times; Sun 27 19:00 slot omitted). Premier Boxing Day from fantasy.premierleague.com/api/fixtures (Villa–Leeds, Hull–Liverpool, Newcastle–City, Coventry–Chelsea, Man Utd–Forest, Palace–Arsenal; no invented 16:00 block). + EuroLeague RM–Dubai Basketball Tue 29 21:00 → /dubai-basketball-fans-madrid/ (EN). AGENDA_BOARD_THROUGH 2026-12-29. RM–Bayern Tue 15 20:45 verified on board only (no new Bayern daily).
@@ -1565,6 +1569,52 @@ export const FIXTURES: Fixture[] = [
     dateKey: '2026-12-26',
     whenLabel: 'Sat 26 Dec',
     competition: 'Premier League',
+    teams: 'Everton vs Sunderland',
+    madridTime: '16:00',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+    link: {
+      href: '/premier-league-boxing-day-saturday-26-december-sol/',
+      hrefEs: '/es/premier-boxing-day-sabado-26-diciembre-sol/',
+      labelEn: 'Premier Boxing Day near Sol',
+      labelEs: 'Premier Boxing Day junto a Sol',
+    },
+  },
+{
+    dateKey: '2026-12-26',
+    whenLabel: 'Sat 26 Dec',
+    competition: 'Premier League',
+    teams: 'Fulham vs Brighton',
+    madridTime: '16:00',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-26',
+    whenLabel: 'Sat 26 Dec',
+    competition: 'Premier League',
+    teams: 'Ipswich vs Brentford',
+    madridTime: '16:00',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-26',
+    whenLabel: 'Sat 26 Dec',
+    competition: 'Premier League',
+    teams: 'Tottenham vs Bournemouth',
+    madridTime: '16:00',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-26',
+    whenLabel: 'Sat 26 Dec',
+    competition: 'Premier League',
     teams: 'Hull City vs Liverpool',
     madridTime: '18:30',
     confirmedOnScreens: true,
@@ -1580,6 +1630,22 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-26',
+    whenLabel: 'Sat 26 Dec',
+    competition: 'NFL',
+    teams: 'Bengals vs Colts',
+    madridTime: '22:30',
+    confirmedOnScreens: true,
+    noteEn: 'LIVE on our screens.',
+    noteEs: 'En directo en nuestras pantallas.',
+    link: {
+      href: '/premier-league-boxing-day-saturday-26-december-sol/',
+      hrefEs: '/es/premier-boxing-day-sabado-26-diciembre-sol/',
+      labelEn: 'Boxing Day screens near Sol',
+      labelEs: 'Pantallas Boxing Day junto a Sol',
+    },
   },
 {
     dateKey: '2026-12-27',
@@ -1815,6 +1881,23 @@ export function madridIsoWithOffset(dateKey: string, hm: string): string {
   return `${dateKey}T${hm}:00${off}`;
 }
 
+/** ISO 8601 (Europe/Madrid offset) for an epoch instant — used as SportsEvent endDate. */
+export function madridIsoFromEpoch(epochMs: number): string {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Madrid',
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).formatToParts(new Date(epochMs));
+  const g = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+  const dateKey = `${g('year')}-${g('month')}-${g('day')}`;
+  const hm = `${g('hour')}:${g('minute')}`;
+  return madridIsoWithOffset(dateKey, hm);
+}
+
 export function fixtureStartMs(f: Fixture): number {
   if (f.startUtc) return Date.parse(f.startUtc);
   return madridWallToEpoch(f.dateKey, f.madridTime);
@@ -1959,6 +2042,7 @@ export function sportsEventsJsonLd(
         name: `${f.teams} — ${f.competition}`,
         description,
         startDate: f.startUtc ? `${f.dateKey}T${f.madridTime}:00+02:00` : madridIsoWithOffset(f.dateKey, f.madridTime),
+        endDate: madridIsoFromEpoch(fixtureEndMs(f)),
         eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         location: venue,

@@ -184,6 +184,9 @@
  * - 20 Dec (daily 08:00): hideFromAgenda all played Sat 19 (incl. NCAA meeting point + Liverpool–Tottenham);
  *   college EN+ES hubs stay indexable. Redeploy AGENDA_NOW Sun 20 08:00 — static HTML must not keep Sat names (curl).
  *   No new article; Rayo–Málaga / Getafe–Levante guides already live.
+ * - 21 Dec (daily 08:00): hideFromAgenda all played Sun 20 (Rayo–Málaga, Getafe–Levante, Deportivo–RM, NFL slate);
+ *   week summary Mon 21–Sun 27 (NFL Christmas + Boxing Day fixtures from board). Redeploy AGENDA_NOW Mon 21 08:00.
+ *   No new article — Christmas / Boxing Day guides already live.
  * - 18 Dec (owner 19:34 Madrid): NCAA Sat 19 Tennessee–Iowa 18:00 + Texas–Boise State 21:30 — meeting point only
  *   (meetingPointOnly, no confirmedOnScreens) → EN/ES hub pages; visible on home from Fri 18 evening.
  * - 15 Dec (Radar DG 09:10): Christmas NFL J16 (Packers–Bears / Bills–Broncos Fri 25; Titans–Raiders / 49ers–Chiefs Sun 27 late — DG times; Sun 27 19:00 slot omitted). Premier Boxing Day from fantasy.premierleague.com/api/fixtures (Villa–Leeds, Hull–Liverpool, Newcastle–City, Coventry–Chelsea, Man Utd–Forest, Palace–Arsenal; no invented 16:00 block). + EuroLeague RM–Dubai Basketball Tue 29 21:00 → /dubai-basketball-fans-madrid/ (EN). AGENDA_BOARD_THROUGH 2026-12-29. RM–Bayern Tue 15 20:45 verified on board only (no new Bayern daily).
@@ -1372,6 +1375,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Rayo vs Málaga',
     madridTime: '14:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
     link: {
@@ -1389,6 +1393,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Brighton vs Ipswich',
     madridTime: '15:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1399,6 +1404,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Forest vs Everton',
     madridTime: '15:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1409,6 +1415,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Sunderland vs Crystal Palace',
     madridTime: '15:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1419,6 +1426,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Celta vs Atlético de Madrid',
     madridTime: '16:15',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1429,6 +1437,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Arsenal vs Manchester United',
     madridTime: '17:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1439,6 +1448,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Alavés vs Elche',
     madridTime: '18:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1449,6 +1459,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Getafe vs Levante',
     madridTime: '18:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
     link: {
@@ -1466,6 +1477,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Deportivo vs Real Madrid',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Highlight. LIVE on our screens.',
     noteEs: 'Destacado. En directo en nuestras pantallas.',
   },
@@ -1476,6 +1488,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Jets vs Cardinals',
     madridTime: '22:05',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1486,6 +1499,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Cowboys vs Rams',
     madridTime: '22:25',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1496,6 +1510,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Broncos vs Raiders',
     madridTime: '22:25',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },

@@ -50,6 +50,17 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
 
   <section class="section">
     <div class="container">
+      {todayKey >= '2026-12-21' && todayKey <= '2026-12-27' &&
+        liveWeekSummaryMatches().length > 0 && (
+        <div data-show-until="2026-12-27" data-week-summary="highlights" data-week-summary-join="dot">
+          <h2>Deporte en directo esta semana — lun 21–dom 27 dic</h2>
+          <p>
+            Todos los partidos listados se emiten en nuestras pantallas (hora de Madrid). Destacados:
+            {' '}<WeekSummaryMatches id="highlights" lang="es" />.
+            Lista completa en la tabla de abajo.
+          </p>
+        </div>
+      )}
       {todayKey >= '2026-12-13' && todayKey <= '2026-12-20' &&
         liveWeekSummaryMatches().length > 0 && (
         <div data-show-until="2026-12-20" data-week-summary="highlights" data-week-summary-join="dot">
@@ -120,6 +131,12 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
         liveWeekSummaryMatches().length > 0 && (
         <p data-show-until="2026-12-20" data-week-summary="summary" data-week-summary-join="and" data-week-summary-and="y">
           Deporte en directo esta semana (lun 14–dom 20 dic, hora de Madrid), en directo en nuestras pantallas: <WeekSummaryMatches id="summary" lang="es" />. Lista completa en la tabla de arriba.
+        </p>
+      )}
+      {todayKey >= '2026-12-21' && todayKey <= '2026-12-27' &&
+        liveWeekSummaryMatches().length > 0 && (
+        <p data-show-until="2026-12-27" data-week-summary="summary" data-week-summary-join="and" data-week-summary-and="y">
+          Deporte en directo esta semana (lun 21–dom 27 dic, hora de Madrid), en directo en nuestras pantallas: <WeekSummaryMatches id="summary" lang="es" />. Lista completa en la tabla de arriba.
         </p>
       )}
       {todayKey <= '2026-11-01' && (

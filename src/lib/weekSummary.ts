@@ -22,37 +22,37 @@ export type WeekSummaryMatch = {
   html: Record<WeekSummaryId, Record<WeekSummaryLang, string>>;
 };
 
-/** Week Mon 14 – Sun 20 Dec 2026. Bayern (Tue 15) is intentionally not listed: played. */
+/** Week Mon 21 – Sun 27 Dec 2026 — fixtures named in src/data/fixtures.ts only. */
 export const WEEK_SUMMARY_MATCHES: WeekSummaryMatch[] = [
   {
-    key: 'barca-real-sociedad-19-dec',
-    dateKey: '2026-12-19',
-    madridTime: '21:00',
-    teams: 'Barcelona vs Real Sociedad',
+    key: 'nfl-packers-bears-25-dec',
+    dateKey: '2026-12-25',
+    madridTime: '19:00',
+    teams: 'Packers vs Bears',
     html: {
       summary: {
-        en: 'LaLiga <strong>Barcelona–Real Sociedad</strong> Saturday 19 at 21:00',
-        es: 'LaLiga <strong>Barcelona–Real Sociedad</strong> sábado 19 a las 21:00',
+        en: 'NFL <strong>Packers–Bears</strong> Friday 25 December at 19:00',
+        es: 'NFL <strong>Packers–Bears</strong> viernes 25 de diciembre a las 19:00',
       },
       highlights: {
-        en: '<strong>Barcelona vs Real Sociedad</strong> Sat 19, 21:00',
-        es: '<strong>Barcelona vs Real Sociedad</strong> sáb 19, 21:00',
+        en: '<strong>Packers vs Bears</strong> Fri 25 Dec, 19:00',
+        es: '<strong>Packers vs Bears</strong> vie 25 dic, 19:00',
       },
     },
   },
   {
-    key: 'depor-real-madrid-20-dec',
-    dateKey: '2026-12-20',
-    madridTime: '21:00',
-    teams: 'Deportivo vs Real Madrid',
+    key: 'boxing-hull-liverpool-26-dec',
+    dateKey: '2026-12-26',
+    madridTime: '18:30',
+    teams: 'Hull City vs Liverpool',
     html: {
       summary: {
-        en: '<strong>Deportivo–Real Madrid</strong> Sunday 20 at 21:00',
-        es: '<strong>Deportivo–Real Madrid</strong> domingo 20 a las 21:00',
+        en: '<strong>Hull City–Liverpool</strong> Boxing Day Saturday 26 at 18:30',
+        es: '<strong>Hull City–Liverpool</strong> Boxing Day sábado 26 a las 18:30',
       },
       highlights: {
-        en: '<strong>Deportivo vs Real Madrid</strong> Sun 20, 21:00',
-        es: '<strong>Deportivo vs Real Madrid</strong> dom 20, 21:00',
+        en: '<strong>Hull City vs Liverpool</strong> Sat 26 Dec, 18:30',
+        es: '<strong>Hull City vs Liverpool</strong> sáb 26 dic, 18:30',
       },
     },
   },

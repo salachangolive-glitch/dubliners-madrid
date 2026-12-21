@@ -60,6 +60,17 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
           </p>
         </div>
       )}
+      {todayKey >= '2026-12-21' && todayKey <= '2026-12-27' &&
+        liveWeekSummaryMatches().length > 0 && (
+        <div data-show-until="2026-12-27" data-week-summary="highlights" data-week-summary-join="dot">
+          <h2>This week’s live sports — Mon 21–Sun 27 Dec</h2>
+          <p>
+            All listed matches are LIVE on our screens (Madrid time). Highlights:
+            {' '}<WeekSummaryMatches id="highlights" lang="en" />.
+            Full list in the table below.
+          </p>
+        </div>
+      )}
       <FixtureBoard lang="en" today={today} upcoming={upcoming} />
       <p class="fx-note">
         Times are Madrid time. LIVE = showing on our screens.
@@ -119,6 +130,12 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
         liveWeekSummaryMatches().length > 0 && (
         <p data-show-until="2026-12-20" data-week-summary="summary" data-week-summary-join="and" data-week-summary-and="and">
           This week’s live sports (Mon 14–Sun 20 Dec, Madrid time), LIVE on our screens: <WeekSummaryMatches id="summary" lang="en" />. Full list in the table above.
+        </p>
+      )}
+      {todayKey >= '2026-12-21' && todayKey <= '2026-12-27' &&
+        liveWeekSummaryMatches().length > 0 && (
+        <p data-show-until="2026-12-27" data-week-summary="summary" data-week-summary-join="and" data-week-summary-and="and">
+          This week’s live sports (Mon 21–Sun 27 Dec, Madrid time), LIVE on our screens: <WeekSummaryMatches id="summary" lang="en" />. Full list in the table above.
         </p>
       )}
       {todayKey <= '2026-11-01' && (

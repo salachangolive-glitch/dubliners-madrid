@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
-import { withBase } from '../../site';
+import { SITE, withBase } from '../../site';
 import { MENU } from '../../data/menu';
 const title = 'Food & Drinks Menu near Sol, Madrid | Dubliners Irish Pub';
 const description = 'Pub food near Sol: the Dubliners menu with prices — rice dishes, raciones & tapas, salads, burgers, pizza and desserts. Calle de Espoz y Mina 7, Madrid.';
@@ -12,7 +12,7 @@ const fmt = (n: number) => n.toFixed(2).replace('.', ',') + ' €';
     <Breadcrumb current="Menu" />
     <h1>Food & drinks menu — pub food near Sol</h1>
     <p class="lead">Our menu as it appears in the pub. Tap a photo to open it full size.</p>
-    <div class="cta-row"><a class="btn btn-gold" href={withBase('/visit/')}>How to get here</a><a class="btn btn-secondary" href={withBase('/whats-on/')}>See what's on</a></div>
+    <div class="cta-row"><a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a><a class="btn btn-secondary" href={withBase('/visit/')}>Visit &amp; hours</a><a class="btn btn-secondary" href={withBase('/whats-on/')}>See what's on</a></div>
   </div></section>
   <section class="section"><div class="container">
     <h2>Menu photos</h2>
@@ -35,6 +35,7 @@ const fmt = (n: number) => n.toFixed(2).replace('.', ',') + ' €';
       </div>
     ))}
     <p class="small">Prices in euros as shown on the pub's menu. For allergens, please ask our staff.</p>
+    <p><strong>{SITE.address}, {SITE.postal} {SITE.city}</strong> — <a data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">walking directions in Google Maps</a>.</p>
   </div></section>
   <style>
     .menu-photos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }

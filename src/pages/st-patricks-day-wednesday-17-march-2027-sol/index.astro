@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import LinkHub from '../../components/LinkHub.astro';
+import { SITE, withBase } from '../../site';
+import { hoursSummary } from '../../data/hours';
+
+const PATH = '/st-patricks-day-wednesday-17-march-2027-sol/';
+const PATH_ES = '/es/san-patricio-miercoles-17-marzo-2027-sol/';
+const hoursEn = hoursSummary('en');
+const title = "St Patrick's Day Wednesday 17 March 2027 near Sol | Dubliners Madrid";
+const description =
+  "Wednesday 17 March 2027, Madrid time: St Patrick's Day at Dubliners Irish Pub, Calle de Espoz y Mina 7 by Puerta del Sol — English at the bar, indoor meeting point.";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/facade.jpg"
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="St Patrick's Day 2027" schema />
+      <h1>St Patrick's Day — Wednesday 17 March 2027 by Puerta del Sol</h1>
+      <p class="lead">
+        <strong>Wednesday 17 March 2027</strong> is St Patrick's Day. Dubliners is an Irish pub at <strong>Calle de Espoz y Mina 7</strong>, a short walk from Puerta del Sol — English at the bar and a city-centre meeting point for visitors and friends.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
+        <a class="btn btn-secondary" href={withBase('/visit/')}>FIND US</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Wednesday 17 March 2027 (Madrid time)</h2>
+      <p>
+        St Patrick's Day falls on a Wednesday in 2027. Pub hours that day follow our usual Wednesday schedule: {hoursEn}.
+        Named sport listings, when confirmed, are on <a href={withBase('/whats-on/')}>What's On</a> only.
+      </p>
+      <p>
+        The building is the former Barragán tailor shop (1885) with its painted ceiling — a different angle from generic “Irish bar” copy. For rugby later that spring, see <a href={withBase('/six-nations-madrid/')}>Six Nations 2027 in Madrid</a>.
+      </p>
+
+      <h2>How to find Dubliners</h2>
+      <p>Metro Sol (lines 1, 2 and 3) or Sevilla (line 2). From Puerta del Sol, take Calle de Espoz y Mina and look for the green neon at number 7.</p>
+      <div class="map-frame">
+        <MapEmbed lang="en" title="Map to Dubliners — St Patrick's Day 2027 near Sol" />
+      </div>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'Plan your visit',
+            items: [
+              { href: '/night-out-near-sol-madrid/', label: 'Night out near Sol' },
+              { href: '/international-students-pub-madrid/', label: 'Erasmus & international students' },
+              { href: '/visit/', label: 'Hours & map' },
+              { href: '/whats-on/', label: "What's On" },
+            ],
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>

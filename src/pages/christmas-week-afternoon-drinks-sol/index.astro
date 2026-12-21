@@ -5,6 +5,13 @@ import LinkHub from '../../components/LinkHub.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import { SITE, withBase } from '../../site';
 import { hoursSummary } from '../../data/hours';
+import { buildNow } from '../../data/fixtures';
+import { isTimedEventLive } from '../../data/timedEvents';
+
+const weekend18Live = isTimedEventLive(
+  { until: '2026-12-21', endsAt: '2026-12-22T00:00:00+01:00' },
+  buildNow(),
+);
 
 const PATH = '/christmas-week-afternoon-drinks-sol/';
 const PATH_ES = '/es/tardeo-copas-navidad-junto-sol/';
@@ -44,9 +51,13 @@ const hoursEn = hoursSummary('en');
 
       <h2>Evening without inventing fixtures</h2>
       <p>
-        This week’s live listings are on the shared board:
-        <a href={withBase('/live-sport-weekend-18-21-december-sol/')}>weekend 18–21 December</a>,
-        then <a href={withBase('/nfl-christmas-day-friday-25-december-sol/')}>NFL Christmas Day</a> and
+        Named kick-offs stay on the shared <a href={withBase('/whats-on/')}>What’s On</a> board
+        {weekend18Live && (
+          <span data-show-until="2026-12-21">
+            , including the <a href={withBase('/live-sport-weekend-18-21-december-sol/')}>18–21 December weekend</a>
+          </span>
+        )}
+        — then <a href={withBase('/nfl-christmas-day-friday-25-december-sol/')}>NFL Christmas Day</a> and
         <a href={withBase('/premier-league-boxing-day-saturday-26-december-sol/')}>Premier Boxing Day</a>.
         Late night after the pub: <a href={withBase('/night-out-near-sol-madrid/')}>night out near Sol</a> (geography only).
       </p>

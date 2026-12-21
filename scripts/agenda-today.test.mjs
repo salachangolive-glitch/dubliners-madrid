@@ -16,9 +16,9 @@ describe('15 Dec 2026 fixtures', () => {
     assert.match(src, /teams:\s*'Espanyol vs Celta'[\s\S]{0,80}hideFromAgenda:\s*true/);
     assert.match(src, /teams:\s*'Hull City vs Tottenham'[\s\S]{0,80}hideFromAgenda:\s*true/);
   });
-  it('Real Madrid vs FC Bayern Munich is Tue 15 Dec 20:45', () => {
+  it('Real Madrid vs FC Bayern Munich is Tue 15 Dec 20:45 and off the live board', () => {
     assert.match(src, /dateKey:\s*'2026-12-15'[\s\S]{0,200}teams:\s*'Real Madrid vs FC Bayern Munich'[\s\S]{0,80}madridTime:\s*'20:45'/);
-    assert.doesNotMatch(
+    assert.match(
       src,
       /teams:\s*'Real Madrid vs FC Bayern Munich'[\s\S]{0,120}hideFromAgenda:\s*true/,
     );

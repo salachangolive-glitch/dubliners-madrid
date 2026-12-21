@@ -104,6 +104,34 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
         y la <a href={withBase('/es/guia-domingo-nfl-madrid/')}>guía hora a hora del domingo NFL</a>.
         Erasmus y estudio en el extranjero: <a href={withBase('/es/estudiantes-internacionales/')}>pub Erasmus Madrid</a>.
       </p>
+      <p>
+        {todayKey <= '2027-01-07' && (
+          <span data-show-until="2027-01-07">
+            Siguiente en esta agenda:
+            {todayKey <= '2026-12-25' && (
+              <span data-show-until="2026-12-25">
+                {' '}<a href={withBase('/es/nfl-navidad-viernes-25-diciembre-sol/')}>NFL Navidad viernes 25 diciembre</a>,
+              </span>
+            )}
+            {todayKey <= '2026-12-26' && (
+              <span data-show-until="2026-12-26">
+                {' '}<a href={withBase('/es/premier-boxing-day-sabado-26-diciembre-sol/')}>Premier Boxing Day sábado 26 diciembre</a>,
+              </span>
+            )}
+            {' '}y puntos de encuentro EuroLeague para
+            {todayKey <= '2026-12-29' && (
+              <span data-show-until="2026-12-29">
+                {' '}<a href={withBase('/dubai-basketball-fans-madrid/')} hreflang="en">Real Madrid–Dubai Basketball (29 diciembre)</a>
+                {' '}y
+              </span>
+            )}
+            {' '}<a href={withBase('/olympiacos-basketball-fans-madrid/')} hreflang="en">Real Madrid–Olympiacos (7 enero)</a>.
+          </span>
+        )}
+        Comida con las pantallas: <a href={withBase('/es/carta/')}>carta</a>.
+        {' '}<a data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        a Espoz y Mina 7.
+      </p>
       {todayKey <= '2026-10-31' && (
         <p data-show-until="2026-10-31"><strong>Halloween en Dubliners: sábado 31 de octubre, desde las 19:00.</strong> Disfraces, decoración y música. <a href={withBase('/es/halloween-madrid-2026/')}>Halloween en Madrid junto a Sol</a></p>
       )}
@@ -168,6 +196,8 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
               { href: '/es/ver-el-clasico-madrid/', label: 'Ver El Clásico cerca de Sol' },
               { href: '/es/aficionados-brighton-madrid/', label: 'Aficionados del Brighton en Madrid' },
               { href: '/es/aficionados-bayern-baloncesto-madrid/', label: 'Aficionados del Bayern de baloncesto', note: 'EuroLeague · 15 de diciembre, 20:45 — punto de encuentro', until: '2026-12-15', endsAt: '2026-12-16T00:00:00+01:00' },
+              { href: '/es/premier-boxing-day-sabado-26-diciembre-sol/', label: 'Premier Boxing Day sábado 26 diciembre', note: 'Premier EN DIRECTO · sábado 26 diciembre', endsAt: '2026-12-27T02:00:00+01:00' },
+              { href: '/dubai-basketball-fans-madrid/', label: 'Dubai Basketball fans in Madrid (EN)', note: 'EuroLeague · 29 de diciembre, 21:00 — meeting point', until: '2026-12-29', endsAt: '2026-12-30T00:00:00+01:00', hreflang: 'en' },
               { href: '/olympiacos-basketball-fans-madrid/', label: 'Olympiacos basketball fans in Madrid (EN)', note: 'EuroLeague · 7 de enero de 2027, 20:45 — meeting point', until: '2027-01-07', endsAt: '2027-01-08T00:00:00+01:00', hreflang: 'en' },
               { href: '/es/rugby-irlanda-madrid/', label: 'Rugby de Irlanda en Madrid', note: 'Partidos de noviembre (ya jugados)' },
               { href: '/es/seis-naciones-madrid/', label: 'Seis Naciones 2027 en Madrid', note: '5 feb–13 mar · 15 partidos en directo en nuestras pantallas', until: '2027-03-13', endsAt: '2027-03-14T00:00:00+01:00' },
@@ -180,6 +210,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
               { href: '/es/nfl-madrid/', label: 'Bar NFL Madrid', note: 'Pantallas del domingo' },
               { href: '/es/donde-ver-nfl-madrid/', label: 'Dónde ver la NFL en Madrid', note: 'Junto a Puerta del Sol' },
               { href: '/es/guia-domingo-nfl-madrid/', label: 'Guía del domingo NFL junto a Sol', note: 'Hora a hora en hora de Madrid' },
+              { href: '/es/nfl-navidad-viernes-25-diciembre-sol/', label: 'NFL Navidad viernes 25 diciembre', note: 'Packers–Bears 19:00 · Bills–Broncos 22:30', until: '2026-12-25', endsAt: '2026-12-26T02:30:00+01:00' },
             ],
           },
           {
@@ -232,9 +263,8 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
               {
                 href: '/es/premier-boxing-day-sabado-26-diciembre-sol/',
                 label: 'Premier Boxing Day sábado 26 diciembre',
-                note: 'Horarios del sábado en la agenda',
-                until: '2026-12-26',
-                endsAt: '2026-12-27T01:00:00+01:00',
+                note: 'Premier desde 13:30 · NFL Bengals–Colts 22:30',
+                endsAt: '2026-12-27T02:00:00+01:00',
               },
               {
                 href: '/es/manchester-city-chelsea-sabado-tarde-sol-12-diciembre/',

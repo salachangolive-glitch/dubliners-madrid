@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import LinkHub from '../../../components/LinkHub.astro';
+import { SITE, withBase } from '../../../site';
+import { hoursSummary } from '../../../data/hours';
+
+const PATH = '/es/san-patricio-miercoles-17-marzo-2027-sol/';
+const PATH_EN = '/st-patricks-day-wednesday-17-march-2027-sol/';
+const hoursEs = hoursSummary('es');
+const title = 'San Patricio miércoles 17 de marzo de 2027 junto a Sol | Dubliners';
+const description =
+  'Miércoles 17 de marzo de 2027, hora de Madrid: San Patricio en Dubliners, pub irlandés en Calle de Espoz y Mina 7 junto a Puerta del Sol — inglés en barra, punto de encuentro interior.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/facade.jpg"
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="San Patricio 2027" lang="es" schema />
+      <h1>San Patricio — miércoles 17 de marzo de 2027 junto a Puerta del Sol</h1>
+      <p class="lead">
+        El <strong>miércoles 17 de marzo de 2027</strong> es el Día de San Patricio. Dubliners es un pub irlandés en la <strong>Calle de Espoz y Mina 7</strong>, a pocos pasos de Puerta del Sol — inglés en barra y punto de encuentro en pleno centro.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-secondary" href={withBase('/es/visitar/')}>Visitar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Miércoles 17 de marzo de 2027 (hora de Madrid)</h2>
+      <p>
+        San Patricio cae en miércoles en 2027. Ese día aplicamos el horario habitual de miércoles: {hoursEs}.
+        El deporte listado con nombre, cuando esté confirmado, está solo en <a href={withBase('/es/partidos/')}>Partidos</a>.
+      </p>
+      <p>
+        El local conserva el techo pintado de la antigua sastrería Barragán (1885). Para rugby más adelante en primavera: <a href={withBase('/es/seis-naciones-madrid/')}>Seis Naciones 2027 en Madrid</a>.
+      </p>
+
+      <h2>Cómo encontrar Dubliners</h2>
+      <p>Metro Sol (líneas 1, 2 y 3) o Sevilla (línea 2). Desde Puerta del Sol, entra en la calle de Espoz y Mina y busca el neón verde en el número 7.</p>
+      <div class="map-frame">
+        <MapEmbed lang="es" title="Mapa a Dubliners — San Patricio 2027 junto a Sol" />
+      </div>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'Planea tu visita',
+            items: [
+              { href: '/es/noche-cerca-de-sol/', label: 'Noche cerca de Sol' },
+              { href: '/es/estudiantes-internacionales/', label: 'Erasmus y estudiantes internacionales' },
+              { href: '/es/visitar/', label: 'Horario y mapa' },
+              { href: '/es/partidos/', label: 'Partidos' },
+            ],
+          },
+        ]}
+      />
+    </div>
+  </section>
+</BaseLayout>

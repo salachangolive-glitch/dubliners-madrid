@@ -4,6 +4,9 @@ import LinkHub from '../../components/LinkHub.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SITE, withBase } from '../../site';
 
+const PATH = '/night-out-near-sol-madrid/';
+const PATH_ES = '/es/noche-cerca-de-sol/';
+
 const faqLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -26,7 +29,7 @@ const faqLd = {
     },
     {
       "@type": "Question",
-      "name": "What’s on tonight?",
+      "name": "Where are confirmed matches listed?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Confirmed matches and kick-off times (Madrid time) are listed on What’s On."
@@ -35,33 +38,42 @@ const faqLd = {
   ]
 };
 const title = "Night Out near Sol, Madrid | Late Irish Pub until 02:30 — Dubliners";
-const description = "Things to do at night near Puerta del Sol: an English-speaking Irish pub open until 02:00 (02:30 Fri–Sat), live football, Wednesday €1 shots.";
+const description = "Things to do at night near Puerta del Sol: English-speaking Irish pub at Calle de Espoz y Mina 7, open until 02:00 (02:30 Fri–Sat), kitchen, live sport on What’s On.";
 ---
 
-<BaseLayout title={title} description={description} path="/night-out-near-sol-madrid/" ogImage="/images/facade.jpg">
+<BaseLayout title={title} description={description} path={PATH} hreflang={{ en: PATH, es: PATH_ES }} ogImage="/images/facade.jpg">
   <section class="hero hero-compact">
     <div class="container">
-      <Breadcrumb current="Night out near Sol" />
+      <Breadcrumb current="Night out near Sol" schema />
       <h1>Night out near Sol: a late Irish pub in the centre</h1>
-      <p class="lead">Looking for somewhere to go tonight around Puerta del Sol? Dubliners on Espoz y Mina 7 stays open late, shows live sport and welcomes visitors in English.</p>
+      <p class="lead">Looking for a late pub around Puerta del Sol? Dubliners at <strong>{SITE.address}</strong> stays open late, serves pub food and shows live sport — English at the bar.</p>
       <div class="cta-row">
-        <a class="btn btn-gold" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Directions</a>
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
         <a class="btn btn-secondary" href={withBase('/whats-on/')}>What’s On</a>
       </div>
     </div>
   </section>
   <section class="section">
     <div class="container prose">
-      <h2>Open late, every day</h2>
-      <p>Monday to Thursday and Sunday 12:00–02:00; Friday and Saturday 12:00–02:30.</p>
+      <h2>Address & hours</h2>
+      <p>
+        <strong>{SITE.address}, {SITE.postal} {SITE.city}</strong> — a short walk from Puerta del Sol.
+        Monday to Thursday and Sunday 12:00–02:00; Friday and Saturday 12:00–02:30.
+      </p>
+      <h2>Kitchen & pub food</h2>
+      <p>
+        Rice dishes, tapas, burgers, pizza and more — see the <a href={withBase('/menu/')}>food & drinks menu</a> with prices.
+      </p>
       <h2>Match nights</h2>
-      <p>Live football and more on DAZN, Movistar and Premier Sports. Check <a href={withBase('/whats-on/')}>What’s On</a> for confirmed matches in Madrid time.</p>
+      <p>Live football and more on DAZN, Movistar and Premier Sports. Confirmed kick-offs (Madrid time) are listed only on <a href={withBase('/whats-on/')}>What’s On</a>.</p>
       <h2>Wednesday: €1 shots</h2>
       <p>Every Wednesday the pub runs its €1 shots promo — see <a href={withBase('/wednesday-1-euro-shots-madrid/')}>Wednesday €1 shots</a>.</p>
-      <h2>Going to a gig? Pre- and post-gig Irish pub in Sol</h2>
-      <p>Heading to a concert at the Movistar Arena — like Deep Purple on Tuesday 20 October 2026 (21:00) or Fontaines D.C. on Thursday 22 October 2026 (20:45), per the venue? Over from the UK or Ireland for the gig? Start or finish your night at Dubliners, an Irish pub on Calle de Espoz y Mina 7, off Puerta del Sol. Open until 02:00 Monday to Thursday.</p>
+      <h2>Movistar Arena nights</h2>
+      <p>
+        Heading to a show at the Movistar Arena? Dubliners is an Irish pub on {SITE.address}, off Puerta del Sol — handy for a drink before or after, with the same late-weeknight hours above.
+      </p>
       <h2>Getting here</h2>
-      <p>Metro Sol (L1, L2, L3) or Sevilla (L2); from Puerta del Sol take Calle de Espoz y Mina and look for the green neon at number 7.</p>
+      <p>Metro Sol (L1, L2, L3) or Sevilla (L2); from Puerta del Sol take Calle de Espoz y Mina and look for the green neon at number 7. <a data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">Open walking directions in Google Maps</a>.</p>
       <LinkHub
         heading="h2"
         groups={[
@@ -69,8 +81,9 @@ const description = "Things to do at night near Puerta del Sol: an English-speak
             title: 'Plan your visit',
             items: [
               { href: '/visit/', label: 'Map & directions' },
+              { href: '/menu/', label: 'Food & drinks menu' },
               { href: '/whats-on/', label: 'What’s On' },
-              { href: '/wednesday-1-euro-shots-madrid/', label: 'Wednesday €1 shots' },
+              { href: '/st-patricks-day-wednesday-17-march-2027-sol/', label: "St Patrick's Day 17 Mar 2027" },
               { href: '/international-students-pub-madrid/', label: 'Erasmus & international students' },
             ],
           },
@@ -82,7 +95,7 @@ const description = "Things to do at night near Puerta del Sol: an English-speak
         <dd>02:00 Monday to Thursday and Sunday; 02:30 on Friday and Saturday.</dd>
         <dt><strong>Is it easy for visitors who speak English?</strong></dt>
         <dd>Yes, Dubliners is an English-speaking Irish pub.</dd>
-        <dt><strong>What’s on tonight?</strong></dt>
+        <dt><strong>Where are confirmed matches listed?</strong></dt>
         <dd>Confirmed matches and kick-off times (Madrid time) are listed on What’s On.</dd>
       </dl>
       <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />

@@ -510,6 +510,25 @@ const emailTrackingEnabled = true;
       };
       let gaLoaded = false;
       const analyticsAllowed = () => readConsent() === 'granted';
+
+      const track = (eventName, params) => {
+        if (!gaLoaded) return; // no measurement without consent
+        window.gtag('event', eventName, {
+          ...params,
+          transport_type: 'beacon',
+        });
+      };
+
+      let contactFormEngaged = false;
+      let contactFormStartSent = false;
+      const maybeTrackContactFormStart = () => {
+        if (contactFormStartSent || !contactFormEngaged || !gaLoaded) return;
+        contactFormStartSent = true;
+        const language = document.documentElement.lang.startsWith('es') ? 'es' : 'en';
+        const page_path = window.location.pathname;
+        track('form_start', { language, page_path });
+      };
+
       const loadGa = () => {
         if (gaLoaded) return;
         gaLoaded = true;
@@ -523,7 +542,28 @@ const emailTrackingEnabled = true;
           typeof window !== 'undefined' &&
           new URLSearchParams(window.location.search).get('debug_mode') === 'true';
         window.gtag('config', measurementId, debugMode ? { debug_mode: true } : {});
+        maybeTrackContactFormStart();
       };
+
+      const bindContactFormStart = () => {
+        const form = document.querySelector('form.contact-form');
+        if (!form || form.dataset.trackFormStartBound === 'true') return;
+        form.dataset.trackFormStartBound = 'true';
+        const onEngagement = () => {
+          if (contactFormStartSent) return;
+          contactFormEngaged = true;
+          maybeTrackContactFormStart();
+          form.removeEventListener('focusin', onEngagement);
+          form.removeEventListener('input', onEngagement, true);
+        };
+        form.addEventListener('focusin', onEngagement);
+        form.addEventListener('input', onEngagement, { capture: true });
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindContactFormStart);
+      } else {
+        bindContactFormStart();
+      }
       if (analyticsAllowed()) loadGa();
       document.addEventListener('dubliners:consent', (event) => {
         const value = event instanceof CustomEvent ? event.detail : null;
@@ -533,14 +573,6 @@ const emailTrackingEnabled = true;
       const normalizePath = (path) => {
         const withoutTrailingSlash = path.replace(/\/+$/, '');
         return withoutTrailingSlash ? `${withoutTrailingSlash}/` : '/';
-      };
-
-      const track = (eventName, params) => {
-        if (!gaLoaded) return; // no measurement without consent
-        window.gtag('event', eventName, {
-          ...params,
-          transport_type: 'beacon',
-        });
       };
 
       const getLocation = (link) =>

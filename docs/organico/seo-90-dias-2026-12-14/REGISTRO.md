@@ -31,3 +31,7 @@ Agente: Cursor (Cloud Agent). Encargo: posicionamiento orgánico y captación di
 **T15 · 14 dic 2026 13:10 Madrid · Cursor.** Diagnóstico + baseline Localo (solo lectura) + correcciones web DUB/OC en PRs. O’Reilly’s no tocado. GSC API ausente. Primera comparación T07: lun 21 dic. PRs: dubliners-madrid `cursor/seo-evergreen-t15-7f16`; oconnells-madrid `cursor/seo-evergreen-oc-7f16` (base `cloudflare-pages-static`, no merge #1→main).
 
 **T07 · 14 dic 2026.** Baseline GBP 1–9 dic: DUB 1415 impr. Search, 73 clics web, 608 cómo llegar; OC 1458 / 54 / 294; OR 1202 / 26 / 117. Localo: DUB Irish pub Madrid pos. 5; irish pub Sol pos. 3; OC irish pub Sol pos. 1. Hipótesis ciclo: evergreen noche/Erasmus/copas vs HTML caducado. Coste +0 €. Ads no tocadas.
+
+**T15 · 21 dic 2026 09:16 Madrid · Cursor.** Comparación vs 14 dic. PRs #203 y #18 abiertos; rebaseados sobre `main` / `cloudflare-pages-static`. Prod: night-out DUB y Erasmus OC caducados; HTML Champions 9 dic ya omitido en portada. GSC Windsor OK. Detalle: `T07-2026-12-21.md`.
+
+**T07 · 21 dic 2026.** GBP 3–9 vs 10–16: DUB 1190→874 Search, 61→50 web, 631→563 rutas; OC 1234→905 / 48→43 / 357→298; OR 1011→702 / 23→12 / 107→62. GSC: DUB 98→93 clics; OC 67→44. Maps Sol estable. Hipótesis no testeable hasta merge. Coste +0 €.

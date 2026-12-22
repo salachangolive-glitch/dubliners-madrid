@@ -9,6 +9,7 @@ import {
   hideMsFromItem,
   isTimedEventLive,
   madridDateInclusiveEndIso,
+  showUntilDay,
 } from '../src/data/timedEvents.ts';
 
 describe('endsAtMs', () => {
@@ -58,5 +59,18 @@ describe('hideMsFromItem', () => {
   });
   it('returns null when no hide field is set', () => {
     assert.equal(hideMsFromItem({}), null);
+  });
+});
+
+describe('showUntilDay', () => {
+  it('prefers explicit until', () => {
+    assert.equal(
+      showUntilDay({ until: '2026-12-21', endsAt: '2026-12-22T00:00:00+01:00' }),
+      '2026-12-21',
+    );
+  });
+  it('uses the Madrid day of endsAt-1ms when until is omitted', () => {
+    assert.equal(showUntilDay({ endsAt: '2026-12-22T00:00:00+01:00' }), '2026-12-21');
+    assert.equal(showUntilDay({ endsAt: '2026-12-27T02:00:00+01:00' }), '2026-12-27');
   });
 });

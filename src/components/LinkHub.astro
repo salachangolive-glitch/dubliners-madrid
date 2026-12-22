@@ -8,7 +8,7 @@
  */
 import { withBase } from '../site';
 import { buildNow } from '../data/fixtures';
-import { hideMsFromItem, isTimedEventLive } from '../data/timedEvents';
+import { hideMsFromItem, isTimedEventLive, showUntilDay } from '../data/timedEvents';
 
 export interface HubItem {
   href: string;
@@ -45,7 +45,7 @@ const groups = rawGroups
 const hideAttr = (item: { until?: string; endsAt?: string }) => {
   const ms = hideMsFromItem(item);
   return {
-    'data-show-until': item.until,
+    'data-show-until': showUntilDay(item),
     'data-show-until-ms': ms != null ? String(ms) : undefined,
   };
 };

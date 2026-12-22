@@ -191,6 +191,9 @@
  *   Ipswich–Brentford, Tottenham–Bournemouth; Sat 26 22:30 NFL Bengals–Colts LIVE. NO channel.
  *   Duration gates: football 120 min, NFL 210 min (fixtureEndMs). Weekend 18–21 Dec hubs expire
  *   2026-12-22T00:00:00+01:00 (data-show-until=2026-12-21); archive copy after that instant.
+ * - 22 Dec (daily 08:00): + EuroLeague Virtus Bologna v Real Madrid Tue 22 20:30 Madrid → in-situ EN/ES
+ *   (api-live.euroleague.net v2 …/games/185 E2026_185; realmadrid.com match page). Redeploy AGENDA_NOW Tue 22 08:00
+ *   drops weekend 18–21 hub from home link hubs; Sun 20 rows stay hideFromAgenda (no Mon 21 board fixtures).
  * - 18 Dec (owner 19:34 Madrid): NCAA Sat 19 Tennessee–Iowa 18:00 + Texas–Boise State 21:30 — meeting point only
  *   (meetingPointOnly, no confirmedOnScreens) → EN/ES hub pages; visible on home from Fri 18 evening.
  * - 15 Dec (Radar DG 09:10): Christmas NFL J16 (Packers–Bears / Bills–Broncos Fri 25; Titans–Raiders / 49ers–Chiefs Sun 27 late — DG times; Sun 27 19:00 slot omitted). Premier Boxing Day from fantasy.premierleague.com/api/fixtures (Villa–Leeds, Hull–Liverpool, Newcastle–City, Coventry–Chelsea, Man Utd–Forest, Palace–Arsenal; no invented 16:00 block). + EuroLeague RM–Dubai Basketball Tue 29 21:00 → /dubai-basketball-fans-madrid/ (EN). AGENDA_BOARD_THROUGH 2026-12-29. RM–Bayern Tue 15 20:45 verified on board only (no new Bayern daily).
@@ -1517,6 +1520,23 @@ export const FIXTURES: Fixture[] = [
     hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2026-12-22',
+    whenLabel: 'Tue 22 Dec',
+    competition: 'EuroLeague',
+    teams: 'Virtus Bologna vs Real Madrid',
+    teamsEs: 'Virtus Bologna vs Real Madrid',
+    madridTime: '20:30',
+    confirmedOnScreens: true,
+    noteEn: 'Highlight. EuroLeague basketball, round 19, away in Bologna, 20:30 Madrid. LIVE on our screens at Dubliners by Puerta del Sol.',
+    noteEs: 'Destacado. Baloncesto EuroLeague, jornada 19, fuera en Bolonia, 20:30 Madrid. En directo en nuestras pantallas en Dubliners junto a Sol.',
+    link: {
+      href: '/virtus-bologna-real-madrid-tuesday-night-sol-22-december/',
+      hrefEs: '/es/virtus-bologna-real-madrid-martes-noche-sol-22-diciembre/',
+      labelEn: 'Virtus v Real Madrid, 22 Dec — guide near Sol',
+      labelEs: 'Virtus–Real Madrid 22 dic — guía junto a Sol',
+    },
   },
 
   // Christmas / Boxing Day window — Radar DG 15 Dec 2026, 09:10 Madrid.

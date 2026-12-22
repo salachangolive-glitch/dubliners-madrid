@@ -6,6 +6,8 @@ import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase } from '../../../site';
 import { buildNow } from '../../../data/fixtures';
 import { isTimedEventLive } from '../../../data/timedEvents';
+import NochebuenaHoursNote from '../../../components/NochebuenaHoursNote.astro';
+import { NOCHEBUENA_CARD_ES, NOCHEBUENA_GUIDE_ES } from '../../../data/nochebuena-oconnells-2026';
 
 const weekend18Live = isTimedEventLive(
   { until: '2026-12-21', endsAt: '2026-12-22T00:00:00+01:00' },
@@ -31,6 +33,7 @@ const description =
         aquí van paradas interiores y noches con pantalla a dos calles — Dubliners, Calle de Espoz y Mina 7.
       </p>
       <p class="fx-note" data-show-until={EVENT_END}>Vigente hasta el <strong>{EVENT_END}</strong> (Madrid).</p>
+      <NochebuenaHoursNote lang="es" />
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
         <a class="btn btn-secondary" href={withBase('/es/visitar/')}>Visitar</a>
@@ -64,8 +67,9 @@ const description =
         )}
       </ul>
 
-      <h2>Navidad y Boxing Day</h2>
+      <h2>Nochebuena, Navidad y Boxing Day</h2>
       <ul>
+        <li><a href={withBase(NOCHEBUENA_GUIDE_ES)}>Nochebuena jueves 24 de diciembre en O&apos;Connell&apos;s</a> — desde las 18:00; Dubliners no abre esa noche.</li>
         <li><a href={withBase('/es/nfl-navidad-viernes-25-diciembre-sol/')}>NFL Navidad viernes 25 diciembre</a> — solo horarios listados.</li>
         <li><a href={withBase('/es/premier-boxing-day-sabado-26-diciembre-sol/')}>Premier Boxing Day sábado 26 diciembre</a> — solo horarios listados.</li>
       </ul>
@@ -80,6 +84,7 @@ const description =
           {
             title: 'Relacionado',
             items: [
+              { ...NOCHEBUENA_CARD_ES },
               { href: '/es/paseo-luces-navidad-sol-desde-21-nov/', label: 'Paseo luces Sol', until: '2027-01-06', endsAt: EVENT_ENDS_AT },
               { href: '/es/tardeo-copas-navidad-junto-sol/', label: 'Tardeo y copas', until: '2026-12-27', endsAt: '2026-12-28T00:00:00+01:00' },
               { href: '/es/partidos/', label: 'Partidos — agenda' },

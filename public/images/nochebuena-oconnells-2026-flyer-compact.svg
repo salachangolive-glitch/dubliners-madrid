@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
-  <title id="title">Christmas Eve at O'Connell's — Dubliners and O'Connell's</title>
-  <desc id="desc">Compact home banner: single venue O'Connell's, Calle de Espoz y Mina 7, Puerta del Sol, Madrid.</desc>
+  <title id="title">Christmas Eve at O'Connell's — Thursday 24 December from 18:00</title>
+  <desc id="desc">Compact home banner: Thursday 24 December, O'Connell's only, Calle de Espoz y Mina 7, Puerta del Sol, Madrid. Dubliners is not open that night.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#0d2818"/>
@@ -12,6 +12,6 @@
   <text x="600" y="82" text-anchor="middle" fill="#e8f5e9" font-family="Georgia, serif" font-size="34" font-weight="700">Dubliners</text>
   <text x="600" y="112" text-anchor="middle" fill="#9ccc9c" font-family="system-ui, sans-serif" font-size="22">+</text>
   <text x="600" y="152" text-anchor="middle" fill="#fff" font-family="Georgia, serif" font-size="40" font-weight="700">O&apos;Connell&apos;s</text>
-  <text x="600" y="198" text-anchor="middle" fill="#d4af37" font-family="system-ui, sans-serif" font-size="38" font-weight="700">Christmas Eve at O&apos;Connell&apos;s</text>
-  <text x="600" y="238" text-anchor="middle" fill="#b8dfc4" font-family="system-ui, sans-serif" font-size="22" letter-spacing="1">One venue · Calle de Espoz y Mina 7 · Sol</text>
+  <text x="600" y="198" text-anchor="middle" fill="#d4af37" font-family="system-ui, sans-serif" font-size="32" font-weight="700">Thursday 24 December · From 18:00</text>
+  <text x="600" y="238" text-anchor="middle" fill="#b8dfc4" font-family="system-ui, sans-serif" font-size="20" letter-spacing="1">O&apos;Connell&apos;s only · Calle de Espoz y Mina 7 · Sol</text>
 </svg>

@@ -111,6 +111,7 @@ export const PATH_PAIRS: Record<string, string> = {
   '/plaza-mayor-december-christmas-market-pint-near-sol/': '/es/diciembre-mercadillo-navidad-plaza-mayor-pinta-junto-sol/',
   '/after-sol-christmas-lights-plans-december/': '/es/planes-despues-luces-navidad-sol-diciembre/',
   '/christmas-week-afternoon-drinks-sol/': '/es/tardeo-copas-navidad-junto-sol/',
+  '/christmas-eve-oconnells-sol-24-december/': '/es/nochebuena-oconnells-sol-24-diciembre/',
   '/live-sport-weekend-18-21-december-sol/': '/es/deporte-vivo-fin-de-semana-18-21-diciembre-sol/',
   '/virtus-bologna-real-madrid-tuesday-night-sol-22-december/': '/es/virtus-bologna-real-madrid-martes-noche-sol-22-diciembre/',
   '/nfl-christmas-day-friday-25-december-sol/': '/es/nfl-navidad-viernes-25-diciembre-sol/',

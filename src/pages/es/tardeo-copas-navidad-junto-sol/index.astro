@@ -4,10 +4,11 @@ import Breadcrumb from '../../../components/Breadcrumb.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase } from '../../../site';
-import { NOCHEBUENA_GUIDE_ES } from '../../../data/nochebuena-oconnells-2026';
 import { hoursSummary } from '../../../data/hours';
 import { buildNow } from '../../../data/fixtures';
 import { isTimedEventLive } from '../../../data/timedEvents';
+import NochebuenaHoursNote from '../../../components/NochebuenaHoursNote.astro';
+import { NOCHEBUENA_CARD_ES, NOCHEBUENA_GUIDE_ES } from '../../../data/nochebuena-oconnells-2026';
 
 const weekend18Live = isTimedEventLive(
   { until: '2026-12-21', endsAt: '2026-12-22T00:00:00+01:00' },
@@ -30,10 +31,11 @@ const hoursEs = hoursSummary('es');
       <Breadcrumb current="Tardeo junto a Sol" lang="es" schema />
       <h1>Tardeo y copas en semana navideña junto a Sol</h1>
       <p class="lead">
-        Madrid entre luces de Sol y Nochevieja: Dubliners abre desde las <strong>12:00</strong> — pub irlandés interior en Espoz y Mina 7, a un paseo de Puerta del Sol.
+        Madrid entre luces de Sol y Nochevieja: Dubliners abre desde las <strong>12:00</strong> los días listados — pub irlandés interior en Espoz y Mina 7, a un paseo de Puerta del Sol.
         Vigente hasta el <strong>{EVENT_END}</strong> (Madrid).
       </p>
       <p class="fx-note" data-show-until={EVENT_END}>Horario: {hoursEs}. Deporte con nombre en <a href={withBase('/es/partidos/')}>Partidos</a>.</p>
+      <NochebuenaHoursNote lang="es" />
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
         <a class="btn btn-secondary" href={withBase('/es/visitar/')}>Visitar</a>
@@ -64,7 +66,8 @@ const hoursEs = hoursSummary('es');
             , incluido el <a href={withBase('/es/deporte-vivo-fin-de-semana-18-21-diciembre-sol/')}>fin de semana 18–21 diciembre</a>
           </span>
         )}
-        — luego <a href={withBase('/es/nfl-navidad-viernes-25-diciembre-sol/')}>NFL Navidad</a> y
+        — luego <a href={withBase(NOCHEBUENA_GUIDE_ES)}>Nochebuena jueves 24 de diciembre en O&apos;Connell&apos;s</a> (Dubliners no abre esa noche),
+        <a href={withBase('/es/nfl-navidad-viernes-25-diciembre-sol/')}>NFL Navidad</a> y
         <a href={withBase('/es/premier-boxing-day-sabado-26-diciembre-sol/')}>Premier Boxing Day</a>.
         Madrugada: <a href={withBase('/es/noche-cerca-de-sol/')}>noche cerca de Sol</a> (solo geografía).
       </p>
@@ -85,7 +88,7 @@ const hoursEs = hoursSummary('es');
           {
             title: 'Esta semana',
             items: [
-              { href: '/es/nochebuena-oconnells-sol-24-diciembre/', label: 'Nochebuena en O’Connell’s', note: 'Jue 24 dic · desde 18:00', until: '2026-12-24', endsAt: '2026-12-25T04:00:00+01:00' },
+              { ...NOCHEBUENA_CARD_ES },
               { href: '/es/planes-despues-luces-navidad-sol-diciembre/', label: 'Tras luces Sol', until: '2027-01-06', endsAt: '2027-01-07T00:00:00+01:00' },
               { href: '/es/deporte-vivo-fin-de-semana-18-21-diciembre-sol/', label: 'Deporte 18–21 dic', until: '2026-12-21', endsAt: '2026-12-22T00:00:00+01:00' },
               { href: '/es/miercoles-chupitos-1-euro/', label: 'Miércoles chupitos 1 €', note: 'Cada miércoles' },

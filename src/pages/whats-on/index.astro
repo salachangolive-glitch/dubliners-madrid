@@ -12,6 +12,7 @@ import { agendaAt, sportsEventsJsonLd } from '../../data/fixtures';
 import { liveWeekSummaryMatches } from '../../lib/weekSummary';
 import { NYE_LINK } from '../../data/nye-sol-2026';
 import { CHAMPIONS_CUP_R3_CARD_EN } from '../../data/champions-cup-r3-2027';
+import { NOCHEBUENA_CARD_EN, NOCHEBUENA_GUIDE_EN } from '../../data/nochebuena-oconnells-2026';
 import WeekSummaryMatches from '../../components/WeekSummaryMatches.astro';
 
 const title =
@@ -108,6 +109,11 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
         {todayKey <= '2027-01-07' && (
           <span data-show-until="2027-01-07">
             Coming up on this board:
+            {todayKey <= '2026-12-24' && (
+              <span data-show-until="2026-12-24">
+                {' '}<a href={withBase(NOCHEBUENA_GUIDE_EN)}>Christmas Eve Thursday 24 December at O&apos;Connell&apos;s from 18:00</a> (Dubliners is not open that night),
+              </span>
+            )}
             {todayKey <= '2026-12-25' && (
               <span data-show-until="2026-12-25">
                 {' '}<a href={withBase('/nfl-christmas-day-friday-25-december-sol/')}>NFL Christmas Day Friday 25 December</a>,
@@ -240,6 +246,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
           {
             title: 'Offers & events',
             items: [
+              { ...NOCHEBUENA_CARD_EN },
               {
                 href: '/after-sol-christmas-lights-plans-december/',
                 label: 'After Sol Christmas lights — December plans',
@@ -250,7 +257,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
               {
                 href: '/christmas-week-afternoon-drinks-sol/',
                 label: 'Christmas week afternoon drinks near Sol',
-                note: 'Open from 12:00 through 27 December',
+                note: 'From 12:00 · Thursday 24 Dec at O\'Connell\'s only',
                 until: '2026-12-27',
                 endsAt: '2026-12-28T00:00:00+01:00',
               },

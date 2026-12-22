@@ -9,6 +9,7 @@ import { SITE, withBase } from '../../../site';
 import { HOURS_ES } from '../../../i18n';
 import { hoursSummary } from '../../../data/hours';
 import { isFanWeekendLive } from '../../../data/fourBars';
+import NochebuenaHoursNote from '../../../components/NochebuenaHoursNote.astro';
 
 const fanWeekend = isFanWeekendLive();
 
@@ -80,6 +81,7 @@ const barLdDescription =
         </tbody>
       </table>
       <p>{hoursSummary('es')}.</p>
+      <NochebuenaHoursNote lang="es" />
     </div>
   </section>
 

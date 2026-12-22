@@ -15,6 +15,8 @@ import HomeSportsWeekHighlight from '../components/HomeSportsWeekHighlight.astro
 import FixtureAntiStale from '../components/FixtureAntiStale.astro';
 import { SITE, withBase } from '../site';
 import { hoursSummary } from '../data/hours';
+import NochebuenaHoursNote from '../components/NochebuenaHoursNote.astro';
+import { NOCHEBUENA_CARD_EN } from '../data/nochebuena-oconnells-2026';
 
 import { madridToday } from '../data/fixtures';
 import { CHAMPIONS_CUP_R3_CARD_EN } from '../data/champions-cup-r3-2027';
@@ -321,6 +323,7 @@ const description =
             until: '2026-12-27',
             endsAt: '2026-12-28T00:00:00+01:00',
             items: [
+              { ...NOCHEBUENA_CARD_EN },
               {
                 href: '/after-sol-christmas-lights-plans-december/',
                 label: 'After Sol Christmas lights — plans',
@@ -331,7 +334,7 @@ const description =
               {
                 href: '/christmas-week-afternoon-drinks-sol/',
                 label: 'Afternoon drinks in Christmas week',
-                note: 'Open from 12:00 — tardeo near Sol',
+                note: 'From 12:00 · Thursday 24 Dec at O\'Connell\'s only',
                 until: '2026-12-27',
                 endsAt: '2026-12-28T00:00:00+01:00',
               },
@@ -498,6 +501,7 @@ const description =
         <details>
           <summary>What are your opening hours?</summary>
           <p>{hoursSummary('en')}.</p>
+          <NochebuenaHoursNote lang="en" />
         </details>
         <details>
           <summary>Are you close to Puerta del Sol?</summary>

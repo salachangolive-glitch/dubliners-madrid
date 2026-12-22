@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import LinkHub from '../../components/LinkHub.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { SITE, withBase } from '../../site';
+import { FIXTURES, fixtureEndMs, madridIsoFromEpoch } from '../../data/fixtures';
+
+const PATH = '/premier-league-tuesday-wednesday-29-30-december-sol/';
+const PATH_ES = '/es/premier-martes-miercoles-29-30-diciembre-sol/';
+const DATE_KEYS = ['2026-12-29', '2026-12-30'] as const;
+const rows = FIXTURES.filter(
+  (f) => DATE_KEYS.includes(f.dateKey as (typeof DATE_KEYS)[number]) && f.competition === 'Premier League' && !f.hideFromAgenda,
+);
+const lastEndMs = Math.max(...rows.map((f) => fixtureEndMs(f)));
+const EVENT_ENDS_AT = madridIsoFromEpoch(lastEndMs);
+const HUB_HIDE_AT = '2026-12-31T01:00:00+01:00';
+const title = 'Premier League Tuesday–Wednesday 29–30 December near Sol | Dubliners';
+const description =
+  'Tuesday 29 and Wednesday 30 December 2026: ten Premier League kick-offs from 20:30 and 21:15 Madrid time, LIVE on our screens at Dubliners by Puerta del Sol.';
+---
+
+<BaseLayout title={title} description={description} path={PATH} lang="en" hreflang={{ en: PATH, es: PATH_ES }} ogImage="/images/screens-sports.jpg">
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Premier 29–30 Dec" schema />
+      <h1>Premier League year-end midweek — Tuesday and Wednesday by Sol</h1>
+      <p class="lead">
+        The calendar squeezes ten Premier ties across <strong>Tuesday 29</strong> and <strong>Wednesday 30 December 2026</strong> before New Year — all listed <strong>LIVE on our screens</strong> at Dubliners, <strong>{SITE.address}</strong>, Madrid time.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-secondary" href={withBase('/whats-on/')}>What&apos;s On</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Kick-offs on the board (Madrid time)</h2>
+      <p>
+        Slots are the usual winter midweek pattern: <strong>20:30</strong> and <strong>21:15</strong>. Clashes go on separate screens. We do not name a TV broadcaster.
+      </p>
+      <ul data-show-until-ms={String(lastEndMs)} data-ends-at={EVENT_ENDS_AT}>
+        {rows.map((f) => (
+          <li data-end-ms={String(fixtureEndMs(f))} data-show-until-ms={String(fixtureEndMs(f))}>
+            <strong>{f.whenLabel}</strong> · <strong>{f.madridTime}</strong> — {f.teams.replace(' vs ', ' v ')}
+          </li>
+        ))}
+      </ul>
+      <p>
+        Times cross-checked 22 December 2026 on <a href="https://fantasy.premierleague.com/api/fixtures/" rel="noopener noreferrer" target="_blank">fantasy.premierleague.com</a> (matchweek 18). Dubliners is an independent Irish pub, not linked to the Premier League or its clubs.
+      </p>
+
+      <h2>After Boxing Day</h2>
+      <p>
+        Saturday <a href={withBase('/premier-league-boxing-day-saturday-26-december-sol/')}>Boxing Day</a> and Sunday rows stay on <a href={withBase('/whats-on/')}>What&apos;s On</a>. EuroLeague <a href={withBase('/dubai-basketball-fans-madrid/')}>Real Madrid v Dubai Basketball</a> follows on Tuesday 29 at 21:00 at the arena — meeting point copy on that page.
+      </p>
+
+      <div class="map-frame">
+        <MapEmbed lang="en" title="Map to Dubliners — Premier midweek Sol" />
+      </div>
+
+      <h2>Address and how to get here</h2>
+      <p>
+        <strong>{SITE.address}</strong>, {SITE.postal}, Madrid — under a minute from <strong>Puerta del Sol</strong> on foot. Metro <strong>Sol</strong> (lines 1, 2, 3) and <strong>Sevilla</strong> (line 2).
+      </p>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'More football near Sol',
+            items: [
+              { href: '/whats-on/', label: 'What’s On — fixture board' },
+              { href: '/premier-league-pub-madrid/', label: 'Premier League pub Madrid' },
+              { href: '/premier-league-boxing-day-saturday-26-december-sol/', label: 'Premier Boxing Day 26 Dec', endsAt: '2026-12-27T02:00:00+01:00' },
+              { href: '/visit/', label: 'FIND US' },
+            ],
+          },
+        ]}
+      />
+
+      <p class="small" data-show-until-ms={String(Date.parse(HUB_HIDE_AT))} data-ends-at={HUB_HIDE_AT}>
+        This hub drops from the agenda band after <strong>31 December 2026, 01:00</strong> Madrid time; fixtures themselves leave the board when each match ends.
+      </p>
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Premier martes–miércoles 29–30 diciembre junto a Sol</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

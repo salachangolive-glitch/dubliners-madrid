@@ -4,8 +4,8 @@ Hora en Europa/Madrid. Hub EN + ES (T−18 / T−19). No se borra ni desindexa l
 
 | Fecha publicación | T | Tema | Idioma | URL LIVE | Commit |
 |---|---|---|---|---|---|
-| 2026-12-22 | T−18 / T−19 | Hub punto de encuentro Champions Cup R3 — Leinster sáb 9 ene 18:30 y Munster dom 10 ene 16:15 | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/ | _pendiente merge_ |
-| 2026-12-22 | T−18 / T−19 | Misma hub | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/ | _pendiente merge_ |
+| 2026-12-22 | T−18 / T−19 | Hub punto de encuentro Champions Cup R3 — Leinster sáb 9 ene 18:30 y Munster dom 10 ene 16:15 | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/ | `1c10eed8` (merge `b9df2b04`, PR [#250](https://github.com/salachangolive-glitch/dubliners-madrid/pull/250), gh-pages `1bbd5e19`) |
+| 2026-12-22 | T−18 / T−19 | Misma hub | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/ | `1c10eed8` |
 
 Temas/slugs ya usados (no repetir):
 
@@ -21,6 +21,15 @@ Emisión: ambos **LIVE on our big screens** / **en directo en nuestras pantallas
 
 Tarjetas What’s On / Partidos / portada: `until: "2027-01-10"`, `endsAt: "2027-01-10T23:59:00+01:00"`. Agenda `AGENDA_BOARD_THROUGH` → 2027-01-10.
 
-## QA LIVE · pendiente de deploy
+## QA LIVE · 22 dic 2026, 12:18 (Europa/Madrid)
 
-Ver tabla tras merge y `./scripts/deploy-gh-pages.sh`.
+Commit de contenido: `1c10eed8`. Merge a `main`: `b9df2b04` (PR [#250](https://github.com/salachangolive-glitch/dubliners-madrid/pull/250), MERGED). Publicación `gh-pages` LIVE: `1bbd5e19` (`deploy: Pages from (PR #250 Champions Cup R3 Leinster Munster hubs)`). Horarios revalidados en epcrugby.com (HTML Leinster 293342 «Sat, 9 Jan 2027 - 17:30» Laya Arena; Munster 293352 `2027-01-10T15:15:00.000Z` Stade Chaban-Delmas) → 18:30 / 16:15 Madrid.
+
+Curl anti-caché (UA iPhone, `?nc=$RANDOM`, `Cache-Control: no-cache`): las 2 URLs nuevas responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas (oficial, official, best, mejor, proyector, projector, Beamer, aforo/capacidad, canal/channel, reservas, reservations, book, walk-in, orden de llegada). Horas 18:30 y 16:15 presentes. Sitemap-0 incluye ambas URLs. Ronda 2 sigue en sitemap.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/ | 200 | no | sí | 0 | 0 |
+
+LIVE y QA OK.

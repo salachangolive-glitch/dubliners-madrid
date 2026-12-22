@@ -946,6 +946,21 @@ ul {
   overflow: hidden;
 }
 
+.home-nochebuena-flyer__banner-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-nochebuena-flyer__banner-link:hover .home-nochebuena-flyer__date,
+.home-nochebuena-flyer__banner-link:focus-visible .home-nochebuena-flyer__date {
+  text-decoration: underline;
+}
+
+.home-nochebuena-flyer__cta-row {
+  padding: 0 0.85rem 0.75rem;
+}
+
 .home-nochebuena-flyer__visual {
   display: block;
   line-height: 0;

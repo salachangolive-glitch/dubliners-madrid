@@ -13,7 +13,7 @@ export const NOCHEBUENA_OPEN_TIME = '18:00';
 export const NOCHEBUENA_WEEKDAY_EN = 'Thursday';
 export const NOCHEBUENA_WEEKDAY_ES = 'jueves';
 export const NOCHEBUENA_DATE_EN = 'Thursday 24 December';
-export const NOCHEBUENA_DATE_ES = 'jueves 24 de diciembre';
+export const NOCHEBUENA_DATE_ES = 'Jueves 24 de diciembre';
 export const NOCHEBUENA_DATE_EN_SHORT = 'Thu 24 Dec';
 export const NOCHEBUENA_DATE_ES_SHORT = 'jue 24 dic';
 
@@ -50,7 +50,7 @@ export const NOCHEBUENA_CARD_EN = {
 
 export const NOCHEBUENA_CARD_ES = {
   href: NOCHEBUENA_GUIDE_ES,
-  label: "Nochebuena en O'Connell's — jueves 24 de diciembre",
+  label: "Nochebuena en O'Connell's — Jueves 24 de diciembre",
   note: 'Desde las 18:00 · Espoz y Mina 7 · solo O\'Connell\'s',
   until: NOCHEBUENA_HOME_SHOW_UNTIL,
   endsAt: NOCHEBUENA_ENDS_AT,

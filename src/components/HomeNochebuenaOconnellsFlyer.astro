@@ -38,27 +38,31 @@ const alt = es
   aria-label={es ? 'Aviso de Nochebuena' : 'Christmas Eve notice'}
   lang={lang}
 >
-  <div class="home-nochebuena-flyer__visual">
-    <img
-      class="home-nochebuena-flyer__img"
-      src={withBase(NOCHEBUENA_FLYER_IMAGE_COMPACT)}
-      alt={alt}
-      width="1200"
-      height="280"
-      loading="eager"
-      decoding="async"
-      fetchpriority="high"
-    />
-  </div>
-  <div class="container home-nochebuena-flyer__copy">
-    <p class="home-nochebuena-flyer__date">
-      {es ? `${NOCHEBUENA_DATE_ES} · Desde las ${NOCHEBUENA_OPEN_TIME}` : `${NOCHEBUENA_DATE_EN} · From ${NOCHEBUENA_OPEN_TIME}`}
-    </p>
-    <p class="home-nochebuena-flyer__sub">
-      {es
-        ? 'Dubliners no abre esa noche. El equipo se une a O\'Connell\'s, Calle de Espoz y Mina 7.'
-        : 'Dubliners is not open that night. The team joins O\'Connell\'s, Calle de Espoz y Mina 7.'}
-    </p>
+  <a class="home-nochebuena-flyer__banner-link" href={guide}>
+    <div class="home-nochebuena-flyer__visual">
+      <img
+        class="home-nochebuena-flyer__img"
+        src={withBase(NOCHEBUENA_FLYER_IMAGE_COMPACT)}
+        alt={alt}
+        width="1200"
+        height="280"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="container home-nochebuena-flyer__copy">
+      <p class="home-nochebuena-flyer__date">
+        {es ? `${NOCHEBUENA_DATE_ES} · Desde las ${NOCHEBUENA_OPEN_TIME}` : `${NOCHEBUENA_DATE_EN} · From ${NOCHEBUENA_OPEN_TIME}`}
+      </p>
+      <p class="home-nochebuena-flyer__sub">
+        {es
+          ? 'Dubliners no abre esa noche. El equipo se une a O\'Connell\'s, Calle de Espoz y Mina 7.'
+          : 'Dubliners is not open that night. The team joins O\'Connell\'s, Calle de Espoz y Mina 7.'}
+      </p>
+    </div>
+  </a>
+  <div class="container home-nochebuena-flyer__cta-row">
     <div class="home-nochebuena-flyer__cta">
       <a
         class="btn btn-gold"

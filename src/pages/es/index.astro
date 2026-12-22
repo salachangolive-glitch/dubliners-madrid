@@ -15,6 +15,8 @@ import HomeSportsWeekHighlight from '../../components/HomeSportsWeekHighlight.as
 import FixtureAntiStale from '../../components/FixtureAntiStale.astro';
 import { SITE, withBase } from '../../site';
 import { hoursSummary } from '../../data/hours';
+import NochebuenaHoursNote from '../../components/NochebuenaHoursNote.astro';
+import { NOCHEBUENA_CARD_ES } from '../../data/nochebuena-oconnells-2026';
 
 import { madridToday } from '../../data/fixtures';
 import { CHAMPIONS_CUP_R3_CARD_ES } from '../../data/champions-cup-r3-2027';
@@ -321,6 +323,7 @@ const description =
             until: '2026-12-27',
             endsAt: '2026-12-28T00:00:00+01:00',
             items: [
+              { ...NOCHEBUENA_CARD_ES },
               {
                 href: '/es/planes-despues-luces-navidad-sol-diciembre/',
                 label: 'Tras luces Navidad Sol — planes',
@@ -331,7 +334,7 @@ const description =
               {
                 href: '/es/tardeo-copas-navidad-junto-sol/',
                 label: 'Tardeo y copas en semana navideña',
-                note: 'Desde las 12:00 junto a Sol',
+                note: 'Desde las 12:00 · jueves 24 dic solo O\'Connell\'s',
                 until: '2026-12-27',
                 endsAt: '2026-12-28T00:00:00+01:00',
               },
@@ -498,6 +501,7 @@ const description =
         <details>
           <summary>¿Cuál es el horario?</summary>
           <p>{hoursSummary('es')}.</p>
+          <NochebuenaHoursNote lang="es" />
         </details>
         <details>
           <summary>¿Estáis cerca de Puerta del Sol?</summary>

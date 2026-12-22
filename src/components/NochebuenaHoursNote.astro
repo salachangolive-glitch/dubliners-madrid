@@ -1,0 +1,38 @@
+---
+/**
+ * Hours exception — Thursday 24 December 2026 (Christmas Eve): Dubliners is not open.
+ * Meet at O'Connell's, Calle de Espoz y Mina 7, from 18:00.
+ */
+import { withBase } from '../site';
+import { madridToday } from '../data/fixtures';
+import {
+  NOCHEBUENA_GUIDE_EN,
+  NOCHEBUENA_GUIDE_ES,
+  NOCHEBUENA_HOME_SHOW_UNTIL,
+  NOCHEBUENA_OPEN_TIME,
+} from '../data/nochebuena-oconnells-2026';
+
+interface Props { lang?: 'en' | 'es' }
+const { lang = 'en' } = Astro.props;
+if (madridToday() > NOCHEBUENA_HOME_SHOW_UNTIL) return null;
+const es = lang === 'es';
+const href = withBase(es ? NOCHEBUENA_GUIDE_ES : NOCHEBUENA_GUIDE_EN);
+---
+
+<p class="nochebuena-hours-note" data-show-until={NOCHEBUENA_HOME_SHOW_UNTIL} data-home-block="nochebuena-hours-note">
+  {es ? (
+    <>
+      <strong>Jueves 24 de diciembre (Nochebuena):</strong> Dubliners no abre esa noche.
+      Quedada en <strong>O&apos;Connell&apos;s</strong>, Calle de Espoz y Mina 7,{' '}
+      <strong>desde las {NOCHEBUENA_OPEN_TIME}</strong>.{' '}
+      <a href={href}>Nochebuena en O&apos;Connell&apos;s</a>.
+    </>
+  ) : (
+    <>
+      <strong>Thursday 24 December (Christmas Eve):</strong> Dubliners is not open that night.
+      Meet at <strong>O&apos;Connell&apos;s</strong>, Calle de Espoz y Mina 7,{' '}
+      <strong>from {NOCHEBUENA_OPEN_TIME}</strong>.{' '}
+      <a href={href}>Christmas Eve at O&apos;Connell&apos;s</a>.
+    </>
+  )}
+</p>

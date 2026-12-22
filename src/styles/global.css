@@ -935,9 +935,11 @@ ul {
   border: 0;
 }
 
-/* Home — Nochebuena / Christmas Eve at O'Connell's (compact EN banner on EN + ES). */
+/* Home — Nochebuena / Christmas Eve at O'Connell's (compact banner on EN + ES).
+   object-fit: contain so flyer lettering is never cropped; aspect-ratio matches the SVG. */
 .home-nochebuena-flyer-wrap {
   margin: 0 0.75rem;
+  max-width: 100%;
   background: #0f1f14;
   border: 1px solid rgba(201, 162, 39, 0.45);
   border-radius: 12px;
@@ -947,13 +949,17 @@ ul {
 .home-nochebuena-flyer__visual {
   display: block;
   line-height: 0;
+  width: 100%;
+  background: #0d2818;
 }
 
 .home-nochebuena-flyer__img {
   display: block;
   width: 100%;
-  max-height: min(22vh, 168px);
-  object-fit: cover;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 280;
+  object-fit: contain;
   object-position: center center;
 }
 
@@ -974,7 +980,7 @@ ul {
 
 .home-nochebuena-flyer__sub {
   margin: 0 auto 0.55rem;
-  max-width: 22rem;
+  max-width: 28rem;
   font-size: 0.9rem;
   line-height: 1.35;
   color: #d4e8d8;
@@ -982,7 +988,9 @@ ul {
 
 .home-nochebuena-flyer__cta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 0.5rem;
   margin: 0;
 }
 
@@ -991,14 +999,35 @@ ul {
   padding: 0.45rem 1rem;
 }
 
+.nochebuena-article-flyer {
+  margin: 1rem 0 0;
+  max-width: 100%;
+  background: #0d2818;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.nochebuena-article-flyer__img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 675;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.nochebuena-hours-note {
+  margin: 0.65rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
 @media (min-width: 768px) {
   .home-nochebuena-flyer-wrap {
     margin: 0 auto;
     max-width: 52rem;
-  }
-
-  .home-nochebuena-flyer__img {
-    max-height: 200px;
   }
 
   .home-nochebuena-flyer__copy {

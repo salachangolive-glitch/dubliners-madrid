@@ -4,10 +4,11 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import LinkHub from '../../components/LinkHub.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import { SITE, withBase } from '../../site';
-import { NOCHEBUENA_GUIDE_EN } from '../../data/nochebuena-oconnells-2026';
 import { hoursSummary } from '../../data/hours';
 import { buildNow } from '../../data/fixtures';
 import { isTimedEventLive } from '../../data/timedEvents';
+import NochebuenaHoursNote from '../../components/NochebuenaHoursNote.astro';
+import { NOCHEBUENA_CARD_EN, NOCHEBUENA_GUIDE_EN } from '../../data/nochebuena-oconnells-2026';
 
 const weekend18Live = isTimedEventLive(
   { until: '2026-12-21', endsAt: '2026-12-22T00:00:00+01:00' },
@@ -30,10 +31,11 @@ const hoursEn = hoursSummary('en');
       <Breadcrumb current="Afternoon drinks near Sol" schema />
       <h1>Christmas week drinks near Sol</h1>
       <p class="lead">
-        Visiting Madrid between the Sol lights and New Year? Dubliners opens from <strong>12:00</strong> — indoor Irish pub at Espoz y Mina 7, a short walk from Puerta del Sol.
+        Visiting Madrid between the Sol lights and New Year? Dubliners opens from <strong>12:00</strong> on listed days — indoor Irish pub at Espoz y Mina 7, a short walk from Puerta del Sol.
         Relevant through <strong>{EVENT_END}</strong> (Madrid).
       </p>
       <p class="fx-note" data-show-until={EVENT_END}>Pub hours: {hoursEn}. Named sport on <a href={withBase('/whats-on/')}>What’s On</a> only.</p>
+      <NochebuenaHoursNote lang="en" />
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
         <a class="btn btn-secondary" href={withBase('/visit/')}>FIND US</a>
@@ -64,7 +66,8 @@ const hoursEn = hoursSummary('en');
             , including the <a href={withBase('/live-sport-weekend-18-21-december-sol/')}>18–21 December weekend</a>
           </span>
         )}
-        — then <a href={withBase('/nfl-christmas-day-friday-25-december-sol/')}>NFL Christmas Day</a> and
+        — then <a href={withBase(NOCHEBUENA_GUIDE_EN)}>Christmas Eve Thursday 24 December at O&apos;Connell&apos;s</a> (Dubliners is not open that night),
+        <a href={withBase('/nfl-christmas-day-friday-25-december-sol/')}>NFL Christmas Day</a> and
         <a href={withBase('/premier-league-boxing-day-saturday-26-december-sol/')}>Premier Boxing Day</a>.
         Late night after the pub: <a href={withBase('/night-out-near-sol-madrid/')}>night out near Sol</a> (geography only).
       </p>
@@ -85,7 +88,7 @@ const hoursEn = hoursSummary('en');
           {
             title: 'This week',
             items: [
-              { href: '/christmas-eve-oconnells-sol-24-december/', label: 'Christmas Eve at O’Connell’s', note: 'Thu 24 Dec · from 18:00', until: '2026-12-24', endsAt: '2026-12-25T04:00:00+01:00' },
+              { ...NOCHEBUENA_CARD_EN },
               { href: '/after-sol-christmas-lights-plans-december/', label: 'After Sol lights plans', until: '2027-01-06', endsAt: '2027-01-07T00:00:00+01:00' },
               { href: '/live-sport-weekend-18-21-december-sol/', label: 'Live sport 18–21 Dec', until: '2026-12-21', endsAt: '2026-12-22T00:00:00+01:00' },
               { href: '/wednesday-1-euro-shots-madrid/', label: 'Wednesday €1 shots', note: 'Every Wednesday' },

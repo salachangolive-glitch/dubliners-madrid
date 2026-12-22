@@ -112,6 +112,7 @@ export const PATH_PAIRS: Record<string, string> = {
   '/after-sol-christmas-lights-plans-december/': '/es/planes-despues-luces-navidad-sol-diciembre/',
   '/christmas-week-afternoon-drinks-sol/': '/es/tardeo-copas-navidad-junto-sol/',
   '/live-sport-weekend-18-21-december-sol/': '/es/deporte-vivo-fin-de-semana-18-21-diciembre-sol/',
+  '/virtus-bologna-real-madrid-tuesday-night-sol-22-december/': '/es/virtus-bologna-real-madrid-martes-noche-sol-22-diciembre/',
   '/nfl-christmas-day-friday-25-december-sol/': '/es/nfl-navidad-viernes-25-diciembre-sol/',
   '/premier-league-boxing-day-saturday-26-december-sol/': '/es/premier-boxing-day-sabado-26-diciembre-sol/',
   '/college-football-saturday-19-december-meeting-point-sol/': '/es/futbol-americano-universitario-sabado-19-diciembre-punto-encuentro-sol/',

@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import GettingHere from '../../components/GettingHere.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../site';
+import { OPENING_HOURS } from '../../data/hours';
+import { dublinersOrganizer } from '../../data/schema-event';
+
+const PATH = '/virtus-bologna-real-madrid-tuesday-night-sol-22-december/';
+const PATH_ES = '/es/virtus-bologna-real-madrid-martes-noche-sol-22-diciembre/';
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+// EuroLeague E2026_185 + realmadrid.com calendar (checked 22 Dec 2026): Virtus Bologna v Real Madrid,
+// Regular Season Round 19, Tue 22 Dec 2026, 20:30 Madrid (game in Bologna; same CET).
+const EUROLEAGUE_GAME = 'https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games/185';
+const RM_MATCH =
+  'https://www.realmadrid.com/en-US/basketball/matches/euroleague/virtus-bologna-real-madrid/22-12-2026';
+
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: 'Virtus Bologna v Real Madrid — EuroLeague basketball',
+  description:
+    'Virtus Bologna v Real Madrid, EuroLeague round 19, Tuesday 22 December 2026, 20:30 Madrid time. Dubliners Irish Pub, Calle de Espoz y Mina 7, less than a minute from Puerta del Sol — LIVE on our screens.',
+  inLanguage: 'en',
+  startDate: '2026-12-22T20:30:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'BarOrPub',
+    name: 'Dubliners Irish Pub',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: SITE.address,
+      addressLocality: SITE.city,
+      postalCode: SITE.postal,
+      addressCountry: 'ES',
+    },
+  },
+  homeTeam: { '@type': 'SportsTeam', name: 'Virtus Bologna' },
+  awayTeam: { '@type': 'SportsTeam', name: 'Real Madrid' },
+  url: absUrl(PATH),
+  organizer: dublinersOrganizer(),
+};
+---
+
+<BaseLayout
+  title="Virtus Bologna v Real Madrid Tue 22 Dec — EuroLeague from Sol | Dubliners"
+  description="Virtus Bologna v Real Madrid, EuroLeague round 19, Tuesday 22 December 2026, 20:30 Madrid time. LIVE on our screens at Dubliners, Calle de Espoz y Mina 7 by Puerta del Sol."
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={[eventLd]}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Virtus v Real Madrid, 22 Dec" schema />
+      <h1>Virtus Bologna v Real Madrid — Tuesday 22 December near Puerta del Sol</h1>
+      <p class="lead">
+        <strong>Tuesday 22 December 2026</strong>, <strong>20:30 Madrid time</strong>: EuroLeague round 19, <strong>Virtus Bologna v Real Madrid</strong> (away in Bologna). Watch <strong>LIVE on our screens</strong> at Dubliners, <strong>{SITE.address}</strong>, less than a minute from <strong>Puerta del Sol</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
+        <a class="btn btn-primary" href={withBase('/whats-on/')}>What&apos;s On</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <h2>Tuesday 22 December 2026 — 20:30 Madrid</h2>
+      <p>
+        Tip-off is <strong>20:30</strong> on the <a href={EUROLEAGUE_GAME} rel="noopener noreferrer" target="_blank">EuroLeague game feed</a> (identifier E2026_185, confirmed date and time) and the <a href={RM_MATCH} rel="noopener noreferrer" target="_blank">Real Madrid match page</a>. Real Madrid play away at Virtus Bologna; we show the game at the pub — we do not name a TV channel.
+      </p>
+
+      <h2>At Dubliners</h2>
+      <ul>
+        <li><strong>LIVE on our screens</strong> Tuesday 22 December from tip-off.</li>
+        <li>Tuesday hours {tue.opens}–{tue.closes}.</li>
+        <li>Metro <strong>Sol</strong> (lines 1, 2, 3) or <strong>Sevilla</strong> (line 2).</li>
+      </ul>
+
+      <div class="map-frame">
+        <MapEmbed lang="en" title="Map to Dubliners — Virtus v Real Madrid, 22 Dec" />
+      </div>
+      <p class="small">Verified 22 December 2026. Spanish summary: <a href={withBase(PATH_ES)} hreflang="es">guía en español</a>.</p>
+    </div>
+  </section>
+  <GettingHere lang="en" />
+</BaseLayout>

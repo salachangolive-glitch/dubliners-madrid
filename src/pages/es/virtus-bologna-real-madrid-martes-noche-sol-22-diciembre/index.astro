@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import GettingHere from '../../../components/GettingHere.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import { dublinersOrganizer } from '../../../data/schema-event';
+
+const PATH = '/es/virtus-bologna-real-madrid-martes-noche-sol-22-diciembre/';
+const PATH_EN = '/virtus-bologna-real-madrid-tuesday-night-sol-22-december/';
+const tue = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+const EUROLEAGUE_GAME = 'https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games/185';
+const RM_MATCH =
+  'https://www.realmadrid.com/es-ES/baloncesto/partidos/euroliga/virtus-bologna-real-madrid/22-12-2026';
+
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: 'Virtus Bologna vs Real Madrid — baloncesto EuroLeague',
+  description:
+    'Virtus Bologna vs Real Madrid, EuroLeague jornada 19, martes 22 de diciembre de 2026, 20:30 hora de Madrid. Dubliners, Calle de Espoz y Mina 7, junto a Puerta del Sol — en directo en nuestras pantallas.',
+  inLanguage: 'es',
+  startDate: '2026-12-22T20:30:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'BarOrPub',
+    name: 'Dubliners Irish Pub',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: SITE.address,
+      addressLocality: SITE.city,
+      postalCode: SITE.postal,
+      addressCountry: 'ES',
+    },
+  },
+  homeTeam: { '@type': 'SportsTeam', name: 'Virtus Bologna' },
+  awayTeam: { '@type': 'SportsTeam', name: 'Real Madrid' },
+  url: absUrl(PATH),
+  organizer: dublinersOrganizer(),
+};
+---
+
+<BaseLayout
+  title="Virtus Bologna–Real Madrid mar 22 dic — EuroLeague junto a Sol | Dubliners"
+  description="Virtus Bologna–Real Madrid, EuroLeague jornada 19, martes 22 de diciembre de 2026, 20:30 hora de Madrid. En directo en nuestras pantallas en Dubliners, Calle de Espoz y Mina 7 junto a Sol."
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={[eventLd]}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Virtus–Real Madrid, 22 dic" lang="es" schema />
+      <h1>Virtus Bologna–Real Madrid — martes 22 de diciembre junto a Puerta del Sol</h1>
+      <p class="lead">
+        <strong>Martes 22 de diciembre de 2026</strong>, <strong>20:30 hora de Madrid</strong>: EuroLeague jornada 19, <strong>Virtus Bologna–Real Madrid</strong> (fuera en Bolonia). <strong>En directo en nuestras pantallas</strong> en Dubliners, <strong>{SITE.address}</strong>, a menos de un minuto de <strong>Puerta del Sol</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <h2>Martes 22 de diciembre de 2026 — 20:30 Madrid</h2>
+      <p>
+        El salto de balón es a las <strong>20:30</strong> según el <a href={EUROLEAGUE_GAME} rel="noopener noreferrer" target="_blank">feed de la EuroLeague</a> (partido E2026_185, fecha y hora confirmadas) y la <a href={RM_MATCH} rel="noopener noreferrer" target="_blank">página del partido del Real Madrid</a>. El Madrid juega fuera en Virtus Bologna; ponemos el partido en el pub — no nombramos cadena de televisión.
+      </p>
+
+      <h2>En Dubliners</h2>
+      <ul>
+        <li><strong>En directo en nuestras pantallas</strong> el martes 22 de diciembre desde el salto de balón.</li>
+        <li>Horario de martes {tue.opens}–{tue.closes}.</li>
+        <li>Metro <strong>Sol</strong> (líneas 1, 2 y 3) o <strong>Sevilla</strong> (línea 2).</li>
+      </ul>
+
+      <div class="map-frame">
+        <MapEmbed lang="es" title="Mapa a Dubliners — Virtus–Real Madrid, 22 dic" />
+      </div>
+      <p class="small">Verificado el 22 de diciembre de 2026. English summary: <a href={withBase(PATH_EN)} hreflang="en">guide in English</a>.</p>
+    </div>
+  </section>
+  <GettingHere lang="es" />
+</BaseLayout>

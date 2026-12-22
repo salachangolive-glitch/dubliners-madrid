@@ -4,6 +4,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import LinkHub from '../../components/LinkHub.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import { SITE, withBase } from '../../site';
+import { NOCHEBUENA_GUIDE_EN } from '../../data/nochebuena-oconnells-2026';
 import { hoursSummary } from '../../data/hours';
 import { buildNow } from '../../data/fixtures';
 import { isTimedEventLive } from '../../data/timedEvents';
@@ -49,6 +50,12 @@ const hoursEn = hoursSummary('en');
         Different angle from the <a href={withBase('/sol-christmas-lights-evening-walk/')}>Sol lights evening walk</a> (dusk route).
       </p>
 
+      <h2>Christmas Eve (Thursday 24 December)</h2>
+      <p>
+        <strong>O&apos;Connell&apos;s</strong> at Espoz y Mina 7 is the only door we announce open from 18:00 that evening; the Dubliners team joins there.
+        See <a href={withBase(NOCHEBUENA_GUIDE_EN)}>Christmas Eve at O&apos;Connell&apos;s</a> for the single-venue plan and metro note.
+      </p>
+
       <h2>Evening without inventing fixtures</h2>
       <p>
         Named kick-offs stay on the shared <a href={withBase('/whats-on/')}>What’s On</a> board
@@ -78,6 +85,7 @@ const hoursEn = hoursSummary('en');
           {
             title: 'This week',
             items: [
+              { href: '/christmas-eve-oconnells-sol-24-december/', label: 'Christmas Eve at O’Connell’s', note: 'Thu 24 Dec · from 18:00', until: '2026-12-24', endsAt: '2026-12-25T04:00:00+01:00' },
               { href: '/after-sol-christmas-lights-plans-december/', label: 'After Sol lights plans', until: '2027-01-06', endsAt: '2027-01-07T00:00:00+01:00' },
               { href: '/live-sport-weekend-18-21-december-sol/', label: 'Live sport 18–21 Dec', until: '2026-12-21', endsAt: '2026-12-22T00:00:00+01:00' },
               { href: '/wednesday-1-euro-shots-madrid/', label: 'Wednesday €1 shots', note: 'Every Wednesday' },

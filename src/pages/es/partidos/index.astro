@@ -11,6 +11,7 @@ import { SITE, withBase, absUrl } from '../../../site';
 import { agendaAt, sportsEventsJsonLd } from '../../../data/fixtures';
 import { liveWeekSummaryMatches } from '../../../lib/weekSummary';
 import { NYE_LINK } from '../../../data/nye-sol-2026';
+import { CHAMPIONS_CUP_R3_CARD_ES } from '../../../data/champions-cup-r3-2027';
 import WeekSummaryMatches from '../../../components/WeekSummaryMatches.astro';
 
 const title =
@@ -211,6 +212,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
               { href: '/es/copa-rey-octavos-enero-punto-encuentro-sol/', label: 'Copa del Rey octavos enero', note: '5–7 ene · punto encuentro Sol', until: '2027-01-07', endsAt: '2027-01-08T01:00:00+01:00' },
               { href: '/dubai-basketball-fans-madrid/', label: 'Dubai Basketball fans in Madrid (EN)', note: 'EuroLeague · 29 de diciembre, 21:00 — meeting point', until: '2026-12-29', endsAt: '2026-12-30T00:00:00+01:00', hreflang: 'en' },
               { href: '/olympiacos-basketball-fans-madrid/', label: 'Olympiacos basketball fans in Madrid (EN)', note: 'EuroLeague · 7 de enero de 2027, 20:45 — meeting point', until: '2027-01-07', endsAt: '2027-01-08T00:00:00+01:00', hreflang: 'en' },
+              { ...CHAMPIONS_CUP_R3_CARD_ES },
               { href: '/es/rugby-irlanda-madrid/', label: 'Rugby de Irlanda en Madrid', note: 'Partidos de noviembre (ya jugados)' },
               { href: '/es/seis-naciones-madrid/', label: 'Seis Naciones 2027 en Madrid', note: '5 feb–13 mar · 15 partidos en directo en nuestras pantallas', until: '2027-03-13', endsAt: '2027-03-14T00:00:00+01:00' },
             ],
@@ -302,6 +304,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
                 endsAt: '2027-01-08T00:00:00+01:00',
                 hreflang: 'en',
               },
+              { ...CHAMPIONS_CUP_R3_CARD_ES },
               {
                 href: '/es/aficion-osasuna-madrid-bernabeu-copa-majadahonda-diciembre/',
                 label: 'Afición del Osasuna en Madrid',

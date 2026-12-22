@@ -1,0 +1,26 @@
+# Registro de artículos · Champions Cup rugby R3 (sáb 9–dom 10 ene 2027)
+
+Hora en Europa/Madrid. Hub EN + ES (T−18 / T−19). No se borra ni desindexa la Ronda 2.
+
+| Fecha publicación | T | Tema | Idioma | URL LIVE | Commit |
+|---|---|---|---|---|---|
+| 2026-12-22 | T−18 / T−19 | Hub punto de encuentro Champions Cup R3 — Leinster sáb 9 ene 18:30 y Munster dom 10 ene 16:15 | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/ | _pendiente merge_ |
+| 2026-12-22 | T−18 / T−19 | Misma hub | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/ | _pendiente merge_ |
+
+Temas/slugs ya usados (no repetir):
+
+- champions-cup-round-3-leinster-munster-madrid (hub EN)
+- champions-cup-ronda-3-leinster-munster-madrid (hub ES)
+
+## Ficha verificada · 22 dic 2026 (T−18 / T−19)
+
+- **Sábado 9 de enero de 2027, 18:30 hora de Madrid** — Leinster Rugby vs Section Paloise (Pau), Pool 1, Round 3, Laya Arena (Dublín). epcrugby.com match 293342, `datetime="2027-01-09T17:30:00.000Z"`, HTML «Sat, 9 Jan 2027 - 17:30». Fuente: https://www.epcrugby.com/champions-cup/clubs/leinster/fixtures-results
+- **Domingo 10 de enero de 2027, 16:15 hora de Madrid** — Union Bordeaux Bègles vs Munster Rugby, Pool 3, Round 3, Stade Chaban-Delmas (Burdeos). epcrugby.com match 293352, `datetime="2027-01-10T15:15:00.000Z"`. Fuente: https://www.epcrugby.com/champions-cup/clubs/munster-rugby/fixtures-results
+
+Emisión: ambos **LIVE on our big screens** / **en directo en nuestras pantallas grandes**.
+
+Tarjetas What’s On / Partidos / portada: `until: "2027-01-10"`, `endsAt: "2027-01-10T23:59:00+01:00"`. Agenda `AGENDA_BOARD_THROUGH` → 2027-01-10.
+
+## QA LIVE · pendiente de deploy
+
+Ver tabla tras merge y `./scripts/deploy-gh-pages.sh`.

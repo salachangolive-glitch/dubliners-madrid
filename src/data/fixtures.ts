@@ -208,6 +208,12 @@
  *   v2/competitions/E/seasons/E2026/games/210: localDate 2027-01-07T20:45:00, utc 19:45Z,
  *   confirmedDate+confirmedHour true, Confirmed, Round 21, MAD vs OLY, MOVISTAR ARENA.
  *   AGENDA_BOARD_THROUGH → 2027-01-07 (fixtureEndMs hides the row after tip-off + 120 min).
+ * - 22 Dec (T−18/T−19): + Champions Cup Round 3 Irish provinces — Leinster v Section Paloise
+ *   Sat 9 Jan 18:30 Madrid (epcrugby.com 293342, 2027-01-09T17:30:00.000Z, Laya Arena);
+ *   Union Bordeaux Bègles v Munster Sun 10 Jan 16:15 Madrid (293352, 2027-01-10T15:15:00.000Z,
+ *   Stade Chaban-Delmas). LIVE on our big screens. Hubs EN/ES
+ *   /champions-cup-round-3-leinster-munster-madrid/ · /es/champions-cup-ronda-3-leinster-munster-madrid/.
+ *   AGENDA_BOARD_THROUGH → 2027-01-10.
  * No invented fixtures / TV channels.
  */
 
@@ -215,6 +221,7 @@ import type { WeekdayEn } from './hours';
 import { OPENING_HOURS } from './hours';
 import { dublinersOrganizer, dublinersPubLocation } from './schema-event';
 import { SIX_NATIONS_2027, SIX_NATIONS_LINK } from './six-nations-2027';
+import { CHAMPIONS_CUP_R3_LINK } from './champions-cup-r3-2027';
 
 export type Fixture = {
   dateKey: string; // YYYY-MM-DD Madrid calendar day of kickoff
@@ -2191,6 +2198,29 @@ export const FIXTURES: Fixture[] = [
     },
   },
 
+{
+    dateKey: '2027-01-09',
+    whenLabel: 'Sat 9 Jan',
+    competition: 'Champions Cup rugby',
+    teams: 'Leinster Rugby vs Section Paloise',
+    madridTime: '18:30',
+    confirmedOnScreens: true,
+    noteEn: 'Champions Cup Round 3, Pool 1, Laya Arena. LIVE on our big screens at Dubliners; meeting point near Puerta del Sol, less than a minute from Sol.',
+    noteEs: 'Champions Cup ronda 3, grupo 1, Laya Arena. En directo en nuestras pantallas grandes en Dubliners; punto de encuentro junto a Sol.',
+    link: CHAMPIONS_CUP_R3_LINK,
+  },
+{
+    dateKey: '2027-01-10',
+    whenLabel: 'Sun 10 Jan',
+    competition: 'Champions Cup rugby',
+    teams: 'Union Bordeaux Bègles vs Munster Rugby',
+    madridTime: '16:15',
+    confirmedOnScreens: true,
+    noteEn: 'Champions Cup Round 3, Pool 3, Stade Chaban-Delmas. LIVE on our big screens at Dubliners; meeting point near Puerta del Sol, less than a minute from Sol.',
+    noteEs: 'Champions Cup ronda 3, grupo 3, Stade Chaban-Delmas. En directo en nuestras pantallas grandes en Dubliners; punto de encuentro junto a Sol.',
+    link: CHAMPIONS_CUP_R3_LINK,
+  },
+
   // Men’s Six Nations 2027 — 15 rows. Times verified 2 Dec 2026 (brief / FIXTURES.md).
   // Kept off the December board: do not raise AGENDA_BOARD_THROUGH for these dates here.
   ...SIX_NATIONS_2027.map((m) => ({
@@ -2419,8 +2449,8 @@ export function fixtureKickoffBeforeClose(f: Fixture): boolean {
  * The client script (FixtureAntiStale) hides finished rows; the board HTML only includes this week.
  */
 
-/** Latest Madrid calendar day on the fixture board (extends through Thu 7 Jan 2027 EuroLeague RM–Olympiacos). */
-const AGENDA_BOARD_THROUGH = '2027-01-07';
+/** Latest Madrid calendar day on the fixture board (extends through Sun 10 Jan 2027 Champions Cup R3 Munster). */
+const AGENDA_BOARD_THROUGH = '2027-01-10';
 
 function agendaBoardEndKey(weekEnd: string): string {
   return weekEnd < AGENDA_BOARD_THROUGH ? AGENDA_BOARD_THROUGH : weekEnd;

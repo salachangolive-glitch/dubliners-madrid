@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import GettingHere from '../../../components/GettingHere.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import LinkHub from '../../../components/LinkHub.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS, hoursSummary } from '../../../data/hours';
+import { dublinersOrganizer, dublinersPubLocation } from '../../../data/schema-event';
+import { CHAMPIONS_CUP_GUIDE_ES } from '../../../data/champions-cup-r2-2026';
+import {
+  CHAMPIONS_CUP_R3_GUIDE_EN,
+  CHAMPIONS_CUP_R3_GUIDE_ES,
+  CHAMPIONS_CUP_R3_MAPS_DIR,
+  CHAMPIONS_CUP_R3_MATCHES,
+  CHAMPIONS_CUP_R3_LEINSTER_URL,
+  CHAMPIONS_CUP_R3_MUNSTER_URL,
+  CHAMPIONS_CUP_R3_ENDS_AT,
+  CHAMPIONS_CUP_R3_UNTIL,
+} from '../../../data/champions-cup-r3-2027';
+
+const PATH = CHAMPIONS_CUP_R3_GUIDE_ES;
+const hoursLine = hoursSummary('es');
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+const leinster = CHAMPIONS_CUP_R3_MATCHES[0]!;
+const munster = CHAMPIONS_CUP_R3_MATCHES[1]!;
+
+const sportsEventsLd = CHAMPIONS_CUP_R3_MATCHES.map((m) => ({
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: `${m.es} — Champions Cup ronda 3 (emisión en Dubliners Madrid)`,
+  description: `${m.es} (Champions Cup ronda 3) en directo en nuestras pantallas grandes en Dubliners Irish Pub, Calle de Espoz y Mina 7, a menos de un minuto de Puerta del Sol, Madrid.`,
+  inLanguage: 'es',
+  startDate: m.startDate,
+  endDate: m.endDate,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: dublinersPubLocation({ hasMap: CHAMPIONS_CUP_R3_MAPS_DIR }),
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: m.homeEs },
+  awayTeam: { '@type': 'SportsTeam', name: m.awayEs },
+  url: absUrl(PATH),
+}));
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cuándo juegan Leinster y Munster en la ronda 3 de la Champions Cup?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Leinster Rugby–Section Paloise (Pau) es el sábado 9 de enero de 2027 a las 18:30 hora de Madrid (Laya Arena, Dublín). Union Bordeaux Bègles–Munster Rugby es el domingo 10 de enero de 2027 a las 16:15 hora de Madrid (Stade Chaban-Delmas, Burdeos).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Los dos partidos van en directo en las pantallas de Dubliners?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí. Los dos partidos de la ronda 3 de la Champions Cup van en directo en nuestras pantallas grandes en Dubliners.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Dónde está el punto de encuentro junto a Puerta del Sol?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Dubliners Irish Pub, Calle de Espoz y Mina 7, 28012 Madrid, a menos de un minuto de Puerta del Sol.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo llego?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Metro Sol (líneas 1, 2 y 3) o Sevilla (línea 2) y un paseo corto hasta la Calle de Espoz y Mina 7.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={'Champions Cup ronda 3: Leinster y Munster junto a Sol, 9–10 ene | Dubliners'}
+  description={'Leinster–Pau sábado 9 de enero 18:30 y Burdeos–Munster domingo 10 de enero 16:15 hora de Madrid. En directo en nuestras pantallas grandes en Dubliners, a menos de un minuto de Sol.'}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: CHAMPIONS_CUP_R3_GUIDE_EN, es: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={[...sportsEventsLd, faqLd]}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Champions Cup ronda 3 junto a Sol" lang="es" schema />
+      <h1>Champions Cup ronda 3 en Madrid: Leinster y Munster junto a Sol</h1>
+      <p class="lead">
+        <strong>Dubliners</strong> es <strong>punto de encuentro</strong> para la afición de Leinster y Munster en Madrid, a menos de un minuto de <strong>Puerta del Sol</strong>. La ronda 3 de la Champions Cup es un fin de semana de rugby provincial irlandés: <strong>sábado 9 de enero de 2027 a las 18:30</strong> y <strong>domingo 10 de enero de 2027 a las 16:15</strong> hora de Madrid — los dos <strong>en directo en nuestras pantallas grandes</strong>.
+      </p>
+      <p class="small">Sáb 9 ene 18:30 · dom 10 ene 16:15 · hora de Madrid · en directo en nuestras pantallas grandes</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </div>
+    </div>
+  </section>
+  <GettingHere lang="es" />
+
+  <section class="section band">
+    <div class="container prose">
+      <h2>Los dos partidos irlandeses — hora de Madrid</h2>
+      <ul data-ends-at={CHAMPIONS_CUP_R3_ENDS_AT}>
+        <li>
+          <strong>{leinster.dayEs}, {leinster.timeMadrid}</strong> — {leinster.es}. {leinster.poolEs}, ronda 3, {leinster.venueEs} (pitido {leinster.kickOffLocal} hora local).
+        </li>
+        <li>
+          <strong>{munster.dayEs}, {munster.timeMadrid}</strong> — {munster.es}. {munster.poolEs}, ronda 3, {munster.venueEs}.
+        </li>
+      </ul>
+      <p class="small">
+        Horarios comprobados el 22 de diciembre de 2026 en epcrugby.com: partido 293342 de Leinster (
+        <a href={CHAMPIONS_CUP_R3_LEINSTER_URL} rel="noopener noreferrer" target="_blank">calendario de Leinster</a>
+        ) y partido 293352 de Munster (
+        <a href={CHAMPIONS_CUP_R3_MUNSTER_URL} rel="noopener noreferrer" target="_blank">calendario de Munster</a>
+        ). La hora que destacamos es siempre la de Madrid.
+      </p>
+
+      <h2>En directo en nuestras pantallas grandes</h2>
+      <p>
+        Los dos partidos van <strong>en directo en nuestras pantallas grandes</strong> en Dubliners, {SITE.address}, {SITE.postal} — <strong>a menos de un minuto de Sol</strong>. El sábado abrimos de {sat.opens} a {sat.closes}; el domingo de {sun.opens} a {sun.closes}. Quédate con Leinster el sábado por la tarde, vuelve el domingo para Munster, o haz un fin de semana de rugby irlandés en la misma sala.
+      </p>
+
+      <h2>Punto de encuentro a menos de un minuto de Sol</h2>
+      <p>
+        Dubliners Irish Pub es un punto de encuentro en {SITE.address}, {SITE.postal}. Desde Puerta del Sol, camina hacia la Carrera de San Jerónimo y entra en la Calle de Espoz y Mina; la puerta está en el número 7. Metro Sol (líneas 1, 2 y 3), Metro Sevilla (línea 2) o Cercanías Sol. Usa{' '}
+        <a href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Cómo llegar</a> para compartir un pin.
+      </p>
+      <p>Horario: {hoursLine}.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="map-frame">
+        <MapEmbed lang="es" title="Mapa a Dubliners — Champions Cup ronda 3 junto a Sol" />
+      </div>
+
+      <h2>Preguntas frecuentes</h2>
+      <dl class="faq">
+        <dt><strong>¿Cuándo juegan Leinster y Munster en la ronda 3 de la Champions Cup?</strong></dt>
+        <dd>
+          Leinster Rugby–Section Paloise (Pau) es el sábado 9 de enero de 2027 a las 18:30 hora de Madrid (Laya Arena, Dublín). Union Bordeaux Bègles–Munster Rugby es el domingo 10 de enero de 2027 a las 16:15 hora de Madrid (Stade Chaban-Delmas, Burdeos).
+        </dd>
+        <dt><strong>¿Los dos partidos van en directo en las pantallas de Dubliners?</strong></dt>
+        <dd>Sí. Los dos partidos de la ronda 3 de la Champions Cup van en directo en nuestras pantallas grandes en Dubliners.</dd>
+        <dt><strong>¿Dónde está el punto de encuentro junto a Puerta del Sol?</strong></dt>
+        <dd>Dubliners Irish Pub, Calle de Espoz y Mina 7, 28012 Madrid, a menos de un minuto de Puerta del Sol.</dd>
+        <dt><strong>¿Cómo llego?</strong></dt>
+        <dd>Metro Sol (líneas 1, 2 y 3) o Sevilla (línea 2) y un paseo corto hasta la Calle de Espoz y Mina 7.</dd>
+      </dl>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'Más rugby junto a Sol',
+            items: [
+              { href: '/es/rugby-irlanda-madrid/', label: 'Rugby de Irlanda en Madrid' },
+              { href: '/es/seis-naciones-madrid/', label: 'Seis Naciones 2027 en Madrid' },
+              {
+                href: CHAMPIONS_CUP_GUIDE_ES,
+                label: 'Champions Cup ronda 2 — Leinster y Munster (12 de diciembre)',
+              },
+              { href: '/es/partidos/', label: 'Partidos' },
+              { href: '/es/visitar/', label: 'Visitar' },
+            ],
+          },
+        ]}
+      />
+      <p>
+        In English:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_GUIDE_EN)} hreflang="en">
+          Champions Cup Round 3 — Leinster and Munster near Sol
+        </a>
+      </p>
+      <p class="small" data-ends-at={CHAMPIONS_CUP_R3_ENDS_AT} data-show-until={CHAMPIONS_CUP_R3_UNTIL}>
+        Dubliners es un pub independiente, sin vinculación con EPCR ni los clubes.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

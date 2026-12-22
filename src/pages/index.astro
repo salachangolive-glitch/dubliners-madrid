@@ -17,6 +17,7 @@ import { SITE, withBase } from '../site';
 import { hoursSummary } from '../data/hours';
 
 import { madridToday } from '../data/fixtures';
+import { CHAMPIONS_CUP_R3_CARD_EN } from '../data/champions-cup-r3-2027';
 import { liveWeekSummaryMatches } from '../lib/weekSummary';
 import WeekSummaryMatches from '../components/WeekSummaryMatches.astro';
 
@@ -215,6 +216,7 @@ const description =
               { href: '/champions-league-bar-madrid/', label: 'Champions League', note: 'European nights on our screens' },
               { href: '/sports-bar-madrid/', label: 'Sports bar Sol Madrid', note: 'Watch football near Sol' },
               { href: '/ireland-rugby-madrid/', label: 'Ireland rugby in Madrid', note: 'November Tests' },
+              { ...CHAMPIONS_CUP_R3_CARD_EN },
             ],
           },
           {

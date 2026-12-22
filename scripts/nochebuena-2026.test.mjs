@@ -38,7 +38,7 @@ function walkSrc(dir, out = []) {
 describe('24 December 2026 is Thursday', () => {
   it('data labels are Thursday / jueves', () => {
     assert.equal(NOCHEBUENA_DATE_EN, 'Thursday 24 December');
-    assert.equal(NOCHEBUENA_DATE_ES, 'jueves 24 de diciembre');
+    assert.equal(NOCHEBUENA_DATE_ES, 'Jueves 24 de diciembre');
     const d = new Date('2026-12-24T12:00:00+01:00');
     assert.equal(d.getUTCDay(), 4);
   });

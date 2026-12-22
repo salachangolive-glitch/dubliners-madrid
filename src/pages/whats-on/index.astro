@@ -11,6 +11,7 @@ import { SITE, withBase, absUrl } from '../../site';
 import { agendaAt, sportsEventsJsonLd } from '../../data/fixtures';
 import { liveWeekSummaryMatches } from '../../lib/weekSummary';
 import { NYE_LINK } from '../../data/nye-sol-2026';
+import { CHAMPIONS_CUP_R3_CARD_EN } from '../../data/champions-cup-r3-2027';
 import WeekSummaryMatches from '../../components/WeekSummaryMatches.astro';
 
 const title =
@@ -205,6 +206,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
               { href: '/copa-del-rey-round-of-16-january-meeting-point-sol/', label: 'Copa del Rey round of 16 January', note: '5–7 Jan · meeting point Sol', until: '2027-01-07', endsAt: '2027-01-08T01:00:00+01:00' },
               { href: '/dubai-basketball-fans-madrid/', label: 'Dubai Basketball fans in Madrid', note: 'EuroLeague · 29 December, 21:00 · meeting point', until: '2026-12-29', endsAt: '2026-12-30T00:00:00+01:00' },
               { href: '/olympiacos-basketball-fans-madrid/', label: 'Olympiacos basketball fans in Madrid', note: 'EuroLeague · 7 January 2027, 20:45 · meeting point', until: '2027-01-07', endsAt: '2027-01-08T00:00:00+01:00' },
+              { ...CHAMPIONS_CUP_R3_CARD_EN },
               { href: '/ireland-rugby-madrid/', label: 'Ireland rugby in Madrid', note: 'November games (played)' },
               { href: '/six-nations-madrid/', label: 'Six Nations 2027 in Madrid', note: '5 Feb–13 Mar · 15 matches LIVE on our screens', until: '2027-03-13', endsAt: '2027-03-14T00:00:00+01:00' },
             ],
@@ -309,6 +311,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
                 until: '2027-01-07',
                 endsAt: '2027-01-08T00:00:00+01:00',
               },
+              { ...CHAMPIONS_CUP_R3_CARD_EN },
               {
                 href: '/es/rayo-malaga-aficion-malaguena-vallecas-20-diciembre/',
                 label: 'Rayo v Málaga: Malaga fans meeting point (ES)',

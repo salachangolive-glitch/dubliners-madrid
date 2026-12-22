@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import LinkHub from '../../../components/LinkHub.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import { FIXTURES, fixtureEndMs, madridIsoFromEpoch } from '../../../data/fixtures';
+
+const PATH = '/es/copa-rey-octavos-enero-punto-encuentro-sol/';
+const PATH_EN = '/copa-del-rey-round-of-16-january-meeting-point-sol/';
+const COPA_FROM = '2027-01-05';
+const rows = FIXTURES.filter(
+  (f) => f.competition === 'Copa del Rey' && f.dateKey >= COPA_FROM && !f.hideFromAgenda,
+);
+const lastEndMs = Math.max(...rows.map((f) => fixtureEndMs(f)));
+const EVENT_ENDS_AT = madridIsoFromEpoch(lastEndMs);
+const HUB_HIDE_AT = '2027-01-08T01:00:00+01:00';
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+const metroMaps = 'https://www.metromadrid.es/es/viaja-en-metro';
+const mar = OPENING_HOURS.find((d) => d.day === 'Tuesday')!;
+const mie = OPENING_HOURS.find((d) => d.day === 'Wednesday')!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Copa del Rey octavos de final — punto de encuentro junto a Sol en Dubliners',
+  datePublished: '2026-12-22',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Copa del Rey octavos enero — punto de encuentro junto a Sol | Dubliners'}
+  description={
+    'Copa del Rey, octavos 5–7 enero 2027: Rayo Majadahonda–Atlético y CE Europa–Real Madrid, entre otros, en directo en nuestras pantallas en Dubliners, Calle de Espoz y Mina 7 junto a Sol.'
+  }
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={articleLd}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Copa octavos" lang="es" schema />
+      <h1>Copa del Rey — octavos en pantalla junto a Sol</h1>
+      <p class="lead">
+        Eliminatorias del <strong>martes 5</strong> al <strong>jueves 7 de enero de 2027</strong> con horario confirmado por la RFEF — destacan <strong>CF Rayo Majadahonda vs Atlético de Madrid</strong> (martes 21:00) y <strong>CE Europa vs Real Madrid</strong> (miércoles 21:00) — <strong>en directo en nuestras pantallas</strong> en Dubliners, <strong>{SITE.address}</strong>, a menos de un minuto de <strong>Puerta del Sol</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Punto de encuentro en el centro</h2>
+      <p>
+        Los partidos se juegan en Majadahonda, Barcelona y otros estadios; en la capital los sigues en sala. Los saques de martes y miércoles a las 21:00 entran en nuestro horario publicado ({mar.opens}–{mar.closes} / {mie.opens}–{mie.closes}). No nombramos cadena de televisión.
+      </p>
+
+      <h2>Octavos confirmados (hora Madrid)</h2>
+      <ul data-show-until-ms={String(lastEndMs)} data-ends-at={EVENT_ENDS_AT}>
+        {rows.map((f) => (
+          <li data-end-ms={String(fixtureEndMs(f))} data-show-until-ms={String(fixtureEndMs(f))}>
+            <strong>{f.whenLabel}</strong> · <strong>{f.madridTime}</strong> — {(f.teamsEs ?? f.teams).replace(' vs ', ' – ')}
+          </li>
+        ))}
+      </ul>
+      <p class="small">
+        Horarios verificados el 22 de diciembre de 2026 en <a href="https://www.rfef.es/es/noticias/la-copa-del-rey-mapfre-pone-fecha-y-hora-sus-octavos-de-final" rel="noopener noreferrer" target="_blank">rfef.es</a> (octavos de final) y <a href="https://www.realmadrid.com/es-ES/futbol/calendario" rel="noopener noreferrer" target="_blank">realmadrid.com</a> (CE Europa–Real Madrid). Dubliners es un pub irlandés independiente, sin vínculo con la RFEF ni con los clubes.
+      </p>
+
+      <h2>Mapa y metro desde Sol</h2>
+      <p>
+        <strong>{SITE.address}</strong>, {SITE.postal}, Madrid. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Ruta en Google Maps</a>.
+      </p>
+      <MapEmbed lang="es" title="Mapa a Dubliners — Copa del Rey Sol" />
+      <p>
+        Desde la plaza, bajas por Espoz y Mina. <strong>Metro Sol</strong> (líneas 1, 2, 3) y <strong>Metro Sevilla</strong> (línea 2). Planos: <a href={metroMaps} rel="noopener noreferrer" target="_blank">metromadrid.es</a> o <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a>.
+      </p>
+
+      <LinkHub
+        heading="h2"
+        groups={[
+          {
+            title: 'Agenda y guías',
+            items: [
+              { href: '/es/partidos/', label: 'Partidos — agenda completa' },
+              { href: '/es/premier-martes-miercoles-29-30-diciembre-sol/', label: 'Premier 29–30 diciembre', until: '2026-12-30', endsAt: '2026-12-31T01:00:00+01:00' },
+              { href: '/es/visitar/', label: 'Visitar' },
+            ],
+          },
+        ]}
+      />
+
+      <p class="small" data-show-until-ms={String(Date.parse(HUB_HIDE_AT))} data-ends-at={HUB_HIDE_AT}>
+        La banda de agenda de este hub termina el <strong>8 de enero de 2027, 01:00</strong> (hora Madrid).
+      </p>
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Copa del Rey round of 16 — meeting point near Sol</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

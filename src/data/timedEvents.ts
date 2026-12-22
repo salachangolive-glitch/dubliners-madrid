@@ -77,6 +77,28 @@ export function hideMsFromItem(item: TimedHide): number | null {
   return null;
 }
 
+/** Madrid calendar YYYY-MM-DD for an instant. */
+export function madridYmd(d: Date): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Madrid',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(d);
+}
+
+/**
+ * Inclusive until day for [data-show-until="YYYY-MM-DD"].
+ * Prefer the explicit `until`; otherwise last Madrid day the item is live
+ * (one millisecond before endsAt / derived hide instant).
+ */
+export function showUntilDay(item: TimedHide): string | undefined {
+  if (item.until) return item.until;
+  const ms = hideMsFromItem(item);
+  if (ms == null) return undefined;
+  return madridYmd(new Date(ms - 1));
+}
+
 /** True when the announcement should still appear at `now`. */
 export function isTimedEventLive(item: TimedHide, now: Date = new Date()): boolean {
   const hide = hideMsFromItem(item);

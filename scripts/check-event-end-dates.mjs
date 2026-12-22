@@ -4,7 +4,8 @@
  * Event-type = dated note/href, or already has until/endsAt (except weekly shots).
  * Fixtures must have dateKey + madridTime (hide via fixtureEndMs).
  * Home event components must have a hide gate.
- * When dist/ exists, homepages must not keep past data-show-until-ms blocks.
+ * When dist/ exists, hub pages must not keep past data-show-until /
+ * data-show-until-ms blocks, nor the expired 18–21 Dec weekend as a live card.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,6 +15,7 @@ import {
   parseHubItems,
   validateHubItems,
 } from './lib/event-end-check.mjs';
+import { auditHomeExpiry } from './lib/stale-home-audit.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const failures = [];
@@ -59,18 +61,13 @@ const distHome = [
   ['dist/whats-on/index.html', 'EN What’s On'],
   ['dist/es/partidos/index.html', 'ES Partidos'],
 ];
-const nowMs = Date.now();
+const now = process.env.AGENDA_NOW ? new Date(process.env.AGENDA_NOW) : new Date();
 for (const [rel, label] of distHome) {
   const abs = path.join(ROOT, rel);
   if (!fs.existsSync(abs)) continue;
   const html = fs.readFileSync(abs, 'utf8');
-  const re = /data-show-until-ms="(\d+)"/g;
-  let m;
-  while ((m = re.exec(html))) {
-    const until = Number(m[1]);
-    if (Number.isFinite(until) && nowMs >= until) {
-      failures.push(`${rel}: ${label} still contains past data-show-until-ms=${until} (remove the block at build time)`);
-    }
+  for (const msg of auditHomeExpiry(html, now)) {
+    failures.push(`${rel}: ${label} ${msg} (remove the block at build time)`);
   }
 }
 

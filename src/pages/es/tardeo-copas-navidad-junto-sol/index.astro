@@ -4,6 +4,7 @@ import Breadcrumb from '../../../components/Breadcrumb.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase } from '../../../site';
+import { NOCHEBUENA_GUIDE_ES } from '../../../data/nochebuena-oconnells-2026';
 import { hoursSummary } from '../../../data/hours';
 import { buildNow } from '../../../data/fixtures';
 import { isTimedEventLive } from '../../../data/timedEvents';
@@ -49,6 +50,12 @@ const hoursEs = hoursSummary('es');
         Ángulo distinto del <a href={withBase('/es/paseo-luces-navidad-sol-desde-21-nov/')}>paseo nocturno de luces</a>.
       </p>
 
+      <h2>Nochebuena (jueves 24 de diciembre)</h2>
+      <p>
+        <strong>O&apos;Connell&apos;s</strong> en Espoz y Mina 7 es la única puerta que anunciamos abierta desde las 18:00 esa noche; el equipo de Dubliners se une allí.
+        Más en <a href={withBase(NOCHEBUENA_GUIDE_ES)}>Nochebuena en O&apos;Connell&apos;s</a>.
+      </p>
+
       <h2>Noche sin inventar partidos</h2>
       <p>
         Horarios con nombre en <a href={withBase('/es/partidos/')}>Partidos</a>
@@ -78,6 +85,7 @@ const hoursEs = hoursSummary('es');
           {
             title: 'Esta semana',
             items: [
+              { href: '/es/nochebuena-oconnells-sol-24-diciembre/', label: 'Nochebuena en O’Connell’s', note: 'Jue 24 dic · desde 18:00', until: '2026-12-24', endsAt: '2026-12-25T04:00:00+01:00' },
               { href: '/es/planes-despues-luces-navidad-sol-diciembre/', label: 'Tras luces Sol', until: '2027-01-06', endsAt: '2027-01-07T00:00:00+01:00' },
               { href: '/es/deporte-vivo-fin-de-semana-18-21-diciembre-sol/', label: 'Deporte 18–21 dic', until: '2026-12-21', endsAt: '2026-12-22T00:00:00+01:00' },
               { href: '/es/miercoles-chupitos-1-euro/', label: 'Miércoles chupitos 1 €', note: 'Cada miércoles' },

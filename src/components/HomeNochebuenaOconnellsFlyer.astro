@@ -6,6 +6,8 @@
 import { withBase } from '../site';
 import {
   NOCHEBUENA_FLYER_IMAGE_COMPACT,
+  NOCHEBUENA_GUIDE_EN,
+  NOCHEBUENA_GUIDE_ES,
   NOCHEBUENA_HOME_SHOW_FROM,
   NOCHEBUENA_HOME_SHOW_UNTIL,
   OCONNELL_MAPS,
@@ -16,6 +18,8 @@ interface Props { lang?: 'en' | 'es' }
 const { lang = 'en' } = Astro.props;
 const today = madridToday();
 if (today < NOCHEBUENA_HOME_SHOW_FROM || today > NOCHEBUENA_HOME_SHOW_UNTIL) return null;
+
+const guidePath = lang === 'es' ? NOCHEBUENA_GUIDE_ES : NOCHEBUENA_GUIDE_EN;
 
 const alt =
   "Dubliners and O'Connell's Christmas Eve banner: meet at O'Connell's, Calle de Espoz y Mina 7 by Puerta del Sol.";
@@ -44,10 +48,11 @@ const alt =
   </div>
   <div class="container home-nochebuena-flyer__copy">
     <p class="visually-hidden">{alt}</p>
-    <p class="home-nochebuena-flyer__date">24 December · From 6 pm</p>
+    <p class="home-nochebuena-flyer__date">Thursday 24 December · From 6 pm · O&apos;Connell&apos;s only</p>
     <p class="home-nochebuena-flyer__sub">The Dubliners team will join us at O&apos;Connell&apos;s</p>
     <div class="home-nochebuena-flyer__cta">
       <a class="btn btn-gold" href={OCONNELL_MAPS} rel="noopener noreferrer" target="_blank">Get directions</a>
+      <a class="btn btn-secondary" href={withBase(guidePath)}>Christmas Eve details</a>
     </div>
   </div>
 </section>

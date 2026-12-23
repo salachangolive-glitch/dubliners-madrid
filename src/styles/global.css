@@ -1667,32 +1667,32 @@ h2.link-group__title { font-size: clamp(1.2rem, 3vw, 1.4rem); }
   min-height: 36px;
   padding: 0.35rem 0.75rem 0.35rem 0.6rem;
   border-radius: 999px;
-  border: 1px solid #d4af37;
-  background: #0f2e1f;
-  color: #f6efdc;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  background: #9b1c2e;
+  color: #ffffff;
   font: 600 0.78rem/1 var(--font);
   letter-spacing: 0.01em;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  opacity: 0.94;
-  transition: bottom 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(155, 28, 46, 0.22);
+  opacity: 1;
+  transition: bottom 0.15s ease, background-color 0.15s ease;
 }
 .pub-music-toggle:hover,
 .pub-music-toggle:focus-visible {
-  opacity: 1;
-  background: #123322;
+  background: #b32438;
 }
 .pub-music-toggle:focus-visible {
   outline: 2px solid #d4af37;
   outline-offset: 2px;
 }
 .pub-music-toggle__icon {
-  color: #d4af37;
+  color: #ffffff;
   flex: 0 0 auto;
 }
-.pub-music-toggle.is-playing {
-  background: #123322;
-  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35), 0 4px 14px rgba(0, 0, 0, 0.35);
+.pub-music-toggle.is-playing,
+.pub-music-toggle[aria-pressed="true"] {
+  background: #7f1625;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.45), 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 @media (min-width: 900px) {
   .pub-music-toggle {

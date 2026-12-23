@@ -37,7 +37,7 @@
     <meta name="theme-color" content="#0f1410">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BarOrPub","@id":"https://dublinersmadrid.es/#pub","name":"Dubliners","alternateName":["Dubliners Madrid","Dubliners Irish Pub Madrid"],"description":"Irish pub in Madrid in the former Barragán tailor shop (1885), just off Puerta del Sol, keeping its original painted ceiling. NFL and American sports, rugby and football on our screens, open daily from 12:00, with an international crowd and English-speaking staff. Calle de Espoz y Mina 7, Madrid.","slogan":"Where suits were once made, stories are now shared.","url":"https://dublinersmadrid.es/","hasMenu":"https://dublinersmadrid.es/menu/","knowsLanguage":["en","es"],"image":["https://dublinersmadrid.es/images/facade.jpg","https://dublinersmadrid.es/images/mural-hero.jpg","https://dublinersmadrid.es/images/bar-interior.jpg"],"address":{"@type":"PostalAddress","streetAddress":"Calle de Espoz y Mina 7","addressLocality":"Madrid","postalCode":"28012","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":40.4158342,"longitude":-3.7022626},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Sunday"],"opens":"12:00","closes":"02:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"12:00","closes":"02:30"}],"hasMap":"https://www.google.com/maps?cid=4384002297188950803","sameAs":["https://www.instagram.com/dublinersirishpubmadrid/","https://www.google.com/maps?cid=4384002297188950803"]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Gespielt: Atlético–Bayern — wo es in Madrid lief, Treffpunkt an der Puerta del Sol","inLanguage":"de","datePublished":"2026-11-02","dateModified":"2026-11-02","image":"https://dublinersmadrid.es/images/facade-queue.jpg","mainEntityOfPage":"https://dublinersmadrid.es/de/bayern-fans-madrid/atletico-bayern-wo-schauen/","author":{"@type":"Organization","name":"Dubliners Irish Pub","url":"https://dublinersmadrid.es/"},"publisher":{"@type":"Organization","name":"Dubliners Irish Pub","url":"https://dublinersmadrid.es/"},"about":"Atlético de Madrid – FC Bayern München, UEFA Champions League, 3. November 2026, 21:00 Uhr, Riyadh Air Metropolitano"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dublinersmadrid.es/"},{"@type":"ListItem","position":2,"name":"Bayern-Fans in Madrid","item":"https://dublinersmadrid.es/de/bayern-fans-madrid/"},{"@type":"ListItem","position":3,"name":"Atlético–Bayern: wo schauen?","item":"https://dublinersmadrid.es/de/bayern-fans-madrid/atletico-bayern-wo-schauen/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wo kann ich Atlético–Bayern im Zentrum von Madrid schauen?","acceptedAnswer":{"@type":"Answer","text":"Bei Dubliners, Calle de Espoz y Mina 7, 2 Minuten zu Fuß von der Puerta del Sol. Das Spiel lief auf unseren Bildschirmen und der Großbildleinwand."}},{"@type":"Question","name":"Wann ist Anstoß?","acceptedAnswer":{"@type":"Answer","text":"Dienstag, 3. November 2026, 21:00 Uhr Madrider Zeit, im Riyadh Air Metropolitano. In Spanien überträgt Movistar Plus+."}},{"@type":"Question","name":"Wie komme ich von der Sol zum Stadion?","acceptedAnswer":{"@type":"Answer","text":"Mit der Metro: Linie 2 ab Sol Richtung Cuatro Caminos bis Canal, dort Umstieg in die Linie 7 Richtung Hospital del Henares bis Estadio Metropolitano. Alternativ Linie 2 ab Sol bis zur Endstation Las Rosas und von dort zu Fuß (laut Atlético rund 15 Minuten)."}},{"@type":"Question","name":"Bis wann fährt die Metro nach dem Spiel?","acceptedAnswer":{"@type":"Answer","text":"Laut Consorcio de Transportes (crtm.es) ist der allgemeine Metro-Betrieb von 6:00 bis 1:30 Uhr. Prüft die aktuellen Infos am Spieltag in der App von Metro de Madrid oder auf crtm.es."}}]}</script>
-  <link rel="stylesheet" href="/_astro/BaseLayout.C3MuPvP3.css"></head>
+  <link rel="stylesheet" href="/_astro/BaseLayout.CFobOTzc.css"></head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header" data-track-location="header">
@@ -210,6 +210,9 @@
   </div>
   <div class="container fineprint">
     Dubliners Madrid · Calle de Espoz y Mina 7 · Madrid
+    <p class="music-credit">
+      Music: &quot;Galway&quot; by Kevin MacLeod (incompetech.com), CC BY 4.0.
+    </p>
   </div>
 </footer>
     <div class="sticky-cta" data-track-location="sticky" role="region" aria-label="Quick actions">
@@ -281,6 +284,110 @@
   });
   var v = read();
   if (v !== 'granted' && v !== 'denied') banner.hidden = false;
+})();
+</script>
+    <button type="button" class="pub-music-toggle" data-pub-music-toggle aria-pressed="false" aria-label="Turn on pub music" data-label-off="Pub music" data-label-on="Mute" data-aria-off="Turn on pub music" data-audio-src="/media/galway-pub-loop.mp3" data-aria-on="Mute pub music">
+  <svg class="pub-music-toggle__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"></path>
+  </svg>
+  <span data-pub-music-label>Pub music</span>
+</button>
+
+<script>
+(function () {
+  var btn = document.querySelector('[data-pub-music-toggle]');
+  if (!btn) return;
+  var audio = null;
+  var label = btn.querySelector('[data-pub-music-label]');
+  var loaded = false;
+
+  function setState(on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? btn.getAttribute('data-aria-on') : btn.getAttribute('data-aria-off'));
+    if (label) label.textContent = on ? btn.getAttribute('data-label-on') : btn.getAttribute('data-label-off');
+    btn.classList.toggle('is-playing', !!on);
+  }
+
+  btn.addEventListener('click', function () {
+    if (audio && !audio.paused) {
+      audio.pause();
+      setState(false);
+      return;
+    }
+    if (!audio) {
+      // Lazy: the Audio object (and the .mp3 request) is only created after this first tap.
+      audio = new Audio(btn.getAttribute('data-audio-src'));
+      audio.loop = true;
+      audio.preload = 'auto';
+      audio.addEventListener('pause', function () { setState(false); });
+      audio.addEventListener('play', function () { setState(true); });
+      loaded = true;
+    }
+    audio.volume = 0.35;
+    // Synchronous call inside the user gesture (iOS Safari requirement).
+    var p = audio.play();
+    setState(true);
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () { setState(false); });
+    }
+  });
+
+  // Placement: never cover the mobile sticky CTA bar nor the cookie banner.
+  var root = document.documentElement;
+  var sticky = document.querySelector('.sticky-cta');
+  var banner = document.querySelector('[data-cookie-banner]');
+  var raf = 0;
+  function place() {
+    raf = 0;
+    var vh = window.innerHeight;
+    var bottom = 18;
+    if (sticky) {
+      var sr = sticky.getBoundingClientRect();
+      var sVisible = getComputedStyle(sticky).display !== 'none' && sr.height > 0;
+      if (sVisible) bottom = Math.max(bottom, vh - sr.top + 10);
+    }
+    // Mobile: keep clear of the native <video controls> bar (bottom ~56px of a video).
+    var mobile = window.innerWidth < 900;
+    if (mobile) {
+      var btnH = btn.offsetHeight || 36;
+      var btnW = btn.offsetWidth || 120;
+      var bRight = window.innerWidth - 12;
+      var bLeft = bRight - btnW;
+      var vids = document.querySelectorAll('video[controls]');
+      for (var i = 0; i < vids.length; i++) {
+        var vr = vids[i].getBoundingClientRect();
+        if (vr.width === 0 || vr.bottom < 0 || vr.top > vh) continue;
+        if (vr.right <= bLeft || vr.left >= bRight) continue;
+        var ctrlTop = vr.bottom - 56;
+        var btnBottom = vh - bottom;
+        var btnTop = btnBottom - btnH;
+        if (btnBottom > ctrlTop && btnTop < vr.bottom && btnBottom > vr.top) {
+          bottom = Math.max(bottom, vh - ctrlTop + 8);
+        }
+      }
+    }
+    if (banner && !banner.hidden) {
+      var br = banner.getBoundingClientRect();
+      if (br.height > 0) bottom = Math.max(bottom, vh - br.top + 10);
+    }
+    root.style.setProperty('--pub-music-bottom', Math.round(bottom) + 'px');
+  }
+  function schedule() {
+    if (!raf) raf = window.requestAnimationFrame(place);
+  }
+  place();
+  window.addEventListener('resize', schedule);
+  window.addEventListener('orientationchange', schedule);
+  window.addEventListener('scroll', schedule, { passive: true });
+  if (window.MutationObserver && banner) {
+    new MutationObserver(schedule).observe(banner, { attributes: true, attributeFilter: ['hidden', 'style', 'class'] });
+  }
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(schedule);
+    if (banner) ro.observe(banner);
+    if (sticky) ro.observe(sticky);
+  }
+  window.setTimeout(place, 300);
 })();
 </script>
     <script>

@@ -28,15 +28,15 @@ export const WEEK_SUMMARY_MATCHES: WeekSummaryMatch[] = [
     key: 'nfl-packers-bears-25-dec',
     dateKey: '2026-12-25',
     madridTime: '19:00',
-    teams: 'Packers vs Bears',
+    teams: 'Chicago Bears vs Green Bay Packers',
     html: {
       summary: {
-        en: 'NFL <strong>Packers–Bears</strong> Friday 25 December at 19:00',
-        es: 'NFL <strong>Packers–Bears</strong> viernes 25 de diciembre a las 19:00',
+        en: 'NFL <strong>Chicago Bears vs Green Bay Packers</strong> Friday 25 December 2026 at 19:00 CET',
+        es: 'NFL <strong>Chicago Bears vs Green Bay Packers</strong> viernes 25 de diciembre de 2026 a las 19:00 CET',
       },
       highlights: {
-        en: '<strong>Packers vs Bears</strong> Fri 25 Dec, 19:00',
-        es: '<strong>Packers vs Bears</strong> vie 25 dic, 19:00',
+        en: '<strong>Chicago Bears vs Green Bay Packers</strong> Fri 25 Dec 2026, 19:00 CET',
+        es: '<strong>Chicago Bears vs Green Bay Packers</strong> vie 25 dic 2026, 19:00 CET',
       },
     },
   },

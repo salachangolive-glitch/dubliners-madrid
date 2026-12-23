@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="t d">
+  <title id="t">NFL Navidad — Chicago Bears vs Green Bay Packers, viernes 25 de diciembre de 2026, 19:00 CET</title>
+  <desc id="d">Dubliners Madrid, Calle de Espoz y Mina 7. También: Bills vs Broncos · 22:30 CET.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#1f5a36"/>
+      <stop offset="55%" stop-color="#123d24"/>
+      <stop offset="100%" stop-color="#081c10"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3dc8a"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#b8902a"/>
+    </linearGradient>
+    <pattern id="stripes" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="18" height="36" fill="#ffffff" fill-opacity="0.025"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+  <rect width="1080" height="1350" fill="url(#stripes)"/>
+  <g transform="translate(70 90)" stroke="#f6efdc" stroke-opacity="0.35" stroke-width="2.8" stroke-linecap="round"><line x1="-14" y1="0" x2="14" y2="0"/><line x1="0" y1="-14" x2="0" y2="14"/><line x1="-9.799999999999999" y1="-9.799999999999999" x2="9.799999999999999" y2="9.799999999999999"/><line x1="-9.799999999999999" y1="9.799999999999999" x2="9.799999999999999" y2="-9.799999999999999"/></g>
+  <g transform="translate(1010 120)" stroke="#f6efdc" stroke-opacity="0.35" stroke-width="3.6" stroke-linecap="round"><line x1="-18" y1="0" x2="18" y2="0"/><line x1="0" y1="-18" x2="0" y2="18"/><line x1="-12.6" y1="-12.6" x2="12.6" y2="12.6"/><line x1="-12.6" y1="12.6" x2="12.6" y2="-12.6"/></g>
+  <g transform="translate(140 1230)" stroke="#f6efdc" stroke-opacity="0.35" stroke-width="3.2" stroke-linecap="round"><line x1="-16" y1="0" x2="16" y2="0"/><line x1="0" y1="-16" x2="0" y2="16"/><line x1="-11.2" y1="-11.2" x2="11.2" y2="11.2"/><line x1="-11.2" y1="11.2" x2="11.2" y2="-11.2"/></g>
+  <g transform="translate(960 1260)" stroke="#f6efdc" stroke-opacity="0.35" stroke-width="2.8" stroke-linecap="round"><line x1="-14" y1="0" x2="14" y2="0"/><line x1="0" y1="-14" x2="0" y2="14"/><line x1="-9.799999999999999" y1="-9.799999999999999" x2="9.799999999999999" y2="9.799999999999999"/><line x1="-9.799999999999999" y1="9.799999999999999" x2="9.799999999999999" y2="-9.799999999999999"/></g>
+  <g transform="translate(60 700)" stroke="#f6efdc" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"><line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/><line x1="-7" y1="-7" x2="7" y2="7"/><line x1="-7" y1="7" x2="7" y2="-7"/></g>
+  <g transform="translate(1020 760)" stroke="#f6efdc" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"><line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/><line x1="-7" y1="-7" x2="7" y2="7"/><line x1="-7" y1="7" x2="7" y2="-7"/></g>
+  <g transform="translate(520 60)" stroke="#f6efdc" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"><line x1="-9" y1="0" x2="9" y2="0"/><line x1="0" y1="-9" x2="0" y2="9"/><line x1="-6.3" y1="-6.3" x2="6.3" y2="6.3"/><line x1="-6.3" y1="6.3" x2="6.3" y2="-6.3"/></g>
+  <g transform="translate(880 1320)" stroke="#f6efdc" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"><line x1="-9" y1="0" x2="9" y2="0"/><line x1="0" y1="-9" x2="0" y2="9"/><line x1="-6.3" y1="-6.3" x2="6.3" y2="6.3"/><line x1="-6.3" y1="6.3" x2="6.3" y2="-6.3"/></g>
+  <g transform="translate(180 1320)" stroke="#f6efdc" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"><line x1="-8" y1="0" x2="8" y2="0"/><line x1="0" y1="-8" x2="0" y2="8"/><line x1="-5.6" y1="-5.6" x2="5.6" y2="5.6"/><line x1="-5.6" y1="5.6" x2="5.6" y2="-5.6"/></g>
+  <rect x="34" y="34" width="1012" height="1282" rx="28" fill="none" stroke="url(#gold)" stroke-width="8"/>
+  <rect x="56" y="56" width="968" height="1238" rx="20" fill="none" stroke="#d4af37" stroke-opacity="0.55" stroke-width="2"/>
+
+  <text x="540" y="160" text-anchor="middle" fill="#f8f1de" font-family="Georgia, 'DejaVu Serif', serif" font-size="78" font-weight="700" letter-spacing="10">DUBLINERS</text>
+  <text x="540" y="212" text-anchor="middle" fill="url(#gold)" font-family="Oswald, 'DejaVu Sans', sans-serif" font-size="40" font-weight="600" letter-spacing="18">MADRID</text>
+
+  <line x1="250" y1="250" x2="470" y2="250" stroke="#d4af37" stroke-width="2"/>
+  <line x1="610" y1="250" x2="830" y2="250" stroke="#d4af37" stroke-width="2"/>
+  <path d="M540 236 l14 14 -14 14 -14 -14 z" fill="#d4af37"/>
+
+  <rect x="70" y="282" width="940" height="78" rx="39" fill="#d4af37"/>
+  <text x="540" y="335" text-anchor="middle" fill="#0b2416" font-family="Oswald, 'DejaVu Sans', sans-serif" font-size="31" font-weight="700" letter-spacing="1">NFL NAVIDAD · EN DIRECTO EN NUESTRAS PANTALLAS GRANDES</text>
+
+  <text x="540" y="490" text-anchor="middle" fill="#ffffff" font-family="Oswald, 'DejaVu Sans', sans-serif" font-size="128" font-weight="700" letter-spacing="4">CHICAGO</text>
+  <text x="540" y="612" text-anchor="middle" fill="#ffffff" font-family="Oswald, 'DejaVu Sans', sans-serif" font-size="128" font-weight="700" letter-spacing="4">BEARS</text>
+
+  <g>
+    <line x1="200" y1="672" x2="450" y2="672" stroke="#d4af37" stroke-width="3"/>
+    <line x1="630" y1="672" x2="880" y2="672" stroke="#d4af37" stroke-width="3"/>
+    <text x="540" y="700" text-anchor="middle" fill="url(#gold)" font-family="Georgia, 'DejaVu Serif', serif" font-size="76" font-style="italic" font-weight="700">vs</text>
+  </g>
+
+  <text x="540" y="830" text-anchor="middle" fill="#ffffff" font-family="Oswald, 'DejaVu Sans', sans-serif" font-size="128" font-weight="700" letter-spacing="4">GREEN BAY</text>
+  <text x="540" y="952" text-anchor="middle" fill="#ffffff" font-family="Oswald, 'DejaVu Sans', sans-serif" font-size="128" font-weight="700" letter-spacing="4">PACKERS</text>
+
+  <rect x="80" y="1000" width="920" height="96" rx="16" fill="#081c10" fill-opacity="0.65" stroke="#d4af37" stroke-width="3"/>
+  <text x="540" y="1064" text-anchor="middle" fill="url(#gold)" font-family="Oswald, 'DejaVu Sans', sans-serif" font-size="48" font-weight="600" letter-spacing="1">Viernes 25 de diciembre de 2026 · 19:00 CET</text>
+
+  <text x="540" y="1168" text-anchor="middle" fill="#f8f1de" font-family="'DejaVu Sans', sans-serif" font-size="30" font-weight="700">Calle de Espoz y Mina 7 · A menos de un minuto de Sol</text>
+  <text x="540" y="1240" text-anchor="middle" fill="#cfe3d3" font-family="'DejaVu Sans', sans-serif" font-size="32">También: Bills vs Broncos · 22:30 CET</text>
+</svg>

@@ -4,27 +4,29 @@ import Breadcrumb from '../../../components/Breadcrumb.astro';
 import LinkHub from '../../../components/LinkHub.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase } from '../../../site';
+import { madridToday } from '../../../data/fixtures';
 
 const PATH = '/es/nfl-navidad-viernes-25-diciembre-sol/';
 const PATH_EN = '/nfl-christmas-day-friday-25-december-sol/';
 const EVENT_END = '2026-12-25';
-const EVENT_ENDS_AT = '2026-12-26T02:30:00+01:00';
-const title = 'NFL Navidad viernes 25 diciembre junto a Sol | Dubliners';
+const promoLive = madridToday() <= EVENT_END;
+const title = 'Chicago Bears vs Green Bay Packers — NFL Navidad, viernes 25 de diciembre de 2026 | Dubliners';
 const description =
-  'NFL en Navidad viernes 25 de diciembre de 2026 en Dubliners junto a Sol — Packers–Bears 19:00, Bills–Broncos 22:30 hora Madrid. Hasta el 25 de diciembre.';
+  'Chicago Bears vs Green Bay Packers, NFL Navidad, viernes 25 de diciembre de 2026, 19:00 CET, en directo en nuestras pantallas grandes en Dubliners, a menos de un minuto de Sol. También Bills vs Broncos 22:30 CET.';
 ---
 
-<BaseLayout title={title} description={description} path={PATH} lang="es" hreflang={{ en: PATH_EN, es: PATH }} ogImage="/images/screens-sports.jpg">
+<BaseLayout title={title} description={description} path={PATH} lang="es" hreflang={{ en: PATH_EN, es: PATH }} ogImage="/images/nfl-christmas-bears-packers-25dec-es.png">
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="NFL Navidad" lang="es" schema />
-      <h1>NFL en Navidad — viernes 25 de diciembre junto a Sol</h1>
+      <h1>Chicago Bears vs Green Bay Packers · viernes 25 de diciembre de 2026, 19:00 CET</h1>
       <p class="lead">
-        <strong>Viernes 25 de diciembre de 2026</strong> — dos partidos NFL en pantalla en Dubliners (Espoz y Mina 7), hora Madrid.
-        Desde el <strong>viernes 18 de diciembre</strong> esta guía solo incluye horarios confirmados en la agenda — vigente hasta el <strong>{EVENT_END}</strong>.
+        <strong>NFL Navidad (jornada 16)</strong> — <strong>Chicago Bears vs Green Bay Packers</strong>,
+        <strong>viernes 25 de diciembre de 2026, 19:00 CET</strong>, en directo en nuestras pantallas grandes en Dubliners,
+        Calle de Espoz y Mina 7, a menos de un minuto de Sol.
       </p>
       <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
         <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
       </div>
     </div>
@@ -32,13 +34,29 @@ const description =
 
   <section class="section">
     <div class="container prose">
+      {promoLive && (
+        <figure class="nfl-christmas-poster" data-show-until={EVENT_END} data-through-ymd={EVENT_END}>
+          <img
+            src={withBase('/images/nfl-christmas-bears-packers-25dec-es.png')}
+            alt="Cartel NFL Navidad en Dubliners Madrid: Chicago Bears vs Green Bay Packers, viernes 25 de diciembre de 2026, 19:00 CET, en directo en nuestras pantallas grandes. Calle de Espoz y Mina 7, a menos de un minuto de Sol."
+            width="1080"
+            height="1350"
+            loading="eager"
+            decoding="async"
+          />
+        </figure>
+      )}
+
       <h2>NFL Navidad (hora Madrid)</h2>
       <ul data-show-until={EVENT_END}>
-        <li><strong>19:00</strong> — Packers–Bears</li>
-        <li><strong>22:30</strong> — Bills–Broncos</li>
+        <li><strong>Chicago Bears vs Green Bay Packers</strong> — viernes 25 de diciembre de 2026, <strong>19:00 CET</strong> · en directo en nuestras pantallas grandes</li>
+        <li>Segundo partido de Navidad: Buffalo Bills vs Denver Broncos — viernes 25 de diciembre de 2026, <strong>22:30 CET</strong></li>
       </ul>
+      <p data-show-until={EVENT_END}>
+        Dubliners es un pub irlandés y bar deportivo en Calle de Espoz y Mina 7, a menos de un minuto de Sol.
+        <a href={SITE.mapsUrl} data-track-event="directions_click" rel="noopener noreferrer" target="_blank">Cómo llegar</a>.
+      </p>
       <p>
-        Ambos empiezan antes del cierre del viernes. No listamos huecos de Navidad que no estén en la agenda.
         Sábado 26: <a href={withBase('/es/premier-boxing-day-sabado-26-diciembre-sol/')}>pantallas de Boxing Day</a> con Premier desde las 13:30 y NFL Bengals–Colts a las 22:30.
         Partidos del domingo 27, cuando figuren, solo en <a href={withBase('/es/partidos/')}>Partidos</a>.
       </p>
@@ -72,3 +90,22 @@ const description =
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .nfl-christmas-poster {
+    margin: 0 auto 1.5rem;
+    max-width: 30rem;
+    line-height: 0;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .nfl-christmas-poster img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1080 / 1350;
+    object-fit: contain;
+    object-position: center center;
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 /**
  * Home highlight — Christmas Eve at O'Connell's only (EN on / , ES on /es/).
- * Thursday 24 December 2026 from 18:00. Dubliners is not open that night.
+ * Thursday 24 December 2026 from 18:00. Dubliners moves next door to O’Connell’s (right next door, under a minute from Sol), Thursday 24 December 2026, 18:00–03:00.
  */
 import { withBase } from '../site';
 import {
@@ -25,8 +25,8 @@ if (today < NOCHEBUENA_HOME_SHOW_FROM || today > NOCHEBUENA_HOME_SHOW_UNTIL) ret
 const es = lang === 'es';
 const guide = withBase(es ? NOCHEBUENA_GUIDE_ES : NOCHEBUENA_GUIDE_EN);
 const alt = es
-  ? `Nochebuena en O'Connell's, ${NOCHEBUENA_DATE_ES} desde las ${NOCHEBUENA_OPEN_TIME}: Calle de Espoz y Mina 7 junto a Puerta del Sol. Dubliners no abre esa noche.`
-  : `Christmas Eve at O'Connell's, ${NOCHEBUENA_DATE_EN} from ${NOCHEBUENA_OPEN_TIME}: Calle de Espoz y Mina 7 by Puerta del Sol. Dubliners is not open that night.`;
+  ? `Nochebuena en O'Connell's, ${NOCHEBUENA_DATE_ES} desde las ${NOCHEBUENA_OPEN_TIME}: Calle de Espoz y Mina 7 junto a Puerta del Sol. Dubliners se traslada a O’Connell’s (puerta con puerta, a menos de un minuto de Sol), jueves 24 de diciembre de 2026, 18:00–03:00.`
+  : `Christmas Eve at O'Connell's, ${NOCHEBUENA_DATE_EN} from ${NOCHEBUENA_OPEN_TIME}: Calle de Espoz y Mina 7 by Puerta del Sol. Dubliners moves next door to O’Connell’s (right next door, under a minute from Sol), Thursday 24 December 2026, 18:00–03:00.`;
 ---
 
 <section
@@ -57,8 +57,8 @@ const alt = es
       </p>
       <p class="home-nochebuena-flyer__sub">
         {es
-          ? 'Dubliners no abre esa noche. El equipo se une a O\'Connell\'s, Calle de Espoz y Mina 7.'
-          : 'Dubliners is not open that night. The team joins O\'Connell\'s, Calle de Espoz y Mina 7.'}
+          ? 'Dubliners se traslada a O’Connell’s (puerta con puerta, a menos de un minuto de Sol), jueves 24 de diciembre de 2026, 18:00–03:00. El equipo se une a O\'Connell\'s, Calle de Espoz y Mina 7.'
+          : 'Dubliners moves next door to O’Connell’s (right next door, under a minute from Sol), Thursday 24 December 2026, 18:00–03:00. The team joins O\'Connell\'s, Calle de Espoz y Mina 7.'}
       </p>
     </div>
   </a>

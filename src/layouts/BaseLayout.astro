@@ -24,7 +24,7 @@ interface Props {
   path: string;
   lang?: Lang;
   ogImage?: string;
-  hreflang?: { en?: string; es?: string; ca?: string; nl?: string; de?: string; no?: string; lt?: string };
+  hreflang?: { en?: string; es?: string; ca?: string; nl?: string; de?: string; no?: string; lt?: string; tr?: string };
   /** Standalone page in another language (e.g. 'de'): sets html lang, self hreflang + x-default, no en/es alternates. */
   htmlLang?: string;
   /** Defaults to index,follow. Error documents pass noindex. */
@@ -155,6 +155,7 @@ const websiteJsonLd = {
     {hreflang?.no && <link rel="alternate" hreflang="no" href={absUrl(hreflang.no)} />}
     {hreflang?.lt && <link rel="alternate" hreflang="lt" href={absUrl(hreflang.lt)} />}
     {hreflang?.ca && <link rel="alternate" hreflang="ca" href={absUrl(hreflang.ca)} />}
+    {hreflang?.tr && <link rel="alternate" hreflang="tr" href={absUrl(hreflang.tr)} />}
     {(hreflang?.en || hreflang?.es) && (
       <link rel="alternate" hreflang="x-default" href={absUrl(hreflang.en || hreflang.es || pathNorm)} />
     )}
@@ -165,7 +166,7 @@ const websiteJsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageAbs} />
-    <meta property="og:locale" content={htmlLang === 'de' ? 'de_DE' : htmlLang === 'nl' ? 'nl_NL' : htmlLang === 'no' ? 'nb_NO' : lang === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta property="og:locale" content={htmlLang === 'de' ? 'de_DE' : htmlLang === 'nl' ? 'nl_NL' : htmlLang === 'no' ? 'nb_NO' : htmlLang === 'tr' ? 'tr_TR' : lang === 'es' ? 'es_ES' : 'en_GB'} />
     {lang === 'es' ? (
       <meta property="og:locale:alternate" content="en_GB" />
     ) : (

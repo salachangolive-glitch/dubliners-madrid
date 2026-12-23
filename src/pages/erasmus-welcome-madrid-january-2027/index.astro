@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../site';
+import { hoursSummary } from '../../data/hours';
+
+const PATH = '/erasmus-welcome-madrid-january-2027/';
+const ES_PATH = '/es/bienvenida-erasmus-madrid-enero-2027/';
+const mapsCta = SITE.gbpUrl;
+const contactCta = withBase('/contact/#request-information');
+const hoursText = hoursSummary('en');
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Where is a central Erasmus meeting point in Madrid in January 2027?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Dubliners at Calle de Espoz y Mina 7, 28012 Madrid — less than a minute on foot from Puerta del Sol (Metro Sol lines 1, 2 and 3; Cercanías Sol).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can Erasmus newcomers watch live sport at Dubliners?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Dubliners shows major football, rugby, basketball, and NFL fixtures live on big screens in central Madrid, open every day from 12:00.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is Dubliners suitable for international groups (+18) arriving in January 2027?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. With English-speaking staff, an international atmosphere, and a central location beside Puerta del Sol, Dubliners welcomes Erasmus and international visitors (+18) every day of the week.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Erasmus Welcome Madrid — January 2027 Meeting Point near Sol | Dubliners"
+  description="Arriving in Madrid for Erasmus in January 2027? Meet international newcomers (+18) and watch live sport on big screens at Dubliners, Calle de Espoz y Mina 7, less than a minute from Puerta del Sol."
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: ES_PATH }}
+  ogImage="/images/mural-hero.jpg"
+  extraJsonLd={faqLd}
+  hidePhone={true}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Erasmus Welcome Madrid — January 2027" schema />
+      <h1>Erasmus Welcome in Central Madrid — January 2027</h1>
+      <p class="lead">
+        Just landed in Madrid for your <strong>January 2027 Erasmus semester</strong>? Make <strong>Dubliners ({SITE.address}, {SITE.postal})</strong> your central meeting point — less than a minute from Puerta del Sol, with big screens, live sport, and an international atmosphere (+18).
+      </p>
+      <p class="small">
+        En español: <a href={withBase(ES_PATH)} hreflang="es" lang="es">Guía de bienvenida Erasmus enero 2027 en Madrid centro</a>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-secondary" href={contactCta}>Request information</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Your easy meeting point beside Puerta del Sol</h2>
+      <p>
+        During your first weeks in Madrid in <strong>January 2027</strong>, everyone lives in different neighbourhoods — Malasaña, Lavapiés, La Latina, Chamberí, or Argüelles. Meeting right next to <strong>Puerta del Sol</strong> keeps things simple for the whole group: Metro lines 1, 2 and 3, plus Cercanías Sol, all drop you less than a minute from our door at <strong>{SITE.address}</strong>.
+      </p>
+      <p>
+        Drop our Google Maps pin in your Erasmus group chat using <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a> so nobody gets lost on their first night in central Madrid.
+      </p>
+
+      <h2>Live sport on big screens &amp; international atmosphere</h2>
+      <p>
+        From January 2027 onwards, the winter sports calendar is packed: European football nights, Premier League weekends, EuroLeague basketball, rugby, and late-season NFL playoffs — all shown live on our <strong>big screens</strong> in the heart of Madrid.
+      </p>
+      <p>
+        Our team speaks English and Spanish, making it easy for Erasmus arrivals and international travellers (+18) from across Europe and beyond to settle in, follow their home teams, and meet people in a relaxed indoor setting.
+      </p>
+
+      <h2>Opening hours &amp; getting here</h2>
+      <p>
+        We are open every day from midday: <strong>{hoursText}</strong> (Europe/Madrid). From Puerta del Sol, walk toward Carrera de San Jerónimo and turn right into Calle de Espoz y Mina — Dubliners is at number 7.
+      </p>
+      <p>
+        Organising an Erasmus welcome meetup or international gathering (+18) in January 2027? Use our contact form to <a href={contactCta}>Request information</a>.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        <dt><strong>Where is Dubliners located?</strong></dt>
+        <dd>{SITE.address}, {SITE.postal}, less than a minute on foot from Puerta del Sol.</dd>
+        <dt><strong>Which Metro stations are closest?</strong></dt>
+        <dd>Metro Sol (lines 1, 2 and 3), Metro Sevilla (line 2), and Cercanías Sol.</dd>
+        <dt><strong>What live sport can we watch in January 2027?</strong></dt>
+        <dd>Major football, basketball, rugby, and NFL fixtures are shown live on our big screens. Check the <a href={withBase('/whats-on/')}>What’s On</a> schedule for weekly listings.</dd>
+      </dl>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-secondary" href={contactCta}>Request information</a>
+      </div>
+
+      <p class="small">
+        See also: <a href={withBase('/whats-on/')}>What’s On</a> · <a href={withBase('/visit/')}>Visit &amp; hours</a> · <a href={withBase(ES_PATH)} hreflang="es" lang="es">Versión en español</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

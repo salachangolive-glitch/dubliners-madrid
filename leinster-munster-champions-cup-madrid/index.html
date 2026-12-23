@@ -447,22 +447,30 @@
       var sVisible = getComputedStyle(sticky).display !== 'none' && sr.height > 0;
       if (sVisible) bottom = Math.max(bottom, vh - sr.top + 10);
     }
-    // Mobile: keep clear of the native <video controls> bar (bottom ~56px of a video).
+    // Mobile: keep clear of the native <video controls> bar. On phones Chrome draws a
+    // two-row bar (buttons + timeline) up to ~100px tall at the bottom of the video.
+    // If the video runs under the sticky CTA, its controls sit at the visible bottom.
     var mobile = window.innerWidth < 900;
     if (mobile) {
       var btnH = btn.offsetHeight || 36;
       var btnW = btn.offsetWidth || 120;
       var bRight = window.innerWidth - 12;
       var bLeft = bRight - btnW;
+      var stickyTop = vh;
+      if (sticky) {
+        var srect = sticky.getBoundingClientRect();
+        if (getComputedStyle(sticky).display !== 'none' && srect.height > 0) stickyTop = srect.top;
+      }
       var vids = document.querySelectorAll('video[controls]');
       for (var i = 0; i < vids.length; i++) {
         var vr = vids[i].getBoundingClientRect();
         if (vr.width === 0 || vr.bottom < 0 || vr.top > vh) continue;
         if (vr.right <= bLeft || vr.left >= bRight) continue;
-        var ctrlTop = vr.bottom - 56;
+        var visBottom = Math.min(vr.bottom, stickyTop);
+        var ctrlTop = visBottom - 100;
         var btnBottom = vh - bottom;
         var btnTop = btnBottom - btnH;
-        if (btnBottom > ctrlTop && btnTop < vr.bottom && btnBottom > vr.top) {
+        if (btnBottom > vr.top && btnTop < visBottom && btnBottom > ctrlTop) {
           bottom = Math.max(bottom, vh - ctrlTop + 8);
         }
       }

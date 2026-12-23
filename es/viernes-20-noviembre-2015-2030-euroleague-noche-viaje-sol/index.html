@@ -619,7 +619,7 @@ const emailTrackingEnabled = true;
       var dateLabel = (h3 && (h3.getAttribute('data-date-label') || '').trim()) || '';
       var key = days[d2].getAttribute('data-date-key');
       // «Today ·»/«Hoy ·» ONLY when the day is today's Madrid date — never on a future day
-      // (incident 23 Dec 2026: «Today · Fri 25 Dec» shown on Wed 23 Dec).
+      // (incident 23 Dec 2026: future Friday date shown as Today on Wednesday).
       var markToday = !days[d2].hidden && !!dateLabel && !!todayYmd && key === todayYmd;
       if (h3 && dateLabel) h3.textContent = markToday ? (word + ' \u00b7 ' + dateLabel) : dateLabel;
     }

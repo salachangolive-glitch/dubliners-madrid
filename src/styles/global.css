@@ -1653,3 +1653,59 @@ h2.link-group__title { font-size: clamp(1.2rem, 3vw, 1.4rem); }
 .map-placeholder a, .map-frame a { display: inline-flex; align-items: center; min-height: 44px; }
 .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
 .fx-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Optional pub music toggle (owner via DG, 23 Dec 2026). Off by default; audio loads only on tap.
+   --pub-music-bottom is set by script so it stays above the mobile sticky CTA and the cookie banner. */
+.pub-music-toggle {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: var(--pub-music-bottom, calc(var(--sticky-h) + 10px + env(safe-area-inset-bottom, 0px)));
+  z-index: 45; /* above page content, below sticky CTA (50) and cookie banner (1000) */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.35rem 0.75rem 0.35rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #d4af37;
+  background: #0f2e1f;
+  color: #f6efdc;
+  font: 600 0.78rem/1 var(--font);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  opacity: 0.94;
+  transition: bottom 0.15s ease, opacity 0.15s ease;
+}
+.pub-music-toggle:hover,
+.pub-music-toggle:focus-visible {
+  opacity: 1;
+  background: #123322;
+}
+.pub-music-toggle:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+.pub-music-toggle__icon {
+  color: #d4af37;
+  flex: 0 0 auto;
+}
+.pub-music-toggle.is-playing {
+  background: #123322;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+@media (min-width: 900px) {
+  .pub-music-toggle {
+    right: 18px;
+    bottom: var(--pub-music-bottom, 18px);
+    font-size: 0.82rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pub-music-toggle { transition: none; }
+}
+.music-credit {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  color: #8d8576;
+}

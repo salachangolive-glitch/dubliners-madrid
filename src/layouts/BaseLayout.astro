@@ -6,6 +6,7 @@ import StickyCta from '../components/StickyCta.astro';
 import Analytics from '../components/Analytics.astro';
 import AttributionCapture from '../components/AttributionCapture.astro';
 import CookieBanner from '../components/CookieBanner.astro';
+import PubMusicToggle from '../components/PubMusicToggle.astro';
 import FixtureAntiStale from '../components/FixtureAntiStale.astro';
 import { SITE, absUrl, withBase } from '../site';
 import { openingHoursJsonLd } from '../data/hours';
@@ -202,6 +203,7 @@ const websiteJsonLd = {
     <Footer lang={lang} />
     <StickyCta lang={lang} />
     <CookieBanner lang={lang} />
+    <PubMusicToggle lang={lang} />
     <AttributionCapture />
     <Analytics />
     {!hidePhone && <FixtureAntiStale />}

@@ -15,7 +15,7 @@ const description =
   'Chicago Bears vs Green Bay Packers, NFL Christmas Day, Friday 25 December 2026, 19:00 CET, LIVE on our big screens at Dubliners, under a minute from Puerta del Sol. Also Bills vs Broncos 22:30 CET.';
 ---
 
-<BaseLayout title={title} description={description} path={PATH} lang="en" hreflang={{ en: PATH, es: PATH_ES }} ogImage="/images/nfl-christmas-bears-packers-25dec-en.png">
+<BaseLayout title={title} description={description} path={PATH} lang="en" hreflang={{ en: PATH, es: PATH_ES }} ogImage="/media/bears-packers-videoflyer-25dic-poster.jpg">
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="NFL Christmas Day" schema />
@@ -36,14 +36,21 @@ const description =
     <div class="container prose">
       {promoLive && (
         <figure class="nfl-christmas-poster" data-show-until={EVENT_END} data-through-ymd={EVENT_END}>
-          <img
-            src={withBase('/images/nfl-christmas-bears-packers-25dec-en.png')}
-            alt="NFL Christmas Day poster at Dubliners Madrid: Chicago Bears vs Green Bay Packers, Friday 25 December 2026, 19:00 CET, LIVE on our big screens. Calle de Espoz y Mina 7, under a minute from Sol."
-            width="1080"
-            height="1350"
-            loading="eager"
-            decoding="async"
-          />
+          <video
+            class="nfl-christmas-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="metadata"
+            poster={withBase('/media/bears-packers-videoflyer-25dic-poster.jpg')}
+            width="736"
+            height="384"
+            aria-label="NFL Christmas Day videoflyer at Dubliners Madrid: Chicago Bears vs Green Bay Packers, Friday 25 December 2026, 19:00 CET, LIVE on our big screens. Calle de Espoz y Mina 7, under a minute from Sol."
+          >
+            <source src={withBase('/media/bears-packers-videoflyer-25dic-web.mp4')} type="video/mp4" />
+          </video>
         </figure>
       )}
 
@@ -94,18 +101,20 @@ const description =
 <style>
   .nfl-christmas-poster {
     margin: 0 auto 1.5rem;
-    max-width: 30rem;
+    max-width: 46rem;
+    width: 100%;
     line-height: 0;
     border-radius: 14px;
     overflow: hidden;
   }
-  .nfl-christmas-poster img {
+  .nfl-christmas-video {
     display: block;
     width: 100%;
     max-width: 100%;
     height: auto;
-    aspect-ratio: 1080 / 1350;
+    aspect-ratio: 736 / 384;
+    border-radius: 14px;
+    background: #0b1f15;
     object-fit: contain;
-    object-position: center center;
   }
 </style>

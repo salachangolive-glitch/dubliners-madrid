@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase } from '../../../site';
+import { hoursSummary } from '../../../data/hours';
+
+const PATH = '/es/bienvenida-erasmus-madrid-enero-2027/';
+const EN_PATH = '/erasmus-welcome-madrid-january-2027/';
+const mapsCta = SITE.gbpUrl;
+const contactCta = withBase('/contact/#request-information');
+const hoursText = hoursSummary('es');
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Dónde quedar en Madrid centro si llegas de Erasmus en enero de 2027?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Dubliners, en Calle de Espoz y Mina 7, 28012 Madrid, a menos de un minuto a pie de Puerta del Sol (Metro Sol líneas 1, 2 y 3; Cercanías Sol).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Se puede ver deporte en directo en Dubliners?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí. En Dubliners emitimos en directo grandes citas de fútbol, baloncesto, rugby y NFL en pantallas grandes, todos los días desde las 12:00.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Hay ambiente internacional para grupos Erasmus (+18)?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí. Contamos con personal que habla inglés y español y un ambiente internacional junto a Puerta del Sol para recién llegados Erasmus y viajeros (+18).',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Bienvenida Erasmus Madrid enero 2027 — Punto de encuentro junto a Sol | Dubliners"
+  description="¿Llegas a Madrid de Erasmus en enero de 2027? Punto de encuentro internacional (+18) y deporte en directo en pantallas grandes en Dubliners, Calle de Espoz y Mina 7, a menos de un minuto de Puerta del Sol."
+  path={PATH}
+  lang="es"
+  hreflang={{ en: EN_PATH, es: PATH }}
+  ogImage="/images/mural-hero.jpg"
+  extraJsonLd={faqLd}
+  hidePhone={true}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Bienvenida Erasmus Madrid — enero 2027" lang="es" schema />
+      <h1>Bienvenida Erasmus en Madrid centro — enero 2027</h1>
+      <p class="lead">
+        ¿Empiezas tu etapa <strong>Erasmus en Madrid en enero de 2027</strong>? Haz de <strong>Dubliners ({SITE.address}, {SITE.postal})</strong> tu punto de encuentro en el centro — a menos de un minuto de Puerta del Sol, con pantallas grandes, deporte en directo y ambiente internacional (+18).
+      </p>
+      <p class="small">
+        In English: <a href={withBase(EN_PATH)} hreflang="en" lang="en">Erasmus Welcome Guide Madrid — January 2027</a>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-secondary" href={contactCta}>Pedir información</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Punto de encuentro fácil a menos de un minuto de Puerta del Sol</h2>
+      <p>
+        Al llegar a Madrid en <strong>enero de 2027</strong>, cada persona del grupo suele vivir en un barrio distinto — Malasaña, Lavapiés, La Latina, Chamberí o Argüelles. Quedar junto a <strong>Puerta del Sol</strong> facilita el plan a todo el mundo: las líneas 1, 2 y 3 de Metro y Cercanías Sol te dejan a menos de un minuto a pie de nuestra puerta en <strong>{SITE.address}</strong>.
+      </p>
+      <p>
+        Comparte directamente nuestra ubicación en Google Maps mediante <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a> para reuniros sin rodeos en pleno centro de Madrid.
+      </p>
+
+      <h2>Deporte en directo en pantallas grandes y ambiente internacional</h2>
+      <p>
+        El calendario deportivo de enero de 2027 viene cargado de citas: noches europeas de fútbol, jornadas de Premier League, baloncesto de Euroliga, rugby y playoffs de NFL — todo en directo en nuestras <strong>pantallas grandes</strong> junto a Sol.
+      </p>
+      <p>
+        Nuestro equipo atiende en español e inglés, creando un punto de encuentro cómodo para recién llegados Erasmus y público internacional (+18) que busca seguir a sus equipos y conocer gente en el centro de Madrid.
+      </p>
+
+      <h2>Horario y cómo llegar</h2>
+      <p>
+        Abrimos todos los días desde mediodía: <strong>{hoursText}</strong> (hora de Madrid). Desde Puerta del Sol, camina hacia Carrera de San Jerónimo y gira a la derecha por Calle de Espoz y Mina: Dubliners está en el número 7.
+      </p>
+      <p>
+        ¿Estás organizando una quedada internacional o encuentro Erasmus (+18) en enero de 2027? Escríbenos desde <a href={contactCta}>Pedir información</a>.
+      </p>
+
+      <h2>Preguntas frecuentes</h2>
+      <dl class="faq">
+        <dt><strong>¿Dónde está Dubliners?</strong></dt>
+        <dd>{SITE.address}, {SITE.postal}, a menos de un minuto a pie de Puerta del Sol.</dd>
+        <dt><strong>¿Qué estaciones de Metro están más cerca?</strong></dt>
+        <dd>Metro Sol (líneas 1, 2 y 3), Metro Sevilla (línea 2) y Cercanías Sol.</dd>
+        <dt><strong>¿Dónde consultar los partidos de la semana?</strong></dt>
+        <dd>En nuestra agenda de <a href={withBase('/es/partidos/')}>Partidos</a> encontrarás los horarios actualizados cada semana.</dd>
+      </dl>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-secondary" href={contactCta}>Pedir información</a>
+      </div>
+
+      <p class="small">
+        Ver también: <a href={withBase('/es/partidos/')}>Partidos</a> · <a href={withBase('/es/visitar/')}>Visitar y horario</a> · <a href={withBase(EN_PATH)} hreflang="en" lang="en">English version</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

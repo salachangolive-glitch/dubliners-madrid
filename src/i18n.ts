@@ -15,6 +15,7 @@ export const PATH_PAIRS: Record<string, string> = {
   '/premier-league-pub-madrid/': '/es/premier-league-pub-madrid/',
   '/champions-league-bar-madrid/': '/es/champions-league-bar-madrid/',
   '/international-students-pub-madrid/': '/es/estudiantes-internacionales/',
+  '/erasmus-welcome-madrid-january-2027/': '/es/bienvenida-erasmus-madrid-enero-2027/',
   '/about/': '/es/sobre-dubliners/',
   '/irish-pub-near-plaza-mayor/': '/es/pub-irlandes-plaza-mayor/',
   '/nfl-madrid/': '/es/nfl-madrid/',

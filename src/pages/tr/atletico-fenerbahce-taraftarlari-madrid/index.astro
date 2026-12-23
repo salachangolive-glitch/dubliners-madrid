@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import { dublinersOrganizer } from '../../../data/schema-event';
+import { isAtletiFenerbahceGuidePast } from '../../../data/event-past-pages.mjs';
+import {
+  ATLETI_FENER_DATE,
+  ATLETI_FENER_EN_PATH,
+  ATLETI_FENER_TR_PATH,
+} from '../../../data/atleti-fenerbahce-2027';
+
+const wed = OPENING_HOURS.find((d) => d.day === 'Wednesday')!;
+const past = isAtletiFenerbahceGuidePast();
+const robots = past ? 'noindex,follow' : 'index,follow';
+const mapsCta = SITE.gbpUrl;
+const contactCta = withBase('/contact/#request-information');
+
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: 'Atlético de Madrid – Fenerbahçe · Madrid Taraftar Buluşma Noktası (Sol)',
+  description:
+    '27 Ocak 2027 Çarşamba günü Madrid’de oynanacak Atlético de Madrid – Fenerbahçe maçı için Puerta del Sol’a bir dakikadan kısa mesafede, Calle de Espoz y Mina 7 adresindeki Dubliners buluşma noktası.',
+  startDate: '2027-01-27T12:00:00+01:00',
+  endDate: '2027-01-28T00:00:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  url: absUrl(ATLETI_FENER_TR_PATH),
+  organizer: dublinersOrganizer(),
+  location: {
+    '@type': 'Place',
+    name: SITE.fullName,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: SITE.address,
+      postalCode: '28012',
+      addressLocality: 'Madrid',
+      addressCountry: 'ES',
+    },
+    hasMap: mapsCta,
+  },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Atlético de Madrid – Fenerbahçe maçı ne zaman?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Maç günü 27 Ocak 2027 Çarşamba. Dubliners Çarşamba günü Madrid saatiyle 12:00–02:00 arasında açıktır.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Puerta del Sol yakınındaki buluşma noktası nerede?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Dubliners, Calle de Espoz y Mina 7, 28012 Madrid adresinde, Puerta del Sol meydanına yürüyerek bir dakikadan kısa mesafededir.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Puerta del Sol’dan stadyuma nasıl gidilir?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Estadio Metropolitano’ya Madrid Metrosu 7. Hat (Estadio Metropolitano durağı) ile ulaşılır. Maç günü güncel aktarmalar için Metro de Madrid uygulamasını veya crtm.es sitesini kontrol edin.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Atlético de Madrid – Fenerbahçe taraftar rehberi Madrid (27 Ocak 2027) | Dubliners"
+  description="27 Ocak 2027 Çarşamba günü Atlético de Madrid – Fenerbahçe maçı için Madrid’de misiniz? Puerta del Sol’a bir dakikadan kısa mesafede buluşma noktası: Dubliners, Calle de Espoz y Mina 7. Büyük ekranlar ve uluslararası atmosfer."
+  path={ATLETI_FENER_TR_PATH}
+  lang="en"
+  htmlLang="tr"
+  hreflang={{ en: ATLETI_FENER_EN_PATH, tr: ATLETI_FENER_TR_PATH }}
+  robots={robots}
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={[eventLd, faqLd]}
+  hidePhone={true}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Dubliners</a>
+        <span aria-hidden="true">/</span>
+        <span>Atlético de Madrid – Fenerbahçe (27 Ocak 2027)</span>
+      </nav>
+      <h1>Atlético de Madrid – Fenerbahçe: Madrid Sol Buluşma Noktası</h1>
+      <p class="lead" data-show-until={ATLETI_FENER_DATE}>
+        <strong>27 Ocak 2027 Çarşamba</strong> · Puerta del Sol’a yürüyerek bir dakikadan kısa mesafede buluşma noktası: <strong>Dubliners, {SITE.address}, {SITE.postal}</strong>. Çarşamba günü {wed.opens}–{wed.closes} (Madrid saati) arası açık, büyük ekranlar ve uluslararası maç günü atmosferi.
+      </p>
+      <p class="small">
+        English guide: <a href={withBase(ATLETI_FENER_EN_PATH)} hreflang="en" lang="en">Atlético de Madrid v Fenerbahçe fan meeting point in Sol (27 January 2027)</a>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Yol tarifi al</a>
+        <a class="btn btn-secondary" href={contactCta}>Bilgi iste</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Puerta del Sol’a bir dakikadan kısa mesafede buluşma noktası</h2>
+      <p>
+        <strong>27 Ocak 2027 Çarşamba</strong> günü <strong>Atlético de Madrid – Fenerbahçe</strong> karşılaşması için Madrid’e geliyorsanız, şehrin tam kalbindeki buluşma noktanız <strong>Dubliners ({SITE.address}, {SITE.postal})</strong>. Puerta del Sol meydanından Carrera de San Jerónimo yönüne yürüyüp hemen Calle de Espoz y Mina sokağına döndüğünüzde 7 numarada bizi bulacaksınız.
+      </p>
+      <p>
+        Toplu taşıma ile <strong>Metro Sol (1, 2 ve 3. hatlar)</strong>, <strong>Metro Sevilla (2. hat)</strong> veya <strong>Cercanías Sol</strong> duraklarından bir dakikadan kısa sürede ulaşabilirsiniz. Arkadaşlarınızla tek bir konum paylaşmak için Google Maps üzerinden <a href={mapsCta} rel="noopener noreferrer" target="_blank">Yol tarifi al</a> bağlantısını kullanın.
+      </p>
+
+      <h2>Büyük ekranlar ve uluslararası atmosfer</h2>
+      <p>
+        Maç öncesinde Sol merkezinde toplanmak veya karşılaşmayı şehir merkezinde <strong>büyük ekranlar</strong> karşısında takip etmek isteyen tüm uluslararası taraftarlar ve ziyaretçiler (+18) için 27 Ocak 2027 Çarşamba günü <strong>{wed.opens}–{wed.closes}</strong> saatleri arasında açığız. İngilizce konuşan ekibimizle maç günü boyunca yanınızdayız.
+      </p>
+
+      <h2>Puerta del Sol’dan stadyuma ulaşım</h2>
+      <p>
+        Karşılaşmanın oynanacağı <strong>Estadio Metropolitano</strong> stadyumuna Madrid Metrosu <strong>7. Hat (Estadio Metropolitano durağı)</strong> ile ulaşım sağlanır. Metro Sol veya Metro Sevilla duraklarından metro ağı üzerinden 7. Hatta aktarma yapabilirsiniz. 27 Ocak 2027 Çarşamba günü güncel sefer ve aktarma bilgileri için Metro de Madrid uygulamasını veya <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> adresini kontrol edin.
+      </p>
+      <p>
+        Maç bitiminde şehir merkezine döndüğünüzde Puerta del Sol’un hemen yanındaki kapımız {wed.closes} saatine kadar açıktır.
+      </p>
+
+      <h2>Sıkça sorulan sorular</h2>
+      <dl class="faq">
+        <dt><strong>Maç hangi gün oynanıyor?</strong></dt>
+        <dd>27 Ocak 2027 Çarşamba. Dubliners Çarşamba günü {wed.opens}–{wed.closes} (Madrid saati) arasında açıktır.</dd>
+        <dt><strong>Dubliners tam olarak nerede?</strong></dt>
+        <dd>{SITE.address}, {SITE.postal} — Puerta del Sol’a bir dakikadan kısa yürüme mesafesinde. <a href={mapsCta} rel="noopener noreferrer" target="_blank">Yol tarifi al</a>.</dd>
+        <dt><strong>Grup olarak önceden nasıl bilgi alabiliriz?</strong></dt>
+        <dd>İletişim sayfamızdan <a href={contactCta}>Bilgi iste</a> formunu kullanarak bize yazabilirsiniz.</dd>
+      </dl>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Yol tarifi al</a>
+        <a class="btn btn-secondary" href={contactCta}>Bilgi iste</a>
+      </div>
+
+      <p class="small">
+        English version: <a href={withBase(ATLETI_FENER_EN_PATH)} hreflang="en" lang="en">Atlético de Madrid v Fenerbahçe fans in Madrid (27 Jan 2027)</a> · <a href={withBase('/whats-on/')}>What’s On</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

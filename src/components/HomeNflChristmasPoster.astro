@@ -1,0 +1,135 @@
+---
+/**
+ * Home poster — NFL Christmas Day: Chicago Bears vs Green Bay Packers.
+ * Friday 25 December 2026, 19:00 CET. Owner order via DG 23 Dec 2026, 21:04/21:05 CET.
+ * Placed BELOW the Nochebuena 24 Dec flyer (left untouched).
+ * Auto-off after 25 Dec 2026 (Madrid): build-time gate + client data-show-until (FixtureAntiStale removes it).
+ */
+import { SITE, withBase } from '../site';
+import { madridToday } from '../data/fixtures';
+
+interface Props { lang?: 'en' | 'es' }
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const SHOW_UNTIL = '2026-12-25';
+if (madridToday() > SHOW_UNTIL) return null;
+
+const img = withBase(es ? '/images/nfl-christmas-bears-packers-25dec-es.png' : '/images/nfl-christmas-bears-packers-25dec-en.png');
+const guide = withBase(es ? '/es/nfl-navidad-viernes-25-diciembre-sol/' : '/nfl-christmas-day-friday-25-december-sol/');
+const alt = es
+  ? 'Cartel NFL Navidad en Dubliners Madrid: Chicago Bears vs Green Bay Packers, viernes 25 de diciembre de 2026, 19:00 CET, en directo en nuestras pantallas grandes. Calle de Espoz y Mina 7, a menos de un minuto de Sol. También: Bills vs Broncos, 22:30 CET.'
+  : 'NFL Christmas Day poster at Dubliners Madrid: Chicago Bears vs Green Bay Packers, Friday 25 December 2026, 19:00 CET, LIVE on our big screens. Calle de Espoz y Mina 7, under a minute from Sol. Also: Bills vs Broncos, 22:30 CET.';
+---
+
+<section
+  class="home-nfl-christmas"
+  id={es ? 'nfl-navidad-bears-packers-25-diciembre' : 'nfl-christmas-bears-packers-25-december'}
+  data-home-block="nfl-christmas-bears-packers-2026"
+  data-show-until={SHOW_UNTIL}
+  data-through-ymd={SHOW_UNTIL}
+  aria-label={es ? 'NFL Navidad: Chicago Bears vs Green Bay Packers' : 'NFL Christmas Day: Chicago Bears vs Green Bay Packers'}
+  lang={lang}
+>
+  <div class="container home-nfl-christmas__inner">
+    <p class="home-nfl-christmas__eyebrow">{es ? 'NFL Navidad · En directo en nuestras pantallas grandes' : 'NFL Christmas Day · LIVE on our big screens'}</p>
+    <h2 class="home-nfl-christmas__title">Chicago Bears vs Green Bay Packers</h2>
+    <p class="home-nfl-christmas__date">
+      {es ? 'Viernes 25 de diciembre de 2026 · 19:00 CET' : 'Friday 25 December 2026 · 19:00 CET'}
+    </p>
+    <a class="home-nfl-christmas__poster-link" href={guide}>
+      <img
+        class="home-nfl-christmas__poster"
+        src={img}
+        alt={alt}
+        width="1080"
+        height="1350"
+        loading="eager"
+        decoding="async"
+      />
+    </a>
+    <p class="home-nfl-christmas__second">
+      {es
+        ? 'Segundo partido de Navidad: Buffalo Bills vs Denver Broncos, viernes 25 de diciembre de 2026, 22:30 CET.'
+        : 'Second Christmas Day game: Buffalo Bills vs Denver Broncos, Friday 25 December 2026, 22:30 CET.'}
+    </p>
+    <p class="home-nfl-christmas__where">
+      {es
+        ? 'Dubliners, Calle de Espoz y Mina 7 · a menos de un minuto de Sol.'
+        : 'Dubliners, Calle de Espoz y Mina 7 · under a minute from Puerta del Sol.'}
+    </p>
+    <div class="home-nfl-christmas__cta">
+      <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">{es ? 'Cómo llegar' : 'Get directions'}</a>
+      <a class="btn btn-secondary" href={guide}>{es ? 'NFL Navidad en Dubliners' : 'NFL Christmas Day at Dubliners'}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-nfl-christmas {
+    background: linear-gradient(180deg, #0b2416 0%, #123d24 100%);
+    padding: 1.25rem 0 1.5rem;
+    color: #f8f1de;
+  }
+  .home-nfl-christmas__inner {
+    text-align: center;
+  }
+  .home-nfl-christmas__eyebrow {
+    margin: 0 0 0.35rem;
+    font-size: clamp(0.8rem, 3.2vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #d4af37;
+  }
+  .home-nfl-christmas__title {
+    margin: 0 0 0.3rem;
+    font-size: clamp(1.45rem, 6vw, 2.4rem);
+    line-height: 1.15;
+    color: #ffffff;
+  }
+  .home-nfl-christmas__date {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.05rem, 4.2vw, 1.4rem);
+    font-weight: 700;
+    color: #f3dc8a;
+  }
+  .home-nfl-christmas__poster-link {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+    margin: 0 auto;
+    line-height: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+  .home-nfl-christmas__poster {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1080 / 1350;
+    object-fit: contain;
+    object-position: center center;
+  }
+  .home-nfl-christmas__second {
+    margin: 0.9rem auto 0.3rem;
+    max-width: 34rem;
+    font-size: 0.98rem;
+    line-height: 1.4;
+    color: #dcecdf;
+  }
+  .home-nfl-christmas__where {
+    margin: 0 auto 0.9rem;
+    max-width: 34rem;
+    font-size: 0.98rem;
+    line-height: 1.4;
+    color: #f8f1de;
+  }
+  .home-nfl-christmas__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+</style>

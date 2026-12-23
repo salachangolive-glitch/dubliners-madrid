@@ -4,27 +4,29 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import LinkHub from '../../components/LinkHub.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import { SITE, withBase } from '../../site';
+import { madridToday } from '../../data/fixtures';
 
 const PATH = '/nfl-christmas-day-friday-25-december-sol/';
 const PATH_ES = '/es/nfl-navidad-viernes-25-diciembre-sol/';
 const EVENT_END = '2026-12-25';
-const EVENT_ENDS_AT = '2026-12-26T02:30:00+01:00';
-const title = 'NFL Christmas Day Friday 25 December near Sol | Dubliners';
+const promoLive = madridToday() <= EVENT_END;
+const title = 'Chicago Bears vs Green Bay Packers — NFL Christmas Day, Friday 25 December 2026 | Dubliners';
 const description =
-  'NFL on Christmas Day Friday 25 December 2026 at Dubliners near Puerta del Sol — Packers v Bears 19:00, Bills v Broncos 22:30 Madrid time. Listed on What’s On through 25 December.';
+  'Chicago Bears vs Green Bay Packers, NFL Christmas Day, Friday 25 December 2026, 19:00 CET, LIVE on our big screens at Dubliners, under a minute from Puerta del Sol. Also Bills vs Broncos 22:30 CET.';
 ---
 
-<BaseLayout title={title} description={description} path={PATH} lang="en" hreflang={{ en: PATH, es: PATH_ES }} ogImage="/images/screens-sports.jpg">
+<BaseLayout title={title} description={description} path={PATH} lang="en" hreflang={{ en: PATH, es: PATH_ES }} ogImage="/images/nfl-christmas-bears-packers-25dec-en.png">
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="NFL Christmas Day" schema />
-      <h1>NFL Christmas Day — Friday 25 December near Sol</h1>
+      <h1>Chicago Bears vs Green Bay Packers · Friday 25 December 2026, 19:00 CET</h1>
       <p class="lead">
-        <strong>Friday 25 December 2026</strong> — two NFL games on our indoor screens at Dubliners (Espoz y Mina 7), Madrid time.
-        From <strong>Friday 18 December</strong> this hub lists only kick-offs confirmed on the shared fixture board — valid through <strong>{EVENT_END}</strong>.
+        <strong>NFL Christmas Day (Week 16)</strong> — <strong>Chicago Bears vs Green Bay Packers</strong>,
+        <strong>Friday 25 December 2026, 19:00 CET</strong>, LIVE on our big screens at Dubliners,
+        Calle de Espoz y Mina 7, under a minute from Puerta del Sol.
       </p>
       <div class="cta-row">
-        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
+        <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
         <a class="btn btn-secondary" href={withBase('/whats-on/')}>WHAT’S ON</a>
       </div>
     </div>
@@ -32,13 +34,29 @@ const description =
 
   <section class="section">
     <div class="container prose">
+      {promoLive && (
+        <figure class="nfl-christmas-poster" data-show-until={EVENT_END} data-through-ymd={EVENT_END}>
+          <img
+            src={withBase('/images/nfl-christmas-bears-packers-25dec-en.png')}
+            alt="NFL Christmas Day poster at Dubliners Madrid: Chicago Bears vs Green Bay Packers, Friday 25 December 2026, 19:00 CET, LIVE on our big screens. Calle de Espoz y Mina 7, under a minute from Sol."
+            width="1080"
+            height="1350"
+            loading="eager"
+            decoding="async"
+          />
+        </figure>
+      )}
+
       <h2>Christmas Day NFL (Madrid time)</h2>
       <ul data-show-until={EVENT_END}>
-        <li><strong>19:00</strong> — Packers v Bears</li>
-        <li><strong>22:30</strong> — Bills v Broncos</li>
+        <li><strong>Chicago Bears vs Green Bay Packers</strong> — Friday 25 December 2026, <strong>19:00 CET</strong> · LIVE on our big screens</li>
+        <li>Second Christmas Day game: Buffalo Bills vs Denver Broncos — Friday 25 December 2026, <strong>22:30 CET</strong></li>
       </ul>
+      <p data-show-until={EVENT_END}>
+        Dubliners is an Irish pub and sports bar at Calle de Espoz y Mina 7, under a minute from Puerta del Sol.
+        <a href={SITE.mapsUrl} data-track-event="directions_click" rel="noopener noreferrer" target="_blank">Get directions</a>.
+      </p>
       <p>
-        Both start before our Friday night close. We do not list later Christmas slots that are not on the board.
         Saturday 26 December: <a href={withBase('/premier-league-boxing-day-saturday-26-december-sol/')}>Boxing Day screens</a> include Premier from 13:30 and NFL Bengals v Colts at 22:30.
         Sunday 27 December games, when named on the board, appear on <a href={withBase('/whats-on/')}>What’s On</a> only.
       </p>
@@ -72,3 +90,22 @@ const description =
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .nfl-christmas-poster {
+    margin: 0 auto 1.5rem;
+    max-width: 30rem;
+    line-height: 0;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .nfl-christmas-poster img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1080 / 1350;
+    object-fit: contain;
+    object-position: center center;
+  }
+</style>

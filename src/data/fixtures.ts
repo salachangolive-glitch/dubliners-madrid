@@ -194,6 +194,8 @@
  * - 22 Dec (daily 08:00): + EuroLeague Virtus Bologna v Real Madrid Tue 22 20:30 Madrid → in-situ EN/ES
  *   (api-live.euroleague.net v2 …/games/185 E2026_185; realmadrid.com match page). Redeploy AGENDA_NOW Tue 22 08:00
  *   drops weekend 18–21 hub from home link hubs; Sun 20 rows stay hideFromAgenda (no Mon 21 board fixtures).
+ * - 23 Dec (daily 08:00): hideFromAgenda played Tue 22 Virtus–RM; drop Virtus home PIN. EN+ES in-situ stay indexable.
+ *   No new article (lookalike: Christmas week, NFL 25, Boxing Day 26, Nochebuena). Redeploy AGENDA_NOW Wed 23 08:00.
  * - 18 Dec (owner 19:34 Madrid): NCAA Sat 19 Tennessee–Iowa 18:00 + Texas–Boise State 21:30 — meeting point only
  *   (meetingPointOnly, no confirmedOnScreens) → EN/ES hub pages; visible on home from Fri 18 evening.
  * - 22 Dec (Radar DG 09:07): Verified live Virtus/NFL/Boxing/Dubai/Olympiacos (no Virtus republication). MW18 Tue 29–Wed 30 Dec from fantasy.premierleague.com/api/fixtures/ (event 18) → EN+ES hub /premier-league-tuesday-wednesday-29-30-december-sol/; agenda drop 2026-12-31 01:00 LinkHub endsAt. LaLiga J18 Sat 2 Sun 3 Jan Rayo–Atlético 14:00 + RM–Getafe 16:15 (laliga.com jornada-18 NEXT_DATA). Copa octavos RFEF 22 Dec noticias octavos horarios + realmadrid.com calendario (Europa 21:00) — EN+ES meeting point /copa-del-rey-round-of-16-january-meeting-point-sol/; agenda only for Jan 6–7 other ties. MW19–MW20 agenda only (FPL events 19–20). AGENDA_BOARD_THROUGH stays 2027-01-07.
@@ -1537,6 +1539,7 @@ export const FIXTURES: Fixture[] = [
     teamsEs: 'Virtus Bologna vs Real Madrid',
     madridTime: '20:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'Highlight. EuroLeague basketball, round 19, away in Bologna, 20:30 Madrid. LIVE on our screens at Dubliners by Puerta del Sol.',
     noteEs: 'Destacado. Baloncesto EuroLeague, jornada 19, fuera en Bolonia, 20:30 Madrid. En directo en nuestras pantallas en Dubliners junto a Sol.',
     link: {

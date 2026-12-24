@@ -14,6 +14,10 @@ const ATLETI_FENER_GUIDES = [
 /** Atlético de Madrid v Fenerbahçe, Wednesday 27 January 2027 — retires at end of matchday (Europe/Madrid). */
 const ATLETI_FENER_HIDE_AFTER_MS = Date.parse('2027-01-28T00:00:00+01:00');
 
+const OLYMPIACOS_WATCH_GUIDE = '/real-madrid-olympiacos-watch-madrid-sol/';
+/** T-14 EN reinforcement for EuroLeague RM–Olympiacos, Thu 7 Jan 2027 20:45 Madrid — retires at end of matchday. */
+const OLYMPIACOS_WATCH_HIDE_AFTER_MS = Date.parse('2027-01-08T00:00:00+01:00');
+
 function buildNowMs() {
   const v = process.env.AGENDA_NOW;
   return v ? Date.parse(v) : Date.now();
@@ -25,11 +29,16 @@ export function eventPastPages() {
   const out = [];
   if (now >= DUBAI_GUIDE_HIDE_AFTER_MS) out.push(DUBAI_BASKETBALL_GUIDE);
   if (now >= ATLETI_FENER_HIDE_AFTER_MS) out.push(...ATLETI_FENER_GUIDES);
+  if (now >= OLYMPIACOS_WATCH_HIDE_AFTER_MS) out.push(OLYMPIACOS_WATCH_GUIDE);
   return out;
 }
 
 export function isDubaiBasketballGuidePast(nowMs = buildNowMs()) {
   return nowMs >= DUBAI_GUIDE_HIDE_AFTER_MS;
+}
+
+export function isOlympiacosWatchGuidePast(nowMs = buildNowMs()) {
+  return nowMs >= OLYMPIACOS_WATCH_HIDE_AFTER_MS;
 }
 
 export function isAtletiFenerbahceGuidePast(nowMs = buildNowMs()) {
@@ -42,3 +51,5 @@ export {
   ATLETI_FENER_GUIDES,
   ATLETI_FENER_HIDE_AFTER_MS,
 };
+
+export { OLYMPIACOS_WATCH_GUIDE, OLYMPIACOS_WATCH_HIDE_AFTER_MS };

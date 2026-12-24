@@ -34,5 +34,21 @@ El HTML de origen seguirá mostrando la fecha del último build hasta el siguien
 ## Google Ads
 0 cambios (no se tocó la campaña 24216839645 ni sus destinos).
 
-## Evidencia LIVE DESPUÉS
-(ver verificación posterior al despliegue; se completa abajo)
+## Despliegue
+- PR [#267](https://github.com/salachangolive-glitch/dubliners-madrid/pull/267) fusionado (squash) el 24 dic 2026 a las 05:57:49 CET → `main` **d70306a480fe7aa826e53c63bbc09cb706388e32**.
+- Run `Daily gh-pages rebuild (Madrid)` [51513482366](https://github.com/salachangolive-glitch/dubliners-madrid/actions/runs/51513482366) — success (05:57:51 → 05:58:24 CET).
+- `gh-pages` **8561446171216271d080f3d68e3ef8afda5839f5**.
+- Run `pages build and deployment` [51513554240](https://github.com/salachangolive-glitch/dubliners-madrid/actions/runs/51513554240) — success (05:58:22 → 05:58:55 CET).
+- Last-Modified en vivo DESPUÉS: 24 dic 2026 04:58:51 GMT (05:58:51 CET).
+
+## Evidencia LIVE DESPUÉS (curl UA iPhone `?nc=` + Chrome headless, 24 dic 2026 05:59 CET)
+| URL | HTTP | Origen: línea «Next» / «Próxima» | Renderizado | «23 December» / «23 de diciembre» | `2026-12-23` | GA4 G-FRDF0849P3 | robots |
+|---|---|---|---|---|---|---|---|
+| /wednesday-1-euro-shots-madrid/ | 200 | «Next: Wednesday 30 December» · `data-next-date-key="2026-12-30"` · `data-next-wednesday-en="2026-12-30"` | igual | 0 | 0 | sí | index,follow |
+| /es/miercoles-chupitos-1-euro/ | 200 | «Próxima: miércoles 30 de diciembre» · `data-next-date-key="2026-12-30"` · `data-next-wednesday-es="2026-12-30"` | igual | 0 | 0 | sí | index,follow |
+| / | 200 | — | — | 0 | 0 | sí | index,follow |
+| /es/ | 200 | — | — | 0 | 0 | sí | index,follow |
+
+En `/` y `/es/` siguen intactos el videoflyer NFL de Navidad (`/media/bears-packers-videoflyer-25dic-web.mp4`), el aviso de Nochebuena, el botón de música de pub (burdeos `#9B1C2E` en `/_astro/BaseLayout.CgJ2csPK.css`; `/media/galway-pub-loop.mp3` HTTP 200) y GA4. 0 referencias a localo.site. `npm run build` OK (todos los checks) y `npm test` 111/111.
+
+Ficheros en el box: `/workspace/miercoles-fecha-2026-12-24/antes/` y `/workspace/miercoles-fecha-2026-12-24/despues/`.

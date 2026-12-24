@@ -3,7 +3,8 @@
  * Secondary next-Wednesday line for the evergreen shots pages.
  * Build time: nextWednesdayShotsNight(buildNow()) on Europe/Madrid (this Wednesday until
  * Thursday 02:00 Madrid, otherwise the coming Wednesday).
- * Client side (incident 17 Dec 2026): the inline script below recomputes the same rule with
+ * Build guard (incident 24 Dec 2026): throws if the computed Wednesday window already ended.
+ * Client side (incidents 17 and 24 Dec 2026): the inline script below recomputes the same rule with
  * Intl.DateTimeFormat('Europe/Madrid') on load, every minute and on tab focus, and rewrites the
  * label + data-show-until-ms, so a stale static build can never show a past Wednesday as «Next».
  */
@@ -17,9 +18,16 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const es = lang === 'es';
 const next = nextWednesdayShotsNight(buildNow());
+// Guard (incident 24 Dec 2026): never emit a Wednesday whose window (until Thursday 02:00 Madrid)
+// has already ended at build time. Thursday before 02:00 keeps the previous Wednesday, still running.
+if (!(next.untilMs > buildNow().getTime())) {
+  throw new Error(
+    `ShotsNightNextDate: stale next Wednesday ${next.dateKey} (until ${next.endsAt}) at build ${buildNow().toISOString()}`,
+  );
+}
 ---
 
-<p class="shots-next-date" data-shots-next-wed={lang} data-next-date-key={next.dateKey} data-show-until-ms={String(next.untilMs)} data-ends-at={next.endsAt}>
+<p class="shots-next-date" data-shots-next-wed={lang} data-next-date-key={next.dateKey} data-show-until-ms={String(next.untilMs)} data-ends-at={next.endsAt} {...(es ? { "data-next-wednesday-es": next.dateKey } : { "data-next-wednesday-en": next.dateKey })}>
   {
     es
       ? `Próxima: ${next.labelEs}. Erasmus, americanos y viajeros en Madrid. +18.`

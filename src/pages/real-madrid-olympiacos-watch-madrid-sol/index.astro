@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import GettingHere from '../../components/GettingHere.astro';
+import { SITE, withBase, absUrl } from '../../site';
+import { OPENING_HOURS } from '../../data/hours';
+import { dublinersOrganizer } from '../../data/schema-event';
+import { isOlympiacosWatchGuidePast } from '../../data/event-past-pages.mjs';
+
+const thu = OPENING_HOURS.find((d) => d.day === 'Thursday')!;
+const PATH = '/real-madrid-olympiacos-watch-madrid-sol/';
+const HUB = '/olympiacos-basketball-fans-madrid/';
+const past = isOlympiacosWatchGuidePast();
+const robots = past ? 'noindex,follow' : undefined;
+// CTA principal: ficha de Google Maps de Dubliners (cid 4384002297188950803).
+const mapsCta = SITE.mapsUrl;
+
+// T-14 reinforcement (EN only), 24 Dec 2026. Real Madrid v Olympiacos Piraeus, EuroLeague 2026-27
+// Regular Season Round 21, Movistar Arena, Thursday 7 January 2027, 20:45 Madrid (CET = 19:45Z).
+// api-live.euroleague.net v2 E2026_210: localDate 2027-01-07T20:45:00, confirmedHour=true (rechecked 24 Dec 2026).
+// End: 2027-01-08T00:00:00+01:00 → noindex + out of sitemap (event-past-pages.mjs).
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: 'Real Madrid v Olympiacos Piraeus — EuroLeague basketball',
+  description:
+    'Watch Real Madrid v Olympiacos Piraeus LIVE on the big screen at Dubliners Irish Pub, Calle de Espoz y Mina 7, by Puerta del Sol, Madrid. EuroLeague Regular Season Round 21, Thursday 7 January 2027, 20:45 Madrid time.',
+  inLanguage: 'en',
+  startDate: '2027-01-07T20:45:00+01:00',
+  endDate: '2027-01-07T22:45:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: 'Dubliners Irish Pub',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Calle de Espoz y Mina 7',
+      addressLocality: 'Madrid',
+      postalCode: '28012',
+      addressCountry: 'ES',
+    },
+  },
+  homeTeam: { '@type': 'SportsTeam', name: 'Real Madrid' },
+  awayTeam: { '@type': 'SportsTeam', name: 'Olympiacos Piraeus' },
+  url: absUrl(PATH),
+  organizer: dublinersOrganizer(),
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'When is Real Madrid v Olympiacos Piraeus?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Thursday 7 January 2027, tip-off 20:45 Madrid time (CET), at the Movistar Arena. EuroLeague, Regular Season Round 21.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Where can I watch Real Madrid v Olympiacos near Puerta del Sol?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'At Dubliners Irish Pub, Calle de Espoz y Mina 7, 28012 Madrid, by Metro Sol. The game is LIVE on our big screen and the other screens in the room.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What can I do before and after the game?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Meet at Dubliners before tip-off for a pint and pub food, and come back after the Movistar Arena. On Thursday we are open 12:00–02:00.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Watch Real Madrid v Olympiacos in Madrid near Sol, 7 Jan | Dubliners"
+  description="Real Madrid v Olympiacos Piraeus (EuroLeague), Thursday 7 January 2027, 20:45 CET, Movistar Arena. Watch it LIVE on the big screen at Dubliners, Calle de Espoz y Mina 7, by Puerta del Sol; meeting point before and after the game."
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH }}
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={past ? [] : [eventLd, faqLd]}
+  robots={robots}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Real Madrid v Olympiacos near Sol" schema />
+      <h1>Real Madrid v Olympiacos: watch it LIVE near Puerta del Sol</h1>
+      <p class="lead">
+        {past ? (
+          'This EuroLeague night has passed. Ongoing basketball and sport are on What’s On.'
+        ) : (
+          <>
+            Visiting Madrid for the game? <strong>Thursday 7 January 2027, tip-off 20:45 CET</strong>, EuroLeague
+            Regular Season Round 21 at the Movistar Arena. Dubliners Irish Pub, Calle de Espoz y Mina 7, by Metro Sol,
+            shows it <strong>LIVE</strong> on the <strong>big screen</strong> and is a meeting point before and after
+            the game.
+          </>
+        )}
+      </p>
+      {!past && (
+        <div class="cta-row">
+          <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">
+            Get directions
+          </a>
+          <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {!past && <GettingHere lang="en" />}
+
+  <section class="section">
+    <div class="container prose">
+      {past ? (
+        <p>See <a href={withBase('/whats-on/')}>What’s On</a> for the next live sport at Dubliners.</p>
+      ) : (
+        <>
+          <h2>The game at a glance</h2>
+          <ul>
+            <li><strong>Match:</strong> Real Madrid v Olympiacos Piraeus</li>
+            <li><strong>Competition:</strong> EuroLeague basketball, Regular Season Round 21</li>
+            <li><strong>Date and tip-off:</strong> Thursday 7 January 2027, 20:45 Madrid time (CET)</li>
+            <li><strong>Arena:</strong> Movistar Arena, Madrid</li>
+            <li><strong>Where to watch it near Sol:</strong> Dubliners, {SITE.address}, {SITE.postal} — LIVE on our big screen</li>
+          </ul>
+
+          <h2>Watching LIVE on the big screen by Puerta del Sol</h2>
+          <p>
+            If you are in Madrid for the game without a ticket for the hall, or you simply prefer the centre,
+            Real Madrid v Olympiacos Piraeus is <strong>LIVE on our screens</strong> at Dubliners, on the big screen
+            and the other screens in the room, from tip-off. From Puerta del Sol, walk toward Carrera de San Jerónimo
+            and turn into Calle de Espoz y Mina; the door is at number 7. Metro Sol (lines 1, 2 and 3) is a short walk away.
+          </p>
+
+          <h2>Before the game</h2>
+          <p>
+            On Thursday we open at {thu.opens}. Use the afternoon for a walk around Puerta del Sol and Plaza Mayor,
+            then meet your friends at Dubliners for a pint and pub food before tip-off. It is an easy
+            <strong> meeting point</strong> to agree on with anyone arriving from different parts of the city: one street,
+            one door, by Metro Sol.
+          </p>
+
+          <h2>After the game</h2>
+          <p>
+            Coming back from the Movistar Arena? Head back toward Puerta del Sol and meet at number 7 to talk through
+            the result over a pint. On Thursday we stay open until {thu.closes}. If you watched with us, stay on for
+            another round and some food.
+          </p>
+
+          <h2>Plan your visit</h2>
+          <p>
+            Arena directions, public transport from Sol and the map are on our{' '}
+            <a href={withBase(HUB)}>Olympiacos basketball fans in Madrid meeting-point guide</a>. The full fixture list
+            is on <a href={withBase('/whats-on/')}>What’s On</a>, and the food list is on our{' '}
+            <a href={withBase('/menu/')}>food menu</a>.
+          </p>
+
+          <h2>FAQ</h2>
+          <dl class="faq">
+            <dt><strong>When is Real Madrid v Olympiacos Piraeus?</strong></dt>
+            <dd>Thursday 7 January 2027, tip-off 20:45 Madrid time (CET), at the Movistar Arena (EuroLeague, Regular Season Round 21).</dd>
+            <dt><strong>Where can I watch Real Madrid v Olympiacos near Puerta del Sol?</strong></dt>
+            <dd>At Dubliners Irish Pub, Calle de Espoz y Mina 7, 28012 Madrid, by Metro Sol. LIVE on our big screen and the other screens in the room.</dd>
+            <dt><strong>What can I do before and after the game?</strong></dt>
+            <dd>Meet at Dubliners before tip-off for a pint and pub food, and come back after the Movistar Arena. On Thursday we are open {thu.opens}–{thu.closes}.</dd>
+          </dl>
+
+          <div class="cta-row">
+            <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+            <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+          </div>
+        </>
+      )}
+      <p class="small">
+        Dubliners is an independent pub, not affiliated with the EuroLeague, Real Madrid or Olympiacos Piraeus.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

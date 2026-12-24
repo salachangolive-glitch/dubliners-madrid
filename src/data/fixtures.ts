@@ -2225,6 +2225,95 @@ export const FIXTURES: Fixture[] = [
     link: CHAMPIONS_CUP_R3_LINK,
   },
 
+  // NFL Week 17 — nfl.com/schedules/2026/by-week/week-17 via Radar 24 Dec 2026. Eagles–49ers corrected to Sun 3 Jan 22:25 (was listed as Mon 4 Jan 02:20 in Radar). NO channel.
+{
+    dateKey: '2027-01-02',
+    whenLabel: 'Sat 2 Jan',
+    competition: 'NFL',
+    teams: 'Commanders vs Jaguars',
+    madridTime: '22:30',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'NFL',
+    teams: 'Chiefs vs Chargers',
+    madridTime: '02:00',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'NFL',
+    teams: 'Rams vs Buccaneers',
+    madridTime: '19:00',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'NFL',
+    teams: 'Eagles vs 49ers',
+    madridTime: '22:25',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-04',
+    whenLabel: 'Mon 4 Jan',
+    competition: 'NFL',
+    teams: 'Broncos vs Patriots',
+    madridTime: '02:20',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+  // EuroLeague / UEFA January 2027 — api-live.euroleague.net E2026_224 (Thu 14 Jan 20:45) and E2026_236 (Thu 21 Jan 20:45), confirmedHour; LASK UEFA match 2049661 Tue 19 Jan 21:00. NO channel.
+{
+    dateKey: '2027-01-14',
+    whenLabel: 'Thu 14 Jan',
+    competition: 'EuroLeague',
+    teams: 'Real Madrid vs Anadolu Efes',
+    madridTime: '20:45',
+    confirmedOnScreens: true,
+    noteEn: 'EuroLeague basketball, Regular Season Round 23, 20:45 Madrid, Movistar Arena. LIVE on our screens at Dubliners; meeting point near Puerta del Sol.',
+    noteEs: 'Baloncesto EuroLeague, temporada regular jornada 23, 20:45 Madrid, Movistar Arena. En directo en nuestras pantallas en Dubliners; punto de encuentro junto a Sol.',
+  },
+{
+    dateKey: '2027-01-19',
+    whenLabel: 'Tue 19 Jan',
+    competition: 'UEFA Champions League',
+    teams: 'Real Madrid vs LASK',
+    madridTime: '21:00',
+    confirmedOnScreens: true,
+    noteEn: 'UEFA Champions League, league phase, 21:00 Madrid, Santiago Bernabéu. LIVE on our screens at Dubliners; meeting point near Puerta del Sol.',
+    noteEs: 'UEFA Champions League, fase liga, 21:00 Madrid, Santiago Bernabéu. En directo en nuestras pantallas en Dubliners; punto de encuentro junto a Sol.',
+    link: {
+      href: '/lask-fans-madrid/',
+      hrefEs: '/lask-fans-madrid/',
+      labelEn: 'LASK fans in Madrid: meeting point (EN)',
+      labelEs: 'Afición LASK en Madrid: punto de encuentro (EN)',
+      hreflang: 'en',
+    },
+  },
+{
+    dateKey: '2027-01-21',
+    whenLabel: 'Thu 21 Jan',
+    competition: 'EuroLeague',
+    teams: 'Real Madrid vs Maccabi Tel Aviv',
+    madridTime: '20:45',
+    confirmedOnScreens: true,
+    noteEn: 'EuroLeague basketball, Regular Season Round 24, 20:45 Madrid, Movistar Arena. LIVE on our screens at Dubliners; meeting point near Puerta del Sol.',
+    noteEs: 'Baloncesto EuroLeague, temporada regular jornada 24, 20:45 Madrid, Movistar Arena. En directo en nuestras pantallas en Dubliners; punto de encuentro junto a Sol.',
+  },
   // Men’s Six Nations 2027 — 15 rows. Times verified 2 Dec 2026 (brief / FIXTURES.md).
   // Kept off the December board: do not raise AGENDA_BOARD_THROUGH for these dates here.
   ...SIX_NATIONS_2027.map((m) => ({
@@ -2454,7 +2543,8 @@ export function fixtureKickoffBeforeClose(f: Fixture): boolean {
  */
 
 /** Latest Madrid calendar day on the fixture board (extends through Sun 10 Jan 2027 Champions Cup R3 Munster). */
-const AGENDA_BOARD_THROUGH = '2027-01-10';
+/** 24 Dec 2026: extended to Thu 21 Jan 2027 so RM–Anadolu Efes (14 Jan), RM–LASK (19 Jan) and RM–Maccabi (21 Jan) show on the agenda. Six Nations rows start 5 Feb. */
+const AGENDA_BOARD_THROUGH = '2027-01-21';
 
 function agendaBoardEndKey(weekEnd: string): string {
   return weekEnd < AGENDA_BOARD_THROUGH ? AGENDA_BOARD_THROUGH : weekEnd;

@@ -85,8 +85,8 @@
 
         <span class="badge">Every Wednesday · 18+</span>
         <h1>Wednesday · €1 SHOTS</h1>
-        <p class="shots-next-date" data-shots-next-wed="en" data-next-date-key="2026-12-23" data-show-until-ms="1798074000000" data-ends-at="2026-12-24T02:00:00+01:00" data-astro-cid-4ygmik2g>
-  Next: Wednesday 23 December. Erasmus, Americans and travellers in Madrid. 18+.
+        <p class="shots-next-date" data-shots-next-wed="en" data-next-date-key="2026-12-30" data-show-until-ms="1798678800000" data-ends-at="2026-12-31T02:00:00+01:00" data-next-wednesday-en="2026-12-30" data-astro-cid-4ygmik2g>
+  Next: Wednesday 30 December. Erasmus, Americans and travellers in Madrid. 18+.
 </p>
 <script>
 (function () {
@@ -112,7 +112,7 @@
     return naive - offsetMs(t);
   }
   function refresh() {
-    var els = document.querySelectorAll('[data-shots-next-wed]');
+    var els = document.querySelectorAll('[data-shots-next-wed], [data-next-wednesday-en], [data-next-wednesday-es]');
     if (!els.length) return;
     var now = Date.now();
     var o;
@@ -130,11 +130,18 @@
     var until = wallToEpoch(thu.getUTCFullYear(), thu.getUTCMonth() + 1, thu.getUTCDate(), 2);
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
-      var es = el.getAttribute('data-shots-next-wed') === 'es';
+      var lang = el.getAttribute('data-shots-next-wed');
+      var es = lang ? lang === 'es' : (el.hasAttribute('data-next-wednesday-es') && !el.hasAttribute('data-next-wednesday-en'));
+      var renderedKey = el.getAttribute('data-next-date-key') || '';
+      var renderedUntil = Number(el.getAttribute('data-show-until-ms') || '');
+      var stale = (renderedUntil && now >= renderedUntil) || (renderedKey && renderedKey < key);
+      if (stale) if (renderedKey) el.setAttribute('data-rolled-from', renderedKey);
       el.textContent = es
         ? 'Pr\u00f3xima: ' + ES_WD[3] + ' ' + d + ' de ' + ES_MO[m - 1] + '. Erasmus, americanos y viajeros en Madrid. +18.'
         : 'Next: ' + EN_WD[3] + ' ' + d + ' ' + EN_MO[m - 1] + '. Erasmus, Americans and travellers in Madrid. 18+.';
       el.setAttribute('data-next-date-key', key);
+      if (el.hasAttribute('data-next-wednesday-en')) el.setAttribute('data-next-wednesday-en', key);
+      if (el.hasAttribute('data-next-wednesday-es')) el.setAttribute('data-next-wednesday-es', key);
       el.setAttribute('data-show-until-ms', String(until));
       el.hidden = false;
       el.removeAttribute('aria-hidden');
@@ -142,7 +149,10 @@
   }
   refresh();
   setInterval(refresh, 30 * 1000);
+  document.addEventListener('DOMContentLoaded', refresh);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refresh(); });
+  window.addEventListener('pageshow', refresh);
+  window.addEventListener('focus', refresh);
 })();
 </script>
         <p class="lead">

@@ -203,6 +203,11 @@
  *   and /whats-on/ + /es/partidos/ (Christmas Eve guides stay indexable). No new article (NFL 25 + Boxing Day 26 hubs).
  *   No extra hideFromAgenda at 08:00 (Virtus off 23 Dec; NFL Christmas games today). Plaza Mayor Ads landings skip expired note (main).
  * - 25 Dec (follow-up): LinkHub «Christmas week afternoon drinks» notes — drop Thu 24 / O'Connell copy on EN+ES home + agenda.
+ * - 25 Dec (T−20): EuroLeague RM–Anadolu Efes Thu 14 Jan 2027 20:45 →
+ *   /anadolu-efes-fans-madrid/ (EN only). Rechecked 24–25 Dec 2026: api-live.euroleague.net
+ *   game E2026_224, confirmedHour=true; movistararena.es/programacion/ 14 ENE 2027 20:45h.
+ *   Round 23, MAD vs EFS, MOVISTAR ARENA. LinkHub endsAt 2027-01-15T00:00:00+01:00
+ *   (fixtureEndMs hides the row after tip-off + 120 min).
  * - 18 Dec (owner 19:34 Madrid): NCAA Sat 19 Tennessee–Iowa 18:00 + Texas–Boise State 21:30 — meeting point only
  *   (meetingPointOnly, no confirmedOnScreens) → EN/ES hub pages; visible on home from Fri 18 evening.
  * - 22 Dec (Radar DG 09:07): Verified live Virtus/NFL/Boxing/Dubai/Olympiacos (no Virtus republication). MW18 Tue 29–Wed 30 Dec from fantasy.premierleague.com/api/fixtures/ (event 18) → EN+ES hub /premier-league-tuesday-wednesday-29-30-december-sol/; agenda drop 2026-12-31 01:00 LinkHub endsAt. LaLiga J18 Sat 2 Sun 3 Jan Rayo–Atlético 14:00 + RM–Getafe 16:15 (laliga.com jornada-18 NEXT_DATA). Copa octavos RFEF 22 Dec noticias octavos horarios + realmadrid.com calendario (Europa 21:00) — EN+ES meeting point /copa-del-rey-round-of-16-january-meeting-point-sol/; agenda only for Jan 6–7 other ties. MW19–MW20 agenda only (FPL events 19–20). AGENDA_BOARD_THROUGH stays 2027-01-07.
@@ -2292,8 +2297,15 @@ export const FIXTURES: Fixture[] = [
     teams: 'Real Madrid vs Anadolu Efes',
     madridTime: '20:45',
     confirmedOnScreens: true,
-    noteEn: 'EuroLeague basketball, Regular Season Round 23, 20:45 Madrid, Movistar Arena. LIVE on our screens at Dubliners; meeting point near Puerta del Sol.',
+    noteEn: 'EuroLeague basketball, Regular Season Round 23, 20:45 Madrid, Movistar Arena. LIVE on our screens at Dubliners; meeting point near Puerta del Sol, less than a minute from Sol.',
     noteEs: 'Baloncesto EuroLeague, temporada regular jornada 23, 20:45 Madrid, Movistar Arena. En directo en nuestras pantallas en Dubliners; punto de encuentro junto a Sol.',
+    link: {
+      href: '/anadolu-efes-fans-madrid/',
+      hrefEs: '/anadolu-efes-fans-madrid/',
+      labelEn: 'Anadolu Efes basketball fans in Madrid: meeting point (EN)',
+      labelEs: 'Afición Anadolu Efes en Madrid: punto de encuentro (EN)',
+      hreflang: 'en',
+    },
   },
 {
     dateKey: '2027-01-19',

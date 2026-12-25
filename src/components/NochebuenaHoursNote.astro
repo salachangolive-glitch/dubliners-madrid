@@ -14,6 +14,15 @@ import {
 
 interface Props { lang?: 'en' | 'es' }
 const { lang = 'en' } = Astro.props;
+// 25 Dec 2026 (DG ask-756qdv): the two Plaza Mayor Christmas-market Ads landings use hidePhone,
+// so they never load the client expiry script. Never emit the expired Christmas Eve note there,
+// even if a build runs on 24 Dec and is served the next day.
+const notePath = Astro.url.pathname.replace(/\/index\.html$/, '/');
+const MARKET_PAGES_WITHOUT_NOTE = new Set([
+  '/plaza-mayor-december-christmas-market-pint-near-sol/',
+  '/es/diciembre-mercadillo-navidad-plaza-mayor-pinta-junto-sol/',
+]);
+if (MARKET_PAGES_WITHOUT_NOTE.has(notePath)) return null;
 if (madridToday() > NOCHEBUENA_HOME_SHOW_UNTIL) return null;
 const es = lang === 'es';
 const href = withBase(es ? NOCHEBUENA_GUIDE_ES : NOCHEBUENA_GUIDE_EN);

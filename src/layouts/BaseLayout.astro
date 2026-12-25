@@ -71,6 +71,12 @@ const extraJsonLdIncoming = extraJsonLd
   : [];
 
 const pathNorm = normalizePath(path);
+// 25 Dec 2026 (DG ask-756qdv): these hidePhone Ads landings also load the [data-show-until]
+// expiry script (placed after the footer) so a stale static build cannot keep an expired block.
+const EXPIRY_SCRIPT_HIDE_PHONE_PATHS = new Set([
+  '/plaza-mayor-december-christmas-market-pint-near-sol/',
+  '/es/diciembre-mercadillo-navidad-plaza-mayor-pinta-junto-sol/',
+]);
 const agendaNow = buildNow();
 const hadPastEvent = extraJsonLdHadPastEvent(extraJsonLdIncoming, agendaNow);
 const extraJsonLdList = filterLiveExtraJsonLd(extraJsonLdIncoming, agendaNow, pathNorm);
@@ -206,6 +212,6 @@ const websiteJsonLd = {
     <PubMusicToggle lang={lang} />
     <AttributionCapture />
     <Analytics />
-    {!hidePhone && <FixtureAntiStale />}
+    {(!hidePhone || EXPIRY_SCRIPT_HIDE_PHONE_PATHS.has(pathNorm)) && <FixtureAntiStale />}
   </body>
 </html>

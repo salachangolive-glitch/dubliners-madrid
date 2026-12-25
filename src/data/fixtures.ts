@@ -198,6 +198,7 @@
  *   No new article (lookalike: Christmas week, NFL 25, Boxing Day 26, Nochebuena). Redeploy AGENDA_NOW Wed 23 08:00.
  * - 24 Dec (site + main): NFL Christmas home videoflyer; agenda NFL W17 + Jan EuroLeague/UEFA rows; Wed €1 hours fix.
  *   gh-pages build 24 Dec ~12:30 CET kept Nochebuena in static HTML until the 25 Dec Madrid-dated rebuild.
+ * - 25 Dec (bloque mañana): Chiefs vs Chargers Sun 3 Jan 02:00 hideFromAgenda — Saturday night close 02:30, kick-off is not ≥1 h before close (latest start 01:30). Row kept in data, not deleted.
  * - 25 Dec (daily 08:00): Redeploy AGENDA_NOW Fri 25 08:00 — Nochebuena flyer, hours note and hub cards off EN+ES home
  *   and /whats-on/ + /es/partidos/ (Christmas Eve guides stay indexable). No new article (NFL 25 + Boxing Day 26 hubs).
  *   No extra hideFromAgenda at 08:00 (Virtus off 23 Dec; NFL Christmas games today). Plaza Mayor Ads landings skip expired note (main).
@@ -2249,6 +2250,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Chiefs vs Chargers',
     madridTime: '02:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'NFL Week 17. LIVE on our screens.',
     noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
   },

@@ -232,14 +232,7 @@
     <div id="hours" class="hours-block">
       <h3>Horario</h3>
       <p style="margin:0 0 0.25rem">Lunes: 12:00–02:00</p><p style="margin:0 0 0.25rem">Martes: 12:00–02:00</p><p style="margin:0 0 0.25rem">Miércoles: 12:00–02:00</p><p style="margin:0 0 0.25rem">Jueves: 12:00–02:00</p><p style="margin:0 0 0.25rem">Viernes: 12:00–02:30</p><p style="margin:0 0 0.25rem">Sábado: 12:00–02:30</p><p style="margin:0 0 0.25rem">Domingo: 12:00–02:00</p>
-      <p class="nochebuena-hours-note" data-show-until="2026-12-24" data-home-block="nochebuena-hours-note">
-  
-      <strong>Jueves 24 de diciembre (Nochebuena):</strong> Dubliners se traslada a O’Connell’s (puerta con puerta, a menos de un minuto de Sol), jueves 24 de diciembre de 2026, 18:00–03:00.
-      Quedada en <strong>O&apos;Connell&apos;s</strong>, Calle de Espoz y Mina 7, 
-      <strong>desde las 18:00</strong>. 
-      <a href="/es/nochebuena-oconnells-sol-24-diciembre/">Nochebuena en O&apos;Connell&apos;s</a>.
-    
-</p>
+      
     </div>
   </div>
   <div class="container fineprint">
@@ -662,6 +655,177 @@ const emailTrackingEnabled = true;
         track('contact_submit', { language, page_path });
       });
     })();</script>
-    
+    <script>
+(function () {
+  function madridTodayYmd(now) {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit',
+      }).format(now);
+    } catch (e) { return null; }
+  }
+  function startOf(li) { return Number(li.getAttribute('data-start-ms')); }
+  function endOf(li) {
+    var showUntil = Number(li.getAttribute('data-show-until-ms'));
+    if (isFinite(showUntil)) return showUntil;
+    return Number(li.getAttribute('data-end-ms'));
+  }
+  function sortKey(li) {
+    return (li.getAttribute('data-date-key') || '') + 'T' + (li.getAttribute('data-madrid-time') || '');
+  }
+  function refreshBoard(board, now, todayYmd) {
+    var todayCol = board.querySelector('[data-fixture-slot="today"]');
+    var weekCol = board.querySelector('[data-fixture-slot="week"]');
+    if (!todayCol || !weekCol) return;
+    var todayList = todayCol.querySelector('ul.fixture-list');
+    var weekList = weekCol.querySelector('ul.fixture-list');
+    if (!todayList || !weekList) return;
+    var rows = Array.prototype.slice.call(board.querySelectorAll('li[data-date-key]'));
+    rows.sort(function (a, b) { var x = sortKey(a), y = sortKey(b); return x < y ? -1 : x > y ? 1 : 0; });
+    var t = now.getTime();
+    var nToday = 0, nWeek = 0;
+    var live = [];
+    for (var i = 0; i < rows.length; i++) {
+      var li = rows[i];
+      var key = li.getAttribute('data-date-key');
+      var s = startOf(li), e = endOf(li);
+      var valid = todayYmd && key && isFinite(s) && isFinite(e);
+      var finished = !valid || t >= e;
+      if (finished) { li.hidden = true; li.setAttribute('aria-hidden', 'true'); continue; }
+      li.hidden = false; li.removeAttribute('aria-hidden');
+      live.push(li);
+      if (key === todayYmd || (key < todayYmd && s <= t)) { todayList.appendChild(li); nToday++; }
+      else { weekList.appendChild(li); nWeek++; }
+    }
+    // No fallback that moves the next day's fixtures into the «Today near Sol» / «Hoy cerca de Sol»
+    // column: a future date is never labelled Today/Hoy (incident 23 Dec 2026). When today has no
+    // fixtures, the Today column shows its empty copy and future days stay under Upcoming.
+    todayList.hidden = nToday === 0;
+    weekList.hidden = nWeek === 0;
+    function setEmpty(el, n) {
+      if (!el) return;
+      if (n > 0) { el.hidden = true; el.textContent = ''; }
+      else { el.textContent = el.getAttribute('data-empty-copy') || el.textContent; el.hidden = false; }
+    }
+    setEmpty(todayCol.querySelector('[data-fixture-empty]'), nToday);
+    setEmpty(weekCol.querySelector('[data-fixture-empty]'), nWeek);
+  }
+  function refreshHomeWeek(root, now, todayYmd) {
+    if (!root) return;
+    var t = now.getTime();
+    var word = root.getAttribute('data-today-word') || 'Today';
+    var rows = root.querySelectorAll('li[data-end-ms], li[data-show-until-ms]');
+    var any = false;
+    for (var i = 0; i < rows.length; i++) {
+      var e = endOf(rows[i]);
+      var live = isFinite(e) && t < e;
+      rows[i].hidden = !live;
+      if (!live) rows[i].setAttribute('aria-hidden', 'true');
+      else rows[i].removeAttribute('aria-hidden');
+      if (live) any = true;
+    }
+    // Days before today's Madrid date are removed from the DOM (not just hidden), so a stale
+    // static build never keeps a past day heading in the rendered page (incident 17 Dec 2026).
+    var oldDays = root.querySelectorAll('[data-date-key]');
+    for (var od = 0; od < oldDays.length; od++) {
+      var odKey = oldDays[od].getAttribute('data-date-key');
+      if (todayYmd && odKey && odKey < todayYmd && oldDays[od].parentNode) oldDays[od].parentNode.removeChild(oldDays[od]);
+    }
+    var days = root.querySelectorAll('[data-date-key]');
+    for (var d = 0; d < days.length; d++) {
+      var lis = days[d].querySelectorAll('li[data-end-ms], li[data-show-until-ms]');
+      var showDay = false;
+      for (var j = 0; j < lis.length; j++) if (!lis[j].hidden) { showDay = true; break; }
+      days[d].hidden = !showDay;
+    }
+    for (var d2 = 0; d2 < days.length; d2++) {
+      var h3 = days[d2].querySelector('[data-date-label], .home-sports-week__daytitle');
+      var dateLabel = (h3 && (h3.getAttribute('data-date-label') || '').trim()) || '';
+      var key = days[d2].getAttribute('data-date-key');
+      // «Today ·»/«Hoy ·» ONLY when the day is today's Madrid date — never on a future day
+      // (incident 23 Dec 2026: future Friday date shown as Today on Wednesday).
+      var markToday = !days[d2].hidden && !!dateLabel && !!todayYmd && key === todayYmd;
+      if (h3 && dateLabel) h3.textContent = markToday ? (word + ' \u00b7 ' + dateLabel) : dateLabel;
+    }
+    root.hidden = !any;
+    if (!any) root.setAttribute('aria-hidden', 'true');
+    else root.removeAttribute('aria-hidden');
+  }
+  function expireEl(el, hide) {
+    if (!el || !hide) return;
+    el.hidden = true;
+    el.setAttribute('aria-hidden', 'true');
+    if (el.parentNode) el.parentNode.removeChild(el);
+  }
+  function run() {
+    var now = new Date();
+    var todayYmd = madridTodayYmd(now);
+    var nowMs = now.getTime();
+    var timed = document.querySelectorAll('[data-show-until]');
+    for (var k = 0; k < timed.length; k++) {
+      var until = timed[k].getAttribute('data-show-until');
+      expireEl(timed[k], !todayYmd || (until != null && until !== '' && todayYmd > until));
+    }
+    // [data-shots-next-wed] is evergreen: ShotsNightNextDate rolls it to the next Wednesday itself.
+    var untilMsEls = document.querySelectorAll('[data-show-until-ms]:not([data-shots-next-wed])');
+    for (var u = 0; u < untilMsEls.length; u++) {
+      var um = Number(untilMsEls[u].getAttribute('data-show-until-ms'));
+      var fromAttr = untilMsEls[u].getAttribute('data-show-from-ms');
+      var fm = fromAttr != null && fromAttr !== '' ? Number(fromAttr) : NaN;
+      var hideMs = !isFinite(um) || nowMs >= um || (isFinite(fm) && nowMs < fm);
+      expireEl(untilMsEls[u], hideMs);
+    }
+    var fromOnlyEls = document.querySelectorAll('[data-show-from-ms]:not([data-show-until-ms])');
+    for (var f = 0; f < fromOnlyEls.length; f++) {
+      var fromMs = Number(fromOnlyEls[f].getAttribute('data-show-from-ms'));
+      var hideFrom = isFinite(fromMs) && nowMs < fromMs;
+      fromOnlyEls[f].hidden = hideFrom;
+      if (hideFrom) fromOnlyEls[f].setAttribute('aria-hidden', 'true');
+      else fromOnlyEls[f].removeAttribute('aria-hidden');
+    }
+    var boards = document.querySelectorAll('[data-fixture-board]');
+    for (var b = 0; b < boards.length; b++) refreshBoard(boards[b], now, todayYmd);
+    var weeks = document.querySelectorAll('[data-home-sports-week]');
+    for (var w = 0; w < weeks.length; w++) refreshHomeWeek(weeks[w], now, todayYmd);
+    refreshWeekSummaries(nowMs);
+  }
+  // Weekly summary / Highlights / Destacados (fase 2, 16 Dec 2026): each cited match is a
+  // [data-week-summary-item data-show-until-ms] removed above once the match ends.
+  // Then: drop items whose end has passed (defensive), rebuild separators between the
+  // remaining matches (no loose «·» / «and» / «y») and remove the whole block when none remain.
+  function refreshWeekSummaries(nowMs) {
+    var blocks = document.querySelectorAll('[data-week-summary]');
+    for (var b = 0; b < blocks.length; b++) {
+      var block = blocks[b];
+      var items = Array.prototype.slice.call(block.querySelectorAll('[data-week-summary-item]'));
+      var live = [];
+      for (var i = 0; i < items.length; i++) {
+        var e = Number(items[i].getAttribute('data-show-until-ms'));
+        if (!isFinite(e) || nowMs >= e) {
+          if (items[i].parentNode) items[i].parentNode.removeChild(items[i]);
+        } else {
+          live.push(items[i]);
+        }
+      }
+      if (!live.length) { expireEl(block, true); continue; }
+      var seps = Array.prototype.slice.call(block.querySelectorAll('[data-week-summary-sep]'));
+      for (var s = 0; s < seps.length; s++) if (seps[s].parentNode) seps[s].parentNode.removeChild(seps[s]);
+      var join = block.getAttribute('data-week-summary-join') || 'dot';
+      var andWord = block.getAttribute('data-week-summary-and') || 'and';
+      for (var k = 1; k < live.length; k++) {
+        var sep = document.createElement('span');
+        sep.setAttribute('data-week-summary-sep', '');
+        sep.textContent = (join === 'and' && k === live.length - 1) ? (' ' + andWord + ' ') : ' \u00b7 ';
+        live[k].parentNode.insertBefore(sep, live[k]);
+      }
+    }
+  }
+  window.__dublinersAgendaRefresh = run;
+  run();
+  setInterval(run, 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') run(); });
+  window.addEventListener('pageshow', run);
+})();
+</script>
   </body>
 </html>

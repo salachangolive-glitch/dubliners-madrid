@@ -17,7 +17,7 @@ const description =
   'Boxing Day sábado 26 de diciembre de 2026 en Dubliners — Premier desde las 13:30 incluido el bloque 16:00, y NFL Bengals–Colts 22:30 hora Madrid. Hasta el 26 de diciembre.';
 ---
 
-<BaseLayout title={title} description={description} path={PATH} lang="es" hreflang={{ en: PATH_EN, es: PATH }} ogImage="/images/screens-sports.jpg">
+<BaseLayout title={title} description={description} path={PATH} lang="es" hreflang={{ en: PATH_EN, es: PATH }} ogImage="/media/boxing-day-2026-web.webp">
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Premier Boxing Day" lang="es" schema />
@@ -35,6 +35,15 @@ const description =
 
   <section class="section">
     <div class="container prose">
+      <figure class="boxing-day-poster">
+        <img
+          src={withBase('/media/boxing-day-2026-web.webp')}
+          width="1600"
+          height="900"
+          decoding="async"
+          alt="Cartel Premier League Boxing Day, sábado 26 de diciembre, en pantalla junto a Sol"
+        />
+      </figure>
       <h2>Sábados de Boxing Day (hora Madrid)</h2>
       <ul data-show-until-ms={String(lastEndMs)} data-ends-at={EVENT_ENDS_AT}>
         {rows.map((f) => (
@@ -77,3 +86,22 @@ const description =
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .boxing-day-poster {
+    margin: 0 auto 1.5rem;
+    max-width: 46rem;
+    width: 100%;
+    line-height: 0;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .boxing-day-poster img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 14px;
+    object-fit: contain;
+  }
+</style>

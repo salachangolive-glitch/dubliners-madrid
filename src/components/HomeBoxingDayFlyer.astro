@@ -1,0 +1,89 @@
+---
+/**
+ * Compact home card — Boxing Day Saturday 26 December, after the NFL Christmas Day poster.
+ * Not the home hero. Auto-off after 26 Dec 2026 (Madrid): build-time gate + data-show-until.
+ */
+import { withBase } from '../site';
+import { madridToday } from '../data/fixtures';
+
+interface Props { lang?: 'en' | 'es' }
+const { lang = 'en' } = Astro.props;
+const es = lang === 'es';
+const SHOW_UNTIL = '2026-12-26';
+if (madridToday() > SHOW_UNTIL) return null;
+
+const guide = withBase(
+  es ? '/es/premier-boxing-day-sabado-26-diciembre-sol/' : '/premier-league-boxing-day-saturday-26-december-sol/',
+);
+const src = withBase('/media/boxing-day-2026-web.webp');
+const eyebrow = es
+  ? 'Siguiente · Boxing Day sábado 26 de diciembre'
+  : 'Next · Boxing Day Saturday 26 December';
+const alt = es
+  ? 'Cartel Premier League Boxing Day, sábado 26 de diciembre, en pantalla junto a Sol'
+  : 'Boxing Day Premier League flyer, Saturday 26 December, live on screens near Sol';
+---
+
+<section
+  class="home-boxing-day"
+  id={es ? 'boxing-day-sabado-26-diciembre' : 'boxing-day-saturday-26-december'}
+  data-home-block="boxing-day-26-dec-2026"
+  data-show-until={SHOW_UNTIL}
+  data-through-ymd={SHOW_UNTIL}
+  aria-label={eyebrow}
+  lang={lang}
+>
+  <div class="container home-boxing-day__inner">
+    <a class="home-boxing-day__link" href={guide}>
+      <p class="home-boxing-day__eyebrow">{eyebrow}</p>
+      <img
+        class="home-boxing-day__img object-contain"
+        src={src}
+        width="1600"
+        height="900"
+        decoding="async"
+        alt={alt}
+      />
+    </a>
+  </div>
+</section>
+
+<style>
+  .home-boxing-day {
+    background: #102318;
+    padding: 0.7rem 0 0.95rem;
+    color: #f8f1de;
+  }
+  .home-boxing-day__inner {
+    text-align: center;
+  }
+  .home-boxing-day__link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  .home-boxing-day__link:hover .home-boxing-day__eyebrow,
+  .home-boxing-day__link:focus-visible .home-boxing-day__eyebrow {
+    text-decoration: underline;
+  }
+  .home-boxing-day__eyebrow {
+    margin: 0 0 0.45rem;
+    font-size: clamp(0.78rem, 3vw, 0.95rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #d4af37;
+  }
+  .home-boxing-day__img,
+  .home-boxing-day__img.object-contain {
+    display: block;
+    width: 100%;
+    max-width: 36rem;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: #0b1f15;
+    object-fit: contain;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  }
+</style>

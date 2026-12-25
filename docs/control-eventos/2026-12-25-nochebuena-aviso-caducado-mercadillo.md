@@ -32,7 +32,22 @@ En la portada, /es/carta/, /premier-league-pub-madrid/, /nfl-madrid/, /sports-ba
 0 cambios.
 
 ## Despliegue
-(pendiente)
+- PR: https://github.com/salachangolive-glitch/dubliners-madrid/pull/270 (squash, fusionado 25 dic 2026 08:00:58 CET)
+- SHA `main`: `ebc34c588cd44603c12011294cc0be3a3099386c`
+- SHA `gh-pages`: `c4230db6b0ea473194c4d008d6d33f1679d8c8c1`
+- Run `Daily gh-pages rebuild (Madrid)`: [51743904644](https://github.com/salachangolive-glitch/dubliners-madrid/actions/runs/51743904644) — success
+- Run `pages build and deployment`: [51743973062](https://github.com/salachangolive-glitch/dubliners-madrid/actions/runs/51743973062) — success
+- `npm run build` OK · `npm test` 111/111 PASS
 
-## Evidencia LIVE DESPUÉS
-(pendiente)
+## Evidencia LIVE DESPUÉS (curl `?nc=` + Chrome headless `--dump-dom`, 25 dic 2026 08:02 CET)
+
+| URL | HTTP | Last-Modified | `nochebuena-hours-note` origen / DOM | «se traslada» origen / DOM | «moves next door» origen / DOM | script caducidad | GA4 `G-FRDF0849P3` | `localo.site` |
+|---|---|---|---|---|---|---|---|---|
+| /es/diciembre-mercadillo-navidad-plaza-mayor-pinta-junto-sol/ | 200 | 25 dic 2026 07:02:01 GMT (08:02 CET) | 0 / 0 | 0 / 0 | 0 / 0 | presente | 1 | 0 |
+| /plaza-mayor-december-christmas-market-pint-near-sol/ | 200 | 25 dic 2026 07:01:59 GMT (08:01 CET) | 0 / 0 | 0 / 0 | 0 / 0 | presente | 1 | 0 |
+
+Resto intacto en ambas (DOM renderizado, antes → después): título y H1 iguales, 7 `<h2>`, CTA de Maps (`directions_click`) ×3, «Request information» / «Pedir información» ×1, pie y crédito musical presentes. Diff del HTML en vivo antes/después: solo desaparece el bloque `<p class="nochebuena-hours-note">` y se añade el script de caducidad (más espacios en blanco).
+
+Portadas: `/` y `/es/` HTTP 200, videoflyer NFL `bears-packers-videoflyer-25dic-web.mp4` presente en ambas.
+
+Ficheros en el box: `/workspace/nochebuena-mercadillo-2026-12-25/despues/`.

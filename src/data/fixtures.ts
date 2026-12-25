@@ -196,6 +196,11 @@
  *   drops weekend 18–21 hub from home link hubs; Sun 20 rows stay hideFromAgenda (no Mon 21 board fixtures).
  * - 23 Dec (daily 08:00): hideFromAgenda played Tue 22 Virtus–RM; drop Virtus home PIN. EN+ES in-situ stay indexable.
  *   No new article (lookalike: Christmas week, NFL 25, Boxing Day 26, Nochebuena). Redeploy AGENDA_NOW Wed 23 08:00.
+ * - 24 Dec (site + main): NFL Christmas home videoflyer; agenda NFL W17 + Jan EuroLeague/UEFA rows; Wed €1 hours fix.
+ *   gh-pages build 24 Dec ~12:30 CET kept Nochebuena in static HTML until the 25 Dec Madrid-dated rebuild.
+ * - 25 Dec (daily 08:00): Redeploy AGENDA_NOW Fri 25 08:00 — Nochebuena flyer, hours note and hub cards off EN+ES home
+ *   and /whats-on/ + /es/partidos/ (Christmas Eve guides stay indexable). No new article (NFL 25 + Boxing Day 26 hubs).
+ *   No extra hideFromAgenda at 08:00 (Virtus off 23 Dec; NFL Christmas games today). Plaza Mayor Ads landings skip expired note (main).
  * - 18 Dec (owner 19:34 Madrid): NCAA Sat 19 Tennessee–Iowa 18:00 + Texas–Boise State 21:30 — meeting point only
  *   (meetingPointOnly, no confirmedOnScreens) → EN/ES hub pages; visible on home from Fri 18 evening.
  * - 22 Dec (Radar DG 09:07): Verified live Virtus/NFL/Boxing/Dubai/Olympiacos (no Virtus republication). MW18 Tue 29–Wed 30 Dec from fantasy.premierleague.com/api/fixtures/ (event 18) → EN+ES hub /premier-league-tuesday-wednesday-29-30-december-sol/; agenda drop 2026-12-31 01:00 LinkHub endsAt. LaLiga J18 Sat 2 Sun 3 Jan Rayo–Atlético 14:00 + RM–Getafe 16:15 (laliga.com jornada-18 NEXT_DATA). Copa octavos RFEF 22 Dec noticias octavos horarios + realmadrid.com calendario (Europa 21:00) — EN+ES meeting point /copa-del-rey-round-of-16-january-meeting-point-sol/; agenda only for Jan 6–7 other ties. MW19–MW20 agenda only (FPL events 19–20). AGENDA_BOARD_THROUGH stays 2027-01-07.

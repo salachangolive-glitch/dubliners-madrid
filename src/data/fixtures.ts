@@ -1975,6 +1975,16 @@ export const FIXTURES: Fixture[] = [
     noteEs: 'LaLiga jornada 18, 14:00 Madrid. En directo en nuestras pantallas.',
   },
 {
+    dateKey: '2027-01-02',
+    whenLabel: 'Sat 2 Jan',
+    competition: 'LaLiga',
+    teams: 'Espanyol vs Barcelona',
+    madridTime: '21:00',
+    confirmedOnScreens: true,
+    noteEn: 'LaLiga matchday 18, 21:00 Madrid. LIVE on our screens.',
+    noteEs: 'LaLiga jornada 18, 21:00 Madrid. En directo en nuestras pantallas.',
+  },
+{
     dateKey: '2027-01-03',
     whenLabel: 'Sun 3 Jan',
     competition: 'LaLiga',

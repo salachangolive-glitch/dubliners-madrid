@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import { dublinersOrganizer, dublinersPubLocation } from '../../../data/schema-event';
+import {
+  CHAMPIONS_CUP_R3_GUIDE_EN,
+  CHAMPIONS_CUP_R3_LEINSTER_PAU_EN,
+  CHAMPIONS_CUP_R3_LEINSTER_PAU_ES,
+  CHAMPIONS_CUP_R3_MAPS_DIR,
+  CHAMPIONS_CUP_R3_MATCHES,
+  CHAMPIONS_CUP_R3_LEINSTER_URL,
+} from '../../../data/champions-cup-r3-2027';
+
+const PATH = CHAMPIONS_CUP_R3_LEINSTER_PAU_EN;
+const PATH_ES = CHAMPIONS_CUP_R3_LEINSTER_PAU_ES;
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const leinster = CHAMPIONS_CUP_R3_MATCHES[0]!;
+const munster = CHAMPIONS_CUP_R3_MATCHES[1]!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Leinster v Section Paloise (Pau) from Madrid: Saturday meeting point near Sol for Irish fans',
+  datePublished: '2026-12-26',
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+
+const sportsEventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: `${leinster.en} — Champions Cup Round 3 (screening at Dubliners Madrid)`,
+  description: `${leinster.en} (Champions Cup Round 3) LIVE on our big screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, less than a minute from Puerta del Sol, Madrid.`,
+  inLanguage: 'en',
+  startDate: leinster.startDate,
+  endDate: leinster.endDate,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: dublinersPubLocation({ hasMap: CHAMPIONS_CUP_R3_MAPS_DIR }),
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: leinster.homeEn },
+  awayTeam: { '@type': 'SportsTeam', name: leinster.awayEn },
+  url: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Leinster v Pau, Sat 9 Jan 18:30 — meeting point near Sol | Dubliners'}
+  description={`Leinster v Section Paloise (Pau) ${leinster.timeMadrid} Madrid time on Saturday 9 January 2027, LIVE on our big screens at Dubliners, less than a minute from Sol — meeting point for Irish fans, fourteen days to kick-off.`}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={[articleLd, sportsEventLd]}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Leinster Saturday meeting point'} schema />
+      <h1>Leinster v Pau from Madrid: Saturday 9 January meeting point near Sol</h1>
+      <p class="small">Guide · 26 December 2026 · fourteen days to kick-off</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        Saturday <strong>9 January 2027</strong> is Leinster’s Champions Cup evening in Madrid: <strong>{leinster.en}</strong> at <strong>{leinster.timeMadrid}</strong> Madrid time, <strong>LIVE on our big screens</strong> at Dubliners, {SITE.address}, <strong>less than a minute from Puerta del Sol</strong>.
+      </p>
+
+      <h2>Kick-off in Madrid time</h2>
+      <ul>
+        <li>
+          <strong>{leinster.timeMadrid}</strong> — {leinster.en} ({leinster.venueEn}; {leinster.kickOffLocal} local time)
+        </li>
+      </ul>
+      <p>
+        Times checked 26 December 2026 on epcrugby.com: Leinster match 293342 (
+        <a href={CHAMPIONS_CUP_R3_LEINSTER_URL} rel="noopener noreferrer" target="_blank">Leinster fixtures</a>
+        ). Kick-off at Laya Arena, Dublin, is <strong>17:30</strong> local; in January that is <strong>18:30</strong> in Madrid (CET). The figure we highlight is always Madrid.
+      </p>
+      <p>
+        Dubliners shows the match <strong>LIVE on our big screens</strong>. Weekend hub:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_GUIDE_EN)}>Champions Cup Round 3 — Leinster and Munster near Sol</a>.
+      </p>
+
+      <h2>The same weekend: Munster on Sunday</h2>
+      <p>
+        Round 3 is two Irish provincial ties, not one. After Leinster on Saturday, <strong>{munster.en}</strong> is <strong>{munster.dayEn}</strong> at <strong>{munster.timeMadrid}</strong> Madrid time ({munster.venueEn}) — also <strong>LIVE on our big screens</strong>. Both kick-offs sit on the{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_GUIDE_EN)}>Round 3 hub</a>.
+      </p>
+
+      <h2>Meeting point for Irish fans near Sol</h2>
+      <p>
+        If you follow Leinster from Madrid — living here, on Erasmus, or in town for the weekend — Dubliners is the meeting point Irish fans use in the centre for this Champions Cup evening: English at the bar, the match <strong>LIVE on our big screens</strong>, and Section Paloise supporters welcome in the same room. Tell your group to meet at the green neon at number 7. Saturday hours are {sat.opens}–{sat.closes}.
+      </p>
+      <p>
+        More Irish rugby in Madrid:{' '}
+        <a href={withBase('/ireland-rugby-madrid/')}>Ireland rugby in Madrid</a>.
+      </p>
+
+      <h2>How to get here from Sol</h2>
+      <p>
+        Metro <strong>Sol</strong> (lines 1, 2 and 3), Metro Sevilla (line 2) or Cercanías Sol. Dubliners is <strong>less than a minute from Sol</strong>. Open the walking route with <a href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Leinster–Pau el sábado: punto de encuentro junto a Sol</a>.</p>
+      <p class="small">Dubliners is an independent pub, not affiliated with EPCR or the clubs.</p>
+    </div>
+  </section>
+</BaseLayout>

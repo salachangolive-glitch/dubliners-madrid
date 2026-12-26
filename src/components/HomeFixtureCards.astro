@@ -5,7 +5,7 @@
  * Build-time selection; the inline script hides finished games and keeps
  * at most `show` cards visible, so a static build never shows old matches.
  */
-import { agendaAt, fixtureStartMs, fixtureEndMs, sportLabel, sportLabelEs, type Fixture } from '../data/fixtures';
+import { agendaAt, buildNow, madridToday, fixtureStartMs, fixtureEndMs, sportLabel, sportLabelEs, type Fixture } from '../data/fixtures';
 import { whenLabelEs } from '../i18n';
 import { withBase } from '../site';
 
@@ -20,7 +20,8 @@ const FEATURED = [
 /** This week’s must-show home cards: highlights + meeting-point fixtures. */
 const PIN_TEAMS = new Set(['Hull City vs Liverpool']);
 const { today, upcoming } = agendaAt();
-const pool = [...today, ...upcoming];
+// Homepage cards show only fixtures from the current Madrid day onward.
+const pool = [...today, ...upcoming].filter((f) => f.dateKey >= madridToday(buildNow()));
 const perComp: Record<string, number> = {};
 const picks: Fixture[] = [];
 for (const f of pool) {
@@ -56,7 +57,7 @@ const cardStatus = (f: Fixture) => (f.meetingPointOnly ? L.meeting : f.confirmed
 
 <ul class="fx-cards" data-fx-cards data-fx-show={String(show)}>
   {picks.map((f) => (
-    <li class="fx-card" data-comp={f.competition} data-pin={PIN_TEAMS.has(f.teams) || f.meetingPointOnly ? '1' : undefined} data-start-ms={String(fixtureStartMs(f))} data-end-ms={String(fixtureEndMs(f))} data-show-until-ms={String(fixtureEndMs(f))} hidden={!firstShown.has(f)}>
+    <li class="fx-card" data-fx-date={f.dateKey} data-comp={f.competition} data-pin={PIN_TEAMS.has(f.teams) || f.meetingPointOnly ? '1' : undefined} data-start-ms={String(fixtureStartMs(f))} data-end-ms={String(fixtureEndMs(f))} data-show-until-ms={String(fixtureEndMs(f))} hidden={!firstShown.has(f)}>
       <span class="fx-card__comp">{label(f)}</span>
       <span class="fx-card__teams">{es && f.teamsEs ? f.teamsEs : f.teams}</span>
       <span class="fx-card__when">{es ? whenLabelEs(f.dateKey) : f.whenLabel} · {f.madridTime}{L.time}</span>
@@ -69,11 +70,17 @@ const cardStatus = (f: Fixture) => (f.meetingPointOnly ? L.meeting : f.confirmed
 (function () {
   function run() {
     var t = Date.now();
+    var todayYmd = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(new Date(t));
     var lists = document.querySelectorAll('[data-fx-cards]');
     for (var l = 0; l < lists.length; l++) {
       var max = Number(lists[l].getAttribute('data-fx-show')) || 4, n = 0, seen = {}, i;
       var cards = Array.prototype.slice.call(lists[l].querySelectorAll('li[data-end-ms]'));
-      var live = cards.filter(function (c) { return t < Number(c.getAttribute('data-end-ms')); });
+      var live = cards.filter(function (c) {
+        var d = c.getAttribute('data-fx-date');
+        return t < Number(c.getAttribute('data-end-ms')) && (!d || d >= todayYmd);
+      });
       var on = [];
       for (i = 0; i < live.length && on.length < max; i++) {
         if (live[i].getAttribute('data-pin') === '1') {

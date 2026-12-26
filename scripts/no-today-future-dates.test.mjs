@@ -122,7 +122,19 @@ describe('No «Today»/«Hoy» on a future date (client JS, clock frozen)', { sk
       assert.ok(r.home.length > 0, 'home sports block has visible days');
       assert.ok(r.home.every((d) => d.key > '2026-12-23'), 'no fixtures today: ' + JSON.stringify(r.home));
       for (const d of r.home) assert.doesNotMatch(d.label, REL, `${p} ${d.key}: ${d.label}`);
-      assert.equal(r.home[0].label, future);
+      // Current builds omit past fixtures; check the explicit label of the first available day.
+      const key = r.home[0].key;
+      const day = String(Number(key.slice(8, 10)));
+      const month = Number(key.slice(5, 7)) - 1;
+      const weekday = new Date(key + 'T12:00:00Z').getUTCDay();
+      const enDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const esDays = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+      const enMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const esMonths = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
+      const expected = p === '/'
+        ? [enDays[weekday], day, enMonths[month]].join(' ')
+        : [esDays[weekday], day, esMonths[month]].join(' ');
+      assert.equal(r.home[0].label, expected);
     });
   }
   // Fri 25 Dec 2026 12:00 Madrid: there ARE fixtures today → «Today ·»/«Hoy ·» is allowed only there.

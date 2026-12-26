@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from './Breadcrumb.astro';
+import HomeNewYearsEveFlyer from './HomeNewYearsEveFlyer.astro';
 import MapEmbed from './MapEmbed.astro';
 import { withBase, absUrl } from '../site';
 import {
@@ -46,6 +47,8 @@ const otherHreflang = lang === 'es' ? 'en' : 'es';
       </div>
     </div>
   </section>
+
+  <HomeNewYearsEveFlyer lang={lang} variant="guide" />
 
   <section class="section getting-here" id={lang === 'es' ? 'como-llegar' : 'get-directions'}>
     <div class="container prose">

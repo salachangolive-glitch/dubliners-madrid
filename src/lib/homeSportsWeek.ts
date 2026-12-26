@@ -60,6 +60,9 @@ export function homeSportsWeekGroups(now: Date = buildNow()): {
     const start = fixtureStartMs(f);
     const end = fixtureEndMs(f);
     if (t >= end) return false;
+    // Match the client script: the home highlight never shows a past Madrid day,
+    // including overnight fixtures that started on the previous day.
+    if (f.dateKey < todayKey) return false;
     if (start > horizon) return false;
     return true;
   });

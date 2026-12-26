@@ -203,6 +203,8 @@
  *   and /whats-on/ + /es/partidos/ (Christmas Eve guides stay indexable). No new article (NFL 25 + Boxing Day 26 hubs).
  *   No extra hideFromAgenda at 08:00 (Virtus off 23 Dec; NFL Christmas games today). Plaza Mayor Ads landings skip expired note (main).
  * - 25 Dec (follow-up): LinkHub «Christmas week afternoon drinks» notes — drop Thu 24 / O'Connell copy on EN+ES home + agenda.
+ * - 26 Dec (daily 08:00): hideFromAgenda played Fri 25 NFL Christmas (Packers–Bears, Bills–Broncos); drop Packers home PIN.
+ *   NFL Christmas / Boxing Day hubs stay indexable. No new article (Boxing Day 26 + NFL 25 guides live). Redeploy AGENDA_NOW Sat 26 08:00.
  * - 25 Dec (T−20): EuroLeague RM–Anadolu Efes Thu 14 Jan 2027 20:45 →
  *   /anadolu-efes-fans-madrid/ (EN only). Rechecked 24–25 Dec 2026: api-live.euroleague.net
  *   game E2026_224, confirmedHour=true; movistararena.es/programacion/ 14 ENE 2027 20:45h.
@@ -1574,6 +1576,7 @@ export const FIXTURES: Fixture[] = [
     teamsEs: 'Chicago Bears vs Green Bay Packers',
     madridTime: '19:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
     link: {
@@ -1590,6 +1593,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Bills vs Broncos',
     madridTime: '22:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },

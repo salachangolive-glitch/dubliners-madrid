@@ -18,10 +18,7 @@ const FEATURED = [
   'Champions Cup rugby', 'EuroLeague', 'Formula 1', 'NBA',
 ];
 /** This week’s must-show home cards: highlights + meeting-point fixtures. */
-const PIN_TEAMS = new Set([
-  'Chicago Bears vs Green Bay Packers',
-  'Hull City vs Liverpool',
-]);
+const PIN_TEAMS = new Set(['Hull City vs Liverpool']);
 const { today, upcoming } = agendaAt();
 const pool = [...today, ...upcoming];
 const perComp: Record<string, number> = {};

@@ -1,0 +1,108 @@
+---
+// US sports & NFL Playoffs guide for spring 2027 study abroad arrivals (owner via DG, 26 Dec 2026, ask-wxmd5a).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE, withBase } from '../../site';
+
+const PATH = '/us-sports-nfl-playoffs-madrid-spring-2027-sol/';
+const HUB = '/american-study-abroad-madrid-spring-2027-sol/';
+const CITIES = '/study-abroad-madrid-from-new-york-boston-st-louis-syracuse-indiana/';
+const mapsCta = SITE.gbpUrl;
+const contactCta = withBase('/contact/#request-information');
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Where can I watch the NFL Playoffs in Madrid in January 2027?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'At Dubliners Irish Pub, Calle de Espoz y Mina 7, 28012 Madrid, less than a minute from Puerta del Sol. NFL football is shown live on big screens.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Does Dubliners show the Super Bowl, NBA and college sports?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Dubliners shows major American sports live on big screens, including NFL football and the Super Bowl in February 2027, NBA basketball and college football and basketball. Check the weekly What’s On schedule for listings.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="NFL Playoffs in Madrid near Sol — US Sports for Spring 2027 Study Abroad | Dubliners"
+  description="Where to watch the NFL Playoffs in January 2027, the Super Bowl, NBA and college sports in Madrid: Dubliners, an international sports pub less than a minute from Puerta del Sol, for American study abroad arrivals in spring 2027."
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={faqLd}
+  hidePhone={true}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="NFL Playoffs in Madrid — Spring 2027" schema />
+      <h1>US Sports and NFL Playoffs in Madrid near Sol for Spring 2027 Study Abroad</h1>
+      <p class="lead">
+        Spending spring 2027 in Madrid and don’t want to miss the NFL Playoffs? <strong>Dubliners ({SITE.address}, {SITE.postal})</strong> is an international sports pub less than a minute from Puerta del Sol, with NFL football, NBA basketball and more live on big screens (+18).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-secondary" href={contactCta}>Request information</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>NFL Playoffs in January 2027</h2>
+      <p>
+        The NFL Playoffs run through January 2027, right when spring programs from the United States arrive in Madrid (January 7–18, 2027). Watch the games live on our big screens with other American and international fans, a short walk from Puerta del Sol. Check <a href={withBase('/whats-on/')}>What’s On</a> for the weekly schedule in Madrid time.
+      </p>
+
+      <h2>Super Bowl in February 2027</h2>
+      <p>
+        The season ends with the Super Bowl in February 2027. By then, most spring 2027 arrivals will already know their way around the center of Madrid, and Dubliners is an easy game day meeting point next to Sol.
+      </p>
+
+      <h2>NBA, college football and college basketball</h2>
+      <p>
+        American sports don’t stop with football. NBA basketball runs through the winter, and college football and college basketball keep going into March. If you follow a team from New York, Boston, St. Louis, Syracuse or Indiana, ask our staff what is on the screens that day.
+      </p>
+
+      <h2>European sports on the same screens</h2>
+      <p>
+        Madrid is also a soccer city. On our screens you can follow Premier League and LaLiga soccer, Champions League nights and EuroLeague basketball, including Real Madrid v Anadolu Efes on Thursday, January 14, 2027. Rugby fans can look ahead to the Six Nations, which starts on February 5, 2027.
+      </p>
+
+      <h2>Game day near Puerta del Sol</h2>
+      <p>
+        Late games in the United States often start in the evening or at night in Madrid. Meeting at Puerta del Sol keeps it simple: Metro Sol (lines 1, 2 and 3) and Cercanías Sol stop less than a minute from Calle de Espoz y Mina 7. From the square, head toward Carrera de San Jerónimo and turn right into Calle de Espoz y Mina.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        <dt><strong>Where can I watch the NFL Playoffs in Madrid?</strong></dt>
+        <dd>At Dubliners, {SITE.address}, {SITE.postal}, less than a minute from Puerta del Sol, live on big screens.</dd>
+        <dt><strong>Do you show soccer too?</strong></dt>
+        <dd>Yes. Premier League, LaLiga and Champions League soccer are shown live on our big screens.</dd>
+        <dt><strong>How do I get there?</strong></dt>
+        <dd>Take Metro lines 1, 2 or 3 to Sol and walk less than a minute to Calle de Espoz y Mina 7.</dd>
+      </dl>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-secondary" href={contactCta}>Request information</a>
+      </div>
+
+      <p class="small">
+        More guides: <a href={withBase(HUB)}>American study abroad Madrid, spring 2027</a> · <a href={withBase(CITIES)}>Study abroad Madrid by US home city</a> · <a href={withBase('/where-to-watch-nfl-madrid/')}>Where to watch NFL in Madrid</a> · <a href={withBase('/sports-bar-madrid/')}>Sports bar Madrid</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -6,8 +6,8 @@ Hora en Europa/Madrid. Hub EN + ES (T−18 / T−19). No se borra ni desindexa l
 |---|---|---|---|---|---|
 | 2026-12-22 | T−18 / T−19 | Hub punto de encuentro Champions Cup R3 — Leinster sáb 9 ene 18:30 y Munster dom 10 ene 16:15 | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/ | `1c10eed8` (merge `b9df2b04`, PR [#250](https://github.com/salachangolive-glitch/dubliners-madrid/pull/250), gh-pages `1bbd5e19`) |
 | 2026-12-22 | T−18 / T−19 | Misma hub | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/ | `1c10eed8` |
-| 2026-12-26 | T−14 | Leinster v Pau from Madrid: Saturday meeting point near Sol for Irish fans | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/leinster-pau-saturday-meeting-point/ | (pendiente de merge) |
-| 2026-12-26 | T−14 | Misma pieza — punto de encuentro Leinster–Pau el sábado 9 ene | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/leinster-pau-sabado-punto-de-encuentro/ | (pendiente de merge) |
+| 2026-12-26 | T−14 | Leinster v Pau from Madrid: Saturday meeting point near Sol for Irish fans | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/leinster-pau-saturday-meeting-point/ | `7ce76018` (merge `62cc3c2c`, PR [#281](https://github.com/salachangolive-glitch/dubliners-madrid/pull/281), gh-pages `6470a798`) |
+| 2026-12-26 | T−14 | Misma pieza — punto de encuentro Leinster–Pau el sábado 9 ene | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/leinster-pau-sabado-punto-de-encuentro/ | `7ce76018` |
 
 Temas/slugs ya usados (no repetir):
 
@@ -24,6 +24,19 @@ Temas/slugs ya usados (no repetir):
 Emisión: ambos **LIVE on our big screens** / **en directo en nuestras pantallas grandes**.
 
 Tarjetas What’s On / Partidos / portada: `until: "2027-01-10"`, `endsAt: "2027-01-10T23:59:00+01:00"`. Agenda `AGENDA_BOARD_THROUGH` → 2027-01-10.
+
+## QA LIVE · 26 dic 2026, 12:16 (Europa/Madrid)
+
+Commit de contenido: `7ce76018`. Merge a `main`: `62cc3c2c` (PR [#281](https://github.com/salachangolive-glitch/dubliners-madrid/pull/281), MERGED). Publicación `gh-pages` LIVE: `6470a798` (`deploy: Pages from 62cc3c2c (PR #281 Champions Cup R3 Leinster-Pau meeting point)`). Horarios revalidados: Leinster vs Pau sáb 9 ene 2027 **18:30** Madrid (EPCR 293342, `2027-01-09T17:30:00.000Z`).
+
+Curl anti-caché (UA iPhone, `?nc=$RANDOM`, `Cache-Control: no-cache`): las 2 URLs nuevas responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas (oficial, official, best, mejor, proyector, projector, reservas, book, walk-in, orden de llegada). Hora 18:30 presente. CTA Maps con `ChIJLdKNhYAoQg0RE6Nxotwa1zw`. Sitemap-0 incluye ambas URLs. Ronda 2 sigue en sitemap.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/leinster-pau-saturday-meeting-point/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/leinster-pau-sabado-punto-de-encuentro/ | 200 | no | sí | 0 | 0 |
+
+LIVE y QA OK.
 
 ## QA LIVE · 22 dic 2026, 12:18 (Europa/Madrid)
 

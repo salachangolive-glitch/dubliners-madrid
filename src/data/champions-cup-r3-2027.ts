@@ -11,6 +11,12 @@
 export const CHAMPIONS_CUP_R3_GUIDE_EN = '/champions-cup-round-3-leinster-munster-madrid/';
 export const CHAMPIONS_CUP_R3_GUIDE_ES = '/es/champions-cup-ronda-3-leinster-munster-madrid/';
 
+/** T−14 reinforcement (26 Dec 2026): Leinster v Pau Saturday meeting point. */
+export const CHAMPIONS_CUP_R3_LEINSTER_PAU_EN =
+  '/champions-cup-round-3-leinster-munster-madrid/leinster-pau-saturday-meeting-point/';
+export const CHAMPIONS_CUP_R3_LEINSTER_PAU_ES =
+  '/es/champions-cup-ronda-3-leinster-munster-madrid/leinster-pau-sabado-punto-de-encuentro/';
+
 /** Hide What’s On / Partidos / home cards after the Sunday match day. */
 export const CHAMPIONS_CUP_R3_UNTIL = '2027-01-10';
 export const CHAMPIONS_CUP_R3_ENDS_AT = '2027-01-10T23:59:00+01:00';

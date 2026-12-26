@@ -6,11 +6,15 @@ Hora en Europa/Madrid. Hub EN + ES (T−18 / T−19). No se borra ni desindexa l
 |---|---|---|---|---|---|
 | 2026-12-22 | T−18 / T−19 | Hub punto de encuentro Champions Cup R3 — Leinster sáb 9 ene 18:30 y Munster dom 10 ene 16:15 | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/ | `1c10eed8` (merge `b9df2b04`, PR [#250](https://github.com/salachangolive-glitch/dubliners-madrid/pull/250), gh-pages `1bbd5e19`) |
 | 2026-12-22 | T−18 / T−19 | Misma hub | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/ | `1c10eed8` |
+| 2026-12-26 | T−14 | Leinster v Pau from Madrid: Saturday meeting point near Sol for Irish fans | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/leinster-pau-saturday-meeting-point/ | (pendiente de merge) |
+| 2026-12-26 | T−14 | Misma pieza — punto de encuentro Leinster–Pau el sábado 9 ene | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/leinster-pau-sabado-punto-de-encuentro/ | (pendiente de merge) |
 
 Temas/slugs ya usados (no repetir):
 
 - champions-cup-round-3-leinster-munster-madrid (hub EN)
 - champions-cup-ronda-3-leinster-munster-madrid (hub ES)
+- leinster-pau-saturday-meeting-point
+- leinster-pau-sabado-punto-de-encuentro
 
 ## Ficha verificada · 22 dic 2026 (T−18 / T−19)
 

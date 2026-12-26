@@ -11,6 +11,7 @@ import { CHAMPIONS_CUP_GUIDE_EN } from '../../data/champions-cup-r2-2026';
 import {
   CHAMPIONS_CUP_R3_GUIDE_EN,
   CHAMPIONS_CUP_R3_GUIDE_ES,
+  CHAMPIONS_CUP_R3_LEINSTER_PAU_EN,
   CHAMPIONS_CUP_R3_MAPS_DIR,
   CHAMPIONS_CUP_R3_MATCHES,
   CHAMPIONS_CUP_R3_LEINSTER_URL,
@@ -131,6 +132,10 @@ const faqLd = {
       <p>
         Both ties are <strong>LIVE on our big screens</strong> at Dubliners, {SITE.address}, {SITE.postal} — <strong>less than a minute from Sol</strong>. Saturday we open {sat.opens}–{sat.closes}; Sunday {sun.opens}–{sun.closes}. Stay for Leinster on Saturday evening, come back for Munster on Sunday afternoon, or make a weekend of Irish rugby in the same room.
       </p>
+      <p>
+        Saturday Leinster plan:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_LEINSTER_PAU_EN)}>Leinster v Pau meeting point on Saturday 9 January</a>.
+      </p>
 
       <h2>Meeting point less than a minute from Sol</h2>
       <p>
@@ -164,6 +169,16 @@ const faqLd = {
       <LinkHub
         heading="h2"
         groups={[
+          {
+            title: 'Round 3 guides',
+            items: [
+              {
+                href: CHAMPIONS_CUP_R3_LEINSTER_PAU_EN,
+                label: 'Leinster v Pau: Saturday 9 January meeting point near Sol',
+                note: 'Sat 9 Jan 18:30 · LIVE on our big screens',
+              },
+            ],
+          },
           {
             title: 'More rugby near Sol',
             items: [

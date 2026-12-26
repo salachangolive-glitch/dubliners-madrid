@@ -1,0 +1,138 @@
+---
+// US Study Abroad Spring 2027 hub — origin searches from New York, Boston, St. Louis, Syracuse, Bloomington/Indiana (owner via DG, 26 Dec 2026, ask-vyt3ax / ask-wxmd5a).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE, withBase } from '../../site';
+import { hoursSummary } from '../../data/hours';
+
+const PATH = '/american-study-abroad-madrid-spring-2027-sol/';
+const SPORTS = '/us-sports-nfl-playoffs-madrid-spring-2027-sol/';
+const CITIES = '/study-abroad-madrid-from-new-york-boston-st-louis-syracuse-indiana/';
+const WELCOME = '/erasmus-welcome-madrid-january-2027/';
+const mapsCta = SITE.gbpUrl;
+const contactCta = withBase('/contact/#request-information');
+const hoursText = hoursSummary('en');
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Where can American study abroad arrivals meet in central Madrid in January 2027?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Dubliners Irish Pub, Calle de Espoz y Mina 7, 28012 Madrid, less than a minute on foot from Puerta del Sol (Metro Sol, lines 1, 2 and 3).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I watch NFL football and other American sports in Madrid near Sol?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Dubliners shows NFL football, NBA basketball and other major sports live on big screens, including the NFL Playoffs in January 2027.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'When do the spring 2027 programs from the United States arrive in Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Most spring 2027 arrivals from the United States land between January 7 and January 18, 2027, with SLU-Madrid arriving on January 7 and Syracuse, IES Abroad, Indiana and NYU Madrid arriving January 13–14.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="American Study Abroad Madrid Spring 2027 — International Pub near Sol | Dubliners"
+  description="Heading to Madrid for study abroad in spring 2027 from New York, Boston, St. Louis, Syracuse or Indiana? Dubliners is an international meeting point less than a minute from Puerta del Sol, with NFL Playoffs and live sports on big screens. January 2027."
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: '/es/pub-internacional-erasmus-madrid-sol-enero-2027/' }}
+  ogImage="/images/mural-hero.jpg"
+  extraJsonLd={faqLd}
+  hidePhone={true}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="American Study Abroad Madrid — Spring 2027" schema />
+      <h1>American Study Abroad in Madrid, Spring 2027: Your International Meeting Point near Puerta del Sol</h1>
+      <p class="lead">
+        Planning your spring 2027 semester in Madrid from the United States? Before you fly, save one easy spot in the center of the city: <strong>Dubliners ({SITE.address}, {SITE.postal})</strong>, an Irish pub and international meeting point less than a minute from Puerta del Sol, with live American and European sports on big screens (+18).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-secondary" href={contactCta}>Request information</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>January 2027 arrival dates for spring programs from the United States</h2>
+      <p>
+        Spring 2027 arrivals from the United States land in Madrid in two early waves. These are the published program dates:
+      </p>
+      <ul>
+        <li><strong>Thursday, January 7, 2027:</strong> SLU-Madrid (St. Louis) arrival; welcome sessions on Friday, January 8.</li>
+        <li><strong>Wednesday, January 13, 2027:</strong> Syracuse Abroad Madrid, IES Abroad Madrid and Indiana University Madrid (Bloomington) arrivals.</li>
+        <li><strong>Thursday, January 14, 2027:</strong> NYU Madrid (New York) arrival, with orientation on January 15–16.</li>
+        <li><strong>Monday, January 18, 2027:</strong> CIEE Semester in Madrid begins, and classes start for NYU, Syracuse and Indiana (Complutense).</li>
+        <li><strong>Mid-January 2027:</strong> Boston programs such as Boston University Madrid and Tufts in Madrid start their spring term.</li>
+      </ul>
+      <p>
+        From your first week, January 7–18, 2027, a central meeting point makes plans simple, wherever your apartment or residence is.
+      </p>
+
+      <h2>Why meet next to Puerta del Sol</h2>
+      <p>
+        New arrivals spread out across neighborhoods such as Malasaña, Chamberí, Argüelles, La Latina and Lavapiés. Puerta del Sol sits in the middle, and Metro Sol (lines 1, 2 and 3) plus Cercanías Sol leave you less than a minute from our door. From the square, walk toward Carrera de San Jerónimo and turn right into Calle de Espoz y Mina: Dubliners is at number 7.
+      </p>
+      <p>
+        Share our Google Maps pin in your group chat with <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>, so everyone finds the same place on the first night out.
+      </p>
+
+      <h2>American sports and game day in Madrid</h2>
+      <p>
+        January 2027 is NFL Playoffs season, and the Super Bowl follows in February 2027. Dubliners shows NFL football live on big screens, along with NBA basketball and college football and basketball. Late kickoffs in the United States often fall in the evening or at night in Madrid, so game day here can run into the early hours. Our team speaks English, which makes it easy to follow your home team from day one.
+      </p>
+      <p>
+        European sport is part of the same calendar: Premier League and LaLiga soccer, Champions League nights, EuroLeague basketball and, from February 5, 2027, the Six Nations rugby championship.
+      </p>
+
+      <h2>An international pub for your first weeks</h2>
+      <p>
+        Dubliners welcomes international arrivals, Erasmus and exchange visitors and young adults (18+) from all over the world. Expect an Irish pub atmosphere in the heart of Madrid, big screens for live sport, and a location that is easy to explain to anyone who has just landed.
+      </p>
+
+      <h2>Opening hours</h2>
+      <p>
+        We are open every day from midday: <strong>{hoursText}</strong> (Madrid time).
+      </p>
+      <p>
+        Planning a group meetup for your program in January 2027? <a href={contactCta}>Request information</a> and we will get back to you.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      <dl class="faq">
+        <dt><strong>Where is Dubliners?</strong></dt>
+        <dd>{SITE.address}, {SITE.postal}, less than a minute on foot from Puerta del Sol.</dd>
+        <dt><strong>Which Metro stop is closest?</strong></dt>
+        <dd>Metro Sol (lines 1, 2 and 3). Metro Sevilla (line 2) and Cercanías Sol are also close.</dd>
+        <dt><strong>Can I watch the NFL Playoffs in January 2027?</strong></dt>
+        <dd>Yes. NFL football, including the Playoffs in January 2027, is shown live on our big screens. Weekly listings are on <a href={withBase('/whats-on/')}>What’s On</a>.</dd>
+      </dl>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-secondary" href={contactCta}>Request information</a>
+      </div>
+
+      <p class="small">
+        More guides: <a href={withBase(SPORTS)}>US sports and NFL Playoffs in Madrid</a> · <a href={withBase(CITIES)}>Study abroad Madrid by US home city</a> · <a href={withBase(WELCOME)}>Erasmus welcome January 2027</a> · <a href={withBase('/nfl-madrid/')}>NFL Madrid</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

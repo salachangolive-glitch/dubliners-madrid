@@ -1,0 +1,100 @@
+---
+// Study abroad Madrid by US home city: New York, Boston, St. Louis, Syracuse, Bloomington/Indiana (owner via DG, 26 Dec 2026, ask-wxmd5a).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE, withBase } from '../../site';
+
+const PATH = '/study-abroad-madrid-from-new-york-boston-st-louis-syracuse-indiana/';
+const HUB = '/american-study-abroad-madrid-spring-2027-sol/';
+const SPORTS = '/us-sports-nfl-playoffs-madrid-spring-2027-sol/';
+const mapsCta = SITE.gbpUrl;
+const contactCta = withBase('/contact/#request-information');
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is a good international meeting point in Madrid for spring 2027 study abroad arrivals from the United States?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Dubliners Irish Pub, Calle de Espoz y Mina 7, 28012 Madrid, less than a minute on foot from Puerta del Sol, with live American and European sports on big screens.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Study Abroad Madrid from New York, Boston, St. Louis, Syracuse & Indiana — Spring 2027 | Dubliners"
+  description="Leaving New York, Boston, St. Louis, Syracuse or Bloomington for study abroad in Madrid in spring 2027? Plan where to go out near Puerta del Sol: Dubliners, an international pub with NFL, NBA and live sports on big screens. January 2027."
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH }}
+  ogImage="/images/mural-hero.jpg"
+  extraJsonLd={faqLd}
+  hidePhone={true}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Study Abroad Madrid by US Home City — Spring 2027" schema />
+      <h1>Study Abroad in Madrid, Spring 2027: A Guide for New York, Boston, St. Louis, Syracuse and Indiana</h1>
+      <p class="lead">
+        Before you leave home for Madrid in January 2027, it helps to know where people meet in the center of the city. <strong>Dubliners ({SITE.address}, {SITE.postal})</strong> is an international Irish pub less than a minute from Puerta del Sol, with American sports live on big screens (+18).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-secondary" href={contactCta}>Request information</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>From New York: NYU Madrid and Syracuse Abroad</h2>
+      <p>
+        NYU Madrid arrivals land on Thursday, January 14, 2027, with orientation on January 15–16 and classes from Monday, January 18. Syracuse Abroad Madrid, based in Syracuse, New York, arrives on Wednesday, January 13, 2027. If you are flying from New York, plan your first nights out around Puerta del Sol, where Metro lines 1, 2 and 3 meet.
+      </p>
+
+      <h2>From Boston: Boston University, Tufts and CIEE</h2>
+      <p>
+        Boston University Madrid and Tufts in Madrid start in mid-January 2027, and CIEE, with its Boston roots, begins its Semester in Madrid on Monday, January 18, 2027. For Boston sports fans, our big screens carry NFL football and NBA basketball through the winter.
+      </p>
+
+      <h2>From St. Louis: SLU-Madrid</h2>
+      <p>
+        SLU-Madrid is the earliest spring arrival: Thursday, January 7, 2027, with welcome sessions on Friday, January 8 and classes from Monday, January 11. That puts St. Louis arrivals in Madrid for the first NFL Playoff weekends of January 2027.
+      </p>
+
+      <h2>From Syracuse: Syracuse Abroad Madrid</h2>
+      <p>
+        Syracuse Abroad Madrid arrives on Wednesday, January 13, 2027, with orientation on January 14–15 and classes from Monday, January 18. College basketball season is in full swing by then, and it is shown on our screens alongside the NBA.
+      </p>
+
+      <h2>From Bloomington and Indiana: Indiana University Madrid</h2>
+      <p>
+        Indiana University Madrid arrivals from Bloomington land on Wednesday, January 13, 2027, with orientation from January 13 to 22. Classes start on January 18 (Complutense) and January 25 (Reunidas).
+      </p>
+
+      <h2>National programs: IES Abroad and CIEE</h2>
+      <p>
+        IES Abroad and CIEE bring together people from colleges across the United States. IES Abroad Madrid starts on Wednesday, January 13, 2027, and CIEE on Monday, January 18, 2027. A central meeting point near Sol helps new groups find each other in the first week.
+      </p>
+
+      <h2>Your first week in the center of Madrid</h2>
+      <p>
+        Wherever you come from, the plan is the same: meet next to Puerta del Sol, less than a minute from our door at Calle de Espoz y Mina 7. Save the pin with <a href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>, and check <a href={withBase('/whats-on/')}>What’s On</a> for live sports that week.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-secondary" href={contactCta}>Request information</a>
+      </div>
+
+      <p class="small">
+        More guides: <a href={withBase(HUB)}>American study abroad Madrid, spring 2027</a> · <a href={withBase(SPORTS)}>US sports and NFL Playoffs in Madrid</a> · <a href={withBase('/international-nfl-fans-near-sol/')}>International NFL fans near Sol</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

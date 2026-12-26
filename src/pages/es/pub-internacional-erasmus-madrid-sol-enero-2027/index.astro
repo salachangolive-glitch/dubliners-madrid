@@ -1,0 +1,121 @@
+---
+// Guía ES para Erasmus e internacionales que llegan a Madrid en enero 2027 (búsquedas en español desde origen). Owner vía DG, 26 Dec 2026, ask-vyt3ax.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase } from '../../../site';
+import { hoursSummary } from '../../../data/hours';
+
+const PATH = '/es/pub-internacional-erasmus-madrid-sol-enero-2027/';
+const EN_HUB = '/american-study-abroad-madrid-spring-2027-sol/';
+const WELCOME_ES = '/es/bienvenida-erasmus-madrid-enero-2027/';
+const mapsCta = SITE.gbpUrl;
+const contactCta = withBase('/contact/#request-information');
+const hoursText = hoursSummary('es');
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Dónde hay un pub internacional para Erasmus junto a Sol en enero de 2027?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Dubliners Irish Pub, Calle de Espoz y Mina 7, 28012 Madrid, a menos de un minuto a pie de Puerta del Sol (Metro Sol, líneas 1, 2 y 3).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cuándo llegan los Erasmus del segundo cuatrimestre a Madrid en 2027?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Las llegadas del segundo cuatrimestre se concentran entre el 19 y el 26 de enero de 2027: bienvenida de Reunidas-UCM el 19 de enero, bienvenida incoming de la UC3M el 22 de enero e inicio de clases de UCM-Reunidas y la Universidad Europea el 25 de enero.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Pub internacional Erasmus Madrid junto a Sol — Enero 2027 | Dubliners"
+  description="¿Llegas a Madrid de Erasmus en enero de 2027? Dubliners es un pub internacional y punto de encuentro a menos de un minuto de Puerta del Sol, con deportes en directo en pantallas grandes. Para llegadas Erasmus desde España, Italia, Portugal y Latinoamérica."
+  path={PATH}
+  lang="es"
+  hreflang={{ es: PATH, en: EN_HUB }}
+  ogImage="/images/mural-hero.jpg"
+  extraJsonLd={faqLd}
+  hidePhone={true}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="Pub internacional Erasmus Madrid — Enero 2027" lang="es" schema />
+      <h1>Pub internacional para Erasmus en Madrid junto a Sol — Enero 2027</h1>
+      <p class="lead">
+        Si preparas tu Erasmus o intercambio en Madrid para enero de 2027 desde España, Italia, Portugal o Latinoamérica, guarda un punto de encuentro fácil en el centro: <strong>Dubliners ({SITE.address}, {SITE.postal})</strong>, pub irlandés internacional a menos de un minuto de Puerta del Sol, con deportes en directo en pantallas grandes (+18).
+      </p>
+      <p class="small">
+        In English: <a href={withBase(EN_HUB)} hreflang="en" lang="en">American study abroad in Madrid, spring 2027</a>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-secondary" href={contactCta}>Pedir información</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Llegadas Erasmus del segundo cuatrimestre: 19–26 de enero de 2027</h2>
+      <ul>
+        <li><strong>Martes 19 de enero de 2027:</strong> acto de bienvenida de Universidades Norteamericanas Reunidas (UCM).</li>
+        <li><strong>Viernes 22 de enero de 2027:</strong> bienvenida incoming de la UC3M.</li>
+        <li><strong>Lunes 25 de enero de 2027:</strong> inicio de clases en UCM-Reunidas y en la Universidad Europea.</li>
+        <li><strong>Martes 26 de enero de 2027:</strong> inicio del segundo semestre en la UC3M y la UAM.</li>
+        <li><strong>Lunes 1 de febrero de 2027:</strong> reanudación de clases en la UPM.</li>
+      </ul>
+      <p>
+        Italia, Estados Unidos y Alemania son los países que más personas envían en movilidad a España, y en Madrid destacan también las llegadas de Francia, Colombia y México. Para todos, un punto de encuentro céntrico simplifica los primeros planes.
+      </p>
+
+      <h2>Un punto de encuentro internacional junto a Puerta del Sol</h2>
+      <p>
+        En las primeras semanas cada persona vive en un barrio distinto: Malasaña, Chamberí, Argüelles, La Latina o Lavapiés. Puerta del Sol queda en medio, y Metro Sol (líneas 1, 2 y 3) y Cercanías Sol te dejan a menos de un minuto de nuestra puerta. Desde la plaza, camina hacia la Carrera de San Jerónimo y gira a la derecha por la Calle de Espoz y Mina: Dubliners está en el número 7.
+      </p>
+      <p>
+        Comparte la ubicación en tu grupo con <a href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a> para que nadie se pierda la primera noche.
+      </p>
+
+      <h2>Deportes en directo en pantallas grandes</h2>
+      <p>
+        En enero de 2027 el calendario deportivo incluye los playoffs de la NFL, LaLiga, la Premier League, noches de Champions League y la Euroliga de baloncesto, como el Real Madrid–Anadolu Efes del jueves 14 de enero de 2027. Desde el 5 de febrero de 2027 llega el Seis Naciones de rugby. Todo en directo en nuestras pantallas grandes.
+      </p>
+
+      <h2>Horario</h2>
+      <p>
+        Abrimos todos los días desde el mediodía: <strong>{hoursText}</strong> (hora de Madrid).
+      </p>
+      <p>
+        ¿Organizas una quedada Erasmus o internacional (+18) en enero de 2027? <a href={contactCta}>Pedir información</a>.
+      </p>
+
+      <h2>Preguntas frecuentes</h2>
+      <dl class="faq">
+        <dt><strong>¿Dónde está Dubliners?</strong></dt>
+        <dd>{SITE.address}, {SITE.postal}, a menos de un minuto a pie de Puerta del Sol.</dd>
+        <dt><strong>¿Qué Metro queda más cerca?</strong></dt>
+        <dd>Metro Sol (líneas 1, 2 y 3); también Metro Sevilla (línea 2) y Cercanías Sol.</dd>
+        <dt><strong>¿Dónde ver los partidos de la semana?</strong></dt>
+        <dd>En nuestra agenda de <a href={withBase('/es/partidos/')}>Partidos</a>.</dd>
+      </dl>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-secondary" href={contactCta}>Pedir información</a>
+      </div>
+
+      <p class="small">
+        Ver también: <a href={withBase(WELCOME_ES)}>Bienvenida Erasmus enero 2027</a> · <a href={withBase('/es/bar-deportivo-madrid/')}>Bar deportivo en Madrid</a> · <a href={withBase('/es/donde-ver-nfl-madrid/')}>Dónde ver la NFL en Madrid</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

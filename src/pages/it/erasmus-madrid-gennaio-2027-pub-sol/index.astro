@@ -1,0 +1,103 @@
+---
+// Guida IT per gli arrivi Erasmus a Madrid a gennaio 2027 (Italia). Owner tramite DG, 26 dic 2026, ask-vyt3ax.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../../../site';
+
+const PATH = '/it/erasmus-madrid-gennaio-2027-pub-sol/';
+const EN_HUB = '/american-study-abroad-madrid-spring-2027-sol/';
+const mapsCta = SITE.gbpUrl;
+const contactCta = withBase('/contact/#request-information');
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Dove si trova un punto di incontro internazionale per Erasmus a Madrid a gennaio 2027?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Dubliners Irish Pub, Calle de Espoz y Mina 7, 28012 Madrid, a meno di un minuto a piedi dalla Puerta del Sol (Metro Sol, linee 1, 2 e 3).',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Da Dubliners si guarda lo sport in diretta?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sì. Serie A, Liga, Premier League, Champions League, Eurolega, NFL e rugby sono trasmessi in diretta sui nostri grandi schermi.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Erasmus Madrid gennaio 2027: pub internazionale e punto di incontro alla Puerta del Sol | Dubliners"
+  description="Erasmus a Madrid a gennaio 2027 da Milano, Roma, Bologna, Torino o Napoli? Dubliners è un pub internazionale e un punto di incontro a meno di un minuto dalla Puerta del Sol, con lo sport in diretta sui grandi schermi."
+  path={PATH}
+  htmlLang="it"
+  ogImage="/images/mural-hero.jpg"
+  extraJsonLd={faqLd}
+  hidePhone={true}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <h1>Erasmus Madrid gennaio 2027: pub internazionale e punto di incontro alla Puerta del Sol</h1>
+      <p class="lead">
+        Inizi il tuo semestre Erasmus a Madrid a gennaio 2027, per esempio da Milano, Roma, Bologna, Torino o Napoli? Segnati un punto di incontro semplice in centro: <strong>Dubliners ({SITE.address}, {SITE.postal})</strong>, un pub irlandese dall’atmosfera internazionale, a meno di un minuto dalla Puerta del Sol, con lo sport in diretta sui grandi schermi (+18).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Indicazioni su Google Maps</a>
+        <a class="btn btn-secondary" href={contactCta}>Richiedi informazioni</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Arrivi del secondo semestre: dal 19 al 26 gennaio 2027</h2>
+      <p>
+        Gli arrivi Erasmus del secondo semestre si concentrano tra il 19 e il 26 gennaio 2027. L’accoglienza delle Reunidas-UCM è martedì 19 gennaio, quella della UC3M venerdì 22 gennaio. Le lezioni iniziano alla UCM-Reunidas e alla Universidad Europea lunedì 25 gennaio, alla UC3M e alla UAM martedì 26 gennaio, e alla UPM lunedì 1 febbraio 2027. L’Italia è il Paese che invia più persone in mobilità in Spagna.
+      </p>
+
+      <h2>Un punto di incontro internazionale accanto alla Puerta del Sol</h2>
+      <p>
+        Nelle prime settimane ognuno vive in un quartiere diverso: Malasaña, Chamberí, Argüelles, La Latina o Lavapiés. La Puerta del Sol è al centro: la Metro Sol (linee 1, 2 e 3) e Cercanías Sol ti lasciano a meno di un minuto dalla nostra porta. Dalla piazza cammina verso la Carrera de San Jerónimo e gira a destra in Calle de Espoz y Mina: Dubliners è al numero 7.
+      </p>
+      <p>
+        Condividi la posizione nel tuo gruppo Erasmus con <a href={mapsCta} rel="noopener noreferrer" target="_blank">Indicazioni su Google Maps</a>.
+      </p>
+
+      <h2>Sport in diretta sui grandi schermi</h2>
+      <p>
+        A gennaio 2027 il calendario comprende i playoff NFL, la Serie A, la Liga, la Premier League, le serate di Champions League e l’Eurolega di basket, tra cui Real Madrid–Anadolu Efes di giovedì 14 gennaio 2027. Il Sei Nazioni di rugby parte il 5 febbraio 2027. Tutto in diretta sui nostri grandi schermi.
+      </p>
+
+      <h2>Orari</h2>
+      <p>
+        Siamo aperti tutti i giorni da mezzogiorno: da lunedì a giovedì e la domenica 12:00–02:00, venerdì e sabato 12:00–02:30 (ora di Madrid).
+      </p>
+      <p>
+        Organizzi un incontro Erasmus o internazionale (+18) a gennaio 2027? <a href={contactCta}>Richiedi informazioni</a>.
+      </p>
+
+      <h2>Domande frequenti</h2>
+      <dl class="faq">
+        <dt><strong>Dove si trova Dubliners?</strong></dt>
+        <dd>{SITE.address}, {SITE.postal}, a meno di un minuto a piedi dalla Puerta del Sol.</dd>
+        <dt><strong>Qual è la fermata Metro più vicina?</strong></dt>
+        <dd>Metro Sol (linee 1, 2 e 3), oltre a Metro Sevilla (linea 2) e Cercanías Sol.</dd>
+      </dl>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Indicazioni su Google Maps</a>
+        <a class="btn btn-secondary" href={contactCta}>Richiedi informazioni</a>
+      </div>
+
+      <p class="small">
+        In English: <a href={withBase(EN_HUB)} hreflang="en" lang="en">American study abroad in Madrid, spring 2027</a> · <a href={withBase('/erasmus-welcome-madrid-january-2027/')} hreflang="en" lang="en">Erasmus welcome January 2027</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

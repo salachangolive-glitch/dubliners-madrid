@@ -205,6 +205,8 @@
  * - 25 Dec (follow-up): LinkHub «Christmas week afternoon drinks» notes — drop Thu 24 / O'Connell copy on EN+ES home + agenda.
  * - 26 Dec (daily 08:00): hideFromAgenda played Fri 25 NFL Christmas (Packers–Bears, Bills–Broncos); drop Packers home PIN.
  *   NFL Christmas / Boxing Day hubs stay indexable. No new article (Boxing Day 26 + NFL 25 guides live). Redeploy AGENDA_NOW Sat 26 08:00.
+ * - 27 Dec (daily 08:00): hideFromAgenda all played Sat 26 Boxing Day (Premier + Bengals–Colts); drop Hull home PIN.
+ *   Boxing Day hub stays indexable. Sun 27 Premier/NFL on board. No new article (lookalike). Redeploy AGENDA_NOW Sun 27 08:00.
  * - 25 Dec (T−20): EuroLeague RM–Anadolu Efes Thu 14 Jan 2027 20:45 →
  *   /anadolu-efes-fans-madrid/ (EN only). Rechecked 24–25 Dec 2026: api-live.euroleague.net
  *   game E2026_224, confirmedHour=true; movistararena.es/programacion/ 14 ENE 2027 20:45h.
@@ -1604,6 +1606,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Aston Villa vs Leeds',
     madridTime: '13:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
     link: {
@@ -1620,6 +1623,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Everton vs Sunderland',
     madridTime: '16:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
     link: {
@@ -1636,6 +1640,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Fulham vs Brighton',
     madridTime: '16:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1646,6 +1651,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Ipswich vs Brentford',
     madridTime: '16:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1656,6 +1662,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Tottenham vs Bournemouth',
     madridTime: '16:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1666,6 +1673,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Hull City vs Liverpool',
     madridTime: '18:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1676,6 +1684,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Newcastle vs Manchester City',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1686,6 +1695,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Bengals vs Colts',
     madridTime: '22:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
     link: {

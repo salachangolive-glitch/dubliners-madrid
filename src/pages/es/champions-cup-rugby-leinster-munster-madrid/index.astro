@@ -14,6 +14,7 @@ import {
   CHAMPIONS_CUP_R2_DATE,
   CHAMPIONS_CUP_R2_MATCHES,
 } from '../../../data/champions-cup-r2-2026';
+import { CHAMPIONS_CUP_R4_CARD_ES } from '../../../data/champions-cup-r4-2027';
 
 const PATH = CHAMPIONS_CUP_GUIDE_ES;
 const mapsCta =
@@ -113,6 +114,7 @@ const sportsEventsLd = CHAMPIONS_CUP_R2_MATCHES.map((m) => ({
                 until: '2027-01-10',
                 endsAt: '2027-01-10T23:59:00+01:00',
               },
+              { ...CHAMPIONS_CUP_R4_CARD_ES, label: 'Champions Cup ronda 4: Leinster y Munster, 16 de enero' },
               {
                 href: '/es/champions-cup-rugby-leinster-munster-madrid/rugby-hoy-champions-cup-junto-a-sol/',
                 label: 'Hoy en Sol: Champions Cup en directo esta tarde y esta noche',

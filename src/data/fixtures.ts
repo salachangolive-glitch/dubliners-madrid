@@ -232,6 +232,12 @@
  *   Stade Chaban-Delmas). LIVE on our big screens. Hubs EN/ES
  *   /champions-cup-round-3-leinster-munster-madrid/ · /es/champions-cup-ronda-3-leinster-munster-madrid/.
  *   AGENDA_BOARD_THROUGH → 2027-01-10.
+ * - 27 Dec (T−20): + Champions Cup Round 4 Irish provinces — Munster v Gloucester
+ *   Sat 16 Jan 18:30 Madrid (epcrugby.com 293360, 2027-01-16T17:30:00.000Z, Thomond Park);
+ *   Leicester Tigers v Leinster Sat 16 Jan 21:00 Madrid (293356, 2027-01-16T20:00:00.000Z,
+ *   Mattioli Woods Welford Road). LIVE on our big screens. Hubs EN/ES
+ *   /champions-cup-round-4-leinster-munster-madrid/ · /es/champions-cup-ronda-4-leinster-munster-madrid/.
+ *   AGENDA_BOARD_THROUGH already 2027-01-21.
  * - 27 Dec (week Mon 28 Dec 2026–Sun 3 Jan 2027): complete Radar board — remaining
  *   LaLiga J18 (Levante–Valencia, Real Sociedad–Osasuna, Villarreal–Sevilla,
  *   Málaga–Elche, Racing–Athletic, Celta–Deportivo); Liga Endesa J16 Real Madrid–
@@ -247,6 +253,7 @@ import { OPENING_HOURS } from './hours';
 import { dublinersOrganizer, dublinersPubLocation } from './schema-event';
 import { SIX_NATIONS_2027, SIX_NATIONS_LINK } from './six-nations-2027';
 import { CHAMPIONS_CUP_R3_LINK } from './champions-cup-r3-2027';
+import { CHAMPIONS_CUP_R4_LINK } from './champions-cup-r4-2027';
 
 export type Fixture = {
   dateKey: string; // YYYY-MM-DD Madrid calendar day of kickoff
@@ -2499,6 +2506,28 @@ export const FIXTURES: Fixture[] = [
       labelEs: 'Afición Anadolu Efes en Madrid: punto de encuentro (EN)',
       hreflang: 'en',
     },
+  },
+{
+    dateKey: '2027-01-16',
+    whenLabel: 'Sat 16 Jan',
+    competition: 'Champions Cup rugby',
+    teams: 'Munster Rugby vs Gloucester Rugby',
+    madridTime: '18:30',
+    confirmedOnScreens: true,
+    noteEn: 'Champions Cup Round 4, Pool 3, Thomond Park. LIVE on our big screens at Dubliners; meeting point near Puerta del Sol, less than a minute from Sol.',
+    noteEs: 'Champions Cup ronda 4, grupo 3, Thomond Park. En directo en nuestras pantallas grandes en Dubliners; punto de encuentro junto a Sol.',
+    link: CHAMPIONS_CUP_R4_LINK,
+  },
+{
+    dateKey: '2027-01-16',
+    whenLabel: 'Sat 16 Jan',
+    competition: 'Champions Cup rugby',
+    teams: 'Leicester Tigers vs Leinster Rugby',
+    madridTime: '21:00',
+    confirmedOnScreens: true,
+    noteEn: 'Champions Cup Round 4, Pool 1, Mattioli Woods Welford Road. LIVE on our big screens at Dubliners; meeting point near Puerta del Sol, less than a minute from Sol.',
+    noteEs: 'Champions Cup ronda 4, grupo 1, Mattioli Woods Welford Road. En directo en nuestras pantallas grandes en Dubliners; punto de encuentro junto a Sol.',
+    link: CHAMPIONS_CUP_R4_LINK,
   },
 {
     dateKey: '2027-01-19',

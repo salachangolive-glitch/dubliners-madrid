@@ -122,6 +122,7 @@ export const PATH_PAIRS: Record<string, string> = {
   '/champions-cup-round-3-leinster-munster-madrid/': '/es/champions-cup-ronda-3-leinster-munster-madrid/',
   '/champions-cup-round-3-leinster-munster-madrid/leinster-pau-saturday-meeting-point/':
     '/es/champions-cup-ronda-3-leinster-munster-madrid/leinster-pau-sabado-punto-de-encuentro/',
+  '/champions-cup-round-4-leinster-munster-madrid/': '/es/champions-cup-ronda-4-leinster-munster-madrid/',
   '/college-football-saturday-19-december-meeting-point-sol/': '/es/futbol-americano-universitario-sabado-19-diciembre-punto-encuentro-sol/',
   '/irish-rugby-fans-madrid-saturday-21-nov/': '/es/rugby-irlanda-21-noviembre-puerta-del-sol/',
   '/rm-fem-inter-wednesday-madrid/': '/es/rm-fem-inter-miercoles-madrid/',

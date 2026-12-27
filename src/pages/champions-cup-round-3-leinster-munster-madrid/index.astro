@@ -19,6 +19,7 @@ import {
   CHAMPIONS_CUP_R3_ENDS_AT,
   CHAMPIONS_CUP_R3_UNTIL,
 } from '../../data/champions-cup-r3-2027';
+import { CHAMPIONS_CUP_R4_CARD_EN } from '../../data/champions-cup-r4-2027';
 
 const PATH = CHAMPIONS_CUP_R3_GUIDE_EN;
 const hoursLine = hoursSummary('en');
@@ -182,6 +183,7 @@ const faqLd = {
           {
             title: 'More rugby near Sol',
             items: [
+              { ...CHAMPIONS_CUP_R4_CARD_EN, label: 'Champions Cup Round 4: Leinster and Munster, 16 January' },
               { href: '/ireland-rugby-madrid/', label: 'Ireland rugby in Madrid' },
               { href: '/six-nations-madrid/', label: 'Six Nations 2027 in Madrid' },
               {

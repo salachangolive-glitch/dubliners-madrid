@@ -18,7 +18,7 @@ const FEATURED = [
   'Champions Cup rugby', 'EuroLeague', 'Formula 1', 'NBA',
 ];
 /** This week’s must-show home cards: highlights + meeting-point fixtures. */
-const PIN_TEAMS = new Set(['Hull City vs Liverpool']);
+const PIN_TEAMS = new Set<string>([]);
 const { today, upcoming } = agendaAt();
 // Homepage cards show only fixtures from the current Madrid day onward.
 const pool = [...today, ...upcoming].filter((f) => f.dateKey >= madridToday(buildNow()));

@@ -198,7 +198,7 @@
  *   No new article (lookalike: Christmas week, NFL 25, Boxing Day 26, Nochebuena). Redeploy AGENDA_NOW Wed 23 08:00.
  * - 24 Dec (site + main): NFL Christmas home videoflyer; agenda NFL W17 + Jan EuroLeague/UEFA rows; Wed €1 hours fix.
  *   gh-pages build 24 Dec ~12:30 CET kept Nochebuena in static HTML until the 25 Dec Madrid-dated rebuild.
- * - 25 Dec (bloque mañana): Chiefs vs Chargers Sun 3 Jan 02:00 hideFromAgenda — Saturday night close 02:30, kick-off is not ≥1 h before close (latest start 01:30). Row kept in data, not deleted.
+ * - 25 Dec (bloque mañana): Chiefs vs Chargers Sun 3 Jan 02:00 was hideFromAgenda (old ≥1 h before close). Reversed 27 Dec: Saturday night close 02:30, so 02:00 Sunday is inside hours (fixtureKickoffBeforeClose). Broncos vs Patriots Mon 4 Jan 02:20 stays off (Sunday close 02:00).
  * - 25 Dec (daily 08:00): Redeploy AGENDA_NOW Fri 25 08:00 — Nochebuena flyer, hours note and hub cards off EN+ES home
  *   and /whats-on/ + /es/partidos/ (Christmas Eve guides stay indexable). No new article (NFL 25 + Boxing Day 26 hubs).
  *   No extra hideFromAgenda at 08:00 (Virtus off 23 Dec; NFL Christmas games today). Plaza Mayor Ads landings skip expired note (main).
@@ -232,6 +232,13 @@
  *   Stade Chaban-Delmas). LIVE on our big screens. Hubs EN/ES
  *   /champions-cup-round-3-leinster-munster-madrid/ · /es/champions-cup-ronda-3-leinster-munster-madrid/.
  *   AGENDA_BOARD_THROUGH → 2027-01-10.
+ * - 27 Dec (week Mon 28 Dec 2026–Sun 3 Jan 2027): complete Radar board — remaining
+ *   LaLiga J18 (Levante–Valencia, Real Sociedad–Osasuna, Villarreal–Sevilla,
+ *   Málaga–Elche, Racing–Athletic, Celta–Deportivo); Liga Endesa J16 Real Madrid–
+ *   Laguna Tenerife Sat 2 21:00; NFL J17 rest of Sunday 3 Jan (19:00 slate,
+ *   Raiders–Cardinals 22:05, Lions–Bears 22:25) + Chiefs vs Chargers 02:00 back
+ *   on the board (Saturday night close 02:30). Broncos vs Patriots Mon 4 02:20
+ *   stays off (Sunday close 02:00). NO channel. No NHL, NBA, San Silvestre, darts.
  * No invented fixtures / TV channels.
  */
 
@@ -1973,7 +1980,7 @@ export const FIXTURES: Fixture[] = [
     noteEs: 'En directo en nuestras pantallas.',
   },
 
-  // LaLiga J18 Sat 2 – Sun 3 Jan — laliga.com resultados/2026-27/jornada-18 (22 Dec 2026). Agenda only.
+  // LaLiga J18 Sat 2 – Sun 3 Jan — laliga.com resultados/2026-27/jornada-18 (22 Dec 2026 + Radar 27 Dec). Agenda only.
 {
     dateKey: '2027-01-02',
     whenLabel: 'Sat 2 Jan',
@@ -1983,6 +1990,26 @@ export const FIXTURES: Fixture[] = [
     confirmedOnScreens: true,
     noteEn: 'LaLiga matchday 18, 14:00 Madrid. LIVE on our screens.',
     noteEs: 'LaLiga jornada 18, 14:00 Madrid. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-02',
+    whenLabel: 'Sat 2 Jan',
+    competition: 'LaLiga',
+    teams: 'Levante vs Valencia',
+    madridTime: '16:15',
+    confirmedOnScreens: true,
+    noteEn: 'LaLiga matchday 18, 16:15 Madrid. LIVE on our screens.',
+    noteEs: 'LaLiga jornada 18, 16:15 Madrid. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-02',
+    whenLabel: 'Sat 2 Jan',
+    competition: 'LaLiga',
+    teams: 'Real Sociedad vs Osasuna',
+    madridTime: '18:30',
+    confirmedOnScreens: true,
+    noteEn: 'LaLiga matchday 18, 18:30 Madrid. LIVE on our screens.',
+    noteEs: 'LaLiga jornada 18, 18:30 Madrid. En directo en nuestras pantallas.',
   },
 {
     dateKey: '2027-01-02',
@@ -1998,11 +2025,63 @@ export const FIXTURES: Fixture[] = [
     dateKey: '2027-01-03',
     whenLabel: 'Sun 3 Jan',
     competition: 'LaLiga',
+    teams: 'Villarreal vs Sevilla',
+    madridTime: '14:00',
+    confirmedOnScreens: true,
+    noteEn: 'LaLiga matchday 18, 14:00 Madrid. LIVE on our screens.',
+    noteEs: 'LaLiga jornada 18, 14:00 Madrid. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'LaLiga',
     teams: 'Real Madrid vs Getafe',
     madridTime: '16:15',
     confirmedOnScreens: true,
     noteEn: 'LaLiga matchday 18, 16:15 Madrid. LIVE on our screens.',
     noteEs: 'LaLiga jornada 18, 16:15 Madrid. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'LaLiga',
+    teams: 'Málaga vs Elche',
+    madridTime: '18:30',
+    confirmedOnScreens: true,
+    noteEn: 'LaLiga matchday 18, 18:30 Madrid. LIVE on our screens.',
+    noteEs: 'LaLiga jornada 18, 18:30 Madrid. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'LaLiga',
+    teams: 'Racing vs Athletic',
+    madridTime: '18:30',
+    confirmedOnScreens: true,
+    noteEn: 'LaLiga matchday 18, 18:30 Madrid. LIVE on our screens.',
+    noteEs: 'LaLiga jornada 18, 18:30 Madrid. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'LaLiga',
+    teams: 'Celta vs Deportivo',
+    madridTime: '21:00',
+    confirmedOnScreens: true,
+    noteEn: 'LaLiga matchday 18, 21:00 Madrid. LIVE on our screens.',
+    noteEs: 'LaLiga jornada 18, 21:00 Madrid. En directo en nuestras pantallas.',
+  },
+
+  // Liga Endesa J16 Sat 2 Jan — Radar 27 Dec 2026. Agenda only. NO channel.
+{
+    dateKey: '2027-01-02',
+    whenLabel: 'Sat 2 Jan',
+    competition: 'Liga Endesa',
+    teams: 'Real Madrid vs Laguna Tenerife',
+    madridTime: '21:00',
+    confirmedOnScreens: true,
+    noteEn: 'Liga Endesa matchday 16, 21:00 Madrid. LIVE on our screens.',
+    noteEs: 'Liga Endesa jornada 16, 21:00 Madrid. En directo en nuestras pantallas.',
   },
 
   // Premier MW20 Tue 5 – Thu 7 Jan — agenda only (FPL event 20).
@@ -2261,7 +2340,7 @@ export const FIXTURES: Fixture[] = [
     link: CHAMPIONS_CUP_R3_LINK,
   },
 
-  // NFL Week 17 — nfl.com/schedules/2026/by-week/week-17 via Radar 24 Dec 2026. Eagles–49ers corrected to Sun 3 Jan 22:25 (was listed as Mon 4 Jan 02:20 in Radar). NO channel.
+  // NFL Week 17 — nfl.com/schedules/2026/by-week/week-17 via Radar 24 Dec 2026 + 27 Dec. Eagles–49ers Sun 3 Jan 22:25. Chiefs–Chargers Sun 3 02:00 on the board (Saturday night close 02:30). Broncos–Patriots Mon 4 02:20 off (Sunday close 02:00). NO channel.
 {
     dateKey: '2027-01-02',
     whenLabel: 'Sat 2 Jan',
@@ -2279,7 +2358,6 @@ export const FIXTURES: Fixture[] = [
     teams: 'Chiefs vs Chargers',
     madridTime: '02:00',
     confirmedOnScreens: true,
-    hideFromAgenda: true,
     noteEn: 'NFL Week 17. LIVE on our screens.',
     noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
   },
@@ -2297,7 +2375,97 @@ export const FIXTURES: Fixture[] = [
     dateKey: '2027-01-03',
     whenLabel: 'Sun 3 Jan',
     competition: 'NFL',
+    teams: 'Saints vs Falcons',
+    madridTime: '19:00',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'NFL',
+    teams: 'Seahawks vs Panthers',
+    madridTime: '19:00',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'NFL',
+    teams: 'Colts vs Browns',
+    madridTime: '19:00',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'NFL',
+    teams: 'Giants vs Cowboys',
+    madridTime: '19:00',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'NFL',
+    teams: 'Bills vs Dolphins',
+    madridTime: '19:00',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'NFL',
+    teams: 'Vikings vs Jets',
+    madridTime: '19:00',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'NFL',
+    teams: 'Steelers vs Titans',
+    madridTime: '19:00',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'NFL',
+    teams: 'Raiders vs Cardinals',
+    madridTime: '22:05',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'NFL',
     teams: 'Eagles vs 49ers',
+    madridTime: '22:25',
+    confirmedOnScreens: true,
+    noteEn: 'NFL Week 17. LIVE on our screens.',
+    noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
+  },
+{
+    dateKey: '2027-01-03',
+    whenLabel: 'Sun 3 Jan',
+    competition: 'NFL',
+    teams: 'Lions vs Bears',
     madridTime: '22:25',
     confirmedOnScreens: true,
     noteEn: 'NFL Week 17. LIVE on our screens.',
@@ -2310,6 +2478,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Broncos vs Patriots',
     madridTime: '02:20',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'NFL Week 17. LIVE on our screens.',
     noteEs: 'NFL jornada 17. En directo en nuestras pantallas.',
   },
@@ -2384,7 +2553,7 @@ export function sportLabel(competition: string): string {
   if (c.includes('nba')) return 'NBA';
   if (c.includes('nhl')) return 'NHL';
   if (c.includes('mlb')) return 'MLB';
-  if (c.includes('euroleague')) return 'Basketball';
+  if (c.includes('euroleague') || c.includes('liga endesa')) return 'Basketball';
   if (c.includes('formula') || c === 'f1') return 'Formula 1';
   if (c.includes('motogp')) return 'MotoGP';
   if (c.includes('rugby') || c.includes('urc') || c.includes('six nations') || c.includes('top 14') || c.includes('wxv')) return 'Rugby';
@@ -2557,7 +2726,11 @@ function weekdayEnFromDateKey(dateKey: string): WeekdayEn {
   return WEEKDAY_FROM_DATE_KEY[dt.getUTCDay()];
 }
 
-/** Hide kick-offs in the 00:00–05:59 slice that start after the previous service day’s close (02:00 / 02:30). */
+/**
+ * Hide kick-offs in the 00:00–05:59 slice that start at or after the previous
+ * service day’s close (Sun–Thu 02:00, Fri–Sat 02:30). Saturday night runs until
+ * 02:30, so Sunday 02:00 is in hours; Sunday night closes 02:00, so Monday 02:20 is out.
+ */
 export function fixtureKickoffBeforeClose(f: Fixture): boolean {
   const [hh, mm] = f.madridTime.split(':').map(Number);
   if (hh >= 6) return true;

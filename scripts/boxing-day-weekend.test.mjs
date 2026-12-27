@@ -22,13 +22,13 @@ const BOXING = [
 describe('Boxing Day 26 Dec 2026 verified LIVE rows', () => {
   const src = read('src/data/fixtures.ts');
   for (const row of BOXING) {
-    it(`${row.teams} is LIVE Sat 26 Dec ${row.time} with no TV channel`, () => {
+    it(`${row.teams} remains Sat 26 Dec ${row.time} in data, off the board after kick-off`, () => {
       const re = new RegExp(
         String.raw`dateKey:\s*'2026-12-26'[\s\S]{0,220}competition:\s*'${row.competition}'[\s\S]{0,80}teams:\s*'${row.teams}'[\s\S]{0,40}madridTime:\s*'${row.time}'[\s\S]{0,80}confirmedOnScreens:\s*true`,
       );
       assert.match(src, re);
       const after = src.split(`teams: '${row.teams}'`)[1]?.slice(0, 280) ?? '';
-      assert.doesNotMatch(after, /hideFromAgenda:\s*true/);
+      assert.match(after, /hideFromAgenda:\s*true/);
       assert.doesNotMatch(after, /channel:/);
     });
   }

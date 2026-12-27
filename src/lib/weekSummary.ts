@@ -8,7 +8,7 @@
  * The build check scripts/check-week-summary-stale.mjs fails if a rendered summary cites a
  * finished match or a cited match is not wrapped with its end instant.
  */
-import { FIXTURES, buildNow, fixtureEndMs, type Fixture } from '../data/fixtures';
+import { FIXTURES, buildNow, fixtureEndMs, madridToday, madridWeekEnd, type Fixture } from '../data/fixtures';
 
 export type WeekSummaryId = 'summary' | 'highlights';
 export type WeekSummaryLang = 'en' | 'es';
@@ -22,7 +22,19 @@ export type WeekSummaryMatch = {
   html: Record<WeekSummaryId, Record<WeekSummaryLang, string>>;
 };
 
-/** Week Mon 21 – Sun 27 Dec 2026 — fixtures named in src/data/fixtures.ts only. */
+/** Monday YYYY-MM-DD of the Madrid week containing `dateKey` (week starts Monday). */
+function madridWeekStart(dateKey: string): string {
+  const end = madridWeekEnd(dateKey);
+  const [y, m, d] = end.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  dt.setUTCDate(dt.getUTCDate() - 6);
+  const yy = dt.getUTCFullYear();
+  const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(dt.getUTCDate()).padStart(2, '0');
+  return `${yy}-${mm}-${dd}`;
+}
+
+/** Named matches for weekly summary / Highlights. Filtered to the current Madrid week. */
 export const WEEK_SUMMARY_MATCHES: WeekSummaryMatch[] = [
   {
     key: 'nfl-packers-bears-25-dec',
@@ -56,6 +68,54 @@ export const WEEK_SUMMARY_MATCHES: WeekSummaryMatch[] = [
       },
     },
   },
+  {
+    key: 'euroleague-rm-dubai-29-dec',
+    dateKey: '2026-12-29',
+    madridTime: '21:00',
+    teams: 'Real Madrid vs Dubai Basketball',
+    html: {
+      summary: {
+        en: 'EuroLeague <strong>Real Madrid vs Dubai Basketball</strong> Tuesday 29 December at 21:00',
+        es: 'EuroLeague <strong>Real Madrid vs Dubai Basketball</strong> martes 29 de diciembre a las 21:00',
+      },
+      highlights: {
+        en: '<strong>Real Madrid vs Dubai Basketball</strong> Tue 29 Dec, 21:00',
+        es: '<strong>Real Madrid vs Dubai Basketball</strong> mar 29 dic, 21:00',
+      },
+    },
+  },
+  {
+    key: 'laliga-rayo-atletico-2-jan',
+    dateKey: '2027-01-02',
+    madridTime: '14:00',
+    teams: 'Rayo Vallecano vs Atlético de Madrid',
+    html: {
+      summary: {
+        en: '<strong>Rayo Vallecano–Atlético de Madrid</strong> Saturday 2 January at 14:00',
+        es: '<strong>Rayo Vallecano–Atlético de Madrid</strong> sábado 2 de enero a las 14:00',
+      },
+      highlights: {
+        en: '<strong>Rayo Vallecano vs Atlético de Madrid</strong> Sat 2 Jan, 14:00',
+        es: '<strong>Rayo Vallecano vs Atlético de Madrid</strong> sáb 2 ene, 14:00',
+      },
+    },
+  },
+  {
+    key: 'laliga-rm-getafe-3-jan',
+    dateKey: '2027-01-03',
+    madridTime: '16:15',
+    teams: 'Real Madrid vs Getafe',
+    html: {
+      summary: {
+        en: '<strong>Real Madrid–Getafe</strong> Sunday 3 January at 16:15',
+        es: '<strong>Real Madrid–Getafe</strong> domingo 3 de enero a las 16:15',
+      },
+      highlights: {
+        en: '<strong>Real Madrid vs Getafe</strong> Sun 3 Jan, 16:15',
+        es: '<strong>Real Madrid vs Getafe</strong> dom 3 ene, 16:15',
+      },
+    },
+  },
 ];
 
 export function findWeekSummaryFixture(m: WeekSummaryMatch): Fixture | undefined {
@@ -69,8 +129,12 @@ export type RenderedWeekSummaryMatch = WeekSummaryMatch & { endMs: number; fixtu
 /** Matches still to be played at build time. Unknown fixture → kept with end 0 so the check fails loudly. */
 export function liveWeekSummaryMatches(now: Date = buildNow()): RenderedWeekSummaryMatch[] {
   const t = now.getTime();
+  const todayKey = madridToday(now);
+  const weekEnd = madridWeekEnd(todayKey);
+  const weekStart = madridWeekStart(todayKey);
   const out: RenderedWeekSummaryMatch[] = [];
   for (const m of WEEK_SUMMARY_MATCHES) {
+    if (m.dateKey < weekStart || m.dateKey > weekEnd) continue;
     const f = findWeekSummaryFixture(m);
     if (!f) {
       out.push({ ...m, endMs: 0, fixtureFound: false });

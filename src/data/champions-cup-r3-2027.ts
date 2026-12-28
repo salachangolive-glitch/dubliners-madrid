@@ -17,6 +17,12 @@ export const CHAMPIONS_CUP_R3_LEINSTER_PAU_EN =
 export const CHAMPIONS_CUP_R3_LEINSTER_PAU_ES =
   '/es/champions-cup-ronda-3-leinster-munster-madrid/leinster-pau-sabado-punto-de-encuentro/';
 
+/** T−13 reinforcement (28 Dec 2026): Bordeaux v Munster Sunday meeting point. */
+export const CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_EN =
+  '/champions-cup-round-3-leinster-munster-madrid/bordeaux-munster-sunday-meeting-point/';
+export const CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_ES =
+  '/es/champions-cup-ronda-3-leinster-munster-madrid/burdeos-munster-domingo-punto-de-encuentro/';
+
 /** Hide What’s On / Partidos / home cards after the Sunday match day. */
 export const CHAMPIONS_CUP_R3_UNTIL = '2027-01-10';
 export const CHAMPIONS_CUP_R3_ENDS_AT = '2027-01-10T23:59:00+01:00';

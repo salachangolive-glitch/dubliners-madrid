@@ -8,6 +8,8 @@ Hora en Europa/Madrid. Hub EN + ES (T−18 / T−19). No se borra ni desindexa l
 | 2026-12-22 | T−18 / T−19 | Misma hub | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/ | `1c10eed8` |
 | 2026-12-26 | T−14 | Leinster v Pau from Madrid: Saturday meeting point near Sol for Irish fans | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/leinster-pau-saturday-meeting-point/ | `7ce76018` (merge `62cc3c2c`, PR [#281](https://github.com/salachangolive-glitch/dubliners-madrid/pull/281), gh-pages `6470a798`) |
 | 2026-12-26 | T−14 | Misma pieza — punto de encuentro Leinster–Pau el sábado 9 ene | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/leinster-pau-sabado-punto-de-encuentro/ | `7ce76018` |
+| 2026-12-28 | T−12 | Bordeaux v Munster from Madrid: Sunday meeting point near Sol for Irish fans | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/bordeaux-munster-sunday-meeting-point/ | `d0bd7141` (merge `bc1ca6c4`, PR [#289](https://github.com/salachangolive-glitch/dubliners-madrid/pull/289), gh-pages `9b724689`) |
+| 2026-12-28 | T−12 | Misma pieza — punto de encuentro Burdeos–Munster el domingo 10 ene | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/burdeos-munster-domingo-punto-de-encuentro/ | `d0bd7141` |
 
 Temas/slugs ya usados (no repetir):
 
@@ -15,6 +17,8 @@ Temas/slugs ya usados (no repetir):
 - champions-cup-ronda-3-leinster-munster-madrid (hub ES)
 - leinster-pau-saturday-meeting-point
 - leinster-pau-sabado-punto-de-encuentro
+- bordeaux-munster-sunday-meeting-point
+- burdeos-munster-domingo-punto-de-encuentro
 
 ## Ficha verificada · 22 dic 2026 (T−18 / T−19)
 
@@ -24,6 +28,19 @@ Temas/slugs ya usados (no repetir):
 Emisión: ambos **LIVE on our big screens** / **en directo en nuestras pantallas grandes**.
 
 Tarjetas What’s On / Partidos / portada: `until: "2027-01-10"`, `endsAt: "2027-01-10T23:59:00+01:00"`. Agenda `AGENDA_BOARD_THROUGH` → 2027-01-10.
+
+## QA LIVE · 28 dic 2026, 12:24 (Europa/Madrid)
+
+Commit de contenido: `d0bd7141`. Merge a `main`: `bc1ca6c4` (PR [#289](https://github.com/salachangolive-glitch/dubliners-madrid/pull/289), MERGED). Publicación `gh-pages` LIVE: `9b724689` (`deploy: Pages from bc1ca6c4 (PR #289 Champions Cup R3 Bordeaux-Munster meeting point)`). Horario revalidado: Union Bordeaux Bègles vs Munster Rugby dom 10 ene 2027 **16:15** Madrid (EPCR 293352, HTML «Sun, 10 Jan 2027 - 15:15», `datetime="2027-01-10T15:15:00.000Z"`).
+
+Curl anti-caché (UA iPhone, `?nc=$RANDOM`, `Cache-Control: no-cache`): las 2 URLs nuevas responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas (oficial, official, best, mejor, proyector, projector, reservas, book, walk-in, orden de llegada). Hora 16:15 presente. CTA Maps con `ChIJLdKNhYAoQg0RE6Nxotwa1zw`. Sitemap-0 incluye ambas URLs. Ronda 2 sigue en sitemap.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/bordeaux-munster-sunday-meeting-point/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/burdeos-munster-domingo-punto-de-encuentro/ | 200 | no | sí | 0 | 0 |
+
+LIVE y QA OK.
 
 ## QA LIVE · 26 dic 2026, 12:16 (Europa/Madrid)
 

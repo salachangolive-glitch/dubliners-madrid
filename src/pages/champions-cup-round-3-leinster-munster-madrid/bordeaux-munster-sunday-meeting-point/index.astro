@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import { dublinersOrganizer, dublinersPubLocation } from '../../../data/schema-event';
+import {
+  CHAMPIONS_CUP_R3_GUIDE_EN,
+  CHAMPIONS_CUP_R3_LEINSTER_PAU_EN,
+  CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_EN,
+  CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_ES,
+  CHAMPIONS_CUP_R3_MAPS_DIR,
+  CHAMPIONS_CUP_R3_MATCHES,
+  CHAMPIONS_CUP_R3_MUNSTER_URL,
+  CHAMPIONS_CUP_R3_ENDS_AT,
+} from '../../../data/champions-cup-r3-2027';
+
+const PATH = CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_EN;
+const PATH_ES = CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_ES;
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+const leinster = CHAMPIONS_CUP_R3_MATCHES[0]!;
+const munster = CHAMPIONS_CUP_R3_MATCHES[1]!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Union Bordeaux Bègles v Munster Rugby from Madrid: Sunday meeting point near Sol for Irish fans',
+  datePublished: '2026-12-28',
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+
+const sportsEventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: `${munster.en} — Champions Cup Round 3 (screening at Dubliners Madrid)`,
+  description: `${munster.en} (Champions Cup Round 3) LIVE on our big screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, less than a minute from Puerta del Sol, Madrid.`,
+  inLanguage: 'en',
+  startDate: munster.startDate,
+  endDate: munster.endDate,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: dublinersPubLocation({ hasMap: CHAMPIONS_CUP_R3_MAPS_DIR }),
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: munster.homeEn },
+  awayTeam: { '@type': 'SportsTeam', name: munster.awayEn },
+  url: absUrl(PATH),
+};
+---
+
+<BaseLayout
+  title={'Bordeaux v Munster, Sun 10 Jan 16:15 — meeting point near Sol | Dubliners'}
+  description={`Union Bordeaux Bègles v Munster Rugby ${munster.timeMadrid} Madrid time on Sunday 10 January 2027, LIVE on our big screens at Dubliners, less than a minute from Sol — meeting point for Munster and Irish fans, thirteen days to kick-off.`}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={[articleLd, sportsEventLd]}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Munster Sunday meeting point'} schema />
+      <h1>Bordeaux v Munster from Madrid: Sunday 10 January meeting point near Sol</h1>
+      <p class="small">Guide · 28 December 2026 · thirteen days to kick-off</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        Sunday <strong>10 January 2027</strong> is Munster’s Champions Cup afternoon in Madrid: <strong>{munster.en}</strong> at <strong>{munster.timeMadrid}</strong> Madrid time, <strong>LIVE on our big screens</strong> at Dubliners, {SITE.address}, <strong>less than a minute from Puerta del Sol</strong>.
+      </p>
+
+      <h2>Kick-off in Madrid time</h2>
+      <ul data-ends-at={CHAMPIONS_CUP_R3_ENDS_AT}>
+        <li>
+          <strong>{munster.timeMadrid}</strong> — {munster.en} ({munster.venueEn})
+        </li>
+      </ul>
+      <p>
+        Times checked 28 December 2026 on epcrugby.com: Munster match 293352 (
+        <a href={CHAMPIONS_CUP_R3_MUNSTER_URL} rel="noopener noreferrer" target="_blank">Munster fixtures</a>
+        ). EPCR lists Sunday 10 January 2027 at 15:15 UTC (<code>2027-01-10T15:15:00Z</code>) at Stade Chaban-Delmas, Bordeaux. In January that is <strong>16:15</strong> in Madrid (CET). The figure we highlight is always Madrid.
+      </p>
+      <p>
+        Dubliners shows the match <strong>LIVE on our big screens</strong>. Weekend hub:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_GUIDE_EN)}>Champions Cup Round 3 — Leinster and Munster near Sol</a>.
+      </p>
+
+      <h2>The same weekend: Leinster on Saturday</h2>
+      <p>
+        Round 3 is two Irish provincial ties. Before Munster on Sunday, <strong>{leinster.en}</strong> is <strong>{leinster.dayEn}</strong> at <strong>{leinster.timeMadrid}</strong> Madrid time ({leinster.venueEn}) — also <strong>LIVE on our big screens</strong>. Saturday plan:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_LEINSTER_PAU_EN)}>Leinster v Pau meeting point on Saturday 9 January</a>.
+      </p>
+
+      <h2>Meeting point for Munster and Irish fans near Sol</h2>
+      <p>
+        If you follow Munster from Madrid — living here, on Erasmus, or in town for the weekend — Dubliners is the meeting point Irish fans use in the centre for this Champions Cup afternoon: English at the bar, the match <strong>LIVE on our big screens</strong>, and Bordeaux supporters welcome in the same room. Tell your group to meet at the green neon at number 7. Sunday hours are {sun.opens}–{sun.closes}.
+      </p>
+      <p>
+        More Irish rugby in Madrid:{' '}
+        <a href={withBase('/ireland-rugby-madrid/')}>Ireland rugby in Madrid</a>.
+      </p>
+
+      <h2>How to get here from Sol</h2>
+      <p>
+        Metro <strong>Sol</strong> (lines 1, 2 and 3), Metro Sevilla (line 2) or Cercanías Sol. Dubliners is <strong>less than a minute from Sol</strong>. Open the walking route with <a href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Burdeos–Munster el domingo: punto de encuentro junto a Sol</a>.</p>
+      <p class="small" data-ends-at={CHAMPIONS_CUP_R3_ENDS_AT}>Dubliners is an independent pub, not affiliated with EPCR or the clubs.</p>
+    </div>
+  </section>
+</BaseLayout>

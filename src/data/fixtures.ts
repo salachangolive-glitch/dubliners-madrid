@@ -207,6 +207,8 @@
  *   NFL Christmas / Boxing Day hubs stay indexable. No new article (Boxing Day 26 + NFL 25 guides live). Redeploy AGENDA_NOW Sat 26 08:00.
  * - 27 Dec (daily 08:00): hideFromAgenda all played Sat 26 Boxing Day (Premier + Bengals–Colts); drop Hull home PIN.
  *   Boxing Day hub stays indexable. Sun 27 Premier/NFL on board. No new article (lookalike). Redeploy AGENDA_NOW Sun 27 08:00.
+ * - 28 Dec (daily 08:00): hideFromAgenda all played Sun 27 (Premier inc. Palace–Arsenal + NFL Titans/Raiders, 49ers–Chiefs).
+ *   Drop Mon 21–Sun 27 week-summary blocks at build. No new article (lookalike; MW18/Tue agenda + hubs live). Redeploy AGENDA_NOW Mon 28 08:00.
  * - 25 Dec (T−20): EuroLeague RM–Anadolu Efes Thu 14 Jan 2027 20:45 →
  *   /anadolu-efes-fans-madrid/ (EN only). Rechecked 24–25 Dec 2026: api-live.euroleague.net
  *   game E2026_224, confirmedHour=true; movistararena.es/programacion/ 14 ENE 2027 20:45h.
@@ -1726,6 +1728,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Coventry City vs Chelsea',
     madridTime: '15:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1736,6 +1739,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Manchester United vs Nottingham Forest',
     madridTime: '17:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1746,6 +1750,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Crystal Palace vs Arsenal',
     madridTime: '20:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1756,6 +1761,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Titans vs Raiders',
     madridTime: '22:05',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1766,6 +1772,7 @@ export const FIXTURES: Fixture[] = [
     teams: '49ers vs Chiefs',
     madridTime: '22:25',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },

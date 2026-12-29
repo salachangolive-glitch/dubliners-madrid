@@ -209,6 +209,8 @@
  *   Boxing Day hub stays indexable. Sun 27 Premier/NFL on board. No new article (lookalike). Redeploy AGENDA_NOW Sun 27 08:00.
  * - 28 Dec (daily 08:00): hideFromAgenda all played Sun 27 (Premier inc. Palace–Arsenal + NFL Titans/Raiders, 49ers–Chiefs).
  *   Drop Mon 21–Sun 27 week-summary blocks at build. No new article (lookalike; MW18/Tue agenda + hubs live). Redeploy AGENDA_NOW Mon 28 08:00.
+ * - 29 Dec (daily 08:00): Sun 27 rows already hideFromAgenda (28 Dec daily). No Mon 28 board fixtures; no Giants–Lions row on the board.
+ *   Everton–Man City Tue 29 21:15 stays until finished. No new article (lookalike: MW18 hub, Dubai, Bordeaux R3). Redeploy AGENDA_NOW Tue 29 08:00.
  * - 25 Dec (T−20): EuroLeague RM–Anadolu Efes Thu 14 Jan 2027 20:45 →
  *   /anadolu-efes-fans-madrid/ (EN only). Rechecked 24–25 Dec 2026: api-live.euroleague.net
  *   game E2026_224, confirmedHour=true; movistararena.es/programacion/ 14 ENE 2027 20:45h.

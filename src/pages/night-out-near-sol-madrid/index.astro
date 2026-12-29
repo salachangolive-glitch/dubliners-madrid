@@ -34,14 +34,34 @@ const faqLd = {
         "@type": "Answer",
         "text": "Confirmed matches and kick-off times (Madrid time) are listed on What’s On."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Dubliners an Irish pub near Sol?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Dubliners is an English-speaking Irish pub at Calle de Espoz y Mina 7, a meeting point less than a minute from Puerta del Sol, open until 02:00 (02:30 Friday and Saturday)."
+      }
     }
   ]
 };
-const title = "Night Out near Sol, Madrid | Late Irish Pub until 02:30 — Dubliners";
-const description = "Things to do at night near Puerta del Sol: English-speaking Irish pub at Calle de Espoz y Mina 7, open until 02:00 (02:30 Fri–Sat), kitchen, live sport on What’s On.";
+const title = "Night out near Sol | Irish pub until 02:30 — Dubliners";
+const description =
+  "Irish pub near Sol at Espoz y Mina 7, less than a minute from Puerta del Sol. Open until 02:00 (02:30 Fri–Sat), kitchen, live sport on What’s On.";
+const barLdDescription =
+  'Irish pub at Calle de Espoz y Mina 7, less than a minute from Puerta del Sol. English at the bar, open until 02:00 (02:30 Friday and Saturday), live sport when listed.';
 ---
 
-<BaseLayout title={title} description={description} path={PATH} hreflang={{ en: PATH, es: PATH_ES }} ogImage="/images/facade.jpg">
+<BaseLayout
+  title={title}
+  description={description}
+  path={PATH}
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/facade.jpg"
+  jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['Irish pub']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
+>
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Night out near Sol" schema />
@@ -50,6 +70,7 @@ const description = "Things to do at night near Puerta del Sol: English-speaking
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">GET DIRECTIONS</a>
         <a class="btn btn-secondary" href={withBase('/whats-on/')}>What’s On</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
       </div>
     </div>
   </section>
@@ -57,7 +78,7 @@ const description = "Things to do at night near Puerta del Sol: English-speaking
     <div class="container prose">
       <h2>Address & hours</h2>
       <p>
-        <strong>{SITE.address}, {SITE.postal} {SITE.city}</strong> — a short walk from Puerta del Sol.
+        <strong>{SITE.address}, {SITE.postal} {SITE.city}</strong> — less than a minute from Puerta del Sol.
         Monday to Thursday and Sunday 12:00–02:00; Friday and Saturday 12:00–02:30.
       </p>
       <h2>Kitchen & pub food</h2>
@@ -65,7 +86,7 @@ const description = "Things to do at night near Puerta del Sol: English-speaking
         Rice dishes, tapas, burgers, pizza and more — see the <a href={withBase('/menu/')}>food & drinks menu</a> with prices.
       </p>
       <h2>Match nights</h2>
-      <p>Live football and more on DAZN, Movistar and Premier Sports. Confirmed kick-offs (Madrid time) are listed only on <a href={withBase('/whats-on/')}>What’s On</a>.</p>
+      <p>Live sport on a big screen when listed. Confirmed kick-offs (Madrid time) stay on <a href={withBase('/whats-on/')}>What’s On</a>.</p>
       <h2>Wednesday: €1 shots</h2>
       <p>Every Wednesday the pub runs its €1 shots promo — see <a href={withBase('/wednesday-1-euro-shots-madrid/')}>Wednesday €1 shots</a>.</p>
       <h2>Movistar Arena nights</h2>
@@ -83,6 +104,9 @@ const description = "Things to do at night near Puerta del Sol: English-speaking
               { href: '/visit/', label: 'Map & directions' },
               { href: '/menu/', label: 'Food & drinks menu' },
               { href: '/whats-on/', label: 'What’s On' },
+              { href: '/irish-pub-near-plaza-mayor/', label: 'Irish bar Madrid', note: 'Near Plaza Mayor & Sol' },
+              { href: '/sports-bar-madrid/', label: 'Sports bar Sol Madrid' },
+              { href: '/nfl-madrid/', label: 'NFL bar Madrid' },
               { href: '/st-patricks-day-wednesday-17-march-2027-sol/', label: "St Patrick's Day 17 Mar 2027" },
               { href: '/international-students-pub-madrid/', label: 'Erasmus & international students' },
             ],
@@ -97,6 +121,8 @@ const description = "Things to do at night near Puerta del Sol: English-speaking
         <dd>Yes, Dubliners is an English-speaking Irish pub.</dd>
         <dt><strong>Where are confirmed matches listed?</strong></dt>
         <dd>Confirmed matches and kick-off times (Madrid time) are listed on What’s On.</dd>
+        <dt><strong>Is Dubliners an Irish pub near Sol?</strong></dt>
+        <dd>Yes. Dubliners is an English-speaking Irish pub at Calle de Espoz y Mina 7, a meeting point less than a minute from Puerta del Sol.</dd>
       </dl>
       <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
     </div>

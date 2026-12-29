@@ -12,11 +12,11 @@ import NochebuenaHoursNote from '../../components/NochebuenaHoursNote.astro';
 
 const fanWeekend = isFanWeekendLive();
 
-const title = 'Visit Dubliners | Irish bar & sports bar near Puerta del Sol';
+const title = 'Visit Dubliners | Irish bar Madrid near Puerta del Sol';
 const description =
-  `Irish bar in Madrid on Espoz y Mina 7, just off Puerta del Sol. Metro Sol (L1, L2, L3) or Sevilla (L2). Hours ${hoursSummary('en', '; ')}.`;
+  'Irish bar Madrid at Espoz y Mina 7, less than a minute from Puerta del Sol. Metro Sol or Sevilla. Open from 12:00.';
 const barLdDescription =
-  'Irish bar in Madrid just off Puerta del Sol, at Calle de Espoz y Mina 7. Metro Sol (L1, L2, L3) or Sevilla (L2); look for the green neon.';
+  'Irish bar Madrid at Calle de Espoz y Mina 7, less than a minute from Puerta del Sol. Metro Sol (L1, L2, L3) or Sevilla (L2); look for the green neon.';
 ---
 
 <BaseLayout
@@ -34,7 +34,7 @@ const barLdDescription =
         <Breadcrumb current="Visit" />
         <h1>Find us near Puerta del Sol</h1>
         <p class="lead">
-          Indoor Irish pub and sports bar on Espoz y Mina 7 — just off Puerta del Sol.
+          Indoor Irish pub and sports bar on Espoz y Mina 7 — less than a minute from Puerta del Sol.
           Metro Sol (L1, L2, L3) or Sevilla (L2); look for the green Dubliners neon.
           An Irish bar in Madrid a short walk from the square.
         </p>
@@ -90,7 +90,7 @@ const barLdDescription =
       <h2>Getting here from Sol</h2>
       <ul>
         <li><strong>Landmark:</strong> Puerta del Sol — we’re on Calle de Espoz y Mina, just off the plaza toward Carrera de San Jerónimo / Sevilla</li>
-        <li><strong>Walk:</strong> a short walk from Puerta del Sol / kilometre-zero</li>
+        <li><strong>Walk:</strong> less than a minute from Puerta del Sol / kilometre-zero</li>
         <li><strong>Metro:</strong> Sol (L1, L2, L3) or Sevilla (L2) — both a short street-level walk</li>
         <li>Indoor pub</li>
       </ul>
@@ -122,6 +122,12 @@ const barLdDescription =
         <img class="hero-photo landscape" src={withBase('/images/window-display-2.jpg')} alt="Jameson crate and antiques in the Dubliners window" width="1600" height="902" loading="lazy" />
       </picture>
 
+      <h2>Irish bar Madrid near Sol</h2>
+      <p>
+        This door is an Irish bar in Madrid and a meeting point less than a minute from Puerta del Sol.
+        Same room as the <a href={withBase('/irish-pub-near-plaza-mayor/')}>Irish bar Madrid near Plaza Mayor</a> page.
+      </p>
+
       <h2>Useful links</h2>
       <ul>
         {fanWeekend && (
@@ -131,7 +137,7 @@ const barLdDescription =
             <li><a href={withBase('/four-corner-opens-sunday-1400/')}>Four Corner is open from 14:00 · sports screens</a></li>
           </>
         )}
-        <li><a href={withBase('/whats-on/')}>What’s on — tonight’s fixtures</a></li>
+        <li><a href={withBase('/whats-on/')}>What’s On — named fixtures</a></li>
         <li><a href={withBase('/sports-bar-madrid/')}>Sports bar Sol Madrid</a></li>
         <li><a href={withBase('/nfl-madrid/')}>NFL bar Madrid</a></li>
         <li><a href={withBase('/premier-league-pub-madrid/')}>Premier League pub Madrid</a></li>

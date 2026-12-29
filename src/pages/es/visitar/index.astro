@@ -13,11 +13,11 @@ import NochebuenaHoursNote from '../../../components/NochebuenaHoursNote.astro';
 
 const fanWeekend = isFanWeekendLive();
 
-const title = 'Visitar Dubliners | Bar irlandés y bar deportivo cerca de Puerta del Sol';
+const title = 'Visitar Dubliners | Bar irlandés Madrid cerca de Sol';
 const description =
-  `Bar irlandés en Madrid en Espoz y Mina 7, junto a Puerta del Sol. Metro Sol (L1, L2, L3) o Sevilla (L2). Horario ${hoursSummary('es', '; ').replace(/^L/, 'l').replace('; V', '; v')}.`;
+  'Bar irlandés Madrid en Espoz y Mina 7, a menos de un minuto de la Puerta del Sol. Metro Sol o Sevilla. Abierto desde las 12:00.';
 const barLdDescription =
-  'Bar irlandés en Madrid junto a Puerta del Sol, en Calle de Espoz y Mina 7. Metro Sol (L1, L2, L3) o Sevilla (L2); busca el neón verde.';
+  'Bar irlandés Madrid en Calle de Espoz y Mina 7, a menos de un minuto de la Puerta del Sol. Metro Sol (L1, L2, L3) o Sevilla (L2); busca el neón verde.';
 ---
 
 <BaseLayout
@@ -36,7 +36,7 @@ const barLdDescription =
         <Breadcrumb current="Visitar" lang="es" />
         <h1>Cómo llegar desde Puerta del Sol</h1>
         <p class="lead">
-          Pub irlandés y bar deportivo en Espoz y Mina 7 — junto a Puerta del Sol.
+          Pub irlandés y bar deportivo en Espoz y Mina 7 — a menos de un minuto de la Puerta del Sol.
           Metro Sol (L1, L2, L3) o Sevilla (L2); busca el neón verde de Dubliners.
           Un bar irlandés en Madrid a un paseo de la plaza.
         </p>
@@ -92,7 +92,7 @@ const barLdDescription =
       <h2>Cómo llegar desde Sol</h2>
       <ul>
         <li><strong>Referencia:</strong> Puerta del Sol — estamos en Calle de Espoz y Mina, saliendo de la plaza hacia Carrera de San Jerónimo / Sevilla</li>
-        <li><strong>A pie:</strong> a un paseo corto del kilómetro cero / Puerta del Sol</li>
+        <li><strong>A pie:</strong> a menos de un minuto de la Puerta del Sol / kilómetro cero</li>
         <li><strong>Metro:</strong> Sol (L1, L2, L3) o Sevilla (L2) — ambos a un paseo corto</li>
         <li>Pub en sala</li>
       </ul>
@@ -124,6 +124,12 @@ const barLdDescription =
         <img class="hero-photo landscape" src={withBase('/images/window-display-2.jpg')} alt="Caja de Jameson y antigüedades en el escaparate de Dubliners" width="1600" height="902" loading="lazy" />
       </picture>
 
+      <h2>Bar irlandés Madrid junto a Sol</h2>
+      <p>
+        Esta puerta es un bar irlandés en Madrid y un punto de encuentro a menos de un minuto de la Puerta del Sol.
+        La misma sala que la página de <a href={withBase('/es/pub-irlandes-plaza-mayor/')}>bar irlandés Madrid cerca de Plaza Mayor</a>.
+      </p>
+
       <h2>Enlaces útiles</h2>
       <ul>
         {fanWeekend && (
@@ -133,7 +139,7 @@ const barLdDescription =
             <li><a href={withBase('/es/four-corner-abre-domingo-1400/')}>Four Corner está abierto desde las 14:00 · pantallas de deporte</a></li>
           </>
         )}
-        <li><a href={withBase('/es/partidos/')}>Partidos — agenda de hoy</a></li>
+        <li><a href={withBase('/es/partidos/')}>Partidos — listados con nombre</a></li>
         <li><a href={withBase('/es/bar-deportivo-madrid/')}>Bar deportivo Sol Madrid</a></li>
         <li><a href={withBase('/es/nfl-madrid/')}>Bar NFL Madrid</a></li>
         <li><a href={withBase('/es/premier-league-pub-madrid/')}>Pub Premier League Madrid</a></li>

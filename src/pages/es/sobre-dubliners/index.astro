@@ -5,9 +5,9 @@ import { SITE, withBase } from '../../../site';
 
 const title = 'La historia detrás de Dubliners | Bar irlandés junto a Sol';
 const description =
-  'Dubliners ocupa la antigua sastrería Barragán (desde 1885) junto a Puerta del Sol. Bar irlandés en Madrid con NFL, rugby y deporte en pantalla.';
+  'Dubliners ocupa la sastrería Barragán (1885), a menos de un minuto de la Puerta del Sol. Bar irlandés en Madrid con NFL y deporte en pantalla.';
 const barLdDescription =
-  'Bar irlandés en Madrid en la antigua sastrería Barragán (1885), junto a Puerta del Sol, con su techo pintado original. Calle de Espoz y Mina 7.';
+  'Bar irlandés en Madrid en la antigua sastrería Barragán (1885), a menos de un minuto de la Puerta del Sol, con su techo pintado original. Calle de Espoz y Mina 7.';
 ---
 
 <BaseLayout
@@ -17,14 +17,15 @@ const barLdDescription =
   lang="es"
   ogImage="/images/mural-hero.jpg"
   jsonLdDescription={barLdDescription}
-  jsonLdExtraAlternateNames={['Bar irlandés en Madrid']}
+  jsonLdExtraAlternateNames={['Bar irlandés en Madrid', 'Pub irlandés']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
 >
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Sobre Dubliners" lang="es" />
       <h1>La historia detrás de Dubliners</h1>
       <p class="lead">
-        Dubliners es un pub irlandés junto a Puerta del Sol, en un local histórico que conserva parte de su carácter original.
+        Dubliners es un pub irlandés a menos de un minuto de la Puerta del Sol, en un local histórico que conserva parte de su carácter original.
       </p>
     </div>
   </section>
@@ -66,9 +67,15 @@ const barLdDescription =
 
       <h2>El local</h2>
       <p>
-        Desde la calle se ve el neón verde de Dubliners en la Calle de Espoz y Mina, a dos minutos de la Puerta del Sol.
+        Desde la calle se ve el neón verde de Dubliners en la Calle de Espoz y Mina, a menos de un minuto de la Puerta del Sol.
         Dentro, la sala mantiene la estructura de la antigua sastrería: el techo pintado es el mismo que veían los clientes de Barragán.
         Ha cambiado lo que pasa debajo, no el techo.
+      </p>
+
+      <h2>Un pub irlandés junto a Puerta del Sol</h2>
+      <p>
+        Dubliners es un pub irlandés en Calle de Espoz y Mina 7 — un punto de encuentro a menos de un minuto de la Puerta del Sol.
+        La misma puerta que la página de <a href={withBase('/es/pub-irlandes-plaza-mayor/')}>bar irlandés Madrid cerca de Plaza Mayor</a>.
       </p>
 
       <h2>Dubliners hoy</h2>

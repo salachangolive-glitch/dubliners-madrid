@@ -8,6 +8,7 @@ import {
   isPastEventJsonLdAllowlisted,
   isStaleEventScheduled,
   looksChronicled,
+  shouldShowChronicleChrome,
   THREE_HOURS_MS,
 } from './lib/past-event-jsonld.mjs';
 
@@ -102,6 +103,11 @@ describe('allowlist + titles', () => {
       assert.equal(isPastEventJsonLdAllowlisted(p), false, p);
     }
     assert.equal(isPastEventJsonLdAllowlisted('/chelsea-liverpool-saturday-lunchtime-sol-5-december/'), false);
+  });
+  it('shows chronicle chrome on allowlisted fan pages when past (T07)', () => {
+    assert.equal(shouldShowChronicleChrome('/psv-fans-madrid/', true), true);
+    assert.equal(shouldShowChronicleChrome('/zalgiris-fans-madrid/', true), true);
+    assert.equal(displayTitleIfPast('PSV Fans | Dubliners', 'en', true, '/psv-fans-madrid/'), 'Played: PSV Fans | Dubliners');
   });
   it('prefixes title unless already chronicle', () => {
     assert.equal(

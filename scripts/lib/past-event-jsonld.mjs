@@ -104,7 +104,6 @@ export function looksChronicled(title) {
 
 export function shouldShowChronicleChrome(pathname, hadPastEvent) {
   if (!hadPastEvent) return false;
-  if (isPastEventJsonLdAllowlisted(pathname)) return false;
   if (isAgendaHubPath(pathname)) return false;
   return true;
 }

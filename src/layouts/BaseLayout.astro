@@ -12,6 +12,7 @@ import { SITE, absUrl, withBase } from '../site';
 import { openingHoursJsonLd } from '../data/hours';
 import { type Lang, detectLang, hreflangFor, t, normalizePath } from '../i18n';
 import { buildNow } from '../data/fixtures';
+import { isEventGuideScreeningPast } from '../../scripts/lib/event-guide-screenings.mjs';
 import {
   displayTitleIfPast,
   extraJsonLdHadPastEvent,
@@ -78,7 +79,9 @@ const EXPIRY_SCRIPT_HIDE_PHONE_PATHS = new Set([
   '/es/diciembre-mercadillo-navidad-plaza-mayor-pinta-junto-sol/',
 ]);
 const agendaNow = buildNow();
-const hadPastEvent = extraJsonLdHadPastEvent(extraJsonLdIncoming, agendaNow);
+const guideScreeningPast = isEventGuideScreeningPast(pathNorm, agendaNow);
+const jsonLdPast = extraJsonLdHadPastEvent(extraJsonLdIncoming, agendaNow);
+const hadPastEvent = jsonLdPast || guideScreeningPast;
 const extraJsonLdList = filterLiveExtraJsonLd(extraJsonLdIncoming, agendaNow, pathNorm);
 const showChronicleChrome = shouldShowChronicleChrome(pathNorm, hadPastEvent);
 const lang: Lang = langProp || detectLang(pathNorm);

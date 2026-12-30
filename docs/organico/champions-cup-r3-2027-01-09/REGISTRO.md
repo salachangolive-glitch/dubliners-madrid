@@ -10,6 +10,8 @@ Hora en Europa/Madrid. Hub EN + ES (T−18 / T−19). No se borra ni desindexa l
 | 2026-12-26 | T−14 | Misma pieza — punto de encuentro Leinster–Pau el sábado 9 ene | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/leinster-pau-sabado-punto-de-encuentro/ | `7ce76018` |
 | 2026-12-28 | T−12 | Bordeaux v Munster from Madrid: Sunday meeting point near Sol for Irish fans | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/bordeaux-munster-sunday-meeting-point/ | `d0bd7141` (merge `bc1ca6c4`, PR [#289](https://github.com/salachangolive-glitch/dubliners-madrid/pull/289), gh-pages `9b724689`) |
 | 2026-12-28 | T−12 | Misma pieza — punto de encuentro Burdeos–Munster el domingo 10 ene | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/burdeos-munster-domingo-punto-de-encuentro/ | `d0bd7141` |
+| 2026-12-30 | T−10 | Irish rugby weekend 9–10 January near Sol: Leinster Saturday, Munster Sunday | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/rugby-weekend-9-10-january-sol/ | (commit/PR al merge) |
+| 2026-12-30 | T−10 | Misma pieza — guía del fin de semana de rugby 9–10 ene (sábado + domingo) | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/fin-de-semana-rugby-9-10-enero-sol/ | (commit/PR al merge) |
 
 Temas/slugs ya usados (no repetir):
 
@@ -19,6 +21,17 @@ Temas/slugs ya usados (no repetir):
 - leinster-pau-sabado-punto-de-encuentro
 - bordeaux-munster-sunday-meeting-point
 - burdeos-munster-domingo-punto-de-encuentro
+- rugby-weekend-9-10-january-sol
+- fin-de-semana-rugby-9-10-enero-sol
+
+## Ficha verificada · 30 dic 2026 (T−10)
+
+HTML crudo epcrugby.com (no el Markdown US Eastern):
+
+- **Sábado 9 de enero de 2027, 18:30 hora de Madrid** — Leinster Rugby vs Section Paloise (Pau), Laya Arena (Dublín). Match 293342, `datetime="2027-01-09T17:30:00.000Z"`, HTML «Sat, 9 Jan 2027 - 17:30». https://www.epcrugby.com/champions-cup/clubs/leinster/fixtures-results
+- **Domingo 10 de enero de 2027, 16:15 hora de Madrid** — Union Bordeaux Bègles vs Munster Rugby, Stade Chaban-Delmas (Burdeos). Match 293352, `datetime="2027-01-10T15:15:00.000Z"`, HTML «Sun, 10 Jan 2027 - 15:15». https://www.epcrugby.com/champions-cup/clubs/munster-rugby/fixtures-results
+
+Sin cambio respecto a T−12 / T−14 / T−18.
 
 ## Ficha verificada · 22 dic 2026 (T−18 / T−19)
 

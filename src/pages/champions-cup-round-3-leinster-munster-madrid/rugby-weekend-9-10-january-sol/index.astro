@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import { dublinersOrganizer, dublinersPubLocation } from '../../../data/schema-event';
+import {
+  CHAMPIONS_CUP_R3_GUIDE_EN,
+  CHAMPIONS_CUP_R3_LEINSTER_PAU_EN,
+  CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_EN,
+  CHAMPIONS_CUP_R3_WEEKEND_EN,
+  CHAMPIONS_CUP_R3_WEEKEND_ES,
+  CHAMPIONS_CUP_R3_MAPS_DIR,
+  CHAMPIONS_CUP_R3_MATCHES,
+  CHAMPIONS_CUP_R3_LEINSTER_URL,
+  CHAMPIONS_CUP_R3_MUNSTER_URL,
+  CHAMPIONS_CUP_R3_ENDS_AT,
+} from '../../../data/champions-cup-r3-2027';
+
+const PATH = CHAMPIONS_CUP_R3_WEEKEND_EN;
+const PATH_ES = CHAMPIONS_CUP_R3_WEEKEND_ES;
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+const leinster = CHAMPIONS_CUP_R3_MATCHES[0]!;
+const munster = CHAMPIONS_CUP_R3_MATCHES[1]!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Irish rugby weekend 9–10 January near Sol: Leinster Saturday, Munster Sunday',
+  datePublished: '2026-12-30',
+  inLanguage: 'en',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+
+const sportsEventsLd = CHAMPIONS_CUP_R3_MATCHES.map((m) => ({
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: `${m.en} — Champions Cup Round 3 (screening at Dubliners Madrid)`,
+  description: `${m.en} (Champions Cup Round 3) LIVE on our big screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, less than a minute from Puerta del Sol, Madrid.`,
+  inLanguage: 'en',
+  startDate: m.startDate,
+  endDate: m.endDate,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: dublinersPubLocation({ hasMap: CHAMPIONS_CUP_R3_MAPS_DIR }),
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: m.homeEn },
+  awayTeam: { '@type': 'SportsTeam', name: m.awayEn },
+  url: absUrl(PATH),
+}));
+---
+
+<BaseLayout
+  title={'Irish rugby weekend 9–10 Jan: Leinster 18:30, Munster 16:15 | Dubliners'}
+  description={`Leinster v Pau Saturday 9 January 18:30 and Bordeaux v Munster Sunday 10 January 16:15 Madrid time, LIVE on our big screens at Dubliners, less than a minute from Sol — weekend meeting point for Irish rugby.`}
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH, es: PATH_ES }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={[articleLd, ...sportsEventsLd]}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Irish rugby weekend 9–10 January'} schema />
+      <h1>Irish rugby weekend from Madrid: 9–10 January near Sol</h1>
+      <p class="small">Guide · 30 December 2026 · ten days to kick-off</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        Champions Cup Round 3 is a <strong>two-day weekend</strong> of Irish provincial rugby if you follow it from Madrid: Saturday for Leinster, Sunday for Munster, same door. Both matches are <strong>LIVE on our big screens</strong> at Dubliners, {SITE.address}, <strong>less than a minute from Sol</strong>.
+      </p>
+
+      <h2>The weekend in Madrid time</h2>
+      <ul data-ends-at={CHAMPIONS_CUP_R3_ENDS_AT}>
+        <li>
+          <strong>{leinster.dayEn}, {leinster.timeMadrid}</strong> — {leinster.en} ({leinster.venueEn})
+        </li>
+        <li>
+          <strong>{munster.dayEn}, {munster.timeMadrid}</strong> — {munster.en} ({munster.venueEn})
+        </li>
+      </ul>
+      <p>
+        Times checked 30 December 2026 on epcrugby.com: Leinster match 293342 (
+        <a href={CHAMPIONS_CUP_R3_LEINSTER_URL} rel="noopener noreferrer" target="_blank">Leinster fixtures</a>
+        ) and Munster match 293352 (
+        <a href={CHAMPIONS_CUP_R3_MUNSTER_URL} rel="noopener noreferrer" target="_blank">Munster fixtures</a>
+        ). Kick-off at Laya Arena is 17:30 local; at Stade Chaban-Delmas, 15:15 UTC. In January that is <strong>18:30</strong> and <strong>16:15</strong> in Madrid (CET). The figure we highlight is always Madrid.
+      </p>
+      <p>
+        Event hub:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_GUIDE_EN)}>Champions Cup Round 3 — Leinster and Munster near Sol</a>.
+      </p>
+
+      <h2>Saturday: Leinster, then Sunday: Munster</h2>
+      <p>
+        Saturday hours are {sat.opens}–{sat.closes}. Come for <strong>{leinster.en}</strong> at <strong>{leinster.timeMadrid}</strong> — <strong>LIVE on our big screens</strong>. Saturday plan:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_LEINSTER_PAU_EN)}>Leinster v Pau meeting point on Saturday 9 January</a>.
+      </p>
+      <p>
+        Sunday hours are {sun.opens}–{sun.closes}. Come back for <strong>{munster.en}</strong> at <strong>{munster.timeMadrid}</strong> — also <strong>LIVE on our big screens</strong>. Sunday plan:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_EN)}>Bordeaux v Munster meeting point on Sunday 10 January</a>.
+      </p>
+
+      <h2>One meeting point for the whole weekend</h2>
+      <p>
+        If you follow Irish rugby from Madrid — living here, on Erasmus, or in town for both days — Dubliners is the meeting point beside Sol: English at the bar, both ties <strong>LIVE on our big screens</strong>, and Pau or Bordeaux supporters welcome in the same room. Tell your group to meet at the green neon at number 7 on Saturday, Sunday, or both.
+      </p>
+      <p>
+        More Irish rugby in Madrid:{' '}
+        <a href={withBase('/ireland-rugby-madrid/')}>Ireland rugby in Madrid</a>.
+      </p>
+
+      <h2>How to get here from Sol</h2>
+      <p>
+        Metro <strong>Sol</strong> (lines 1, 2 and 3), Metro Sevilla (line 2) or Cercanías Sol. Dubliners is <strong>less than a minute from Sol</strong>. Open the walking route with <a href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Get directions</a>
+        <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+      </div>
+
+      <p>En español: <a href={withBase(PATH_ES)} hreflang="es">Fin de semana de rugby 9–10 de enero junto a Sol</a>.</p>
+      <p class="small" data-ends-at={CHAMPIONS_CUP_R3_ENDS_AT}>Dubliners is an independent pub, not affiliated with EPCR or the clubs.</p>
+    </div>
+  </section>
+</BaseLayout>

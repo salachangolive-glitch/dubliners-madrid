@@ -211,6 +211,9 @@
  *   Drop Mon 21–Sun 27 week-summary blocks at build. No new article (lookalike; MW18/Tue agenda + hubs live). Redeploy AGENDA_NOW Mon 28 08:00.
  * - 29 Dec (daily 08:00): Sun 27 rows already hideFromAgenda (28 Dec daily). No Mon 28 board fixtures; no Giants–Lions row on the board.
  *   Everton–Man City Tue 29 21:15 stays until finished. No new article (lookalike: MW18 hub, Dubai, Bordeaux R3). Redeploy AGENDA_NOW Tue 29 08:00.
+ * - 30 Dec (daily 08:00): hideFromAgenda all played Tue 29 (MW18: Hull–Leeds, Spurs–Brighton, Everton–Man City + RM–Dubai Basketball).
+ *   EN+ES home: no Everton–City banner/video/card (72h block + fixture cards); Dubai LinkHub off agenda. MW18 hub + Dubai guide stay indexable.
+ *   Wed 30 MW18 slate on board. No new article (lookalike). Redeploy AGENDA_NOW Wed 30 08:00.
  * - 25 Dec (T−20): EuroLeague RM–Anadolu Efes Thu 14 Jan 2027 20:45 →
  *   /anadolu-efes-fans-madrid/ (EN only). Rechecked 24–25 Dec 2026: api-live.euroleague.net
  *   game E2026_224, confirmedHour=true; movistararena.es/programacion/ 14 ENE 2027 20:45h.
@@ -1788,6 +1791,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Hull City vs Leeds',
     madridTime: '20:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
     link: {
@@ -1804,6 +1808,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Tottenham vs Brighton',
     madridTime: '20:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1814,6 +1819,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Everton vs Manchester City',
     madridTime: '21:15',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -2305,6 +2311,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Real Madrid vs Dubai Basketball',
     madridTime: '21:00',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'EuroLeague basketball, 21:00 Madrid, Movistar Arena. LIVE on our screens at Dubliners; meeting point near Puerta del Sol.',
     noteEs: 'Baloncesto EuroLeague, 21:00 Madrid, Movistar Arena. En directo en nuestras pantallas en Dubliners; punto de encuentro junto a Sol.',
     link: {

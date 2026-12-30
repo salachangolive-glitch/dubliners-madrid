@@ -6,6 +6,8 @@
  * - match 293352 Union Bordeaux Bègles v Munster Rugby, Pool 3, Stade Chaban-Delmas,
  *   datetime 2027-01-10T15:15:00.000Z → 16:15 Madrid (same Z→CET conversion as Round 2).
  * Both matches LIVE on our big screens at Dubliners (owner brief 22 Dec 2026).
+ * Rechecked 30 December 2026 (T−10): same datetimes (293342 17:30Z → 18:30 Madrid;
+ * 293352 15:15Z → 16:15 Madrid). HTML «Sat, 9 Jan 2027 - 17:30» / «Sun, 10 Jan 2027 - 15:15».
  */
 
 export const CHAMPIONS_CUP_R3_GUIDE_EN = '/champions-cup-round-3-leinster-munster-madrid/';
@@ -22,6 +24,12 @@ export const CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_EN =
   '/champions-cup-round-3-leinster-munster-madrid/bordeaux-munster-sunday-meeting-point/';
 export const CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_ES =
   '/es/champions-cup-ronda-3-leinster-munster-madrid/burdeos-munster-domingo-punto-de-encuentro/';
+
+/** T−10 reinforcement (30 Dec 2026): full weekend guide (Saturday + Sunday). */
+export const CHAMPIONS_CUP_R3_WEEKEND_EN =
+  '/champions-cup-round-3-leinster-munster-madrid/rugby-weekend-9-10-january-sol/';
+export const CHAMPIONS_CUP_R3_WEEKEND_ES =
+  '/es/champions-cup-ronda-3-leinster-munster-madrid/fin-de-semana-rugby-9-10-enero-sol/';
 
 /** Hide What’s On / Partidos / home cards after the Sunday match day. */
 export const CHAMPIONS_CUP_R3_UNTIL = '2027-01-10';

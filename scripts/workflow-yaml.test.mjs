@@ -55,3 +55,23 @@ describe('GitHub workflow YAML run scalars', () => {
     assert.equal(unquotedColonSpaceInRun(broken, 'x.yml').length, 1);
   });
 });
+
+describe('daily-gh-pages-madrid.yml schedules', () => {
+  const src = fs.readFileSync(path.join(WORKFLOW_DIR, 'daily-gh-pages-madrid.yml'), 'utf8');
+
+  it('keeps the existing 05:00 UTC cron and adds off-minute backups', () => {
+    assert.match(src, /cron:\s+'7 23 \* \* \*'/);
+    assert.match(src, /cron:\s+'0 5 \* \* \*'/);
+    assert.match(src, /cron:\s+'7 6 \* \* \*'/);
+  });
+
+  it('documents CEST from 28 Mar 2027', () => {
+    assert.match(src, /28 Mar 2027/);
+    assert.match(src, /CEST/);
+  });
+
+  it('queues overlapping deploys instead of cancelling them', () => {
+    assert.match(src, /group:\s+daily-gh-pages-madrid/);
+    assert.match(src, /cancel-in-progress:\s+false/);
+  });
+});

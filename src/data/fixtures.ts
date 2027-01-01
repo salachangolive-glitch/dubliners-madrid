@@ -214,6 +214,12 @@
  * - 30 Dec (daily 08:00): hideFromAgenda all played Tue 29 (MW18: Hull–Leeds, Spurs–Brighton, Everton–Man City + RM–Dubai Basketball).
  *   EN+ES home: no Everton–City banner/video/card (72h block + fixture cards); Dubai LinkHub off agenda. MW18 hub + Dubai guide stay indexable.
  *   Wed 30 MW18 slate on board. No new article (lookalike). Redeploy AGENDA_NOW Wed 30 08:00.
+ * - 31 Dec (daily 08:00): hideFromAgenda all played Wed 30 MW18 (Coventry–Brentford through Ipswich–Chelsea).
+ *   EN+ES home «Sports this week» + fixture cards off Wed 30 rows; /whats-on/ + /es/partidos/ refreshed.
+ *   MW18 hub stays indexable. NYE guide already on home — no second Nochevieja article. Redeploy AGENDA_NOW Thu 31 08:00.
+ * - 1 Jan (daily 08:00): Wed 30 rows stay hideFromAgenda on main (same as open PR #299; not merged). Leeds–Everton Fri 1 21:00
+ *   on EN+ES home and agenda; MW19–20 board through AGENDA_BOARD_THROUGH. NYE promo off listings → open PR #303 (not merged here).
+ *   No new article (lookalike: Leeds–Everton on agenda + NYE guides). Redeploy AGENDA_NOW Fri 1 08:00.
  * - 25 Dec (T−20): EuroLeague RM–Anadolu Efes Thu 14 Jan 2027 20:45 →
  *   /anadolu-efes-fans-madrid/ (EN only). Rechecked 24–25 Dec 2026: api-live.euroleague.net
  *   game E2026_224, confirmedHour=true; movistararena.es/programacion/ 14 ENE 2027 20:45h.
@@ -1839,6 +1845,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Coventry City vs Brentford',
     madridTime: '20:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
     link: {
@@ -1855,6 +1862,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Crystal Palace vs Bournemouth',
     madridTime: '20:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1865,6 +1873,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Fulham vs Arsenal',
     madridTime: '20:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1875,6 +1884,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Manchester United vs Sunderland',
     madridTime: '20:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1885,6 +1895,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Newcastle vs Nottingham Forest',
     madridTime: '20:30',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1895,6 +1906,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Aston Villa vs Liverpool',
     madridTime: '21:15',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },
@@ -1905,6 +1917,7 @@ export const FIXTURES: Fixture[] = [
     teams: 'Ipswich Town vs Chelsea',
     madridTime: '21:15',
     confirmedOnScreens: true,
+    hideFromAgenda: true,
     noteEn: 'LIVE on our screens.',
     noteEs: 'En directo en nuestras pantallas.',
   },

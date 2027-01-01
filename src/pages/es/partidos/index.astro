@@ -67,7 +67,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
       {todayKey >= '2026-12-28' && todayKey <= '2027-01-03' &&
         liveWeekSummaryMatches().length > 0 && (
         <div data-show-until="2027-01-03" data-week-summary="highlights" data-week-summary-join="dot">
-          <h2>Deporte en directo esta semana — lun 28 dic–dom 3 ene</h2>
+          <h2>Deporte en directo esta semana — vie 1–dom 3 ene</h2>
           <p>
             Todos los partidos listados se emiten en nuestras pantallas (hora de Madrid). Destacados:
             {' '}<WeekSummaryMatches id="highlights" lang="es" />.
@@ -199,7 +199,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
       {todayKey >= '2026-12-28' && todayKey <= '2027-01-03' &&
         liveWeekSummaryMatches().length > 0 && (
         <p data-show-until="2027-01-03" data-week-summary="summary" data-week-summary-join="and" data-week-summary-and="y">
-          Deporte en directo esta semana (lun 28 dic–dom 3 ene, hora de Madrid), en directo en nuestras pantallas: <WeekSummaryMatches id="summary" lang="es" />. Lista completa en la tabla de arriba.
+          Deporte en directo esta semana (vie 1–dom 3 ene, hora de Madrid), en directo en nuestras pantallas: <WeekSummaryMatches id="summary" lang="es" />. Lista completa en la tabla de arriba.
         </p>
       )}
       {todayKey <= '2026-11-01' && (
@@ -276,11 +276,9 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
             items: [
               { ...NOCHEBUENA_CARD_ES },
               {
-                href: '/es/planes-despues-luces-navidad-sol-diciembre/',
-                label: 'Tras luces Navidad Sol — planes diciembre',
-                note: 'Recorrido turístico — pub irlandés junto a Sol',
-                until: '2027-01-06',
-                endsAt: '2027-01-07T00:00:00+01:00',
+                href: '/es/desde-las-escaleras-del-prado-a-espoz-mina-7/',
+                label: 'Del Prado al Barrio de las Letras',
+                note: 'Paseo turístico hasta Espoz y Mina 7',
               },
               {
                 href: '/es/tardeo-copas-navidad-junto-sol/',
@@ -386,16 +384,14 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
               { href: '/es/estudiantes-internacionales/', label: 'Pub Erasmus Madrid' },
               { href: '/es/bienvenida-erasmus-madrid-enero-2027/', label: 'Bienvenida Erasmus Madrid — enero 2027', note: 'Punto de encuentro y deporte en directo junto a Sol' },
               {
-                href: '/es/diciembre-mercadillo-navidad-plaza-mayor-pinta-junto-sol/',
-                label: 'Mercadillo Navidad Plaza Mayor, pinta junto a Sol',
-                note: 'Recorrido diciembre — no paseo luces Sol',
+                href: '/es/paseo-palacio-real-opera-hasta-espoz-mina-7/',
+                label: 'Paseo por el Palacio Real y Ópera',
+                note: 'Paseo turístico por el centro de Madrid',
               },
               {
-                href: '/es/paseo-luces-navidad-sol-desde-21-nov/',
-                label: 'Paseo luces Navidad Sol',
-                note: 'Hasta el 6 de enero — vuelta junto a Sol, pinta interior',
-                until: '2027-01-06',
-                endsAt: '2027-01-07T00:00:00+01:00',
+                href: '/es/bajada-del-telon-gran-via-luego-espoz-mina-7/',
+                label: 'Paseo nocturno desde Gran Vía',
+                note: 'Paseo hasta Espoz y Mina 7 por la Puerta del Sol',
               },
               { href: '/es/noche-cerca-de-sol/', label: 'Salir de noche cerca de Sol' },
               { href: NYE_LINK.hrefEs, label: NYE_LINK.labelEs, note: NYE_LINK.noteEs, until: NYE_LINK.until, endsAt: NYE_LINK.endsAt },

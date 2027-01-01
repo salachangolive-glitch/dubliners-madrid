@@ -6,6 +6,11 @@
  * endsAt = ISO 8601 with Europe/Madrid offset (+01:00 CET / +02:00 CEST).
  * until  = YYYY-MM-DD inclusive Madrid calendar day (hides at next midnight).
  *
+ * Overnight one-offs (NYE, late screens): pass the event *night* to
+ * overnightEventHide(), not the morning-after date from a "31 Dec → 1 Jan"
+ * label. `until` is inclusive, so using 1 Jan keeps the card live all of
+ * New Year’s Day.
+ *
  * Pass `buildNow()` from fixtures.ts at build time so AGENDA_NOW is honoured.
  */
 
@@ -69,6 +74,18 @@ export function madridDateInclusiveEndIso(ymd: string): string {
   const nm = String(next.getUTCMonth() + 1).padStart(2, '0');
   const nd = String(next.getUTCDate()).padStart(2, '0');
   return madridIsoAtMidnight(`${ny}-${nm}-${nd}`);
+}
+
+/**
+ * Overnight one-off: hide at Madrid midnight after the event night.
+ * Do not pass the morning-after date from an "A → B" display range — `until`
+ * is inclusive, so that would keep the card live all of day B.
+ */
+export function overnightEventHide(eventNightYmd: string): { until: string; endsAt: string } {
+  return {
+    until: eventNightYmd,
+    endsAt: madridDateInclusiveEndIso(eventNightYmd),
+  };
 }
 
 export function hideMsFromItem(item: TimedHide): number | null {

@@ -6,13 +6,13 @@
  */
 import { withBase } from '../site';
 import { buildNow, madridToday } from '../data/fixtures';
-import { NYE_GUIDE_EN, NYE_GUIDE_ES } from '../data/nye-sol-2026';
+import { NYE_GUIDE_EN, NYE_GUIDE_ES, NYE_SHOW_UNTIL, NYE_ENDS_AT } from '../data/nye-sol-2026';
 
 interface Props { lang?: 'en' | 'es'; variant?: 'home' | 'guide' }
 const { lang = 'en', variant = 'home' } = Astro.props;
 const es = lang === 'es';
-const SHOW_UNTIL = '2026-12-31';
-const ENDS_AT = '2027-01-01T00:00:00+01:00';
+const SHOW_UNTIL = NYE_SHOW_UNTIL;
+const ENDS_AT = NYE_ENDS_AT;
 if (madridToday(buildNow()) > SHOW_UNTIL) return null;
 
 const guide = withBase(es ? NYE_GUIDE_ES : NYE_GUIDE_EN);

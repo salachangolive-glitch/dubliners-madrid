@@ -9,6 +9,7 @@ import {
   hideMsFromItem,
   isTimedEventLive,
   madridDateInclusiveEndIso,
+  overnightEventHide,
   showUntilDay,
 } from '../src/data/timedEvents.ts';
 
@@ -25,6 +26,23 @@ describe('endsAtMs', () => {
 describe('madridDateInclusiveEndIso', () => {
   it('hides at next Madrid midnight after the inclusive until date (CET)', () => {
     assert.equal(madridDateInclusiveEndIso('2026-12-16'), '2026-12-17T00:00:00+01:00');
+  });
+});
+
+describe('overnightEventHide', () => {
+  it('hides at Madrid midnight after the event night, not the end of the morning-after', () => {
+    assert.deepEqual(overnightEventHide('2026-12-31'), {
+      until: '2026-12-31',
+      endsAt: '2027-01-01T00:00:00+01:00',
+    });
+  });
+  it('using the morning-after as inclusive until keeps a card live all of 1 Jan (the NYE bug)', () => {
+    const noonJan1 = new Date('2027-01-01T12:00:00+01:00');
+    const midnightJan1 = new Date('2027-01-01T00:00:00+01:00');
+    const wrong = { until: '2027-01-01', endsAt: '2027-01-02T00:00:00+01:00' };
+    assert.equal(isTimedEventLive(wrong, noonJan1), true);
+    assert.equal(isTimedEventLive(overnightEventHide('2026-12-31'), midnightJan1), false);
+    assert.equal(isTimedEventLive(overnightEventHide('2026-12-31'), new Date('2026-12-31T23:59:59+01:00')), true);
   });
 });
 

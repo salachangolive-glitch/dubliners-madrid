@@ -164,7 +164,7 @@ const description =
         {todayKey >= '2026-12-28' && todayKey <= '2027-01-03' &&
           liveWeekSummaryMatches().length > 0 && (
           <p data-show-until="2027-01-03" data-week-summary="summary" data-week-summary-join="and" data-week-summary-and="and">
-            This week’s live sports (Mon 28 Dec–Sun 3 Jan, Madrid time), LIVE on our screens: <WeekSummaryMatches id="summary" lang="en" />. Full list on <a href={withBase('/whats-on/')}>What’s On</a>.
+            This week’s live sports (Fri 1–Sun 3 Jan, Madrid time), LIVE on our screens: <WeekSummaryMatches id="summary" lang="en" />. Full list on <a href={withBase('/whats-on/')}>What’s On</a>.
           </p>
         )}
         <div class="cta-row">
@@ -317,18 +317,22 @@ const description =
             ],
           },
           {
-            title: 'Sol Christmas lights',
+            title: 'Puerta del Sol',
             items: [
-              { href: '/sol-christmas-lights-evening-walk/', label: 'Lights at Sol, indoor pint', note: 'Through 6 Jan — not Plaza Mayor market', until: '2027-01-06', endsAt: '2027-01-07T00:00:00+01:00' },
+              {
+                href: '/night-out-near-sol-madrid/',
+                label: 'Evenings near Puerta del Sol',
+                note: 'Meeting point in central Madrid',
+              },
             ],
           },
           {
-            title: 'December at Plaza Mayor',
+            title: 'A walk from Plaza Mayor',
             items: [
               {
-                href: '/plaza-mayor-december-christmas-market-pint-near-sol/',
-                label: 'Christmas market, pint near Sol',
-                note: 'December tourist loop — not the Sol lights walk',
+                href: '/irish-pub-near-plaza-mayor/',
+                label: 'Walk from Plaza Mayor to Sol',
+                note: 'Tourist walk through central Madrid',
               },
             ],
           },

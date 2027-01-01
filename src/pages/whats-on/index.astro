@@ -77,7 +77,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
       {todayKey >= '2026-12-28' && todayKey <= '2027-01-03' &&
         liveWeekSummaryMatches().length > 0 && (
         <div data-show-until="2027-01-03" data-week-summary="highlights" data-week-summary-join="dot">
-          <h2>This week’s live sports — Mon 28 Dec–Sun 3 Jan</h2>
+          <h2>This week’s live sports — Fri 1–Sun 3 Jan</h2>
           <p>
             All listed matches are LIVE on our screens (Madrid time). Highlights:
             {' '}<WeekSummaryMatches id="highlights" lang="en" />.
@@ -193,7 +193,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
       {todayKey >= '2026-12-28' && todayKey <= '2027-01-03' &&
         liveWeekSummaryMatches().length > 0 && (
         <p data-show-until="2027-01-03" data-week-summary="summary" data-week-summary-join="and" data-week-summary-and="and">
-          This week’s live sports (Mon 28 Dec–Sun 3 Jan, Madrid time), LIVE on our screens: <WeekSummaryMatches id="summary" lang="en" />. Full list in the table above.
+          This week’s live sports (Fri 1–Sun 3 Jan, Madrid time), LIVE on our screens: <WeekSummaryMatches id="summary" lang="en" />. Full list in the table above.
         </p>
       )}
       {todayKey <= '2026-11-01' && (
@@ -270,11 +270,9 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
             items: [
               { ...NOCHEBUENA_CARD_EN },
               {
-                href: '/after-sol-christmas-lights-plans-december/',
-                label: 'After Sol Christmas lights — December plans',
-                note: 'Tourist loop — indoor Irish pub near Sol',
-                until: '2027-01-06',
-                endsAt: '2027-01-07T00:00:00+01:00',
+                href: '/from-the-prado-steps-to-espoz-mina-7/',
+                label: 'From the Prado through Barrio de las Letras',
+                note: 'Tourist walk to Espoz y Mina 7',
               },
               {
                 href: '/christmas-week-afternoon-drinks-sol/',
@@ -384,16 +382,14 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
               { href: '/international-students-pub-madrid/', label: 'Erasmus pub Madrid' },
               { href: '/erasmus-welcome-madrid-january-2027/', label: 'Erasmus welcome Madrid — January 2027', note: 'Meeting point & live sport near Puerta del Sol' },
               {
-                href: '/plaza-mayor-december-christmas-market-pint-near-sol/',
-                label: 'Plaza Mayor Christmas market, pint near Sol',
-                note: 'December tourist loop — not Sol lights walk',
+                href: '/royal-palace-opera-walk-to-espoz-mina-7/',
+                label: 'Royal Palace and Ópera walk',
+                note: 'Tourist walk through central Madrid',
               },
               {
-                href: '/sol-christmas-lights-evening-walk/',
-                label: 'Sol Christmas lights evening walk',
-                note: 'Through 6 Jan — loop near Puerta del Sol, indoor pint',
-                until: '2027-01-06',
-                endsAt: '2027-01-07T00:00:00+01:00',
+                href: '/gran-via-curtain-down-then-espoz-mina-7/',
+                label: 'Evening walk from Gran Vía',
+                note: 'Walk to Espoz y Mina 7 via Puerta del Sol',
               },
               { href: '/night-out-near-sol-madrid/', label: 'Night out near Sol' },
               { href: NYE_LINK.href, label: NYE_LINK.labelEn, note: NYE_LINK.noteEn, until: NYE_LINK.until, endsAt: NYE_LINK.endsAt },

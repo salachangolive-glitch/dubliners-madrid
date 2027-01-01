@@ -84,19 +84,19 @@ describe('FixtureAntiStale removes expired [data-show-until] from the DOM', () =
   });
 });
 
-describe('Sol Christmas lights hub notes use Through 6 Jan / Hasta el 6 de enero', () => {
+describe('Home and agenda hubs use evergreen tourist links', () => {
   const files = [
-    ['src/pages/index.astro', 'Through 6 Jan', 'From Sat 21 Nov'],
-    ['src/pages/es/index.astro', 'Hasta el 6 de enero', 'Desde el sáb 21 nov'],
-    ['src/pages/whats-on/index.astro', 'Through 6 Jan', 'From Sat 21 Nov'],
-    ['src/pages/es/partidos/index.astro', 'Hasta el 6 de enero', 'Desde sáb 21 nov'],
+    ['src/pages/index.astro', ['/irish-pub-near-plaza-mayor/', '/night-out-near-sol-madrid/'], 'From Sat 21 Nov'],
+    ['src/pages/es/index.astro', ['/es/pub-irlandes-plaza-mayor/', '/es/noche-cerca-de-sol/'], 'Desde el sáb 21 nov'],
+    ['src/pages/whats-on/index.astro', ['/royal-palace-opera-walk-to-espoz-mina-7/', '/gran-via-curtain-down-then-espoz-mina-7/', '/from-the-prado-steps-to-espoz-mina-7/'], 'From Sat 21 Nov'],
+    ['src/pages/es/partidos/index.astro', ['/es/paseo-palacio-real-opera-hasta-espoz-mina-7/', '/es/bajada-del-telon-gran-via-luego-espoz-mina-7/', '/es/desde-las-escaleras-del-prado-a-espoz-mina-7/'], 'Desde sáb 21 nov'],
   ];
-  for (const [rel, want, stale] of files) {
-    it(`${rel} lights card says «${want}» with until 2027-01-06`, () => {
+  for (const [rel, targets, stale] of files) {
+    it(rel + ' links to evergreen tourist pages', () => {
       const page = read(rel);
-      assert.match(page, /2027-01-06/);
-      assert.match(page, new RegExp(want.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-      assert.doesNotMatch(page, new RegExp(stale.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      for (const target of targets) assert.ok(page.includes("href: '" + target + "'"), target);
+      assert.doesNotMatch(page, /Christmas market, pint near Sol|Mercadillo Navidad, pinta junto a Sol|title: 'December at Plaza Mayor'|title: 'Diciembre en Plaza Mayor'|title: 'Sol Christmas lights'|title: 'Luces de Navidad en Sol'/);
+      assert.ok(!page.includes(stale), stale);
     });
   }
 });

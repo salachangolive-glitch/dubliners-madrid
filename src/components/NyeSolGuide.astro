@@ -39,6 +39,7 @@ const otherHreflang = lang === 'es' ? 'en' : 'es';
     <div class="container">
       <Breadcrumb current={c.breadcrumb} lang={lang} schema />
       <h1>{c.h1}</h1>
+      <p class="small">{c.finishedNote}{' '}<a href={withBase(c.whatsOnHref)}>{c.finishedCta}</a>.</p>
       <p class="lead">{c.lead}</p>
       <p class="small">{c.kicker}</p>
       <div class="cta-row">

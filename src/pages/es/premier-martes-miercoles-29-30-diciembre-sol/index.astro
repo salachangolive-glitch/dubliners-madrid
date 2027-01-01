@@ -9,10 +9,11 @@ import { FIXTURES, fixtureEndMs, madridIsoFromEpoch } from '../../../data/fixtur
 const PATH = '/es/premier-martes-miercoles-29-30-diciembre-sol/';
 const PATH_EN = '/premier-league-tuesday-wednesday-29-30-december-sol/';
 const DATE_KEYS = ['2026-12-29', '2026-12-30'] as const;
-const rows = FIXTURES.filter(
-  (f) => DATE_KEYS.includes(f.dateKey as (typeof DATE_KEYS)[number]) && f.competition === 'Premier League' && !f.hideFromAgenda,
+const hubRows = FIXTURES.filter(
+  (f) => DATE_KEYS.includes(f.dateKey as (typeof DATE_KEYS)[number]) && f.competition === 'Premier League',
 );
-const lastEndMs = Math.max(...rows.map((f) => fixtureEndMs(f)));
+const rows = hubRows.filter((f) => !f.hideFromAgenda);
+const lastEndMs = Math.max(...hubRows.map((f) => fixtureEndMs(f)));
 const EVENT_ENDS_AT = madridIsoFromEpoch(lastEndMs);
 const HUB_HIDE_AT = '2026-12-31T01:00:00+01:00';
 const title = 'Premier League martes–miércoles 29–30 diciembre junto a Sol | Dubliners';

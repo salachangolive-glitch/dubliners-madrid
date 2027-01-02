@@ -238,7 +238,7 @@ export function t(lang: Lang) {
       students: 'Estudiantes internacionales',
       jsonLdDescription:
         'Pub irlandés de Madrid en la antigua sastrería Barragán (1885), junto a la Puerta del Sol, que conserva su techo pintado original. NFL y deporte americano, rugby y fútbol en nuestras pantallas, abierto cada día desde las 12:00 y con público internacional y personal que habla inglés. Calle de Espoz y Mina 7, Madrid.',
-      jsonLdSlogan: 'Donde antes se cosían trajes, hoy se tejen historias.',
+      jsonLdSlogan: 'Donde antes se cosían trajes, se tejen las historias.',
     };
   }
   return {

@@ -12,7 +12,7 @@ Hora en Europa/Madrid. Hub EN + ES (T−18 / T−19). No se borra ni desindexa l
 | 2026-12-28 | T−12 | Misma pieza — punto de encuentro Burdeos–Munster el domingo 10 ene | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/burdeos-munster-domingo-punto-de-encuentro/ | `d0bd7141` |
 | 2026-12-30 | T−10 | Irish rugby weekend 9–10 January near Sol: Leinster Saturday, Munster Sunday | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/rugby-weekend-9-10-january-sol/ | `800f2ed8` (merge `c50664dc`, PR [#297](https://github.com/salachangolive-glitch/dubliners-madrid/pull/297), gh-pages `1d0db4f4`) |
 | 2026-12-30 | T−10 | Misma pieza — guía del fin de semana de rugby 9–10 ene (sábado + domingo) | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/fin-de-semana-rugby-9-10-enero-sol/ | `800f2ed8` |
-| 2027-01-02 | T−7 | One week to Irish rugby weekend: follow both matches LIVE near Sol (sáb 18:30, dom 16:15); plan del día antes y después de cada pitido | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/one-week-to-irish-rugby-weekend-sol/ | `d5ee4517` (PR [#308](https://github.com/salachangolive-glitch/dubliners-madrid/pull/308)) |
+| 2027-01-02 | T−7 | One week to Irish rugby weekend: follow both matches LIVE near Sol (sáb 18:30, dom 16:15); plan del día antes y después de cada pitido | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/one-week-to-irish-rugby-weekend-sol/ | `d5ee4517` (squash merge `2cbfa69c`, PR [#308](https://github.com/salachangolive-glitch/dubliners-madrid/pull/308), gh-pages `29ded53d`) |
 | 2027-01-02 | T−7 | Misma pieza — una semana para el rugby irlandés junto a Sol | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/una-semana-para-el-rugby-irlandes-sol/ | `d5ee4517` |
 
 Temas/slugs ya usados (no repetir):
@@ -36,6 +36,21 @@ HTML crudo epcrugby.com:
 - **Domingo 10 de enero de 2027, 16:15 hora de Madrid** — Union Bordeaux Bègles vs Munster Rugby. Match 293352, HTML «Sun, 10 Jan 2027 - 15:15». https://www.epcrugby.com/champions-cup/matches/293352
 
 Sin cambio de hora. Emisión: ambos **LIVE on our big screens** / **en directo en nuestras pantallas grandes**. Tarjetas/agenda de esta pieza: `until: "2027-01-10"`, `endsAt: "2027-01-10T23:59:00+01:00"`. Páginas anteriores no retiradas.
+
+## QA LIVE · 2 ene 2027, 12:18 (Europa/Madrid)
+
+Commit de contenido: `d5ee4517`. Merge a `main`: `2cbfa69c` (PR [#308](https://github.com/salachangolive-glitch/dubliners-madrid/pull/308), MERGED, squash). Publicación `gh-pages` LIVE: `29ded53d` (`deploy: Pages from 40329544 (PR #308 R3 T-7 + Efes night + R4 double bill)`). Horarios revalidados: Leinster vs Pau sáb 9 ene 2027 **18:30** Madrid (EPCR 293342, HTML «Sat, 9 Jan 2027 - 17:30»); Union Bordeaux Bègles vs Munster Rugby dom 10 ene 2027 **16:15** Madrid (EPCR 293352, HTML «Sun, 10 Jan 2027 - 15:15»).
+
+Curl anti-caché (UA iPhone, `?nc=$RANDOM`, `Cache-Control: no-cache`): las 2 URLs nuevas + las 2 hubs responden 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas. Horas 18:30 y 16:15 presentes. CTA Maps con `ChIJLdKNhYAoQg0RE6Nxotwa1zw`. Sitemap-0 incluye ambas URLs nuevas. Enlaces recíprocos hub ↔ pieza.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/one-week-to-irish-rugby-weekend-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/una-semana-para-el-rugby-irlandes-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/ | 200 | no | sí | 0 | 0 |
+
+LIVE y QA OK.
 
 ## Ficha verificada · 30 dic 2026 (T−10)
 

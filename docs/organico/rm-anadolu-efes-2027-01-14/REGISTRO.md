@@ -6,7 +6,7 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 |---|---|---|---|---|---|
 | 2026-12-25 (T−20) | T−20 | Hub punto de encuentro / meeting point (dirección, horario, mapa, CTA Maps, Sol → Movistar Arena, antes y después). LIVE on our screens. Sin grupos organizados ni quedadas de peñas. | EN | https://dublinersmadrid.es/anadolu-efes-fans-madrid/ | `7513720d` (merge `8d2bdb6b`, PR [#274](https://github.com/salachangolive-glitch/dubliners-madrid/pull/274), gh-pages `428f4ee2`) |
 | 2026-12-31 (T−14) | T−14 | Refuerzo: ver el partido EN DIRECTO en la pantalla grande de Dubliners, junto a Sol. Ángulo «if you're in Madrid for the game»; meeting point antes y después. Enlaza a la hub para el trayecto Sol → Movistar Arena. Sin grupos organizados ni quedadas de peñas. | EN | https://dublinersmadrid.es/real-madrid-anadolu-efes-watch-madrid-sol/ | `047dcaa2` (merge `bcae4779`, PR [#301](https://github.com/salachangolive-glitch/dubliners-madrid/pull/301), gh-pages `5cfbb1f4`) |
-| 2027-01-02 | T−12 | Noche de EuroLeague del jueves 14 ene junto a Sol: tarde, partido 20:45 EN DIRECTO en pantallas, y la vuelta después. «If you're in Madrid for the game». Solo EN. Sin grupos organizados. Enlace recíproco con la hub. Caducidad 2027-01-15T00:00:00+01:00. No duplica fila de agenda del 14 ene. | EN | https://dublinersmadrid.es/anadolu-efes-euroleague-night-madrid-sol/ | `d5ee4517` (PR [#308](https://github.com/salachangolive-glitch/dubliners-madrid/pull/308)) |
+| 2027-01-02 | T−12 | Noche de EuroLeague del jueves 14 ene junto a Sol: tarde, partido 20:45 EN DIRECTO en pantallas, y la vuelta después. «If you're in Madrid for the game». Solo EN. Sin grupos organizados. Enlace recíproco con la hub. Caducidad 2027-01-15T00:00:00+01:00. No duplica fila de agenda del 14 ene. | EN | https://dublinersmadrid.es/anadolu-efes-euroleague-night-madrid-sol/ | `d5ee4517` (squash merge `2cbfa69c`, PR [#308](https://github.com/salachangolive-glitch/dubliners-madrid/pull/308), gh-pages `29ded53d`) |
 
 Temas/slugs ya usados (no repetir):
 
@@ -18,6 +18,20 @@ Temas/slugs ya usados (no repetir):
 
 - **Jueves 14 de enero de 2027, 20:45 hora de Madrid** (CET, UTC+1) — Real Madrid vs Anadolu Efes Istanbul, EuroLeague 2026–27 Regular Season Round 23, Movistar Arena (Madrid).
 - api-live.euroleague.net `v2/competitions/E/seasons/E2026/games/224` identifier **E2026_224**, `localDate=2027-01-14T20:45:00`, `utcDate=2027-01-14T19:45:00Z`, `confirmedDate=true`, `confirmedHour=true`, `gameStatus=Confirmed`. **Hora sin cambio.**
+
+## QA LIVE · 2 ene 2027, 12:18 (Europa/Madrid)
+
+Commit de contenido: `d5ee4517`. Merge a `main`: `2cbfa69c` (PR [#308](https://github.com/salachangolive-glitch/dubliners-madrid/pull/308), MERGED, squash). Publicación `gh-pages` LIVE: `29ded53d`. Caducidad night: `event-past-pages.mjs` `2027-01-15T00:00:00+01:00`. Fila de agenda Efes existente no duplicada.
+
+Curl anti-caché (UA iPhone, `?nc=$RANDOM`, `Cache-Control: no-cache`): URL nueva 200, `robots=index,follow` (sin noindex), GA4 `G-FRDF0849P3`, 0 `localo.site`, 0 palabras prohibidas. 0 texto turco. Sitemap-0 incluye la URL. Maps CTA `ChIJLdKNhYAoQg0RE6Nxotwa1zw`. `20:45` presente. Enlace recíproco hub ↔ night.
+
+| URL | HTTP | noindex | GA4 | localo.site | prohibidas |
+|---|---|---|---|---|---|
+| https://dublinersmadrid.es/anadolu-efes-euroleague-night-madrid-sol/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/anadolu-efes-fans-madrid/ | 200 | no | sí | 0 | 0 |
+| https://dublinersmadrid.es/real-madrid-anadolu-efes-watch-madrid-sol/ | 200 | no | sí | 0 | 0 |
+
+LIVE y QA OK.
 
 ## Ficha verificada · 24–25 dic 2026 (T−20)
 

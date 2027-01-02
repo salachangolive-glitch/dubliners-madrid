@@ -6,11 +6,11 @@ import LinkHub from '../../components/LinkHub.astro';
 import MapEmbed from '../../components/MapEmbed.astro';
 import { SITE, withBase } from '../../site';
 
-const title = 'NFL bar Madrid | Watch NFL Madrid near Puerta del Sol — Dubliners';
+const title = 'NFL bar Madrid | Watch NFL near Sol — Dubliners';
 const description =
-  'NFL bar in Madrid near Sol: Sunday screens at Dubliners, Espoz y Mina 7. Named listings on What’s On.';
+  'NFL bar Madrid: Sunday screens at Dubliners, Espoz y Mina 7, less than a minute from Puerta del Sol. Named listings on What’s On.';
 const barLdDescription =
-  'NFL bar in Madrid near Puerta del Sol: Irish pub and sports bar at Calle de Espoz y Mina 7. Sunday screens when listed on What’s On.';
+  'NFL bar Madrid near Puerta del Sol: Irish pub and sports bar at Calle de Espoz y Mina 7, less than a minute from the square. Sunday screens when listed on What’s On.';
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -20,7 +20,7 @@ const faqLd = {
       name: 'Is Dubliners an NFL bar in Madrid?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Dubliners is an Irish pub and sports bar on Espoz y Mina 7, next to Puerta del Sol — an NFL bar Madrid for Sunday screens when listed on What’s On.',
+        text: 'Yes. Dubliners is an Irish pub and sports bar on Espoz y Mina 7, less than a minute from Puerta del Sol — an NFL bar Madrid with Sunday screens, including a big screen, when listed on What’s On.',
       },
     },
     {
@@ -78,6 +78,12 @@ const faqLd = {
         Dubliners is an NFL bar in Madrid: Sunday games on the screens at an Irish pub a short walk from Puerta del Sol.
         Named listings stay on <a href={withBase('/whats-on/')}>What’s On</a>.
         The same room is our <a href={withBase('/sports-bar-madrid/')}>sports bar in Madrid</a> the rest of the week.
+      </p>
+      <h2>Meeting point near Sol</h2>
+      <p>
+        Espoz y Mina 7 is a meeting point less than a minute from Puerta del Sol.
+        Sunday NFL goes on a <strong>big screen</strong> when listed on What’s On.
+        Coming as a group? <a href={withBase('/contact/#request-information')}>Request information</a>.
       </p>
 
       <h2>NFL in Madrid (evergreen)</h2>
@@ -178,6 +184,7 @@ const faqLd = {
             title: 'Related hubs',
             items: [
               { href: '/whats-on/', label: 'What’s On', note: 'Named NFL Sundays only' },
+              { href: '/where-to-watch-nfl-madrid/', label: 'Where to watch NFL in Madrid', note: 'Near Puerta del Sol' },
               { href: '/nfl-sunday-madrid-guide/', label: 'NFL Sunday guide near Sol', note: 'Hour-by-hour Madrid time' },
               { href: '/sports-bar-madrid/', label: 'Sports bar Sol Madrid', note: 'Watch football near Sol' },
               { href: '/sunday-without-stadium-ticket-near-sol/', label: 'Sunday without stadium ticket', note: 'Visitor screens when listed' },

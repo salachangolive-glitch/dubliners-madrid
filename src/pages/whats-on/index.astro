@@ -19,7 +19,7 @@ import WeekSummaryMatches from '../../components/WeekSummaryMatches.astro';
 const title =
   'What\'s On: live sport at an Irish pub & sports bar near Sol';
 const description =
-  'Live sport this week at Dubliners, an Irish pub and sports bar on Espoz y Mina 7: football, NFL, rugby and more in Madrid time. Named listings below — NFL bar Madrid near Puerta del Sol.';
+  'Irish pub near Sol: live sport at Dubliners, Espoz y Mina 7. Football, NFL and rugby in Madrid time. NFL bar Madrid listings below.';
 
 // One agenda for EN + ES (same filter, same range, Europe/Madrid).
 const { todayKey, today, upcoming } = agendaAt();
@@ -35,6 +35,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
   path="/whats-on/"
   ogImage="/images/screens-sports.jpg"
   extraJsonLd={sportsEvents}
+  jsonLdExtraAlternateNames={['Irish pub', 'NFL bar Madrid']}
 >
   <section class="hero hero-compact">
     <div class="container">
@@ -106,7 +107,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
     <div class="container prose">
       <h2>Live sports at Dubliners</h2>
       <p>
-        Dubliners is an Irish pub and sports bar just off Puerta del Sol — Espoz y Mina 7, Metro Sol or Sevilla.
+        Dubliners is an Irish pub and sports bar less than a minute from Puerta del Sol — Espoz y Mina 7, Metro Sol or Sevilla.
         An Irish bar in Madrid with football and NFL on the indoor screens when confirmed.
         Check What’s On above for this week’s schedule, or ask at the bar
         if you’re looking for a specific game. Named listings stay here.
@@ -378,7 +379,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
             title: 'Visit',
             items: [
               { href: '/visit/', label: 'Hours & map', note: `${SITE.address}, ${SITE.postal}` },
-              { href: '/irish-pub-near-plaza-mayor/', label: 'Irish bar Madrid near Plaza Mayor' },
+              { href: '/irish-pub-near-plaza-mayor/', label: 'Irish bar Madrid', note: 'Near Plaza Mayor & Sol' },
               { href: '/international-students-pub-madrid/', label: 'Erasmus pub Madrid' },
               { href: '/erasmus-welcome-madrid-january-2027/', label: 'Erasmus welcome Madrid — January 2027', note: 'Meeting point & live sport near Puerta del Sol' },
               {

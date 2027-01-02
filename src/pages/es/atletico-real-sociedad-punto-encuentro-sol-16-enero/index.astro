@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import GettingHere from '../../../components/GettingHere.astro';
+import MapEmbed from '../../../components/MapEmbed.astro';
+import { SITE, withBase, absUrl } from '../../../site';
+import { OPENING_HOURS } from '../../../data/hours';
+import { isAtletiRealSociedadGuidePast } from '../../../data/event-past-pages.mjs';
+import {
+  ATLETI_RS_PATH,
+  ATLETI_RS_SOURCE,
+  ATLETI_RS_UNTIL,
+} from '../../../data/atleti-real-sociedad-2027';
+
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+const past = isAtletiRealSociedadGuidePast();
+const robots = past ? 'noindex,follow' : 'index,follow';
+const PATH = ATLETI_RS_PATH;
+const mapsCta = SITE.mapsUrl;
+const metroMaps = 'https://www.metromadrid.es/es/viaja-en-metro';
+
+// LaLiga J20, rechecked 2 Jan 2027 on laliga.com jornada-20. Meeting point only:
+// owner has not confirmed a screening of this match.
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline:
+    'Atlético–Real Sociedad, sábado 16 ene 2027: punto de encuentro txuri-urdin junto a Sol',
+  datePublished: '2027-01-02',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+const faqLd = past
+  ? null
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: '¿Cuándo juegan Atlético de Madrid y Real Sociedad en Madrid?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Sábado 16 de enero de 2027, saque a las 16:15 hora de Madrid, en el Riyadh Air Metropolitano (LaLiga, jornada 20).',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '¿Dónde queda el punto de encuentro junto a Sol?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Dubliners, Calle de Espoz y Mina 7, 28012 Madrid, a un paso de Metro Sol. Sin reservas, acceso por orden de llegada. El sábado abre de 12:00 a 02:30.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '¿Cómo se va desde Metro Sol al Metropolitano?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'La estación Estadio Metropolitano está en la línea 7. Desde Sol, comprueba el transbordo del día en la app de Metro de Madrid o en crtm.es. No damos minutos ni un único cambio: el servicio puede variar en jornada de partido.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '¿Hay que reservar mesa?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Sin reservas, acceso por orden de llegada.',
+          },
+        },
+      ],
+    };
+---
+
+<BaseLayout
+  title={
+    past
+      ? 'Ya se jugó: Atlético–Real Sociedad 16 ene — punto de encuentro junto a Sol | Dubliners'
+      : 'Atleti–Real Sociedad sáb 16 ene, 16:15: afición donostiarra junto a Sol | Dubliners'
+  }
+  description={
+    past
+      ? 'El Atlético–Real Sociedad del 16 de enero de 2027 ya se jugó. Lo próximo en Dubliners, Calle de Espoz y Mina 7, está en Partidos.'
+      : 'Afición de la Real Sociedad que viaja a Madrid: sábado 16 de enero de 2027, Atlético–Real Sociedad 16:15 en el Riyadh Air Metropolitano. Punto de encuentro en Dubliners, Calle de Espoz y Mina 7, antes y después.'
+  }
+  path={PATH}
+  lang="es"
+  hreflang={{ es: PATH }}
+  ogImage="/images/facade.jpg"
+  robots={robots}
+  extraJsonLd={past ? [articleLd] : [articleLd, faqLd].filter(Boolean)}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Atlético–Real Sociedad: punto de encuentro'} schema lang="es" />
+      <h1>
+        {
+          past
+            ? 'Atlético–Real Sociedad del 16 de enero (ya se jugó): el punto de encuentro junto a Sol'
+            : 'Atlético de Madrid–Real Sociedad, sábado 16 ene 2027, 16:15: punto de encuentro txuri-urdin junto a Sol'
+        }
+      </h1>
+      <p class="lead">
+        {
+          past ? (
+            <>
+              Esa jornada en el Riyadh Air Metropolitano ya pasó. Si buscas el siguiente plan en el pub:{' '}
+              <a href={withBase('/es/partidos/')}>Partidos</a>.
+            </>
+          ) : (
+            <>
+              <strong>Dubliners</strong>, <strong>{SITE.address}</strong>, {SITE.postal}, a un paso de{' '}
+              <strong>Puerta del Sol</strong>, es el sitio para reunirse <strong>antes de salir al estadio</strong> y{' '}
+              <strong>al volver al centro</strong>. Pensado para la afición de la Real Sociedad que baja desde San
+              Sebastián.
+            </>
+          )
+        }
+      </p>
+      {
+        !past && (
+          <div class="cta-row">
+            <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">
+              Cómo llegar
+            </a>
+            <a class="btn btn-primary" href={withBase('/es/partidos/')}>Partidos</a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    !past && (
+      <>
+        <GettingHere lang="es" />
+        <section class="section">
+          <div class="container prose">
+            <h2>Mapa</h2>
+            <div class="map-frame">
+              <MapEmbed lang="es" title="Mapa de Google — Dubliners Madrid, Espoz y Mina 7" />
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <div class="container prose">
+            <div data-show-until="2027-01-16">
+              <h2>Sábado 16 de enero (hora de Madrid)</h2>
+              <p>
+                <strong>16:15</strong> — <strong>Atlético de Madrid vs Real Sociedad</strong>, Riyadh Air Metropolitano.
+                Jornada 20 de LaLiga EA Sports.
+              </p>
+              <p>
+                Dubliners abre el sábado de <strong>{sat.opens}</strong> a <strong>{sat.closes}</strong>. Entra a
+                desayunar o a tomar algo antes del saque, y el mismo local sigue abierto al regresar del estadio.
+              </p>
+              <p>
+                <strong>Sin reservas, acceso por orden de llegada.</strong>
+              </p>
+            </div>
+
+            <h2>Dirección</h2>
+            <p>
+              <strong>{SITE.address}</strong>, {SITE.postal}. Desde Puerta del Sol, hacia la Carrera de San Jerónimo /
+              Sevilla y entra en Espoz y Mina; el neón verde de Dubliners está en el número 7. Metro Sol (líneas 1, 2 y
+              3), Metro Sevilla (línea 2) o Cercanías Sol.{' '}
+              <a href={mapsCta} rel="noopener noreferrer" target="_blank">Abrir la ficha en Google Maps</a>.
+            </p>
+
+            <div data-show-until="2027-01-16">
+              <h2>De Metro Sol al Metropolitano</h2>
+              <p>
+                El estadio se sirve desde la estación <strong>Estadio Metropolitano</strong>, línea <strong>7</strong>.
+                Dubliners está junto a <strong>Sol</strong> (1, 2 y 3). El transbordo del sábado 16 de enero se
+                comprueba en{' '}
+                <a href={metroMaps} rel="noopener noreferrer" target="_blank">metromadrid.es</a> o en{' '}
+                <a href="https://www.crtm.es/" rel="noopener noreferrer" target="_blank">crtm.es</a> el mismo día: no
+                inventamos minutos ni un único cambio, porque el servicio puede variar en jornada de partido.
+              </p>
+              <p>
+                Al terminar el encuentro, el mismo camino de vuelta hacia Sol deja otra vez en Espoz y Mina 7, abierto
+                hasta las {sat.closes} del sábado.
+              </p>
+            </div>
+
+            <div data-show-until={ATLETI_RS_UNTIL}>
+              <h2>Domingo 17 de enero en Madrid (misma jornada 20)</h2>
+              <p>
+                Si te quedas el domingo, hay otros dos partidos en la Comunidad de Madrid. El mismo local, sin página
+                extra, sirve de referencia junto a Sol:
+              </p>
+              <ul>
+                <li>
+                  <strong>14:00</strong> — <strong>Getafe CF vs Athletic Club</strong>, Coliseum.
+                </li>
+                <li>
+                  <strong>18:30</strong> — <strong>Rayo Vallecano vs Sevilla FC</strong>, Estadio de Vallecas.
+                </li>
+              </ul>
+              <p>
+                Domingo abrimos de <strong>{sun.opens}</strong> a <strong>{sun.closes}</strong>. De Sol hacia Getafe o
+                Vallecas, el itinerario del día está en metromadrid.es y crtm.es. Vuelta al número 7 al terminar.
+              </p>
+            </div>
+
+            <h2>Preguntas frecuentes</h2>
+            <dl class="faq">
+              <dt><strong>¿Cuándo juegan Atlético de Madrid y Real Sociedad en Madrid?</strong></dt>
+              <dd>Sábado 16 de enero de 2027, saque a las 16:15 hora de Madrid, en el Riyadh Air Metropolitano (LaLiga, jornada 20).</dd>
+              <dt><strong>¿Dónde queda el punto de encuentro junto a Sol?</strong></dt>
+              <dd>
+                Dubliners, Calle de Espoz y Mina 7, 28012 Madrid, a un paso de Metro Sol. Sin reservas, acceso por orden
+                de llegada. El sábado abre de {sat.opens} a {sat.closes}.
+              </dd>
+              <dt><strong>¿Cómo se va desde Metro Sol al Metropolitano?</strong></dt>
+              <dd>
+                Estación Estadio Metropolitano, línea 7. Desde Sol, mira el transbordo del día en la app de Metro de
+                Madrid o en crtm.es. No damos minutos ni un único cambio.
+              </dd>
+              <dt><strong>¿Hay que reservar mesa?</strong></dt>
+              <dd>Sin reservas, acceso por orden de llegada.</dd>
+            </dl>
+
+            <p>
+              Agenda de la semana: <a href={withBase('/es/partidos/')}>Partidos</a> ·{' '}
+              <a href={withBase('/whats-on/')}>What’s On</a> (inglés).
+            </p>
+            <p class="small">
+              Horario del partido comprobado el 2 de enero de 2027 en{' '}
+              <a href={ATLETI_RS_SOURCE} rel="noopener noreferrer" target="_blank">laliga.com, jornada 20</a>
+              (16:15 hora de Madrid). Dubliners es un pub irlandés independiente, sin vínculo con LaLiga, Atlético de
+              Madrid ni Real Sociedad.
+            </p>
+          </div>
+        </section>
+      </>
+    )
+  }
+
+  {
+    past && (
+      <section class="section">
+        <div class="container prose">
+          <p>
+            Lo que sigue en el pub está en <a href={withBase('/es/partidos/')}>Partidos</a>. Dirección:{' '}
+            {SITE.address}, {SITE.postal}.
+          </p>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

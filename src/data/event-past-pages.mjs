@@ -22,6 +22,10 @@ const ANADOLU_EFES_WATCH_GUIDE = '/real-madrid-anadolu-efes-watch-madrid-sol/';
 /** T-14 EN reinforcement for EuroLeague RM–Anadolu Efes, Thu 14 Jan 2027 20:45 Madrid — retires at end of matchday. */
 const ANADOLU_EFES_WATCH_HIDE_AFTER_MS = Date.parse('2027-01-15T00:00:00+01:00');
 
+const ATLETI_RS_GUIDE = '/es/atletico-real-sociedad-punto-encuentro-sol-16-enero/';
+/** Atlético–Real Sociedad Sat 16 Jan 2027 16:15 + Sunday 17 Jan Madrid ties — retires at end of Sunday. */
+const ATLETI_RS_HIDE_AFTER_MS = Date.parse('2027-01-18T00:00:00+01:00');
+
 function buildNowMs() {
   const v = process.env.AGENDA_NOW;
   return v ? Date.parse(v) : Date.now();
@@ -35,6 +39,7 @@ export function eventPastPages() {
   if (now >= ATLETI_FENER_HIDE_AFTER_MS) out.push(...ATLETI_FENER_GUIDES);
   if (now >= OLYMPIACOS_WATCH_HIDE_AFTER_MS) out.push(OLYMPIACOS_WATCH_GUIDE);
   if (now >= ANADOLU_EFES_WATCH_HIDE_AFTER_MS) out.push(ANADOLU_EFES_WATCH_GUIDE);
+  if (now >= ATLETI_RS_HIDE_AFTER_MS) out.push(ATLETI_RS_GUIDE);
   return out;
 }
 
@@ -50,6 +55,10 @@ export function isAnadoluEfesWatchGuidePast(nowMs = buildNowMs()) {
   return nowMs >= ANADOLU_EFES_WATCH_HIDE_AFTER_MS;
 }
 
+export function isAtletiRealSociedadGuidePast(nowMs = buildNowMs()) {
+  return nowMs >= ATLETI_RS_HIDE_AFTER_MS;
+}
+
 export function isAtletiFenerbahceGuidePast(nowMs = buildNowMs()) {
   return nowMs >= ATLETI_FENER_HIDE_AFTER_MS;
 }
@@ -63,3 +72,4 @@ export {
 
 export { OLYMPIACOS_WATCH_GUIDE, OLYMPIACOS_WATCH_HIDE_AFTER_MS };
 export { ANADOLU_EFES_WATCH_GUIDE, ANADOLU_EFES_WATCH_HIDE_AFTER_MS };
+export { ATLETI_RS_GUIDE, ATLETI_RS_HIDE_AFTER_MS };

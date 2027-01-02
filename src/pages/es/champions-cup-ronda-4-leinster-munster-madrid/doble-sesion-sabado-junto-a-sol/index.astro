@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+import { dublinersOrganizer, dublinersPubLocation } from '../../../../data/schema-event';
+import {
+  CHAMPIONS_CUP_R4_GUIDE_ES,
+  CHAMPIONS_CUP_R4_DOUBLE_EN,
+  CHAMPIONS_CUP_R4_DOUBLE_ES,
+  CHAMPIONS_CUP_R4_MAPS_DIR,
+  CHAMPIONS_CUP_R4_MATCHES,
+  CHAMPIONS_CUP_R4_LEINSTER_URL,
+  CHAMPIONS_CUP_R4_MUNSTER_URL,
+  CHAMPIONS_CUP_R4_ENDS_AT,
+} from '../../../../data/champions-cup-r4-2027';
+
+const PATH = CHAMPIONS_CUP_R4_DOUBLE_ES;
+const PATH_EN = CHAMPIONS_CUP_R4_DOUBLE_EN;
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const munster = CHAMPIONS_CUP_R4_MATCHES[0]!;
+const leinster = CHAMPIONS_CUP_R4_MATCHES[1]!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Doble sesión del sábado 16 de enero junto a Sol: Munster 18:30, Leinster 21:00 en directo',
+  datePublished: '2027-01-02',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+
+const sportsEventsLd = CHAMPIONS_CUP_R4_MATCHES.map((m) => ({
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: `${m.es} — Champions Cup ronda 4 (emisión en Dubliners Madrid)`,
+  description: `${m.es} (Champions Cup ronda 4) en directo en nuestras pantallas grandes en Dubliners Irish Pub, Calle de Espoz y Mina 7, a menos de un minuto de Puerta del Sol, Madrid.`,
+  inLanguage: 'es',
+  startDate: m.startDate,
+  endDate: m.endDate,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: dublinersPubLocation({ hasMap: CHAMPIONS_CUP_R4_MAPS_DIR }),
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: m.homeEs },
+  awayTeam: { '@type': 'SportsTeam', name: m.awayEs },
+  url: absUrl(PATH),
+}));
+---
+
+<BaseLayout
+  title={'Doble sesión sáb 16 ene junto a Sol: Munster 18:30, Leinster 21:00 | Dubliners'}
+  description={`Champions Cup ronda 4 el sábado 16 de enero de 2027: Munster–Gloucester 18:30 y Leicester–Leinster 21:00 hora de Madrid, ambos en directo en nuestras pantallas grandes en Dubliners, a menos de un minuto de Sol.`}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={[articleLd, ...sportsEventsLd]}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Doble sesión del sábado junto a Sol'} schema lang="es" />
+      <h1>Doble sesión del sábado: Munster y luego Leinster en directo junto a Sol</h1>
+      <p class="small">2 de enero de 2027 · dos semanas para el sábado 16 de enero</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={CHAMPIONS_CUP_R4_MAPS_DIR} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        La ronda 4 de la Champions Cup junta a las dos provincias irlandesas el mismo sábado en hora de Madrid. El <strong>sábado 16 de enero de 2027</strong> ponemos <strong>{munster.es}</strong> a las <strong>{munster.timeMadrid}</strong> y después <strong>{leinster.es}</strong> a las <strong>{leinster.timeMadrid}</strong> — los dos <strong>en directo en nuestras pantallas grandes</strong> en Dubliners, {SITE.address}, <strong>a menos de un minuto de Sol</strong>. Una puerta, dos sesiones, sin cambiar de sitio.
+      </p>
+
+      <h2>Las sesiones del sábado — hora de Madrid</h2>
+      <ul data-ends-at={CHAMPIONS_CUP_R4_ENDS_AT}>
+        <li>
+          <strong>{munster.dayEs}, {munster.timeMadrid}</strong> — {munster.es} ({munster.venueEs})
+        </li>
+        <li>
+          <strong>{leinster.dayEs}, {leinster.timeMadrid}</strong> — {leinster.es} ({leinster.venueEs})
+        </li>
+      </ul>
+      <p>
+        Horarios revalidados el 2 de enero de 2027 en epcrugby.com: partido 293360 de Munster (
+        <a href={CHAMPIONS_CUP_R4_MUNSTER_URL} rel="noopener noreferrer" target="_blank">calendario de Munster</a>
+        ) HTML «Sat, 16 Jan 2027 - 17:30»; partido 293356 de Leinster (
+        <a href={CHAMPIONS_CUP_R4_LEINSTER_URL} rel="noopener noreferrer" target="_blank">calendario de Leinster</a>
+        ) HTML «Sat, 16 Jan 2027 - 20:00». En enero eso son las <strong>18:30</strong> y las <strong>21:00</strong> en Madrid (CET). La hora que destacamos es siempre la de Madrid.
+      </p>
+      <p>
+        Hub del evento:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R4_GUIDE_ES)}>Champions Cup ronda 4 — Leinster y Munster junto a Sol</a>.
+      </p>
+
+      <h2>Antes de las 18:30</h2>
+      <p>
+        El sábado abrimos de {sat.opens} a {sat.closes}. Pasa la tarde por Puerta del Sol y entra al número 7 para estar en la sala con Munster. <strong>{munster.es}</strong> va <strong>en directo en nuestras pantallas grandes</strong> desde las 18:30.
+      </p>
+
+      <h2>Entre los dos pitidos</h2>
+      <p>
+        La primera sesión termina en la misma sala donde empieza la segunda. Quédate después de Munster: Leicester–Leinster sigue a las <strong>21:00</strong>, también <strong>en directo en nuestras pantallas grandes</strong>. No hace falta un segundo punto de encuentro: el neón verde del número 7 cubre los dos.
+      </p>
+
+      <h2>Después de las 21:00</h2>
+      <p>
+        Con Leinster en marcha, la noche sigue en la sala. Después del segundo silbato aún hay tiempo para una pinta y el paseo corto de vuelta hacia Sol. El sábado cerramos a las {sat.closes}.
+      </p>
+
+      <h2>Un punto de encuentro a menos de un minuto de Sol</h2>
+      <p>
+        Dubliners es el punto de encuentro junto a Sol para esta doble sesión: inglés en la barra y los dos partidos <strong>en directo en nuestras pantallas grandes</strong>. Un solo pin para todo el sábado.
+      </p>
+
+      <h2>Cómo llegar desde Sol</h2>
+      <p>
+        Metro <strong>Sol</strong> (líneas 1, 2 y 3), Metro Sevilla (línea 2) o Cercanías Sol. Dubliners está <strong>a menos de un minuto de Sol</strong>. Abre la ruta a pie con <a href={CHAMPIONS_CUP_R4_MAPS_DIR} rel="noopener noreferrer" target="_blank">Cómo llegar</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={CHAMPIONS_CUP_R4_MAPS_DIR} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">Saturday double bill near Sol</a>.</p>
+      <p class="small" data-ends-at={CHAMPIONS_CUP_R4_ENDS_AT}>Dubliners es un pub independiente, sin vinculación con EPCR ni los clubes.</p>
+    </div>
+  </section>
+</BaseLayout>

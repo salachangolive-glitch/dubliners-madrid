@@ -6,11 +6,18 @@ Para que las siguientes ejecuciones no repitan tema ni slug. Hora en Europa/Madr
 |---|---|---|---|---|---|
 | 2026-12-25 (T−20) | T−20 | Hub punto de encuentro / meeting point (dirección, horario, mapa, CTA Maps, Sol → Movistar Arena, antes y después). LIVE on our screens. Sin grupos organizados ni quedadas de peñas. | EN | https://dublinersmadrid.es/anadolu-efes-fans-madrid/ | `7513720d` (merge `8d2bdb6b`, PR [#274](https://github.com/salachangolive-glitch/dubliners-madrid/pull/274), gh-pages `428f4ee2`) |
 | 2026-12-31 (T−14) | T−14 | Refuerzo: ver el partido EN DIRECTO en la pantalla grande de Dubliners, junto a Sol. Ángulo «if you're in Madrid for the game»; meeting point antes y después. Enlaza a la hub para el trayecto Sol → Movistar Arena. Sin grupos organizados ni quedadas de peñas. | EN | https://dublinersmadrid.es/real-madrid-anadolu-efes-watch-madrid-sol/ | `047dcaa2` (merge `bcae4779`, PR [#301](https://github.com/salachangolive-glitch/dubliners-madrid/pull/301), gh-pages `5cfbb1f4`) |
+| 2027-01-02 | T−12 | Noche de EuroLeague del jueves 14 ene junto a Sol: tarde, partido 20:45 EN DIRECTO en pantallas, y la vuelta después. «If you're in Madrid for the game». Solo EN. Sin grupos organizados. Enlace recíproco con la hub. Caducidad 2027-01-15T00:00:00+01:00. No duplica fila de agenda del 14 ene. | EN | https://dublinersmadrid.es/anadolu-efes-euroleague-night-madrid-sol/ | (PR en curso) |
 
 Temas/slugs ya usados (no repetir):
 
 - hubs `/anadolu-efes-fans-madrid/` (EN only)
 - watch LIVE `/real-madrid-anadolu-efes-watch-madrid-sol/` (EN only)
+- EuroLeague night `/anadolu-efes-euroleague-night-madrid-sol/` (EN only)
+
+## Ficha revalidada · 2 ene 2027 (T−12)
+
+- **Jueves 14 de enero de 2027, 20:45 hora de Madrid** (CET, UTC+1) — Real Madrid vs Anadolu Efes Istanbul, EuroLeague 2026–27 Regular Season Round 23, Movistar Arena (Madrid).
+- api-live.euroleague.net `v2/competitions/E/seasons/E2026/games/224` identifier **E2026_224**, `localDate=2027-01-14T20:45:00`, `utcDate=2027-01-14T19:45:00Z`, `confirmedDate=true`, `confirmedHour=true`, `gameStatus=Confirmed`. **Hora sin cambio.**
 
 ## Ficha verificada · 24–25 dic 2026 (T−20)
 

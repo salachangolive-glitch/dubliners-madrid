@@ -6,11 +6,24 @@ Hora en Europa/Madrid. Hub EN + ES (T−20). No se borra ni desindexa la Ronda 3
 |---|---|---|---|---|---|
 | 2026-12-27 | T−20 | Hub punto de encuentro Champions Cup R4 — Munster sáb 16 ene 18:30 y Leinster sáb 16 ene 21:00 | EN | https://dublinersmadrid.es/champions-cup-round-4-leinster-munster-madrid/ | `82e87563` (merge `608a6ede`, PR [#286](https://github.com/salachangolive-glitch/dubliners-madrid/pull/286), gh-pages `db1a4960`) |
 | 2026-12-27 | T−20 | Misma hub | ES | https://dublinersmadrid.es/es/champions-cup-ronda-4-leinster-munster-madrid/ | `82e87563` |
+| 2027-01-02 | T−14 | Primera pieza T−14..T−8: sábado 16 ene, doble sesión Munster–Gloucester 18:30 y Leicester–Leinster 21:00, ambos EN DIRECTO en pantallas grandes junto a Sol | EN | https://dublinersmadrid.es/champions-cup-round-4-leinster-munster-madrid/saturday-double-bill-near-sol/ | (PR en curso) |
+| 2027-01-02 | T−14 | Misma pieza — doble sesión del sábado junto a Sol | ES | https://dublinersmadrid.es/es/champions-cup-ronda-4-leinster-munster-madrid/doble-sesion-sabado-junto-a-sol/ | (PR en curso) |
 
 Temas/slugs ya usados (no repetir):
 
 - champions-cup-round-4-leinster-munster-madrid (hub EN)
 - champions-cup-ronda-4-leinster-munster-madrid (hub ES)
+- saturday-double-bill-near-sol
+- doble-sesion-sabado-junto-a-sol
+
+## Ficha revalidada · 2 ene 2027 (T−14)
+
+HTML crudo epcrugby.com:
+
+- **Sábado 16 de enero de 2027, 18:30 hora de Madrid** — Munster Rugby vs Gloucester Rugby. Match 293360, HTML «Sat, 16 Jan 2027 - 17:30». https://www.epcrugby.com/champions-cup/matches/293360
+- **Sábado 16 de enero de 2027, 21:00 hora de Madrid** — Leicester Tigers vs Leinster Rugby. Match 293356, HTML «Sat, 16 Jan 2027 - 20:00». https://www.epcrugby.com/champions-cup/matches/293356
+
+Sin cambio de hora. Emisión: ambos **LIVE on our big screens** / **en directo en nuestras pantallas grandes**. Caducidad de esta pieza: `until: "2027-01-16"`, `endsAt: "2027-01-16T23:59:00+01:00"`. Hub no retirada.
 
 ## Ficha verificada · 27 dic 2026 (T−20)
 

@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/Breadcrumb.astro';
+import { SITE, withBase, absUrl } from '../../../../site';
+import { OPENING_HOURS } from '../../../../data/hours';
+import { dublinersOrganizer, dublinersPubLocation } from '../../../../data/schema-event';
+import {
+  CHAMPIONS_CUP_R3_GUIDE_ES,
+  CHAMPIONS_CUP_R3_LEINSTER_PAU_ES,
+  CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_ES,
+  CHAMPIONS_CUP_R3_WEEKEND_ES,
+  CHAMPIONS_CUP_R3_WEEK_OUT_EN,
+  CHAMPIONS_CUP_R3_WEEK_OUT_ES,
+  CHAMPIONS_CUP_R3_MAPS_DIR,
+  CHAMPIONS_CUP_R3_MATCHES,
+  CHAMPIONS_CUP_R3_LEINSTER_URL,
+  CHAMPIONS_CUP_R3_MUNSTER_URL,
+  CHAMPIONS_CUP_R3_ENDS_AT,
+} from '../../../../data/champions-cup-r3-2027';
+
+const PATH = CHAMPIONS_CUP_R3_WEEK_OUT_ES;
+const PATH_EN = CHAMPIONS_CUP_R3_WEEK_OUT_EN;
+const sat = OPENING_HOURS.find((d) => d.day === 'Saturday')!;
+const sun = OPENING_HOURS.find((d) => d.day === 'Sunday')!;
+const leinster = CHAMPIONS_CUP_R3_MATCHES[0]!;
+const munster = CHAMPIONS_CUP_R3_MATCHES[1]!;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Una semana para el rugby irlandés junto a Sol: sigue los dos partidos en directo',
+  datePublished: '2027-01-02',
+  inLanguage: 'es',
+  author: { '@type': 'Organization', name: 'Dubliners Irish Pub' },
+  publisher: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/') },
+  mainEntityOfPage: absUrl(PATH),
+};
+
+const sportsEventsLd = CHAMPIONS_CUP_R3_MATCHES.map((m) => ({
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: `${m.es} — Champions Cup ronda 3 (emisión en Dubliners Madrid)`,
+  description: `${m.es} (Champions Cup ronda 3) en directo en nuestras pantallas grandes en Dubliners Irish Pub, Calle de Espoz y Mina 7, a menos de un minuto de Puerta del Sol, Madrid.`,
+  inLanguage: 'es',
+  startDate: m.startDate,
+  endDate: m.endDate,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: dublinersPubLocation({ hasMap: CHAMPIONS_CUP_R3_MAPS_DIR }),
+  organizer: dublinersOrganizer(),
+  homeTeam: { '@type': 'SportsTeam', name: m.homeEs },
+  awayTeam: { '@type': 'SportsTeam', name: m.awayEs },
+  url: absUrl(PATH),
+}));
+---
+
+<BaseLayout
+  title={'Una semana para el rugby irlandés junto a Sol: 18:30 y 16:15 | Dubliners'}
+  description={`Queda una semana para la ronda 3 de la Champions Cup desde Madrid: Leinster–Pau sábado 9 de enero 18:30 y Burdeos–Munster domingo 10 de enero 16:15, en directo en nuestras pantallas grandes en Dubliners, a menos de un minuto de Sol.`}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/dubliners-screens-sol-1200.webp"
+  extraJsonLd={[articleLd, ...sportsEventsLd]}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current={'Una semana para el rugby irlandés'} schema lang="es" />
+      <h1>Una semana para seguir los dos partidos de rugby irlandés en directo junto a Sol</h1>
+      <p class="small">2 de enero de 2027 · siete días para el pitido del sábado</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <p>
+        El sábado 9 de enero queda a una semana. Desde Madrid eso son dos pitidos de la ronda 3 de la Champions Cup en la misma puerta: <strong>{leinster.es}</strong> a las <strong>{leinster.timeMadrid}</strong> y, el domingo, <strong>{munster.es}</strong> a las <strong>{munster.timeMadrid}</strong>. Los dos van <strong>en directo en nuestras pantallas grandes</strong> en Dubliners, {SITE.address}, <strong>a menos de un minuto de Sol</strong>. Esta página es el plan a siete días: sentarse a esos dos pitidos y moverse en las horas de antes y después de cada uno.
+      </p>
+
+      <h2>Los dos pitidos en directo — hora de Madrid</h2>
+      <ul data-ends-at={CHAMPIONS_CUP_R3_ENDS_AT}>
+        <li>
+          <strong>{leinster.dayEs}, {leinster.timeMadrid}</strong> — {leinster.es} ({leinster.venueEs})
+        </li>
+        <li>
+          <strong>{munster.dayEs}, {munster.timeMadrid}</strong> — {munster.es} ({munster.venueEs})
+        </li>
+      </ul>
+      <p>
+        Horarios revalidados el 2 de enero de 2027 en epcrugby.com: partido 293342 de Leinster (
+        <a href={CHAMPIONS_CUP_R3_LEINSTER_URL} rel="noopener noreferrer" target="_blank">calendario de Leinster</a>
+        ) HTML «Sat, 9 Jan 2027 - 17:30»; partido 293352 de Munster (
+        <a href={CHAMPIONS_CUP_R3_MUNSTER_URL} rel="noopener noreferrer" target="_blank">calendario de Munster</a>
+        ) HTML «Sun, 10 Jan 2027 - 15:15». En enero eso son las <strong>18:30</strong> y las <strong>16:15</strong> en Madrid (CET). La hora que destacamos es siempre la de Madrid.
+      </p>
+      <p>
+        Hub del evento:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_GUIDE_ES)}>Champions Cup ronda 3 — Leinster y Munster junto a Sol</a>.
+      </p>
+
+      <h2>El sábado alrededor de las 18:30</h2>
+      <p>
+        El sábado abrimos de {sat.opens} a {sat.closes}. Pasa la tarde por Puerta del Sol y entra al número 7 para estar en la sala al pitido de las 18:30. <strong>{leinster.es}</strong> va <strong>en directo en nuestras pantallas grandes</strong> desde el inicio. Después del partido puedes quedarte en la misma sala: la puerta sigue abierta bastante después del silbato final.
+      </p>
+      <p>
+        Notas del punto de encuentro del sábado:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_LEINSTER_PAU_ES)}>Leinster–Pau el sábado 9 de enero</a>.
+      </p>
+
+      <h2>El domingo alrededor de las 16:15</h2>
+      <p>
+        El domingo abrimos de {sun.opens} a {sun.closes}. Vuelve para el pitido de la tarde: <strong>{munster.es}</strong> a las <strong>{munster.timeMadrid}</strong> — también <strong>en directo en nuestras pantallas grandes</strong>. Llega antes de las 16:15 si quieres los primeros minutos; después del silbato aún hay tiempo en la sala para una pinta y el paseo de vuelta hacia Sol.
+      </p>
+      <p>
+        Notas del punto de encuentro del domingo:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_ES)}>Burdeos–Munster el domingo 10 de enero</a>.
+      </p>
+
+      <h2>Un punto de encuentro a menos de un minuto de Sol</h2>
+      <p>
+        Si sigues el rugby irlandés desde Madrid — vives aquí, estás de Erasmus o de visita los dos días — Dubliners es el punto de encuentro junto a Sol: inglés en la barra y los dos partidos <strong>en directo en nuestras pantallas grandes</strong>. Queda en el neón verde del número 7 el sábado, el domingo, o los dos. Guía del fin de semana:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_WEEKEND_ES)}>Fin de semana de rugby 9–10 de enero junto a Sol</a>.
+      </p>
+
+      <h2>Cómo llegar desde Sol</h2>
+      <p>
+        Metro <strong>Sol</strong> (líneas 1, 2 y 3), Metro Sevilla (línea 2) o Cercanías Sol. Dubliners está <strong>a menos de un minuto de Sol</strong>. Abre la ruta a pie con <a href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Cómo llegar</a>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-gold" data-track-event="directions_click" href={CHAMPIONS_CUP_R3_MAPS_DIR} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
+      </div>
+
+      <p>In English: <a href={withBase(PATH_EN)} hreflang="en">One week to the Irish rugby weekend near Sol</a>.</p>
+      <p class="small" data-ends-at={CHAMPIONS_CUP_R3_ENDS_AT}>Dubliners es un pub independiente, sin vinculación con EPCR ni los clubes.</p>
+    </div>
+  </section>
+</BaseLayout>

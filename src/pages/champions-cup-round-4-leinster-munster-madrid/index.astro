@@ -14,6 +14,7 @@ import {
 import {
   CHAMPIONS_CUP_R4_GUIDE_EN,
   CHAMPIONS_CUP_R4_GUIDE_ES,
+  CHAMPIONS_CUP_R4_DOUBLE_EN,
   CHAMPIONS_CUP_R4_MAPS_DIR,
   CHAMPIONS_CUP_R4_MATCHES,
   CHAMPIONS_CUP_R4_LEINSTER_URL,
@@ -134,6 +135,10 @@ const faqLd = {
         Both ties are <strong>LIVE on our big screens</strong> at Dubliners, {SITE.address}, {SITE.postal} — <strong>less than a minute from Sol</strong>. Saturday we open {sat.opens}–{sat.closes}. Stay for Munster in the early evening, then Leicester v Leinster at 21:00, in the same room.
       </p>
       <p>
+        Saturday double bill:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R4_DOUBLE_EN)}>Munster 18:30 then Leinster 21:00 LIVE near Sol</a>.
+      </p>
+      <p>
         The previous Irish provincial weekend:{' '}
         <a href={withBase(CHAMPIONS_CUP_R3_GUIDE_EN)}>Champions Cup Round 3 — Leinster and Munster near Sol</a>.
       </p>
@@ -170,6 +175,18 @@ const faqLd = {
       <LinkHub
         heading="h2"
         groups={[
+          {
+            title: 'Round 4 guides',
+            items: [
+              {
+                href: CHAMPIONS_CUP_R4_DOUBLE_EN,
+                label: 'Saturday 16 January double bill: Munster 18:30, Leinster 21:00 LIVE near Sol',
+                note: 'Sat 16 Jan 18:30 · 21:00 · LIVE on our big screens',
+                until: CHAMPIONS_CUP_R4_UNTIL,
+                endsAt: CHAMPIONS_CUP_R4_ENDS_AT,
+              },
+            ],
+          },
           {
             title: 'More rugby near Sol',
             items: [

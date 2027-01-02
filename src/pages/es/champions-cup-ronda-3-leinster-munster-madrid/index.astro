@@ -14,6 +14,7 @@ import {
   CHAMPIONS_CUP_R3_LEINSTER_PAU_ES,
   CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_ES,
   CHAMPIONS_CUP_R3_WEEKEND_ES,
+  CHAMPIONS_CUP_R3_WEEK_OUT_ES,
   CHAMPIONS_CUP_R3_MAPS_DIR,
   CHAMPIONS_CUP_R3_MATCHES,
   CHAMPIONS_CUP_R3_LEINSTER_URL,
@@ -143,6 +144,10 @@ const faqLd = {
         Plan del domingo de Munster:{' '}
         <a href={withBase(CHAMPIONS_CUP_R3_BORDEAUX_MUNSTER_ES)}>Burdeos–Munster, punto de encuentro el domingo 10 de enero</a>.
       </p>
+      <p>
+        A una semana:{' '}
+        <a href={withBase(CHAMPIONS_CUP_R3_WEEK_OUT_ES)}>sigue los dos partidos en directo junto a Sol — sábado 18:30, domingo 16:15</a>.
+      </p>
 
       <h2>Punto de encuentro a menos de un minuto de Sol</h2>
       <p>
@@ -193,6 +198,13 @@ const faqLd = {
                 href: CHAMPIONS_CUP_R3_WEEKEND_ES,
                 label: 'Fin de semana de rugby irlandés 9–10 de enero junto a Sol',
                 note: 'Sáb 18:30 · dom 16:15 · en directo en nuestras pantallas grandes',
+              },
+              {
+                href: CHAMPIONS_CUP_R3_WEEK_OUT_ES,
+                label: 'Una semana para el rugby irlandés: los dos partidos en directo junto a Sol',
+                note: 'Sáb 18:30 · dom 16:15 · en directo en nuestras pantallas grandes',
+                until: CHAMPIONS_CUP_R3_UNTIL,
+                endsAt: CHAMPIONS_CUP_R3_ENDS_AT,
               },
             ],
           },

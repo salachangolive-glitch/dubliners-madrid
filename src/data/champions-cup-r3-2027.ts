@@ -6,8 +6,9 @@
  * - match 293352 Union Bordeaux Bègles v Munster Rugby, Pool 3, Stade Chaban-Delmas,
  *   datetime 2027-01-10T15:15:00.000Z → 16:15 Madrid (same Z→CET conversion as Round 2).
  * Both matches LIVE on our big screens at Dubliners (owner brief 22 Dec 2026).
- * Rechecked 30 December 2026 (T−10): same datetimes (293342 17:30Z → 18:30 Madrid;
- * 293352 15:15Z → 16:15 Madrid). HTML «Sat, 9 Jan 2027 - 17:30» / «Sun, 10 Jan 2027 - 15:15».
+ * Rechecked 30 December 2026 (T−10) and 2 January 2027 (T−7): same datetimes
+ * (293342 17:30Z → 18:30 Madrid; 293352 15:15Z → 16:15 Madrid).
+ * HTML «Sat, 9 Jan 2027 - 17:30» / «Sun, 10 Jan 2027 - 15:15».
  */
 
 export const CHAMPIONS_CUP_R3_GUIDE_EN = '/champions-cup-round-3-leinster-munster-madrid/';
@@ -30,6 +31,12 @@ export const CHAMPIONS_CUP_R3_WEEKEND_EN =
   '/champions-cup-round-3-leinster-munster-madrid/rugby-weekend-9-10-january-sol/';
 export const CHAMPIONS_CUP_R3_WEEKEND_ES =
   '/es/champions-cup-ronda-3-leinster-munster-madrid/fin-de-semana-rugby-9-10-enero-sol/';
+
+/** T−7 reinforcement (2 Jan 2027): one week to both LIVE kick-offs near Sol. */
+export const CHAMPIONS_CUP_R3_WEEK_OUT_EN =
+  '/champions-cup-round-3-leinster-munster-madrid/one-week-to-irish-rugby-weekend-sol/';
+export const CHAMPIONS_CUP_R3_WEEK_OUT_ES =
+  '/es/champions-cup-ronda-3-leinster-munster-madrid/una-semana-para-el-rugby-irlandes-sol/';
 
 /** Hide What’s On / Partidos / home cards after the Sunday match day. */
 export const CHAMPIONS_CUP_R3_UNTIL = '2027-01-10';

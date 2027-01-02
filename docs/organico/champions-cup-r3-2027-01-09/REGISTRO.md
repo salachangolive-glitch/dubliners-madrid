@@ -12,8 +12,8 @@ Hora en Europa/Madrid. Hub EN + ES (T−18 / T−19). No se borra ni desindexa l
 | 2026-12-28 | T−12 | Misma pieza — punto de encuentro Burdeos–Munster el domingo 10 ene | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/burdeos-munster-domingo-punto-de-encuentro/ | `d0bd7141` |
 | 2026-12-30 | T−10 | Irish rugby weekend 9–10 January near Sol: Leinster Saturday, Munster Sunday | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/rugby-weekend-9-10-january-sol/ | `800f2ed8` (merge `c50664dc`, PR [#297](https://github.com/salachangolive-glitch/dubliners-madrid/pull/297), gh-pages `1d0db4f4`) |
 | 2026-12-30 | T−10 | Misma pieza — guía del fin de semana de rugby 9–10 ene (sábado + domingo) | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/fin-de-semana-rugby-9-10-enero-sol/ | `800f2ed8` |
-| 2027-01-02 | T−7 | One week to Irish rugby weekend: follow both matches LIVE near Sol (sáb 18:30, dom 16:15); plan del día antes y después de cada pitido | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/one-week-to-irish-rugby-weekend-sol/ | (PR en curso) |
-| 2027-01-02 | T−7 | Misma pieza — una semana para el rugby irlandés junto a Sol | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/una-semana-para-el-rugby-irlandes-sol/ | (PR en curso) |
+| 2027-01-02 | T−7 | One week to Irish rugby weekend: follow both matches LIVE near Sol (sáb 18:30, dom 16:15); plan del día antes y después de cada pitido | EN | https://dublinersmadrid.es/champions-cup-round-3-leinster-munster-madrid/one-week-to-irish-rugby-weekend-sol/ | `d5ee4517` (PR [#308](https://github.com/salachangolive-glitch/dubliners-madrid/pull/308)) |
+| 2027-01-02 | T−7 | Misma pieza — una semana para el rugby irlandés junto a Sol | ES | https://dublinersmadrid.es/es/champions-cup-ronda-3-leinster-munster-madrid/una-semana-para-el-rugby-irlandes-sol/ | `d5ee4517` |
 
 Temas/slugs ya usados (no repetir):
 

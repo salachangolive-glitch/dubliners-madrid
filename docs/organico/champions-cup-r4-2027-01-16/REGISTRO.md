@@ -6,8 +6,8 @@ Hora en Europa/Madrid. Hub EN + ES (T−20). No se borra ni desindexa la Ronda 3
 |---|---|---|---|---|---|
 | 2026-12-27 | T−20 | Hub punto de encuentro Champions Cup R4 — Munster sáb 16 ene 18:30 y Leinster sáb 16 ene 21:00 | EN | https://dublinersmadrid.es/champions-cup-round-4-leinster-munster-madrid/ | `82e87563` (merge `608a6ede`, PR [#286](https://github.com/salachangolive-glitch/dubliners-madrid/pull/286), gh-pages `db1a4960`) |
 | 2026-12-27 | T−20 | Misma hub | ES | https://dublinersmadrid.es/es/champions-cup-ronda-4-leinster-munster-madrid/ | `82e87563` |
-| 2027-01-02 | T−14 | Primera pieza T−14..T−8: sábado 16 ene, doble sesión Munster–Gloucester 18:30 y Leicester–Leinster 21:00, ambos EN DIRECTO en pantallas grandes junto a Sol | EN | https://dublinersmadrid.es/champions-cup-round-4-leinster-munster-madrid/saturday-double-bill-near-sol/ | (PR en curso) |
-| 2027-01-02 | T−14 | Misma pieza — doble sesión del sábado junto a Sol | ES | https://dublinersmadrid.es/es/champions-cup-ronda-4-leinster-munster-madrid/doble-sesion-sabado-junto-a-sol/ | (PR en curso) |
+| 2027-01-02 | T−14 | Primera pieza T−14..T−8: sábado 16 ene, doble sesión Munster–Gloucester 18:30 y Leicester–Leinster 21:00, ambos EN DIRECTO en pantallas grandes junto a Sol | EN | https://dublinersmadrid.es/champions-cup-round-4-leinster-munster-madrid/saturday-double-bill-near-sol/ | `d5ee4517` (PR [#308](https://github.com/salachangolive-glitch/dubliners-madrid/pull/308)) |
+| 2027-01-02 | T−14 | Misma pieza — doble sesión del sábado junto a Sol | ES | https://dublinersmadrid.es/es/champions-cup-ronda-4-leinster-munster-madrid/doble-sesion-sabado-junto-a-sol/ | `d5ee4517` |
 
 Temas/slugs ya usados (no repetir):
 

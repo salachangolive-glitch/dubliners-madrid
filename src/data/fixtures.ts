@@ -220,10 +220,10 @@
  *   Round 23, MAD vs EFS, MOVISTAR ARENA. LinkHub endsAt 2027-01-15T00:00:00+01:00
  *   (fixtureEndMs hides the row after tip-off + 120 min).
  * - 2 Jan 2027 (T−14): LaLiga J20 Atlético–Real Sociedad Sat 16 Jan 16:15 Metropolitano →
- *   /es/atletico-real-sociedad-punto-encuentro-sol-16-enero/ (ES, meeting point only; no screening
- *   confirmation). Rechecked 2 Jan 2027 laliga.com jornada-20. Same page notes Sun 17 Getafe–Athletic
- *   14:00 Coliseum and Rayo–Sevilla 18:30 Vallecas. LinkHub endsAt 2027-01-18T00:00:00+01:00.
- *   Not added as a LIVE fixture row.
+ *   /atletico-real-sociedad-meeting-point-sol-16-january/ (EN) and
+ *   /es/atletico-real-sociedad-punto-encuentro-sol-16-enero/ (ES). Meeting point only; no
+ *   confirmation of a feed. Rechecked 2 Jan 2027 laliga.com jornada-20. LinkHub endsAt
+ *   2027-01-16T18:15:00+01:00 (kick-off + 120 min). Not added as a LIVE fixture row.
  * - 31 Dec (T−14): EuroLeague RM–Anadolu Efes watch LIVE near Sol →
  *   /real-madrid-anadolu-efes-watch-madrid-sol/ (EN only). Rechecked 31 Dec 2026:
  *   api-live.euroleague.net E2026_224 localDate 2027-01-14T20:45:00, utc 19:45Z,

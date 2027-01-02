@@ -8,20 +8,17 @@
  * Meeting-point pages (EN + ES) for visiting Real Sociedad fans. No owner
  * confirmation that Dubliners will show this match: do not promise a feed.
  *
- * Page stays through Sunday 17 (Getafe–Athletic / Rayo–Sevilla note on the
- * same URL). Event JSON-LD uses match end; sitemap/cards hide after Sunday.
+ * Hide at match end (kick-off + 120 min), not overnight and not Sunday 17.
  */
 
 export const ATLETI_RS_EN_PATH = '/atletico-real-sociedad-meeting-point-sol-16-january/';
 export const ATLETI_RS_ES_PATH = '/es/atletico-real-sociedad-punto-encuentro-sol-16-enero/';
 export const ATLETI_RS_PATH = ATLETI_RS_ES_PATH;
 
-/** Inclusive Madrid calendar day of the Sunday note (17 January). */
-export const ATLETI_RS_UNTIL = '2027-01-17';
-/** Saturday kick-off + 120 min — Event JSON-LD window only. */
-export const ATLETI_RS_MATCH_ENDS_AT = '2027-01-16T18:15:00+01:00';
-/** Hide sitemap, cards and index after Sunday 17 (Europe/Madrid). */
-export const ATLETI_RS_ENDS_AT = '2027-01-18T00:00:00+01:00';
+/** Inclusive Madrid calendar day of the match (Saturday 16). */
+export const ATLETI_RS_UNTIL = '2027-01-16';
+/** Hide sitemap, cards and Event JSON-LD at the end of the match (Europe/Madrid). */
+export const ATLETI_RS_ENDS_AT = '2027-01-16T18:15:00+01:00';
 
 export const ATLETI_RS_KICKOFF_ISO = '2027-01-16T16:15:00+01:00';
 export const ATLETI_RS_SOURCE =

@@ -6,10 +6,17 @@
  * - match 293356 Leicester Tigers v Leinster Rugby, Pool 1, Mattioli Woods Welford Road,
  *   datetime 2027-01-16T20:00:00.000Z, HTML “Sat, 16 Jan 2027 - 20:00” → 21:00 Madrid.
  * Both matches LIVE on our big screens at Dubliners (owner brief 27 Dec 2026).
+ * Rechecked 2 January 2027 (T−14): same HTML «Sat, 16 Jan 2027 - 17:30» / «Sat, 16 Jan 2027 - 20:00».
  */
 
 export const CHAMPIONS_CUP_R4_GUIDE_EN = '/champions-cup-round-4-leinster-munster-madrid/';
 export const CHAMPIONS_CUP_R4_GUIDE_ES = '/es/champions-cup-ronda-4-leinster-munster-madrid/';
+
+/** T−14 reinforcement (2 Jan 2027): Saturday 16 Jan double bill LIVE near Sol. */
+export const CHAMPIONS_CUP_R4_DOUBLE_EN =
+  '/champions-cup-round-4-leinster-munster-madrid/saturday-double-bill-near-sol/';
+export const CHAMPIONS_CUP_R4_DOUBLE_ES =
+  '/es/champions-cup-ronda-4-leinster-munster-madrid/doble-sesion-sabado-junto-a-sol/';
 
 /** Hide What’s On / Partidos / home cards after the Saturday double session. */
 export const CHAMPIONS_CUP_R4_UNTIL = '2027-01-16';

@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import GettingHere from '../../components/GettingHere.astro';
+import { SITE, withBase, absUrl } from '../../site';
+import { OPENING_HOURS } from '../../data/hours';
+import { dublinersOrganizer } from '../../data/schema-event';
+import { isAnadoluEfesNightGuidePast } from '../../data/event-past-pages.mjs';
+
+const thu = OPENING_HOURS.find((d) => d.day === 'Thursday')!;
+const PATH = '/anadolu-efes-euroleague-night-madrid-sol/';
+const HUB = '/anadolu-efes-fans-madrid/';
+const past = isAnadoluEfesNightGuidePast();
+const robots = past ? 'noindex,follow' : undefined;
+const mapsCta =
+  'https://www.google.com/maps/dir/?api=1&destination=Dubliners+Madrid&destination_place_id=ChIJLdKNhYAoQg0RE6Nxotwa1zw';
+
+// T−12 EN night piece (2 Jan 2027). Real Madrid v Anadolu Efes Istanbul, EuroLeague 2026-27
+// Regular Season Round 23, Movistar Arena, Thursday 14 January 2027, 20:45 Madrid (CET = 19:45Z).
+// api-live.euroleague.net v2 E2026_224: localDate 2027-01-14T20:45:00, utcDate 2027-01-14T19:45:00Z,
+// confirmedDate=true, confirmedHour=true (rechecked 2 Jan 2027). Angle: the Thursday night
+// near Sol (afternoon → 20:45 LIVE on our screens → return after). EN only.
+// End: 2027-01-15T00:00:00+01:00 → noindex + out of sitemap (event-past-pages.mjs).
+const eventLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: 'Real Madrid v Anadolu Efes Istanbul — EuroLeague night near Sol',
+  description:
+    'If you are in Madrid for Real Madrid v Anadolu Efes Istanbul, Thursday 14 January 2027, 20:45 Madrid time: LIVE on our big screens at Dubliners Irish Pub, Calle de Espoz y Mina 7, less than a minute from Puerta del Sol.',
+  inLanguage: 'en',
+  startDate: '2027-01-14T20:45:00+01:00',
+  endDate: '2027-01-14T22:45:00+01:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: 'Dubliners Irish Pub',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Calle de Espoz y Mina 7',
+      addressLocality: 'Madrid',
+      postalCode: '28012',
+      addressCountry: 'ES',
+    },
+  },
+  homeTeam: { '@type': 'SportsTeam', name: 'Real Madrid' },
+  awayTeam: { '@type': 'SportsTeam', name: 'Anadolu Efes Istanbul' },
+  url: absUrl(PATH),
+  organizer: dublinersOrganizer(),
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'When is the EuroLeague night near Sol?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Thursday 14 January 2027. Real Madrid v Anadolu Efes Istanbul, tip-off 20:45 Madrid time (CET), EuroLeague Regular Season Round 23 at the Movistar Arena. LIVE on our big screens at Dubliners.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How does the afternoon and the return after the game fit?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'If you are in Madrid for the game, spend Thursday afternoon around Puerta del Sol, come to Dubliners for 20:45 LIVE on the big screen, and come back toward Sol after the Movistar Arena. On Thursday we are open 12:00–02:00.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Where is Dubliners for this night?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Calle de Espoz y Mina 7, 28012 Madrid, less than a minute from Sol. Meeting point at the green neon at number 7.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="EuroLeague night near Sol: Real Madrid v Anadolu Efes, 14 Jan | Dubliners"
+  description="If you're in Madrid for Real Madrid v Anadolu Efes Istanbul (EuroLeague), Thursday 14 January 2027, 20:45 CET. Afternoon around Sol, the game LIVE on our big screens at Dubliners, and the walk back after — less than a minute from Sol."
+  path={PATH}
+  lang="en"
+  hreflang={{ en: PATH }}
+  ogImage="/images/screens-sports.jpg"
+  extraJsonLd={past ? [] : [eventLd, faqLd]}
+  robots={robots}
+>
+  <section class="hero hero-compact">
+    <div class="container">
+      <Breadcrumb current="EuroLeague night near Sol" schema />
+      <h1>Thursday 14 January: EuroLeague night near Sol</h1>
+      <p class="lead">
+        {past ? (
+          'This EuroLeague night has passed. Ongoing basketball and sport are on What’s On.'
+        ) : (
+          <>
+            If you're in Madrid for the game, Thursday 14 January 2027 is a night that starts around Puerta del Sol
+            and runs through <strong>tip-off at 20:45 CET</strong>. Real Madrid v Anadolu Efes Istanbul (EuroLeague
+            Regular Season Round 23, Movistar Arena) is <strong>LIVE</strong> on our <strong>big screen</strong> at
+            Dubliners, Calle de Espoz y Mina 7, <strong>less than a minute from Sol</strong>.
+          </>
+        )}
+      </p>
+      {!past && (
+        <div class="cta-row">
+          <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">
+            Get directions
+          </a>
+          <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {!past && <GettingHere lang="en" />}
+
+  <section class="section">
+    <div class="container prose">
+      {past ? (
+        <p>See <a href={withBase('/whats-on/')}>What’s On</a> for the next live sport at Dubliners.</p>
+      ) : (
+        <>
+          <h2>The night at a glance</h2>
+          <ul>
+            <li><strong>Match:</strong> Real Madrid v Anadolu Efes Istanbul</li>
+            <li><strong>Competition:</strong> EuroLeague basketball, Regular Season Round 23</li>
+            <li><strong>Date and tip-off:</strong> Thursday 14 January 2027, 20:45 Madrid time (CET)</li>
+            <li><strong>Arena:</strong> Movistar Arena, Madrid</li>
+            <li><strong>LIVE near Sol:</strong> Dubliners, {SITE.address}, {SITE.postal} — on our big screen</li>
+          </ul>
+
+          <h2>Thursday afternoon around Sol</h2>
+          <p>
+            If you're in Madrid for the game, the afternoon before 20:45 sits easily around Puerta del Sol and Plaza
+            Mayor. On Thursday we open at {thu.opens}. Dubliners at number 7 is a simple
+            <strong> meeting point</strong> if your group is arriving from different parts of the city: one street,
+            one door, by Metro Sol. Come in for a pint and pub food, then stay in the room as the clock moves toward
+            tip-off.
+          </p>
+
+          <h2>20:45 LIVE on our big screen</h2>
+          <p>
+            At 20:45 the game is <strong>LIVE on our screens</strong> — the big screen and the other screens in the
+            room — from tip-off. You do not need to leave the centre to follow Real Madrid v Anadolu Efes. From
+            Puerta del Sol, walk toward Carrera de San Jerónimo and turn into Calle de Espoz y Mina; the door is at
+            number 7, less than a minute from Sol.
+          </p>
+
+          <h2>The walk back after the arena</h2>
+          <p>
+            If you go to the Movistar Arena, the night still ends toward Sol. Come back to number 7 to talk through
+            the result over a pint. On Thursday we stay open until {thu.closes}. If you watched with us from 20:45,
+            stay on for another round and some food in the same room.
+          </p>
+
+          <h2>Plan the rest of the visit</h2>
+          <p>
+            The Sol → Movistar Arena walk, public transport notes and the map are on our{' '}
+            <a href={withBase(HUB)}>Anadolu Efes basketball fans in Madrid meeting-point guide</a>. The fixture list
+            is on <a href={withBase('/whats-on/')}>What’s On</a>, and the food list is on our{' '}
+            <a href={withBase('/menu/')}>food menu</a>.
+          </p>
+
+          <h2>FAQ</h2>
+          <dl class="faq">
+            <dt><strong>When is the EuroLeague night near Sol?</strong></dt>
+            <dd>Thursday 14 January 2027. Real Madrid v Anadolu Efes Istanbul, tip-off 20:45 Madrid time (CET), EuroLeague Regular Season Round 23 at the Movistar Arena. LIVE on our big screens at Dubliners.</dd>
+            <dt><strong>How does the afternoon and the return after the game fit?</strong></dt>
+            <dd>If you are in Madrid for the game, spend Thursday afternoon around Puerta del Sol, come to Dubliners for 20:45 LIVE on the big screen, and come back toward Sol after the Movistar Arena. On Thursday we are open {thu.opens}–{thu.closes}.</dd>
+            <dt><strong>Where is Dubliners for this night?</strong></dt>
+            <dd>Calle de Espoz y Mina 7, 28012 Madrid, less than a minute from Sol. Meeting point at the green neon at number 7.</dd>
+          </dl>
+
+          <div class="cta-row">
+            <a class="btn btn-gold" data-track-event="directions_click" href={mapsCta} rel="noopener noreferrer" target="_blank">Get directions</a>
+            <a class="btn btn-primary" href={withBase('/contact/#request-information')}>Request information</a>
+          </div>
+        </>
+      )}
+      <p class="small">
+        Dubliners is an independent pub, not affiliated with the EuroLeague, Real Madrid or Anadolu Efes.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

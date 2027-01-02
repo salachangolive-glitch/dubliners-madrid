@@ -13,6 +13,7 @@ import { liveWeekSummaryMatches } from '../../lib/weekSummary';
 import { NYE_LINK } from '../../data/nye-sol-2026';
 import { CHAMPIONS_CUP_R3_CARD_EN } from '../../data/champions-cup-r3-2027';
 import { CHAMPIONS_CUP_R4_CARD_EN } from '../../data/champions-cup-r4-2027';
+import { ATLETI_RS_CARD_EN } from '../../data/atleti-real-sociedad-2027';
 import { NOCHEBUENA_CARD_EN, NOCHEBUENA_GUIDE_EN } from '../../data/nochebuena-oconnells-2026';
 import WeekSummaryMatches from '../../components/WeekSummaryMatches.astro';
 
@@ -233,6 +234,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
               { href: '/anadolu-efes-fans-madrid/', label: 'Anadolu Efes basketball fans in Madrid', note: 'EuroLeague · 14 January 2027, 20:45 · meeting point', until: '2027-01-14', endsAt: '2027-01-15T00:00:00+01:00' },
               { href: '/maccabi-basketball-fans-madrid/', label: 'Maccabi basketball fans in Madrid', note: 'EuroLeague · 21 January 2027, 20:45 · meeting point', until: '2027-01-21', endsAt: '2027-01-22T00:00:00+01:00' },
               { href: '/atletico-fenerbahce-fans-madrid/', label: 'Atlético de Madrid v Fenerbahçe fans in Madrid', note: 'Wednesday 27 January 2027 · meeting point near Sol (EN / TR)', until: '2027-01-27', endsAt: '2027-01-28T00:00:00+01:00' },
+              { ...ATLETI_RS_CARD_EN },
               { ...CHAMPIONS_CUP_R3_CARD_EN },
               { ...CHAMPIONS_CUP_R4_CARD_EN },
               { href: '/ireland-rugby-madrid/', label: 'Ireland rugby in Madrid', note: 'November games (played)' },
@@ -369,6 +371,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
                 endsAt: '2026-12-21T00:00:00+01:00',
               },
               { href: '/es/domingo-13-diciembre-laliga-visitantes-punto-encuentro-sol/', label: 'LaLiga Sunday 13 December: visiting fans meeting point', note: 'Atlético–Valencia 14:00 · Real Madrid–Osasuna 21:00 (ES)', until: '2026-12-13', endsAt: '2026-12-14T00:00:00+01:00' },
+              { ...ATLETI_RS_CARD_EN },
               { href: '/six-nations-madrid/', label: 'Six Nations 2027 in Madrid', note: '5 Feb–13 Mar · 15 matches LIVE on our screens', until: '2027-03-13', endsAt: '2027-03-14T00:00:00+01:00' },
               { href: NYE_LINK.href, label: NYE_LINK.labelEn, note: NYE_LINK.noteEn, until: NYE_LINK.until, endsAt: NYE_LINK.endsAt },
               { href: '/wednesday-1-euro-shots-madrid/', label: 'Wednesday €1 shots', note: 'Every Wednesday · ask at the bar' },

@@ -13,6 +13,7 @@ import { liveWeekSummaryMatches } from '../../../lib/weekSummary';
 import { NYE_LINK } from '../../../data/nye-sol-2026';
 import { CHAMPIONS_CUP_R3_CARD_ES } from '../../../data/champions-cup-r3-2027';
 import { CHAMPIONS_CUP_R4_CARD_ES } from '../../../data/champions-cup-r4-2027';
+import { ATLETI_RS_CARD_ES } from '../../../data/atleti-real-sociedad-2027';
 import { NOCHEBUENA_CARD_ES, NOCHEBUENA_GUIDE_ES } from '../../../data/nochebuena-oconnells-2026';
 import WeekSummaryMatches from '../../../components/WeekSummaryMatches.astro';
 
@@ -239,6 +240,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
               { href: '/anadolu-efes-fans-madrid/', label: 'Anadolu Efes basketball fans in Madrid (EN)', note: 'EuroLeague · 14 de enero de 2027, 20:45 — meeting point', until: '2027-01-14', endsAt: '2027-01-15T00:00:00+01:00', hreflang: 'en' },
               { href: '/maccabi-basketball-fans-madrid/', label: 'Maccabi basketball fans in Madrid (EN)', note: 'EuroLeague · 21 de enero de 2027, 20:45 — meeting point', until: '2027-01-21', endsAt: '2027-01-22T00:00:00+01:00', hreflang: 'en' },
               { href: '/atletico-fenerbahce-fans-madrid/', label: 'Afición Atlético de Madrid – Fenerbahçe en Madrid (EN / TR)', note: 'Miércoles 27 de enero de 2027 · punto de encuentro junto a Sol', until: '2027-01-27', endsAt: '2027-01-28T00:00:00+01:00', hreflang: 'en' },
+              { ...ATLETI_RS_CARD_ES },
               { ...CHAMPIONS_CUP_R3_CARD_ES },
               { ...CHAMPIONS_CUP_R4_CARD_ES },
               { href: '/es/rugby-irlanda-madrid/', label: 'Rugby de Irlanda en Madrid', note: 'Partidos de noviembre (ya jugados)' },
@@ -357,6 +359,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
                 endsAt: '2026-12-16T23:00:00+01:00',
               },
               { href: '/es/domingo-13-diciembre-laliga-visitantes-punto-encuentro-sol/', label: 'Domingo 13 dic: Atlético–Valencia y RM–Osasuna', note: 'Punto de encuentro afición visitante · 14:00 y 21:00', until: '2026-12-13', endsAt: '2026-12-14T00:00:00+01:00' },
+              { ...ATLETI_RS_CARD_ES },
               {
                 href: '/es/rayo-malaga-aficion-malaguena-vallecas-20-diciembre/',
                 label: 'Rayo–Málaga: afición malagueña',

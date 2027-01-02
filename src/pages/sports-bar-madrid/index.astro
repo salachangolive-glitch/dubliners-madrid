@@ -12,9 +12,9 @@ import { isFanWeekendLive } from '../../data/fourBars';
 const fanWeekend = isFanWeekendLive();
 const title = 'Sports bar Sol Madrid | Watch football near Sol — Dubliners';
 const description =
-  'Sports bar Sol Madrid: watch football near Sol at Dubliners, Espoz y Mina 7. Irish pub screens for Premier League, LaLiga and NFL when listed.';
+  'Sports bar Sol Madrid: watch football near Sol at Dubliners, Espoz y Mina 7 — less than a minute from Puerta del Sol. Screens when listed.';
 const barLdDescription =
-  'Sports bar Sol Madrid at Calle de Espoz y Mina 7: watch football near Sol, Irish pub screens for Premier League, LaLiga, NFL and rugby when listed.';
+  'Sports bar Sol Madrid at Calle de Espoz y Mina 7, less than a minute from Puerta del Sol: watch football near Sol on Irish pub screens when listed.';
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -41,6 +41,14 @@ const faqLd = {
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Only confirmed fixtures on What’s On in Madrid time. If a slot is empty, ask at the bar which screen is on.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is this a sports bar Sol Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Dubliners is a sports bar Sol Madrid at Espoz y Mina 7, less than a minute from Puerta del Sol. Football first; NFL and rugby when listed.',
       },
     },
   ],
@@ -87,7 +95,7 @@ const faqLd = {
     <div class="container">
       <div class="card-grid cols-3">
         <article class="card">
-          <h3>Tonight’s fixtures</h3>
+          <h3>Named fixtures</h3>
           <p>
             Check <a href={withBase('/whats-on/')}>What’s on</a> for the board, or ask at the bar what’s on the screens.
           </p>
@@ -112,7 +120,7 @@ const faqLd = {
       <h2>A sports bar in Madrid, next to Puerta del Sol</h2>
       <p>
         Dubliners is an Irish pub just off Sol with screens facing the main room, so groups can watch together.
-        It is a sports bar in Madrid between Puerta del Sol, Plaza Mayor and the Barrio de las Letras. Big games fill early.
+        It is a sports bar in Madrid between Puerta del Sol, Plaza Mayor and the Barrio de las Letras — less than a minute from Puerta del Sol. Big games fill early.
         Named listings: <a href={withBase('/whats-on/')}>What’s On</a>.
       </p>
       <p>
@@ -201,6 +209,13 @@ const faqLd = {
           <p>
             Yes. Dubliners is a sports bar in Madrid and an Irish pub on Espoz y Mina 7, next to Puerta del Sol.
             Football first; NFL and rugby when listed. <a href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank" data-track-event="directions_click">GET DIRECTIONS</a>.
+          </p>
+        </details>
+        <details>
+          <summary>Is this a sports bar Sol Madrid?</summary>
+          <p>
+            Yes. Dubliners is a sports bar Sol Madrid at Espoz y Mina 7, less than a minute from Puerta del Sol.
+            Football first; NFL and rugby when listed.
           </p>
         </details>
         <details>

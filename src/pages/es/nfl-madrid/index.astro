@@ -6,11 +6,11 @@ import LinkHub from '../../../components/LinkHub.astro';
 import MapEmbed from '../../../components/MapEmbed.astro';
 import { SITE, withBase } from '../../../site';
 
-const title = 'Bar NFL Madrid | Ver NFL en Madrid cerca de Puerta del Sol — Dubliners';
+const title = 'Bar NFL Madrid | Ver NFL cerca de Sol — Dubliners';
 const description =
-  'Bar NFL en Madrid cerca de Sol: pantallas del domingo en Dubliners, Espoz y Mina 7. Listados con nombre en Partidos.';
+  'Bar NFL Madrid: pantallas del domingo en Dubliners, Espoz y Mina 7, a menos de un minuto de la Puerta del Sol. Listados en Partidos.';
 const barLdDescription =
-  'Bar NFL en Madrid junto a Puerta del Sol: pub irlandés y bar deportivo en Calle de Espoz y Mina 7. Pantallas del domingo cuando figura en Partidos.';
+  'Bar NFL Madrid junto a Puerta del Sol: pub irlandés y bar deportivo en Calle de Espoz y Mina 7, a menos de un minuto de la plaza. Pantallas del domingo cuando figura en Partidos.';
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -20,7 +20,7 @@ const faqLd = {
       name: '¿Dubliners es un bar NFL en Madrid?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sí. Dubliners es un pub irlandés y bar deportivo en Espoz y Mina 7, junto a Puerta del Sol — bar NFL Madrid para domingos en pantalla cuando figure en Partidos.',
+        text: 'Sí. Dubliners es un pub irlandés y bar deportivo en Espoz y Mina 7, a menos de un minuto de la Puerta del Sol — bar NFL Madrid con pantallas del domingo, incluida la pantalla grande, cuando figure en Partidos.',
       },
     },
     {
@@ -78,6 +78,12 @@ const faqLd = {
         Dubliners es un bar NFL en Madrid: los partidos del domingo en pantallas, en un pub irlandés a un paseo de Puerta del Sol.
         Los listados con nombre están en <a href={withBase('/es/partidos/')}>Partidos</a>.
         El resto de la semana es el mismo <a href={withBase('/es/bar-deportivo-madrid/')}>bar deportivo en Madrid</a>.
+      </p>
+      <h2>Punto de encuentro junto a Sol</h2>
+      <p>
+        Espoz y Mina 7 es un punto de encuentro a menos de un minuto de la Puerta del Sol.
+        La NFL del domingo va en <strong>pantalla grande</strong> cuando figura en Partidos.
+        ¿Venís en grupo? <a href={withBase('/es/contacto/#request-information')}>Pedir información</a>.
       </p>
 
       <h2>La NFL en Madrid (evergreen)</h2>
@@ -178,6 +184,7 @@ const faqLd = {
             title: 'Hubs relacionados',
             items: [
               { href: '/es/partidos/', label: 'Partidos', note: 'Solo domingos NFL con nombre' },
+              { href: '/es/donde-ver-nfl-madrid/', label: 'Dónde ver la NFL en Madrid', note: 'Junto a Puerta del Sol' },
               { href: '/es/guia-domingo-nfl-madrid/', label: 'Guía del domingo NFL junto a Sol', note: 'Hora a hora en hora de Madrid' },
               { href: '/es/bar-deportivo-madrid/', label: 'Bar deportivo Sol Madrid', note: 'Ver fútbol cerca de Sol' },
               { href: '/es/domingo-sin-entrada-estadio-junto-a-sol/', label: 'Domingo sin entrada estadio', note: 'Pantallas cuando hay listado' },

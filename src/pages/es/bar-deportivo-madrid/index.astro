@@ -10,11 +10,11 @@ import { SITE, withBase } from '../../../site';
 import { isFanWeekendLive } from '../../../data/fourBars';
 
 const fanWeekend = isFanWeekendLive();
-const title = 'Bar deportivo Sol Madrid | Ver fútbol cerca de Sol — Dubliners';
+const title = 'Bar deportivo Sol Madrid | Fútbol cerca de Sol — Dubliners';
 const description =
-  'Bar deportivo Sol Madrid: ver fútbol cerca de Sol en Dubliners, Espoz y Mina 7. Pantallas de pub irlandés para Premier League, LaLiga y NFL cuando están en Partidos.';
+  'Bar deportivo Sol Madrid: ver fútbol cerca de Sol en Dubliners, Espoz y Mina 7, a menos de un minuto de la Puerta del Sol.';
 const barLdDescription =
-  'Bar deportivo Sol Madrid en Calle de Espoz y Mina 7: ver fútbol cerca de Sol, pantallas de pub irlandés para Premier League, LaLiga, NFL y rugby cuando están en Partidos.';
+  'Bar deportivo Sol Madrid en Calle de Espoz y Mina 7, a menos de un minuto de la Puerta del Sol: ver fútbol cerca de Sol en pantallas de pub irlandés cuando está en Partidos.';
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -41,6 +41,14 @@ const faqLd = {
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Solo partidos confirmados en Partidos, en hora de Madrid. Si un hueco está vacío, pregunta en barra qué pantalla hay.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Sois un bar deportivo Sol Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí. Dubliners es un bar deportivo Sol Madrid en Espoz y Mina 7, a menos de un minuto de la Puerta del Sol. Fútbol primero; NFL y rugby cuando están en Partidos.',
       },
     },
   ],
@@ -88,7 +96,7 @@ const faqLd = {
     <div class="container">
       <div class="card-grid cols-3">
         <article class="card">
-          <h3>Partidos de hoy</h3>
+          <h3>Partidos con nombre</h3>
           <p>
             Consulta <a href={withBase('/es/partidos/')}>Partidos</a> o pregunta en barra qué hay en pantallas.
           </p>
@@ -113,7 +121,7 @@ const faqLd = {
       <h2>Un bar deportivo en Madrid, junto a Puerta del Sol</h2>
       <p>
         Dubliners es un pub irlandés a un paso de Sol con pantallas orientadas a la sala principal, para ver el partido en grupo.
-        Es un bar deportivo en Madrid entre Puerta del Sol, Plaza Mayor y el Barrio de las Letras. Los partidos grandes se llenan pronto.
+        Es un bar deportivo en Madrid entre Puerta del Sol, Plaza Mayor y el Barrio de las Letras — a menos de un minuto de la Puerta del Sol. Los partidos grandes se llenan pronto.
         Listados con nombre: <a href={withBase('/es/partidos/')}>Partidos</a>.
       </p>
       <p>
@@ -202,6 +210,13 @@ const faqLd = {
           <p>
             Sí. Dubliners es un bar deportivo en Madrid y un pub irlandés en Espoz y Mina 7, junto a Puerta del Sol.
             Fútbol primero; NFL y rugby cuando están en Partidos. <a href={SITE.mapsUrl} rel="noopener noreferrer" target="_blank" data-track-event="directions_click">CÓMO LLEGAR</a>.
+          </p>
+        </details>
+        <details>
+          <summary>¿Sois un bar deportivo Sol Madrid?</summary>
+          <p>
+            Sí. Dubliners es un bar deportivo Sol Madrid en Espoz y Mina 7, a menos de un minuto de la Puerta del Sol.
+            Fútbol primero; NFL y rugby cuando están en Partidos.
           </p>
         </details>
         <details>

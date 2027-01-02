@@ -36,6 +36,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
   lang="es"
   ogImage="/images/screens-sports.jpg"
   extraJsonLd={sportsEvents}
+  jsonLdExtraAlternateNames={['Pub irlandés', 'Bar NFL Madrid']}
 >
   <section class="hero hero-compact">
     <div class="container">
@@ -107,7 +108,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
     <div class="container prose">
       <h2>Deportes en directo en Dubliners</h2>
       <p>
-        Dubliners es un pub irlandés y un bar deportivo junto a Puerta del Sol — Espoz y Mina 7, Metro Sol o Sevilla.
+        Dubliners es un pub irlandés y un bar deportivo a menos de un minuto de la Puerta del Sol — Espoz y Mina 7, Metro Sol o Sevilla.
         Un bar irlandés en Madrid con fútbol y NFL en las pantallas de interior cuando están confirmados.
         Consulta Partidos arriba para la agenda de esta semana, o pregunta
         en barra si buscas un partido concreto. Los listados con nombre se quedan aquí.
@@ -380,7 +381,7 @@ const sportsEvents = sportsEventsJsonLd([...today, ...upcoming], {
             title: 'Visitar',
             items: [
               { href: '/es/visitar/', label: 'Horario y mapa', note: `${SITE.address}, ${SITE.postal}` },
-              { href: '/es/pub-irlandes-plaza-mayor/', label: 'Bar irlandés en Madrid cerca de Plaza Mayor' },
+              { href: '/es/pub-irlandes-plaza-mayor/', label: 'Bar irlandés Madrid', note: 'Cerca de Plaza Mayor y Sol' },
               { href: '/es/estudiantes-internacionales/', label: 'Pub Erasmus Madrid' },
               { href: '/es/bienvenida-erasmus-madrid-enero-2027/', label: 'Bienvenida Erasmus Madrid — enero 2027', note: 'Punto de encuentro y deporte en directo junto a Sol' },
               {

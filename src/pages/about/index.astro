@@ -5,9 +5,9 @@ import { SITE, withBase } from '../../site';
 
 const title = 'The story behind Dubliners | Irish bar near Sol, Madrid';
 const description =
-  'Dubliners occupies the former Barragán tailor shop (from 1885) just off Puerta del Sol. Irish bar in Madrid with NFL, rugby and live sport.';
+  'Dubliners occupies the former Barragán tailor shop (from 1885), less than a minute from Puerta del Sol. Irish bar in Madrid with NFL, rugby and live sport.';
 const barLdDescription =
-  'Irish bar in Madrid in the former Barragán tailor shop (1885), just off Puerta del Sol, keeping its original painted ceiling. Calle de Espoz y Mina 7.';
+  'Irish bar in Madrid in the former Barragán tailor shop (1885), less than a minute from Puerta del Sol, keeping its original painted ceiling. Calle de Espoz y Mina 7.';
 ---
 
 <BaseLayout
@@ -16,14 +16,15 @@ const barLdDescription =
   path="/about/"
   ogImage="/images/mural-hero.jpg"
   jsonLdDescription={barLdDescription}
-  jsonLdExtraAlternateNames={['Irish bar Madrid']}
+  jsonLdExtraAlternateNames={['Irish bar Madrid', 'Irish pub']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
 >
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="About" />
       <h1>The story behind Dubliners</h1>
       <p class="lead">
-        Dubliners is an Irish pub just off Puerta del Sol, in a historic Madrid premises that still shows its original character.
+        Dubliners is an Irish pub less than a minute from Puerta del Sol, in a historic Madrid premises that still shows its original character.
       </p>
     </div>
   </section>
@@ -65,9 +66,15 @@ const barLdDescription =
 
       <h2>The premises</h2>
       <p>
-        From the street you will spot the green Dubliners neon on Calle de Espoz y Mina, a couple of minutes from Puerta del Sol.
+        From the street you will spot the green Dubliners neon on Calle de Espoz y Mina, less than a minute from Puerta del Sol.
         Inside, the room keeps the bones of the old tailor shop: the painted ceiling overhead is the same one Barragán’s customers looked up at.
         We have changed what happens under it, not the ceiling itself.
+      </p>
+
+      <h2>An Irish pub near Puerta del Sol</h2>
+      <p>
+        Dubliners is an Irish pub on Calle de Espoz y Mina 7 — a meeting point less than a minute from Puerta del Sol.
+        Same door as the <a href={withBase('/irish-pub-near-plaza-mayor/')}>Irish bar Madrid near Plaza Mayor</a> page.
       </p>
 
       <h2>Dubliners today</h2>

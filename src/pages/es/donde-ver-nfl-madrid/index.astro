@@ -10,18 +10,18 @@ import { OPENING_HOURS, hoursSummary } from '../../../data/hours';
 const PATH = '/es/donde-ver-nfl-madrid/';
 const PATH_EN = '/where-to-watch-nfl-madrid/';
 const hoursLine = hoursSummary('es');
-const title = 'Dónde ver la NFL en Madrid | Bar NFL cerca de Sol — Dubliners';
+const title = 'Dónde ver la NFL | Bar NFL Madrid cerca de Sol — Dubliners';
 const description =
-  'Dónde ver la NFL en Madrid: pub irlandés junto a Puerta del Sol, Espoz y Mina 7. Bar NFL cerca de Sol cuando figura en Partidos.';
+  'Dónde ver la NFL en Madrid: bar NFL Madrid en Espoz y Mina 7, a menos de un minuto de la Puerta del Sol. Pantallas del domingo cuando figura en Partidos.';
 const barLdDescription =
-  'Dónde ver la NFL en Madrid junto a Puerta del Sol: bar NFL en Dubliners, Calle de Espoz y Mina 7, pantallas del domingo cuando está en Partidos.';
+  'Dónde ver la NFL en Madrid: bar NFL Madrid en Dubliners, Calle de Espoz y Mina 7, a menos de un minuto de la Puerta del Sol. Pantallas del domingo cuando está en Partidos.';
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: 'Dónde ver la NFL en Madrid junto a Puerta del Sol',
   inLanguage: 'es',
   datePublished: '2026-11-06',
-  dateModified: '2026-12-15',
+  dateModified: '2026-12-29',
   image: absUrl('/images/screens-sports.jpg'),
   mainEntityOfPage: absUrl(PATH),
   author: { '@type': 'Organization', name: 'Dubliners Irish Pub', url: absUrl('/es/') },
@@ -37,7 +37,15 @@ const faqLd = {
       name: '¿Dónde ver la NFL en Madrid junto a Puerta del Sol?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'En Dubliners, pub irlandés deportivo en Calle de Espoz y Mina 7, a un corto paseo de la Puerta del Sol (Metro Sol L1/L2/L3 o Sevilla L2). Punto de encuentro; pregunta en barra qué partido echan.',
+        text: 'En Dubliners, bar NFL Madrid en Calle de Espoz y Mina 7, a menos de un minuto de la Puerta del Sol (Metro Sol L1/L2/L3 o Sevilla L2). Punto de encuentro; pregunta en barra qué partido echan.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Dubliners es un bar NFL en Madrid?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí. Dubliners es un bar NFL en Madrid en Espoz y Mina 7. Los partidos del domingo van en pantalla grande cuando figuran en Partidos.',
       },
     },
     {
@@ -93,8 +101,8 @@ const faqLd = {
     <div class="container prose">
       <h2>Bar NFL Madrid</h2>
       <p>
-        Dubliners es un bar NFL en Madrid junto a Puerta del Sol: ambiente internacional, deporte en pantalla
-        y una base clara en el centro. Pregunta en barra qué echan.
+        Dubliners es un bar NFL en Madrid junto a Puerta del Sol: ambiente internacional, deporte en pantalla grande
+        y un punto de encuentro a menos de un minuto de la Puerta del Sol. Pregunta en barra qué echan.
       </p>
       <picture>
         <source
@@ -144,7 +152,9 @@ const faqLd = {
       <h2>Preguntas frecuentes</h2>
       <dl class="faq">
         <dt><strong>¿Dónde ver la NFL en Madrid junto a Puerta del Sol?</strong></dt>
-        <dd>En Dubliners, pub irlandés deportivo en Calle de Espoz y Mina 7, a un corto paseo de la Puerta del Sol (Metro Sol L1/L2/L3 o Sevilla L2). Punto de encuentro; pregunta en barra qué partido echan.</dd>
+        <dd>En Dubliners, bar NFL Madrid en Calle de Espoz y Mina 7, a menos de un minuto de la Puerta del Sol (Metro Sol L1/L2/L3 o Sevilla L2). Punto de encuentro; pregunta en barra qué partido echan.</dd>
+        <dt><strong>¿Dubliners es un bar NFL en Madrid?</strong></dt>
+        <dd>Sí. Los partidos del domingo van en pantalla grande cuando figuran en Partidos.</dd>
         <dt><strong>¿Qué partidos NFL hay este domingo?</strong></dt>
         <dd>Listados con nombre en <a href={withBase('/es/partidos/')}>Partidos</a> cuando están confirmados. Pregunta en barra qué pantalla.</dd>
         <dt><strong>¿Cuál es el horario de Dubliners?</strong></dt>

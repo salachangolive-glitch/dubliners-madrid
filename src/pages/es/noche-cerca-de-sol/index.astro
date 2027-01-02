@@ -34,14 +34,35 @@ const faqLd = {
         "@type": "Answer",
         "text": "Los partidos confirmados y su hora (de Madrid) están en Partidos."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Dubliners es un pub irlandés junto a Sol?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Dubliners es un pub irlandés con atención en inglés en Calle de Espoz y Mina 7, un punto de encuentro a menos de un minuto de la Puerta del Sol, abierto hasta las 02:00 (02:30 viernes y sábado)."
+      }
     }
   ]
 };
-const title = "Salir de noche cerca de Sol, Madrid | Pub irlandés hasta las 02:30 — Dubliners";
-const description = "Qué hacer de noche junto a Puerta del Sol: pub irlandés en Calle de Espoz y Mina 7, inglés en barra, cocina, abierto hasta las 02:00 (02:30 vie–sáb) y deporte en Partidos.";
+const title = "Noche cerca de Sol | Pub irlandés hasta 02:30 — Dubliners";
+const description =
+  "Pub irlandés junto a Sol en Espoz y Mina 7, a menos de un minuto de la Puerta del Sol. Hasta las 02:00 (02:30 vie–sáb), cocina y deporte en Partidos.";
+const barLdDescription =
+  'Pub irlandés en Calle de Espoz y Mina 7, a menos de un minuto de la Puerta del Sol. Atención en inglés, abierto hasta las 02:00 (02:30 viernes y sábado), deporte en directo cuando figura en Partidos.';
 ---
 
-<BaseLayout title={title} description={description} path={PATH} lang="es" hreflang={{ en: PATH_EN, es: PATH }} ogImage="/images/facade.jpg">
+<BaseLayout
+  title={title}
+  description={description}
+  path={PATH}
+  lang="es"
+  hreflang={{ en: PATH_EN, es: PATH }}
+  ogImage="/images/facade.jpg"
+  jsonLdDescription={barLdDescription}
+  jsonLdExtraAlternateNames={['Pub irlandés']}
+  jsonLdServesCuisine={['Irish', 'Pub food']}
+>
   <section class="hero hero-compact">
     <div class="container">
       <Breadcrumb current="Noche cerca de Sol" lang="es" schema />
@@ -50,6 +71,7 @@ const description = "Qué hacer de noche junto a Puerta del Sol: pub irlandés e
       <div class="cta-row">
         <a class="btn btn-gold" data-track-event="directions_click" href={SITE.mapsDir} rel="noopener noreferrer" target="_blank">Cómo llegar</a>
         <a class="btn btn-secondary" href={withBase('/es/partidos/')}>Partidos</a>
+        <a class="btn btn-primary" href={withBase('/es/contacto/#request-information')}>Pedir información</a>
       </div>
     </div>
   </section>
@@ -57,7 +79,7 @@ const description = "Qué hacer de noche junto a Puerta del Sol: pub irlandés e
     <div class="container prose">
       <h2>Dirección y horario</h2>
       <p>
-        <strong>{SITE.address}, {SITE.postal} {SITE.city}</strong> — a pocos pasos de Puerta del Sol.
+        <strong>{SITE.address}, {SITE.postal} {SITE.city}</strong> — a menos de un minuto de la Puerta del Sol.
         De lunes a jueves y domingo de 12:00 a 02:00; viernes y sábado de 12:00 a 02:30.
       </p>
       <h2>Cocina y comida de pub</h2>
@@ -65,7 +87,7 @@ const description = "Qué hacer de noche junto a Puerta del Sol: pub irlandés e
         Arroces, tapas, hamburguesas, pizza y más — consulta la <a href={withBase('/es/carta/')}>carta de comida y bebida</a> con precios.
       </p>
       <h2>Noches de partido</h2>
-      <p>Fútbol y más en directo en DAZN, Movistar y Premier Sports. Los partidos confirmados con hora de Madrid están solo en <a href={withBase('/es/partidos/')}>Partidos</a>.</p>
+      <p>Deporte en directo en pantalla grande cuando figura en la lista. Los saques confirmados (hora de Madrid) están en <a href={withBase('/es/partidos/')}>Partidos</a>.</p>
       <h2>Miércoles: chupitos a 1 €</h2>
       <p>Todos los miércoles hay chupitos a 1 € — mira <a href={withBase('/es/miercoles-chupitos-1-euro/')}>Miércoles chupitos a 1 €</a>.</p>
       <h2>Noches en el Movistar Arena</h2>
@@ -83,6 +105,9 @@ const description = "Qué hacer de noche junto a Puerta del Sol: pub irlandés e
               { href: '/es/visitar/', label: 'Mapa y cómo llegar' },
               { href: '/es/carta/', label: 'Carta de comida y bebida' },
               { href: '/es/partidos/', label: 'Partidos' },
+              { href: '/es/pub-irlandes-plaza-mayor/', label: 'Bar irlandés Madrid', note: 'Cerca de Plaza Mayor y Sol' },
+              { href: '/es/bar-deportivo-madrid/', label: 'Bar deportivo Sol Madrid' },
+              { href: '/es/nfl-madrid/', label: 'Bar NFL Madrid' },
               { href: '/es/san-patricio-miercoles-17-marzo-2027-sol/', label: 'San Patricio 17 mar 2027' },
               { href: '/es/estudiantes-internacionales/', label: 'Erasmus y estudiantes internacionales' },
             ],
@@ -97,6 +122,8 @@ const description = "Qué hacer de noche junto a Puerta del Sol: pub irlandés e
         <dd>Sí, Dubliners es un pub irlandés con atención en inglés.</dd>
         <dt><strong>¿Dónde están los partidos confirmados?</strong></dt>
         <dd>Los partidos confirmados y su hora (de Madrid) están en Partidos.</dd>
+        <dt><strong>¿Dubliners es un pub irlandés junto a Sol?</strong></dt>
+        <dd>Sí. Dubliners es un pub irlandés con atención en inglés en Calle de Espoz y Mina 7, un punto de encuentro a menos de un minuto de la Puerta del Sol.</dd>
       </dl>
       <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
     </div>

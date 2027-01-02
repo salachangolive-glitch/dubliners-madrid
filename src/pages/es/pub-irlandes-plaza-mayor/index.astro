@@ -36,13 +36,22 @@ const faqLd = {
         "@type": "Answer",
         "text": "Sí. Fútbol, NFL y rugby van en pantallas cuando figuran en Partidos, en hora de Madrid."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Dubliners es un bar irlandés en Madrid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Dubliners es un bar irlandés en Madrid en Calle de Espoz y Mina 7, un punto de encuentro a menos de un minuto de la Puerta del Sol y a pocos pasos de Plaza Mayor."
+      }
     }
   ]
 };
-const title = "Pub irlandés Madrid cerca de Plaza Mayor y Puerta del Sol | Dubliners";
-const description = "Pub irlandés Madrid y bar deportivo a pocos pasos de Plaza Mayor, junto a Puerta del Sol: Espoz y Mina 7. Bar irlandés en Madrid con deporte en directo.";
+const title = "Bar irlandés Madrid cerca de Plaza Mayor y Sol | Dubliners";
+const description =
+  "Bar irlandés Madrid cerca de Plaza Mayor: pub irlandés en Espoz y Mina 7, a menos de un minuto de la Puerta del Sol. Deporte en pantalla.";
 const barLdDescription =
-  'Bar irlandés en Madrid a pocos pasos de Plaza Mayor y Puerta del Sol, en Calle de Espoz y Mina 7. Pub irlandés con atención en inglés y deporte en pantalla.';
+  'Bar irlandés Madrid a pocos pasos de Plaza Mayor, en Calle de Espoz y Mina 7 — a menos de un minuto de la Puerta del Sol. Pub irlandés con atención en inglés y deporte en pantalla.';
 ---
 
 <BaseLayout
@@ -78,6 +87,11 @@ const barLdDescription =
       <ol><li>Sal de Plaza Mayor hacia la calle Mayor y camina hasta la <strong>Puerta del Sol</strong>.</li><li>Desde Sol, entra en la <strong>calle de Espoz y Mina</strong>, hacia Carrera de San Jerónimo / Sevilla.</li><li>Busca el <strong>neón verde de Dubliners</strong> en el número 7 y entra.</li></ol>
       <h2>En metro</h2>
       <p>Sol (L1, L2, L3) o Sevilla (L2), ambas a un paseo corto.</p>
+      <h2>Bar irlandés Madrid cerca de Plaza Mayor</h2>
+      <p>
+        Dubliners es un bar irlandés en Madrid en Calle de Espoz y Mina 7 — un punto de encuentro a menos de un minuto de la Puerta del Sol después de Plaza Mayor.
+        El deporte en directo va en <strong>pantalla grande</strong> cuando figura en <a href={withBase('/es/partidos/')}>Partidos</a>.
+      </p>
       <h2>Por qué pasar</h2>
       <p>
         Deporte en directo en las pantallas, el techo pintado histórico de la antigua sastrería Barragán (1885) y chupitos a 1 € todos los miércoles.
@@ -91,7 +105,7 @@ const barLdDescription =
           {
             title: 'Planea tu visita',
             items: [
-              { href: '/es/', label: 'Pub irlandés cerca de Sol', note: 'Inicio Dubliners' },
+              { href: '/es/', label: 'Pub irlandés Madrid', note: 'Inicio Dubliners' },
               { href: '/es/visitar/', label: 'FIND US — mapa y CÓMO LLEGAR' },
               { href: '/es/partidos/', label: 'Partidos' },
               { href: '/es/bar-deportivo-madrid/', label: 'Bar deportivo Sol Madrid' },
@@ -110,6 +124,8 @@ const barLdDescription =
         <dd>De lunes a jueves y domingo de 12:00 a 02:00; viernes y sábado de 12:00 a 02:30.</dd>
         <dt><strong>¿Echáis deporte en directo?</strong></dt>
         <dd>Sí. Fútbol, NFL y rugby van en pantallas cuando figuran en Partidos, en hora de Madrid.</dd>
+        <dt><strong>¿Dubliners es un bar irlandés en Madrid?</strong></dt>
+        <dd>Sí. Dubliners es un bar irlandés en Madrid en Calle de Espoz y Mina 7, un punto de encuentro a menos de un minuto de la Puerta del Sol y a pocos pasos de Plaza Mayor.</dd>
       </dl>
       <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
     </div>

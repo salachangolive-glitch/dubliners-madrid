@@ -6,8 +6,10 @@ import {
   ATLETI_RS_GUIDE_ES,
   ATLETI_RS_GUIDES,
   ATLETI_RS_HIDE_AFTER_MS,
+  ATLETI_RS_MATCH_ENDS_MS,
   eventPastPages,
   isAtletiRealSociedadGuidePast,
+  isAtletiRealSociedadMatchOver,
 } from '../src/data/event-past-pages.mjs';
 import {
   ATLETI_RS_CARD_EN,
@@ -16,6 +18,7 @@ import {
   ATLETI_RS_EN_PATH,
   ATLETI_RS_ES_PATH,
   ATLETI_RS_KICKOFF_ISO,
+  ATLETI_RS_MATCH_ENDS_AT,
   ATLETI_RS_PATH,
   ATLETI_RS_UNTIL,
 } from '../src/data/atleti-real-sociedad-2027.ts';
@@ -33,7 +36,7 @@ const partidos = readFileSync(new URL('../src/pages/es/partidos/index.astro', im
 const i18n = readFileSync(new URL('../src/i18n.ts', import.meta.url), 'utf8');
 
 const PUBLIC_BANNED =
-  /\bofficial\b|\boficial\b|\bbest\b|\bmejor\b|proyector|projector|beamer|\baforo\b|\bcapacity\b|Four Corner|O'Reilly|O’Reilly|O'Connell|O’Connell|DAZN|Movistar Plus|\ben directo\b|LIVE on our screens|on our screens|big screen|live at Dubliners|\bemite(?:mos)?\b|pantalla grande|nuestras pantallas|Sin reservas|acceso por orden de llegada|por orden de llegada|¿Hay que reservar|reservar mesa|\breservas\b|\breservation|\bbooking\b|\bbook\b|walk[\s-]?in|first[\s-]?come|\bphone\b|teléfono|\+34|\bguinness\b|\bheineken\b|\bbeer\b|\bcerveza\b|\bpint\b|\bpinta\b|\bdrinks\b|\bcopas\b|\bshots\b|\bchupitos\b|\bstudent|\bestudiante|\buniversitario\b|\bhoy\b|\btoday\b|\btomorrow\b|\bmañana\b|\btonight\b|esta noche|por confirmar|\bTBC\b|to be confirmed|€|\b1 euro\b/i;
+  /\bofficial\b|\boficial\b|\bbest\b|\bmejor\b|proyector|projector|beamer|\baforo\b|\bcapacity\b|Four Corner|O'Reilly|O’Reilly|O'Connell|O’Connell|DAZN|Movistar Plus|\ben directo\b|LIVE on our screens|on our screens|big screen|live at Dubliners|\bemite(?:mos)?\b|pantalla grande|nuestras pantallas|\bphone\b|teléfono|\+34|\bguinness\b|\bheineken\b|\bbeer\b|\bcerveza\b|\bpint\b|\bpinta\b|\bdrinks\b|\bcopas\b|\bshots\b|\bchupitos\b|\bstudent|\bestudiante|\buniversitario\b|\bhoy\b|\btoday\b|\btomorrow\b|\bmañana\b|\btonight\b|esta noche|por confirmar|\bTBC\b|to be confirmed|€|\b1 euro\b/i;
 
 describe('Atlético–Real Sociedad T−14 meeting point (EN/ES)', () => {
   it('pairs EN and ES paths with reciprocal hreflang and language switcher', () => {
@@ -51,14 +54,17 @@ describe('Atlético–Real Sociedad T−14 meeting point (EN/ES)', () => {
     assert.match(pageEs, /ATLETI_RS_EN_PATH/);
   });
 
-  it('expires at match end 2027-01-16T18:15:00+01:00, not Sunday 17 / 18 Jan', () => {
-    assert.equal(ATLETI_RS_ENDS_AT, '2027-01-16T18:15:00+01:00');
+  it('keeps the page through Sunday 17; Event JSON-LD ends at 18:15 on Saturday', () => {
+    assert.equal(ATLETI_RS_MATCH_ENDS_AT, '2027-01-16T18:15:00+01:00');
+    assert.equal(ATLETI_RS_ENDS_AT, '2027-01-18T00:00:00+01:00');
     assert.equal(ATLETI_RS_KICKOFF_ISO, '2027-01-16T16:15:00+01:00');
-    assert.equal(ATLETI_RS_UNTIL, '2027-01-16');
+    assert.equal(ATLETI_RS_UNTIL, '2027-01-17');
+    assert.equal(ATLETI_RS_MATCH_ENDS_MS, Date.parse(ATLETI_RS_MATCH_ENDS_AT));
     assert.equal(ATLETI_RS_HIDE_AFTER_MS, Date.parse(ATLETI_RS_ENDS_AT));
-    assert.equal(isAtletiRealSociedadGuidePast(Date.parse('2027-01-16T18:14:59+01:00')), false);
-    assert.equal(isAtletiRealSociedadGuidePast(Date.parse('2027-01-16T18:15:00+01:00')), true);
-    assert.equal(isAtletiRealSociedadGuidePast(Date.parse('2027-01-17T12:00:00+01:00')), true);
+    assert.equal(isAtletiRealSociedadMatchOver(Date.parse('2027-01-16T18:14:59+01:00')), false);
+    assert.equal(isAtletiRealSociedadMatchOver(Date.parse('2027-01-16T18:15:00+01:00')), true);
+    assert.equal(isAtletiRealSociedadGuidePast(Date.parse('2027-01-16T18:15:00+01:00')), false);
+    assert.equal(isAtletiRealSociedadGuidePast(Date.parse('2027-01-17T12:00:00+01:00')), false);
     assert.equal(isAtletiRealSociedadGuidePast(Date.parse('2027-01-18T00:00:00+01:00')), true);
     const before = eventPastPages();
     assert.equal(before.includes(ATLETI_RS_EN_PATH), false);
@@ -67,11 +73,15 @@ describe('Atlético–Real Sociedad T−14 meeting point (EN/ES)', () => {
     assert.match(pageEs, /data-show-until-ms=\{hideMs\}/);
     assert.match(pageEn, /data-show-from-ms=\{hideMs\}/);
     assert.match(pageEs, /data-show-from-ms=\{hideMs\}/);
-    assert.doesNotMatch(pageEn, /Getafe CF|Rayo Vallecano|Sunday 17/);
-    assert.doesNotMatch(pageEs, /Getafe CF|Rayo Vallecano|domingo 17/i);
+    assert.match(pageEn, /Getafe CF vs Athletic Club/);
+    assert.match(pageEn, /Rayo Vallecano vs Sevilla FC/);
+    assert.match(pageEn, /Sunday 17 January/);
+    assert.match(pageEs, /Getafe CF vs Athletic Club/);
+    assert.match(pageEs, /Rayo Vallecano vs Sevilla FC/);
+    assert.match(pageEs, /domingo 17 de enero/i);
   });
 
-  it('is a meeting point only: forbids reservations copy and other banned public wording', () => {
+  it('is a meeting point only: walk-in copy required, other banned public wording forbidden', () => {
     assert.match(pageEn, /meeting point/);
     assert.match(pageEs, /punto de encuentro/);
     assert.match(pageEn, /Saturday 16 January 2027, 16:15 \(Madrid time\)/);
@@ -81,6 +91,8 @@ describe('Atlético–Real Sociedad T−14 meeting point (EN/ES)', () => {
     assert.match(pageEs, /a menos de un minuto de Sol/);
     assert.match(pageEn, /Riyadh Air Metropolitano/);
     assert.match(pageEs, /Estadio Metropolitano/);
+    assert.match(pageEn, /No reservations, first come, first served/);
+    assert.match(pageEs, /Sin reservas, acceso por orden de llegada/);
     assert.match(pageEn, /const mapsCta = SITE\.mapsUrl/);
     assert.match(pageEs, /const mapsCta = SITE\.mapsUrl/);
     assert.match(pageEn, /\/contact\/#request-information/);
@@ -97,10 +109,13 @@ describe('Atlético–Real Sociedad T−14 meeting point (EN/ES)', () => {
     for (const src of [pageEn, pageEs]) {
       assert.match(src, /'@type': 'Event'/);
       assert.match(src, /startDate: ATLETI_RS_KICKOFF_ISO/);
-      assert.match(src, /endDate: ATLETI_RS_ENDS_AT/);
+      assert.match(src, /endDate: ATLETI_RS_MATCH_ENDS_AT/);
       assert.match(src, /Calle de Espoz y Mina 7/);
       assert.match(src, /28012/);
-      assert.match(src, /extraJsonLd=\{past \? \[articleLd\] : \[articleLd, eventLd, faqLd\]\}/);
+      assert.match(
+        src,
+        /extraJsonLd=\{past \? \[articleLd\] : matchOver \? \[articleLd, faqLd\] : \[articleLd, eventLd, faqLd\]\}/,
+      );
       assert.doesNotMatch(src, /SportsEvent/);
     }
   });

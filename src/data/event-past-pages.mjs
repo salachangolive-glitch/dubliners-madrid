@@ -29,8 +29,10 @@ const ANADOLU_EFES_NIGHT_HIDE_AFTER_MS = ANADOLU_EFES_WATCH_HIDE_AFTER_MS;
 const ATLETI_RS_GUIDE_EN = '/atletico-real-sociedad-meeting-point-sol-16-january/';
 const ATLETI_RS_GUIDE_ES = '/es/atletico-real-sociedad-punto-encuentro-sol-16-enero/';
 const ATLETI_RS_GUIDES = [ATLETI_RS_GUIDE_EN, ATLETI_RS_GUIDE_ES];
-/** Atlético–Real Sociedad Sat 16 Jan 2027 16:15 Madrid — retires at match end (kick-off + 120 min). */
-const ATLETI_RS_HIDE_AFTER_MS = Date.parse('2027-01-16T18:15:00+01:00');
+/** Atlético–Real Sociedad Sat 16 Jan 2027 16:15 Madrid — Event JSON-LD ends at kick-off + 120 min. */
+const ATLETI_RS_MATCH_ENDS_MS = Date.parse('2027-01-16T18:15:00+01:00');
+/** Page, sitemap and agenda cards stay through Sunday 17 (same-URL Getafe/Rayo note). */
+const ATLETI_RS_HIDE_AFTER_MS = Date.parse('2027-01-18T00:00:00+01:00');
 
 function buildNowMs() {
   const v = process.env.AGENDA_NOW;
@@ -70,6 +72,10 @@ export function isAtletiRealSociedadGuidePast(nowMs = buildNowMs()) {
   return nowMs >= ATLETI_RS_HIDE_AFTER_MS;
 }
 
+export function isAtletiRealSociedadMatchOver(nowMs = buildNowMs()) {
+  return nowMs >= ATLETI_RS_MATCH_ENDS_MS;
+}
+
 export function isAtletiFenerbahceGuidePast(nowMs = buildNowMs()) {
   return nowMs >= ATLETI_FENER_HIDE_AFTER_MS;
 }
@@ -89,4 +95,5 @@ export {
   ATLETI_RS_GUIDE_ES,
   ATLETI_RS_GUIDES,
   ATLETI_RS_HIDE_AFTER_MS,
+  ATLETI_RS_MATCH_ENDS_MS,
 };

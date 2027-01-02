@@ -31,6 +31,13 @@ const pageEn = readFileSync(
 const whatsOn = readFileSync(new URL('../src/pages/whats-on/index.astro', import.meta.url), 'utf8');
 const partidos = readFileSync(new URL('../src/pages/es/partidos/index.astro', import.meta.url), 'utf8');
 const i18n = readFileSync(new URL('../src/i18n.ts', import.meta.url), 'utf8');
+const data = readFileSync(new URL('../src/data/atleti-real-sociedad-2027.ts', import.meta.url), 'utf8');
+const pastPages = readFileSync(new URL('../src/data/event-past-pages.mjs', import.meta.url), 'utf8');
+
+const SUNDAY_17_SECTION =
+  /Getafe CF vs Athletic|Rayo Vallecano vs Sevilla|Sunday 17 January|domingo 17 de enero|ATLETI_RS_MATCH_ENDS_AT|isAtletiRealSociedadMatchOver|2027-01-18T00:00:00\+01:00/i;
+const RESERVATIONS =
+  /Sin reservas|acceso por orden de llegada|por orden de llegada|¿Hay que reservar|reservar mesa|\breservas\b|\breservation|\bbooking\b|walk[\s-]?in|first[\s-]?come/i;
 
 const PUBLIC_BANNED =
   /\bofficial\b|\boficial\b|\bbest\b|\bmejor\b|proyector|projector|beamer|\baforo\b|\bcapacity\b|Four Corner|O'Reilly|O’Reilly|O'Connell|O’Connell|DAZN|Movistar Plus|\ben directo\b|LIVE on our screens|on our screens|big screen|live at Dubliners|\bemite(?:mos)?\b|pantalla grande|nuestras pantallas|Sin reservas|acceso por orden de llegada|por orden de llegada|¿Hay que reservar|reservar mesa|\breservas\b|\breservation|\bbooking\b|\bbook\b|walk[\s-]?in|first[\s-]?come|\bphone\b|teléfono|\+34|\bguinness\b|\bheineken\b|\bbeer\b|\bcerveza\b|\bpint\b|\bpinta\b|\bdrinks\b|\bcopas\b|\bshots\b|\bchupitos\b|\bstudent|\bestudiante|\buniversitario\b|\bhoy\b|\btoday\b|\btomorrow\b|\bmañana\b|\btonight\b|esta noche|por confirmar|\bTBC\b|to be confirmed|€|\b1 euro\b/i;
@@ -63,12 +70,17 @@ describe('Atlético–Real Sociedad T−14 meeting point (EN/ES)', () => {
     const before = eventPastPages();
     assert.equal(before.includes(ATLETI_RS_EN_PATH), false);
     assert.equal(before.includes(ATLETI_RS_ES_PATH), false);
+    assert.equal(ATLETI_RS_CARD_EN.until, '2027-01-16');
+    assert.equal(ATLETI_RS_CARD_ES.until, '2027-01-16');
     assert.match(pageEn, /data-show-until-ms=\{hideMs\}/);
     assert.match(pageEs, /data-show-until-ms=\{hideMs\}/);
     assert.match(pageEn, /data-show-from-ms=\{hideMs\}/);
     assert.match(pageEs, /data-show-from-ms=\{hideMs\}/);
-    assert.doesNotMatch(pageEn, /Getafe CF|Rayo Vallecano|Sunday 17/);
-    assert.doesNotMatch(pageEs, /Getafe CF|Rayo Vallecano|domingo 17/i);
+    assert.match(pageEn, /const hideMs = String\(Date\.parse\(ATLETI_RS_ENDS_AT\)\)/);
+    assert.match(pageEs, /const hideMs = String\(Date\.parse\(ATLETI_RS_ENDS_AT\)\)/);
+    for (const src of [pageEn, pageEs, data, pastPages]) {
+      assert.equal(SUNDAY_17_SECTION.test(src), false, 'Sunday 17 section or 18 Jan hide must not appear');
+    }
   });
 
   it('is a meeting point only: forbids reservations copy and other banned public wording', () => {
@@ -87,8 +99,14 @@ describe('Atlético–Real Sociedad T−14 meeting point (EN/ES)', () => {
     assert.match(pageEs, /\/contact\/#request-information/);
     assert.match(pageEn, />Request information</);
     assert.match(pageEs, />Pedir información</);
-    assert.equal(PUBLIC_BANNED.test(pageEn), false, 'EN page has banned wording');
-    assert.equal(PUBLIC_BANNED.test(pageEs), false, 'ES page has banned wording');
+    for (const [label, src] of [
+      ['EN page', pageEn],
+      ['ES page', pageEs],
+      ['data', data],
+    ]) {
+      assert.equal(RESERVATIONS.test(src), false, `${label} has reservations / first-come copy`);
+      assert.equal(PUBLIC_BANNED.test(src), false, `${label} has banned wording`);
+    }
     assert.match(pageEn, /past \? 'noindex,follow' : 'index,follow'/);
     assert.match(pageEs, /past \? 'noindex,follow' : 'index,follow'/);
   });

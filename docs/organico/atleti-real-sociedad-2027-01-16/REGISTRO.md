@@ -19,4 +19,4 @@ Temas/slugs ya usados (no repetir):
 
 Emisión en Dubliners: **no confirmada por el dueño**. Copy = punto de encuentro antes y después. No «en directo», no «pantalla».
 
-Caducidad: `event-past-pages.mjs` `2027-01-16T18:15:00+01:00` (fin del partido) → noindex + fuera de sitemap. Tarjetas What’s On / Partidos: `until: "2027-01-16"`, `endsAt: "2027-01-16T18:15:00+01:00"`. Bloques con `data-show-until-ms` / `data-show-from-ms` (FixtureAntiStale). El domingo 17 no mantiene la página.
+Caducidad: `event-past-pages.mjs` `2027-01-16T18:15:00+01:00` (fin del partido) → noindex + fuera de sitemap. Tarjetas What’s On / Partidos: `until: "2027-01-16"`, `endsAt: "2027-01-16T18:15:00+01:00"`. Bloques con `data-show-until-ms` / `data-show-from-ms` (FixtureAntiStale). Una sola jornada (sábado 16).

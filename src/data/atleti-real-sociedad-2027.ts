@@ -8,7 +8,7 @@
  * Meeting-point pages (EN + ES) for visiting Real Sociedad fans. No owner
  * confirmation that Dubliners will show this match: do not promise a feed.
  *
- * Hide at match end (kick-off + 120 min), not overnight and not Sunday 17.
+ * Hide at match end (kick-off + 120 min). One Saturday meeting-point URL only.
  */
 
 export const ATLETI_RS_EN_PATH = '/atletico-real-sociedad-meeting-point-sol-16-january/';
